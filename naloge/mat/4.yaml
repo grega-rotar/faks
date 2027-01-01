@@ -1,0 +1,211 @@
+id: mat-4
+title: Dvojni integral
+goal: Iz integrala prebereš območje, zamenjaš vrstni red integriranja in veš, kdaj vzeti polarne koordinate.
+page: mat/1-5
+keys: [sin, cos, phi, pi, "^", sqrt]
+tasks:
+- paper: "K1_2024 no. 4"
+  pts: 20
+  name: Zamenjava vrstnega reda
+  ask: |-
+    Najprej določi in skiciraj območje integriranja dvakratnega integrala
+    $$\int_0^{\pi^2}dx\int_{\sqrt x}^{\pi}\cos\left(\frac xy\right)dy.$$
+    Nato izračunaj tudi vrednost integrala.
+  idea: "Integrala $\\cos\\frac xy$ po $y$ se z običajnimi funkcijami ne da zapisati, po $x$ pa je lahek. Zato **zamenjaš vrstni red integriranja**: isto območje namesto navpično narežeš vodoravno."
+  figure:
+    box: [-0.8, 10.6, -0.7, 3.9]
+    axes: [x, y]
+    slide: {name: s, from: 0, to: pi, start: 1.9, label: "kje režeš"}
+    note: "Navpični rez je vrstni red iz naloge, vodoravni je novi."
+    items:
+    - {area: "(((t+pi-abs(t-pi))/2)^2-pi(t-pi+abs(t-pi))/2, (t+pi-abs(t-pi))/2)", t: [0, 2pi], after: 1}
+    - {curve: "(t^2, t)", t: [0, 3.25], look: dark, after: 1}
+    - {curve: "(t, pi)", t: [0, 10.4], look: dark, after: 1}
+    - {point: "(s^2, 0)", label: x, after: 1}
+    - {curve: "(s^2, t)", t: [s, pi], look: dash, after: 1}
+    - {curve: "(t, s)", t: [0, "s^2"], look: main, after: 2}
+    - {point: "(s^2, s)", after: 2}
+  final: {answer: "pi", line: "I=@"}
+  steps:
+  - say: "Preberi notranji integral: pri izbranem $x$ gre $y$ od $\\sqrt x$ do $\\pi$. Katero območje je to?"
+    pick:
+    - {a: "Pod krivuljo $y=\\sqrt x$, nad osjo $x$", why: "Spodnja meja je $y=\\sqrt x$, torej se pri krivulji začne in gre navzgor."}
+    - {a: "Nad krivuljo $y=\\sqrt x$, pod premico $y=\\pi$", ok: true}
+    - {a: "Pod premico $y=\\pi$, nad osjo $x$", why: "To bi bil pravokotnik. Spodnja meja ni $0$, ampak $\\sqrt x$."}
+    why: "Krivulja in premica se srečata pri $x=\\pi^2$, ravno tam, kjer se konča zunanji integral."
+  - say: "Zdaj režeš vodoravno: izbereš $y$ in greš v desno. Začneš pri $x=0$, ustaviš te krivulja $y=\\sqrt x$. Pri katerem $x$?"
+    line: "0\\le x\\le @"
+    answer: "y^2"
+    hint: "Iz $y=\\sqrt x$ izrazi $x$."
+    wrong: {"sqrt(y)": "Kvadriraj obe strani enačbe $y=\\sqrt x$.", "pi^2": "Tako daleč prideš samo na vrhu. Poglej na sliki: nižje te krivulja ustavi prej.", "sqrt(x)": "To je meja za $y$. Zdaj rabiš mejo za $x$, zapisano z $y$."}
+    check: "solve(sqrt(x)-y, x)[0]"
+  - say: "Zunanji meji sta števili: najnižja in najvišja točka območja."
+    line: "0\\le y\\le @"
+    answer: "pi"
+    hint: "Kje je zgornji rob?"
+    wrong: {"pi^2": "To je skrajno desna točka, torej $x$. Zdaj gledaš višino $y$."}
+    why: "Novi integral je $\\int_0^{\\pi}dy\\int_0^{y^2}\\cos\\frac xy\\,dx$."
+    check: "sqrt(pi**2)"
+  - say: "Integriraj po $x$. Pri tem je $y$ navadno število, zato je $\\frac xy$ isto kot $\\frac1y\\cdot x$."
+    line: "\\int\\cos\\frac xy\\,dx=@"
+    answer: "y sin(x/y)"
+    hint: "$\\int\\cos(kx)\\,dx=\\frac{\\sin(kx)}{k}$, tukaj je $k=\\frac1y$."
+    wrong: {"sin(x/y)": "Odvajaj po $x$ za preizkus: dobiš še faktor $\\frac1y$. Kaj ga pokrajša?", "sin(x/y)/y": "Deliš s $k=\\frac1y$, to pa je množenje z $y$.", "y sin x/y": "To se prebere kot $\\frac{y\\sin x}{y}$. Ulomek v sinusu daj v oklepaj: $\\sin(x/y)$."}
+    check: "integrate(cos(x/y), x)"
+  - say: "Vstavi meji $x=y^2$ in $x=0$."
+    line: "y\\sin\\frac xy\\,\\Big|_{x=0}^{x=y^2}=@"
+    answer: "y sin y"
+    hint: "$\\frac{y^2}{y}=y$ in $\\sin0=0$."
+    wrong: {"y sin(y^2)": "V sinusu je $\\frac xy$, ne samo $x$. Okrajšaj $\\frac{y^2}{y}$.", "sin y": "Izgubljen je faktor $y$ pred sinusom.", "y^2 sin y": "Faktor pred sinusom je $y$ in se pri vstavljanju $x$ ne spremeni."}
+    check: "integrate(cos(x/y), (x, 0, y**2))"
+  - say: "Ostane $\\int y\\sin y\\,dy$. To je produkt, torej **per partes**: $\\int u\\,dv=uv-\\int v\\,du$. Vzemi $u=y$, $dv=\\sin y\\,dy$, $v=-\\cos y$."
+    line: "\\int y\\sin y\\,dy=@"
+    answer: "sin y-y cos y"
+    hint: "Ostane $-y\\cos y+\\int\\cos y\\,dy$."
+    wrong: {"-y cos y-sin y": "V $-\\int v\\,du$ je $v=-\\cos y$. Dva minusa data plus.", "y cos y-sin y": "Predznaka sta obrnjena: $v=-\\cos y$.", "-y^2 cos(y)/2": "Faktorjev ne smeš integrirati vsakega posebej. Uporabi $uv-\\int v\\,du$."}
+    check: "integrate(y*sin(y), y)"
+  - say: "Vstavi še $y=\\pi$ in $y=0$."
+    line: "I=\\left(\\sin y-y\\cos y\\right)\\Big|_0^{\\pi}=@"
+    answer: "pi"
+    hint: "$\\sin\\pi=0$, $\\cos\\pi=-1$. Pri $y=0$ je vse $0$."
+    wrong: {"-pi": "$\\cos\\pi=-1$, zato je $-\\pi\\cdot(-1)$ pozitivno.", "0": "$\\sin\\pi$ je res $0$, člen $-\\pi\\cos\\pi$ pa ne."}
+    check: "integrate(y*sin(y), (y, 0, pi))"
+- paper: "2026_2 no. 2"
+  pts: 15
+  name: Polkrog v polarnih koordinatah
+  ask: |-
+    Izračunaj dvojni integral
+    $$\iint_D\sqrt{x^2+y^2}\,dx\,dy,$$
+    kjer je območje $D$ omejeno s krivuljo $x^2+y^2=2ax$, $a>0$, in je $y\ge0$.
+  idea: "$x^2+y^2$ je v funkciji in v robu, to je znak za **polarne koordinate**: $x=r\\cos\\varphi$, $y=r\\sin\\varphi$. Koren postane kar $r$. Območje pometeš z žarkom iz izhodišča: kako daleč gre in za kolikšen kot se zavrti?"
+  figure:
+    box: [-2.3, 2.5, -1.2, 2.3]
+    axes: [x, y]
+    slide: {name: s, from: 0, to: pi, start: 0.6, label: "kot φ"}
+    note: "Narisano za a = 1."
+    items:
+    - {area: "(1+cos t, sin t)", t: [0, pi], after: 1}
+    - {curve: "(1+cos t, sin t)", t: [0, 2pi], look: soft, after: 1}
+    - {point: "(1, 0)", label: a, after: 1}
+    - {curve: "(t cos(s), t sin(s))", t: [0, 2.2], look: dash}
+    - {curve: "(t(cos(s)+abs(cos(s)))cos(s), t(cos(s)+abs(cos(s)))sin(s))", t: [0, 1], look: main, after: 2}
+    - {point: "((cos(s)+abs(cos(s)))cos(s), (cos(s)+abs(cos(s)))sin(s))", label: r, after: 2}
+  final: {answer: "16a^3/9", line: "I=@"}
+  steps:
+  - say: "Za skico: prestavi $2ax$ na levo in dopolni do popolnega kvadrata."
+    line: "(x-a)^2+y^2=@"
+    answer: "a^2"
+    hint: "$x^2-2ax=(x-a)^2-a^2$"
+    wrong: {"0": "$(x-a)^2$ vsebuje še $a^2$. Prištej ga tudi na desni.", "a": "Na desni je kvadrat polmera.", "-a^2": "Ko $-a^2$ prestaviš na desno, postane plus."}
+    why: "Krog s središčem $(a,0)$ in polmerom $a$, ki se dotika izhodišča. Zaradi $y\\ge0$ vzameš zgornjo polovico."
+    check: "expand((x-a)**2+y**2-(x**2+y**2-2*a*x))"
+  - say: "Kako daleč gre žarek? V $x^2+y^2=2ax$ vstavi $x^2+y^2=r^2$ in $x=r\\cos\\varphi$, nato deli z $r$."
+    line: "0\\le r\\le @"
+    answer: "2a cos phi"
+    hint: "$r^2=2a\\,r\\cos\\varphi$"
+    wrong: {"2a": "$x$ ni $r$, ampak $r\\cos\\varphi$. Kosinus ostane.", "a": "$a$ je polmer, merjen iz središča kroga. Žarek pa gre iz izhodišča.", "2a r cos phi": "To je še $r^2$. Deli obe strani z $r$."}
+    why: "Povleci drsnik: bolj ko je žarek strm, krajši je."
+    check: "solve(r**2-2*a*r*cos(phi), r)[-1]"
+  - say: "Žarek začne na osi $x$, pri $\\varphi=0$. Pri katerem kotu v krogu ne ostane nič več žarka?"
+    line: "0\\le\\varphi\\le @"
+    answer: "pi/2"
+    hint: "Kdaj je $2a\\cos\\varphi=0$?"
+    wrong: {"pi": "To bi veljalo za krog okoli izhodišča. Ta je ves desno od osi $y$, za $\\varphi>\\frac\\pi2$ je kosinus negativen.", "2pi": "Žarek mora pomesti samo zgornjo polovico kroga, ta pa je desno od osi $y$.", "90": "Kote pri integriranju pišeš v radianih."}
+    check: "solve(2*a*cos(phi), phi)[0]"
+  - say: "Prevedi še to, kar je pod integralom. Koren je $r$, ploščica pa je $dx\\,dy=r\\,dr\\,d\\varphi$."
+    line: "\\sqrt{x^2+y^2}\\,dx\\,dy=@\\;dr\\,d\\varphi"
+    answer: "r^2"
+    hint: "En $r$ iz korena, en $r$ iz ploščice."
+    wrong: {"r": "Štej oba: $r$ iz korena in $r$ iz $dx\\,dy$.", "r^3": "$\\sqrt{x^2+y^2}$ je $r$, ne $r^2$."}
+    why: "Dlje od izhodišča je ploščica širša: njena širina je $r\\,d\\varphi$. Od tod dodatni $r$."
+    check: "simplify(sqrt((r*cos(phi))**2+(r*sin(phi))**2)*Matrix([[diff(r*cos(phi),r),diff(r*cos(phi),phi)],[diff(r*sin(phi),r),diff(r*sin(phi),phi)]]).det())"
+  - say: "Notranji integral. Kosinus je pri tem navadno število."
+    line: "\\int_0^{2a\\cos\\varphi}r^2\\,dr=@"
+    answer: "8/3 a^3 cos^3 phi"
+    hint: "$\\frac{r^3}{3}$, vstavi $r=2a\\cos\\varphi$ in kubiraj vse tri faktorje."
+    wrong: {"2/3 a^3 cos^3 phi": "Kubirati moraš tudi 2.", "8/3 a^3 cos phi": "Kubirati moraš tudi kosinus.", "8a^3 cos^3 phi": "Manjka deljenje s 3: $\\int r^2\\,dr=\\frac{r^3}{3}$.", "2a^2 cos^2 phi": "To je integral od $r$. Pod integralom je $r^2$."}
+    check: "integrate(r**2, (r, 0, 2*a*cos(phi)))"
+  - say: "Ostane $\\int_0^{\\pi/2}\\cos^3\\varphi\\,d\\varphi$. En kosinus porabi za $dt$: $t=\\sin\\varphi$, $dt=\\cos\\varphi\\,d\\varphi$. Kaj je preostali $\\cos^2\\varphi$, zapisan s $t$?"
+    line: "\\int_0^{\\pi/2}\\cos^3\\varphi\\,d\\varphi=\\int_0^1\\left(@\\right)dt"
+    answer: "1-t^2"
+    hint: "$\\cos^2\\varphi=1-\\sin^2\\varphi$"
+    wrong: {"t^2": "$t$ je sinus, ne kosinus. Uporabi $\\cos^2\\varphi=1-\\sin^2\\varphi$.", "1-t": "Sinus je na kvadrat, zato tudi $t$.", "t^3": "En kosinus je že v $dt$, ostala dva pa zapiši s sinusom."}
+    why: "Ta trik deluje pri vsaki lihi potenci kosinusa ali sinusa."
+    check: "(cos(phi)**3/diff(sin(phi),phi)).subs(cos(phi), sqrt(1-t**2))"
+  - say: "Integriraj in pomnoži s številom, ki čaka spredaj."
+    line: "I=\\frac{8a^3}{3}\\int_0^1(1-t^2)\\,dt=@"
+    answer: "16a^3/9"
+    hint: "$\\int_0^1(1-t^2)\\,dt=1-\\frac13$"
+    wrong: {"2/3": "To je samo zadnji integral. Pomnoži še z $\\frac{8a^3}{3}$.", "32a^3/9": "Pred $\\frac{t^3}{3}$ je minus: $1-\\frac13$.", "8a^3/9": "$1-\\frac13$ je $\\frac23$, ne $\\frac13$."}
+    check: "integrate(r**2, (r, 0, 2*a*cos(phi)), (phi, 0, pi/2))"
+- paper: "2022_3 no. 2"
+  pts: 15
+  name: Trije integrali v dva
+  ask: |-
+    Integracijska območja integralov v vsoti
+    $$\int_{-2}^{0}dx\int_{-x-2}^{\sqrt{2x+4}}dy$$
+    $$+\int_{0}^{2}dx\int_{\frac{-1-\sqrt{9-4x}}{2}}^{-x+2}dy$$
+    $$+\int_{2}^{\frac94}dx\int_{\frac{-1-\sqrt{9-4x}}{2}}^{\frac{-1+\sqrt{9-4x}}{2}}dy$$
+    čim bolj natančno skiciraj in nato zamenjaj vrstni red integriranja. Dobljenega integrala ni treba izračunati.
+  idea: "Trije integrali so eno samo območje, narezano na tri kose. Vsak rob izrazi kot $x=\\dots$, potem območje prereži vodoravno. Ista naloga je bila na izpitu leta 2017 in spet 2022."
+  figure:
+    box: [-2.7, 2.9, -2.5, 2.5]
+    axes: [x, y]
+    slide: {name: s, from: -2, to: 2, start: 1, label: "višina y"}
+    items:
+    - {area: "(-(t-abs(t))^2/4-2t+abs(t), abs(t)-2)", t: [-2, 2], after: 5}
+    - {area: "(-3t/2-abs(t)/2+(t+abs(t))^2/8, 2-abs(t))", t: [-2, 2], after: 6}
+    - {curve: "(t, s)", t: [-2.6, 2.8], look: dash}
+    - {curve: "(-t-2, t)", t: [-2, 0], look: dark, after: 1}
+    - {curve: "(t^2/2-2, t)", t: [0, 2], look: dark, after: 2}
+    - {curve: "(2-t-t^2, t)", t: [-2, 0], look: dark, after: 3}
+    - {curve: "(2-t, t)", t: [0, 2], look: dark, after: 3}
+    - {curve: "(t, s)", t: ["-(s-abs(s))/2-2+(s+abs(s))^2/8", "2-s-(s-abs(s))^2/4"], look: main, after: 3}
+    - {point: "(-(s-abs(s))/2-2+(s+abs(s))^2/8, s)", after: 3}
+    - {point: "(2-s-(s-abs(s))^2/4, s)", after: 3}
+  steps:
+  - say: "Prvi integral, spodnji rob: $y=-x-2$. Izrazi $x$."
+    line: "x=@"
+    answer: "-y-2"
+    hint: "$x$ prestavi na levo, $y$ na desno."
+    wrong: {"y+2": "Predznaka: $x=-y-2$ dobiš, ko $x$ prestaviš na levo in $y$ na desno.", "2-y": "Ta rob ima $-2$. Premica $y=-x+2$ je v drugem integralu."}
+    check: "X=Symbol('X', real=True)\nsolve(-X-2-y, X)[0]"
+  - say: "Prvi integral, zgornji rob: $y=\\sqrt{2x+4}$. Kvadriraj in izrazi $x$."
+    line: "x=@"
+    answer: "y^2/2-2"
+    hint: "$y^2=2x+4$"
+    wrong: {"y^2/2-4": "Z 2 deli tudi štirico.", "y^2-4": "To je $2x$. Deli še z 2.", "y^2/2+2": "Štirica gre na drugo stran z minusom."}
+    why: "Parabola, obrnjena v desno. Ker je koren pozitiven, vzameš samo njeno zgornjo polovico."
+    check: "X=Symbol('X', real=True)\nsolve(2*X+4-y**2, X)[0]"
+  - say: "Najgrši rob: $y=\\frac{-1\\pm\\sqrt{9-4x}}{2}$. Osami koren: $2y+1=\\pm\\sqrt{9-4x}$. Kvadriraj in izrazi $x$."
+    line: "x=@"
+    answer: "2-y-y^2"
+    hint: "$4x=9-(2y+1)^2=8-4y-4y^2$"
+    wrong: {"8-4y-4y^2": "To je $4x$. Deli še s 4.", "y^2+y-2": "Predznaki so obrnjeni: $4x=9-(2y+1)^2$.", "2-y^2": "$(2y+1)^2=4y^2+4y+1$. Manjka mešani člen.", "2+y-y^2": "Minus pred oklepajem obrne tudi $4y$."}
+    why: "Plus in minus skupaj dasta eno parabolo, zato tretjega integrala ne bo več. Zadnji rob je premica $y=-x+2$, torej $x=2-y$."
+    check: "X=Symbol('X', real=True)\nexpand(solve((2*y+1)**2-(9-4*X), X)[0])"
+  - say: "Povleci vodoravno črto od dna do vrha. Levo vstopi v območje, desno izstopi. Pri kateri višini se robova zamenjata?"
+    line: "y=@"
+    answer: "0"
+    hint: "Poišči vogala na levi in na desni. Na kateri višini sta?"
+    wrong: {"-1/2": "Tam je parabola najbolj desno, a rob je spodaj in zgoraj še vedno ista parabola.", "2": "To je vrh območja. Išči višino, kjer iz ene krivulje preideš na drugo."}
+    why: "V vogalih $(-2,0)$ in $(2,0)$ se zamenjata levi in desni rob. Zato nastaneta dva integrala, spodnji in zgornji."
+    check: "Y=Symbol('Y', real=True)\nlist(set(solve((-Y-2)-(Y**2/2-2), Y)) & set(solve((2-Y-Y**2)-(2-Y), Y)))[0]"
+  - say: "Spodnji del, $y<0$. Zapiši levi in desni rob kot par: (levi, desni)."
+    line: "\\int_{-2}^{0}dy\\int_{\\text{levi}}^{\\text{desni}}dx,\\qquad(\\text{levi},\\,\\text{desni})=@"
+    answer: "(-y-2, 2-y-y^2)"
+    hint: "Črto na sliki povleci pod os $x$. Levo je premica, desno parabola s korenom $\\sqrt{9-4x}$."
+    wrong: {"(2-y-y^2, -y-2)": "Spodnja meja je levi rob, torej manjši $x$.", "(-y-2, 2-y)": "Premica $x=2-y$ je rob nad osjo $x$. Kaj je desno spodaj?", "(y^2/2-2, 2-y-y^2)": "Parabola $x=\\frac{y^2}{2}-2$ je rob nad osjo $x$. Kaj je levo spodaj?"}
+    check: "X=Symbol('X', real=True)\n(solve(-X-2-y, X)[0], expand(solve((2*y+1)**2-(9-4*X), X)[0]))"
+  - say: "In zgornji del, $y>0$."
+    line: "\\int_{0}^{2}dy\\int_{\\text{levi}}^{\\text{desni}}dx,\\qquad(\\text{levi},\\,\\text{desni})=@"
+    answer: "(y^2/2-2, 2-y)"
+    hint: "Levo je parabola iz $y=\\sqrt{2x+4}$, desno premica iz $y=-x+2$."
+    wrong: {"(2-y, y^2/2-2)": "Spodnja meja je levi rob, torej manjši $x$.", "(y^2/2-2, 2-y-y^2)": "Ta parabola je desni rob samo pod osjo $x$. Nad njo je premica.", "(-y-2, 2-y)": "Premica $x=-y-2$ je levi rob samo pod osjo $x$.", "(y^2/2-2, 2-x)": "V mejah za $x$ ne sme biti $x$. Iz $y=-x+2$ izrazi $x$."}
+    check: "X=Symbol('X', real=True)\n(solve(2*X+4-y**2, X)[0], solve(-X+2-y, X)[0])"
+  - say: "Kaj napišeš na koncu? Zunanji meji sta zdaj najnižji in najvišji $y$ vsakega dela."
+    pick:
+    - {a: "$\\int_{-2}^{2}dy\\int_{-y-2}^{2-y}dx$", why: "En integral bi zadoščal, če bi bila levi in desni rob od dna do vrha ista. Pri $y=0$ pa se zamenjata."}
+    - {a: "$\\int_{-2}^{0}dy\\int_{-y-2}^{2-y-y^2}dx+\\int_{0}^{9/4}dy\\int_{y^2/2-2}^{2-y}dx$", why: "$\\frac94$ je skrajno desna točka, torej $x$. Najvišja točka je pri $y=2$."}
+    - {a: "$\\int_{-2}^{0}dy\\int_{-y-2}^{2-y-y^2}dx+\\int_{0}^{2}dy\\int_{y^2/2-2}^{2-y}dx$", ok: true}
+    why: "Hiter preizkus: v notranjih mejah je samo $y$, v zunanjih samo števila. Na izpitu nariši še skico z vogali, ker jo naloga zahteva."

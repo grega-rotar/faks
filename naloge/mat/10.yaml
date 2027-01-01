@@ -1,0 +1,264 @@
+id: mat-10
+title: Gauss
+goal: Težek pretok skozi ploskev zamenjaš s trojnim integralom, tudi kadar ploskev ni sklenjena.
+page: mat/2-7
+keys: [sin, cos, ^, sqrt, pi, phi]
+tasks:
+- paper: "2026_2 no. 4"
+  pts: 20
+  name: Pretok skozi sfero
+  ask: |-
+    Izračunaj pretok vektorskega polja
+    $$\vec V=(x^3-y^2,\;y^3-z^2,\;z^3-x^2)$$
+    skozi ploskev $S:\;x^2+y^2+z^2=a^2$, $a>0$, v smeri zunanje normale.
+  idea: "Kar izteče skozi celo lupino, mora nastati v notranjosti. Koliko nastane v eni točki, pove **divergenca** $\\operatorname{div}\\vec V$. Zato normale sploh ne rabiš: **pretok navzven = trojni integral divergence**. To je **Gaussov izrek**."
+  figure:
+    box: [-2.6, 2.6, -2.6, 2.6, -2.6, 2.6]
+    axes: [x, y, z]
+    slide: {name: s, from: 0, to: 2, start: 1.2, label: "polmer plasti r"}
+    note: "Kroglo sestaviš iz tankih plasti s polmerom od 0 do a."
+    items:
+    - {surface: "(2sin(u)cos(v), 2sin(u)sin(v), 2cos(u))", u: [0, pi], v: [0, 2pi]}
+    - {arrow: "(2, 0, 0)", at: "(0, 0, 0)", label: a}
+    - {curve: "(s cos t, s sin t, 0)", t: [0, 2pi], look: main, after: 2}
+    - {curve: "(s cos t, 0, s sin t)", t: [0, 2pi], look: main, after: 2}
+    - {curve: "(0, s cos t, s sin t)", t: [0, 2pi], look: main, after: 2}
+  final: {answer: "12pi a^5/5", line: "\\Phi=@"}
+  steps:
+  - say: "Sfera je **sklenjena ploskev**, zato Gauss velja takoj. Divergenca: prvo komponento odvajaj po $x$, drugo po $y$, tretjo po $z$ in seštej."
+    line: "\\operatorname{div}\\vec V=@"
+    answer: "3x^2+3y^2+3z^2"
+    hint: "Prva komponenta: odvod od $x^3-y^2$ po $x$ je $3x^2$, ker je $y$ pri tem stalen."
+    wrong:
+      "3x^2-2y+3y^2-2z+3z^2-2x": "Prvo komponento odvajaj samo po $x$. Člen $-y^2$ je zanjo konstanta. Enako velja pri drugih dveh."
+      "(3x^2, 3y^2, 3z^2)": "Divergenca je število, ne vektor. Te tri odvode še seštej."
+    check: "diff(x**3-y**2,x)+diff(y**3-z**2,y)+diff(z**3-x**2,z)"
+  - say: "Integriraš po polni krogli, zato vzemi **sferične koordinate**. V njih je $r$ oddaljenost od izhodišča. Zapiši divergenco z $r$."
+    line: "\\operatorname{div}\\vec V=3(x^2+y^2+z^2)=@"
+    answer: "3r^2"
+    hint: "Kvadrat oddaljenosti od izhodišča je $x^2+y^2+z^2$."
+    wrong:
+      "3a^2": "To velja samo na lupini. Integriraš pa po notranjosti, kjer gre $r$ od 0 do $a$."
+      "3r": "$x^2+y^2+z^2$ je $r^2$, ne $r$."
+    check: "expand(simplify(3*((r*sin(theta)*cos(phi))**2+(r*sin(theta)*sin(phi))**2+(r*cos(theta))**2)))"
+  - say: "Košček prostora je $dV=r^2\\sin\\vartheta\\,dr\\,d\\vartheta\\,d\\varphi$. Kot $\\vartheta$ meriš od osi $z$, zato gre od 0 do $\\pi$. Sinus je že pri $\\vartheta$. Kaj ostane pod integralom po $r$?"
+    line: "\\Phi=\\int_0^{2\\pi}d\\varphi\\int_0^{\\pi}\\sin\\vartheta\\,d\\vartheta\\int_0^a@\\;dr"
+    answer: "3r^4"
+    hint: "Divergenca krat $r^2$ iz $dV$."
+    wrong:
+      "3r^2": "To je samo divergenca. Manjka še $r^2$ iz $dV$."
+      "3r^3": "Faktor $r$ je za polarne in cilindrične koordinate. Pri krogli je $r^2$."
+    check: |-
+      P = Matrix([r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)])
+      simplify(3*P.dot(P)*P.jacobian([r, theta, phi]).det()/sin(theta))
+  - say: "Integrali so ločeni, zato računaj vsakega posebej. Najprej po $r$."
+    line: "\\int_0^a3r^4\\,dr=@"
+    answer: "3a^5/5"
+    hint: "Potenco povečaj za 1 in z njo deli."
+    wrong:
+      "12a^3": "To je odvod. Tukaj integriraš."
+      "3a^5": "Manjka deljenje z novo potenco 5."
+    check: "integrate(3*r**4,(r,0,a))"
+  - say: "Zdaj oba kota skupaj."
+    line: "\\int_0^{2\\pi}d\\varphi\\int_0^{\\pi}\\sin\\vartheta\\,d\\vartheta=@"
+    answer: "4pi"
+    hint: "Drugi integral je $-\\cos\\pi+\\cos0$."
+    wrong:
+      "0": "$-\\cos\\pi$ je $+1$ in $+\\cos0$ je tudi $+1$. Skupaj 2, ne 0."
+      "2pi": "Integral sinusa od 0 do $\\pi$ je 2, ne 1."
+    why: "$4\\pi$ dobiš pri vsaki polni krogli, kadar je divergenca odvisna samo od $r$."
+    check: "integrate(sin(theta),(theta,0,pi),(phi,0,2*pi))"
+  - say: "Zmnoži oba dela."
+    line: "\\Phi=4\\pi\\cdot\\tfrac{3a^5}{5}=@"
+    answer: "12pi a^5/5"
+    hint: "$4\\cdot3=12$, ostalo prepiši."
+    wrong: {"12a^5/5": "Izgubil se je $\\pi$.", "7pi a^5/5": "4 in 3 pomnoži, ne seštej."}
+    check: "integrate(3*r**2*r**2*sin(theta),(r,0,a),(theta,0,pi),(phi,0,2*pi))"
+- paper: "2026_4 no. 5"
+  pts: 25
+  name: Pretok iz odrezanega valja
+  ask: |-
+    Izračunaj pretok vektorskega polja
+    $$\vec V=\left(\arctan x+xy,\;e^{x^2}-\frac{y}{1+x^2},\;(3-y)z-e^{\sin(xy)}\right)$$
+    skozi navzven orientirano površino telesa
+    $$x^2+y^2\le4x,\qquad z\ge0,\qquad z\le y.$$
+  idea: "Grdo polje je namig za Gaussa: v divergenci se grdi členi pokrajšajo. Vse delo je potem v **mejah telesa**, in te dobiš iz sence na tleh."
+  figure:
+    box: [-0.5, 4.5, -2.5, 2.5, 0, 2.3]
+    axes: [x, y, z]
+    slide: {name: s, from: "-pi/2", to: "pi/2", start: 0.6, label: "kot φ"}
+    note: "Krog na tleh in poševna ravnina z = y."
+    items:
+    - {curve: "(2+2cos t, 2sin t, 0)", t: [0, 2pi], look: soft}
+    - {surface: "(u, v, v)", u: [0, 4], v: [0, 2]}
+    - {curve: "(t cos(s), t sin(s), 0)", t: [0, "4cos(s)"], look: dark, after: 2}
+    - {point: "(4cos(s)^2, 4cos(s)sin(s), 0)", after: 2}
+    - {curve: "(2+2cos t, 2sin t, 0)", t: [0, pi], look: main, after: 3}
+    - {curve: "(4t, 0, 0)", t: [0, 1], look: main, after: 3}
+    - {curve: "(2+2cos t, 2sin t, 2sin t)", t: [0, pi], look: main, after: 3}
+    - {surface: "(2+2cos(u), 2sin(u), 2v sin(u))", u: [0, pi], v: [0, 1], after: 3}
+    - {curve: "(t cos(s), t sin(s), t(sin(s)+abs(sin(s)))/2)", t: [0, "4cos(s)"], look: dark, after: 4}
+    - {curve: "(4cos(s)^2, 4cos(s)sin(s), 2t cos(s)(sin(s)+abs(sin(s))))", t: [0, 1], look: dark, after: 4}
+  final: {answer: "16", line: "\\Phi=@"}
+  steps:
+  - say: "Površina celega telesa je sklenjena, torej Gauss. Izračunaj divergenco in pokrajšaj, kar se da."
+    line: "\\operatorname{div}\\vec V=@"
+    answer: "3"
+    hint: "Odvodi so $\\frac{1}{1+x^2}+y$, nato $-\\frac{1}{1+x^2}$ in $3-y$."
+    wrong:
+      "3+y": "Poglej tretjo komponento: odvod od $(3-y)z$ po $z$ je $3-y$."
+      "3+2/(1+x^2)": "Pred ulomkom v drugi komponenti je minus, zato se člena odštejeta."
+      "3+2x e^(x^2)": "Drugo komponento odvajaj po $y$. V $e^{x^2}$ ni $y$, zato odpade."
+    why: "Pretok je torej $3\\cdot$ prostornina telesa."
+    check: "simplify(diff(atan(x)+x*y,x)+diff(exp(x**2)-y/(1+x**2),y)+diff((3-y)*z-exp(sin(x*y)),z))"
+  - say: "Senca na tleh je krog $x^2+y^2\\le4x$ s središčem $(2,0)$ in polmerom 2. Vstavi $x=r\\cos\\varphi$ in $x^2+y^2=r^2$. Do kod gre $r$?"
+    line: "0\\le r\\le @"
+    answer: "4cos(phi)"
+    hint: "Dobiš $r^2\\le4r\\cos\\varphi$. Deli z $r$."
+    wrong:
+      "2": "2 je polmer, merjen iz središča $(2,0)$. Tvoj $r$ pa meriš iz izhodišča."
+      "4": "Do 4 pride samo žarek po osi $x$. Pri drugih kotih je rob bliže."
+      "4r cos(phi)": "To je $r^2$. Deli še z $r$."
+    why: "Povleci drsnik: žarek iz izhodišča se konča na krogu."
+    check: "max(solve(l**2-4*l*cos(phi), l), key=lambda q: q.subs(phi, 1/S(2)))"
+  - say: "Kateri koti pridejo v poštev? Iz $0\\le z\\le y$ sledi $y\\ge0$, iz $0\\le r\\le4\\cos\\varphi$ pa $\\cos\\varphi\\ge0$."
+    line: "0\\le\\varphi\\le @"
+    answer: "pi/2"
+    hint: "Od kroga ostane samo polovica nad osjo $x$, in ta leži v prvem kvadrantu."
+    wrong:
+      "pi": "Od $\\frac\\pi2$ do $\\pi$ je kosinus negativen. Cel krog leži desno od osi $y$."
+      "2pi": "To bi bilo za cel krog okoli izhodišča. Tukaj rabiš $y\\ge0$ in $x\\ge0$."
+    check: "acos(0)"
+  - say: "Pod trojnim integralom je divergenca 3, iz $dx\\,dy=r\\,dr\\,d\\varphi$ pa pride še faktor $r$. Najprej integriraj navzgor, od tal do ravnine $z=y$. Rezultat zapiši z $r$ in $\\varphi$."
+    line: "\\int_0^{y}3\\cdot r\\,dz=@"
+    answer: "3r^2 sin(phi)"
+    hint: "Dobiš $3r\\cdot y$, kjer je $y=r\\sin\\varphi$."
+    wrong:
+      "3r y": "Račun je prav. Zamenjaj še $y$ z $r\\sin\\varphi$."
+      "3r sin(phi)": "Dva $r$ sta: eden iz $dx\\,dy$, drugi iz $y=r\\sin\\varphi$."
+      "3r^2 cos(phi)": "$r\\cos\\varphi$ je $x$. Višina telesa je $y$."
+    check: "integrate(3*r,(z,0,r*sin(phi)))"
+  - say: "Zdaj po $r$. Kot je pri tem navadno število."
+    line: "\\int_0^{4\\cos\\varphi}3r^2\\sin\\varphi\\,dr=@"
+    answer: "64cos(phi)^3 sin(phi)"
+    hint: "Integral od $3r^2$ je $r^3$. Vstavi $r=4\\cos\\varphi$."
+    wrong:
+      "4cos(phi)^3 sin(phi)": "Na tretjo gre tudi štirica: $4^3=64$."
+      "64cos(phi)^3": "$\\sin\\varphi$ ostane, samo prepišeš ga."
+    check: "integrate(3*r**2*sin(phi),(r,0,4*cos(phi)))"
+  - say: "Še po kotu. Nova spremenljivka $u=\\cos\\varphi$, $du=-\\sin\\varphi\\,d\\varphi$, in meji postaneta 1 in 0."
+    line: "\\Phi=\\int_0^{\\pi/2}64\\cos^3\\varphi\\,\\sin\\varphi\\,d\\varphi=@"
+    answer: "16"
+    hint: "Minus obrne meji: $64\\int_0^1u^3\\,du$."
+    wrong:
+      "-16": "Minus iz $du$ obrne meji, zato gre $u$ od 0 do 1 in rezultat je pozitiven."
+      "64": "Integral od $u^3$ je $\\frac{u^4}{4}$, torej deli še s 4."
+    why: "Prostornina telesa je $\\frac{16}{3}$, in $3\\cdot\\frac{16}{3}=16$."
+    check: "integrate(3*r,(z,0,r*sin(phi)),(r,0,4*cos(phi)),(phi,0,pi/2))"
+- paper: "K2_2025 no. 5"
+  pts: 30
+  name: Odprta ploskev s pokrovom
+  ask: |-
+    S pomočjo ustreznega integralskega izreka izračunaj pretok vektorskega polja
+    $$\vec V=\left(x,\;e^{z^2},\;x^2+y^2\right)$$
+    skozi tisti del ploskve
+    $$z=4-x^2-x-y^2,$$
+    kjer je $z\ge-x$. Pretok gledamo v smeri stran od koordinatnega izhodišča.
+  idea: "Besede **»tisti del ploskve«** povedo, da ploskev ni sklenjena. Zapreš jo z ravnim pokrovom (tukaj je spodaj, zato mu rečemo dno), uporabiš Gaussa in pretok skozi pokrov na koncu odšteješ. Ista naloga je bila že leta 2017, zelo podobni sta bili v letih 2021 in 2024."
+  figure:
+    box: [-2.6, 2.6, -3, 3, -2.6, 4.8]
+    axes: [x, y, z]
+    slide: {name: s, from: 0, to: 2, start: 1, label: "oddaljenost r"}
+    note: "Kupola S₁ in smer, v katero meriš pretok."
+    items:
+    - {surface: "(u cos(v), u sin(v), 4-u^2-u cos(v))", u: [0, 2], v: [0, 2pi]}
+    - {point: "(0, 0, 0)", label: O}
+    - {arrow: "(1/sqrt(2+4s^2), -2s/sqrt(2+4s^2), 1/sqrt(2+4s^2))", at: "(0, -s, 4-s^2)", label: n₁}
+    - {surface: "(u cos(v), u sin(v), -u cos(v))", u: [0, 2], v: [0, 2pi], after: 1}
+    - {curve: "(2cos t, 2sin t, -2cos t)", t: [0, 2pi], look: main, after: 1}
+    - {curve: "(2cos t, 2sin t, -2.6)", t: [0, 2pi], look: dash, after: 3}
+    - {curve: "(0, -s, t(4-s^2))", t: [0, 1], look: dark, after: 4}
+    - {arrow: "(-1, 0, -1)", at: "(1, 0, -1)", label: n₂, after: 6}
+  final: {answer: "16pi", line: "\\Phi=@"}
+  steps:
+  - say: "Dana ploskev $S_1$ je kupola brez dna. Kako na njej uporabiš Gaussov izrek?"
+    pick:
+    - {a: "Gauss uporabim kar na $S_1$", why: "Gauss velja samo za sklenjeno ploskev. Skozi odprto dno tok uhaja, ne da bi ga kdo štel."}
+    - {a: "Dodam dno $S_2$ na ravnini $z=-x$ in njegov pretok na koncu odštejem", ok: true}
+    - {a: "Dodam dno na ravnini $z=0$ in njegov pretok na koncu odštejem", why: "Kupola se konča tam, kjer je $z=-x$. Dno mora zapreti ravno ta rob, drugače ostane luknja."}
+    why: "$\\iint_{S_1}=\\iiint_W\\operatorname{div}\\vec V\\,dV-\\iint_{S_2}$, kjer je $W$ telo med kupolo in dnom. Izhodišče leži na dnu, kupola je nad njim, zato »stran od izhodišča« pomeni ven iz telesa."
+  - say: "Najprej trojni integral. Divergenca?"
+    line: "\\operatorname{div}\\vec V=@"
+    answer: "1"
+    hint: "V drugi komponenti ni $y$, v tretji ni $z$."
+    wrong:
+      "1+2z e^(z^2)": "$e^{z^2}$ je druga komponenta, zato jo odvajaj po $y$."
+      "1+2x+2y": "$x^2+y^2$ je tretja komponenta, zato jo odvajaj po $z$."
+    check: "diff(x,x)+diff(exp(z**2),y)+diff(x**2+y**2,z)"
+  - say: "Kje se kupola in dno srečata? Izenači $4-x^2-x-y^2=-x$. Dobiš senco telesa."
+    line: "x^2+y^2=@"
+    answer: "4"
+    hint: "Na obeh straneh prištej $x$."
+    wrong:
+      "4-2x": "$-x$ je na obeh straneh, zato se odšteje."
+      "2": "2 je polmer. Na desni je njegov kvadrat."
+    why: "Krog s polmerom 2 okoli izhodišča, zato $0\\le r\\le2$ in cel kot $2\\pi$."
+    check: "expand((4-x**2-x-y**2)-(-x)+x**2+y**2)"
+  - say: "Kako visoko je telo nad točko te sence? Zgornja ploskev minus spodnja, zapisano z $r$."
+    line: "(4-x^2-x-y^2)-(-x)=@"
+    answer: "4-r^2"
+    hint: "$-x$ in $+x$ se odštejeta, $x^2+y^2=r^2$."
+    wrong:
+      "4-x^2-y^2": "Prav, samo zapiši še z $r$: $x^2+y^2=r^2$."
+      "4-r^2-r cos(phi)": "To je samo zgornja ploskev. Odštej še dno $z=-x$."
+      "4-r^2-2r cos(phi)": "Odštevaš $-x$, to pa je $+x$. Člena se izničita."
+    check: "simplify((4-(r*cos(phi))**2-r*cos(phi)-(r*sin(phi))**2)-(-r*cos(phi)))"
+  - say: "Divergenca je 1, zato integriraš samo višino. Ne pozabi faktorja $r$ iz $dx\\,dy=r\\,dr\\,d\\varphi$."
+    line: "\\iiint_W1\\,dV=\\int_0^{2\\pi}d\\varphi\\int_0^2(4-r^2)\\,r\\,dr=@"
+    answer: "8pi"
+    hint: "$\\int_0^2(4r-r^3)\\,dr=8-4$. Nato krat $2\\pi$."
+    wrong:
+      "4": "To je notranji integral. Pomnoži še z $2\\pi$."
+      "32pi/3": "Manjka faktor $r$: integriraš $4r-r^3$, ne $4-r^2$."
+    check: "integrate(r,(z,-r*cos(phi),4-r**2-r*cos(phi)),(r,0,2),(phi,0,2*pi))"
+  - say: "Zdaj dno $S_2$, ravnina $x+z=0$. Normala mora kazati **iz telesa**. Zapiši jo tako, da je tretja komponenta $1$ ali $-1$, potem je $d\\vec S=\\vec n\\,dx\\,dy$."
+    line: "\\vec n=@"
+    answer: "(-1, 0, -1)"
+    hint: "Koeficienti ravnine $x+z=0$ dajo $(1,0,1)$. Telo je nad dnom. Kam potem kaže ven?"
+    wrong:
+      "(1, 0, 1)": "Pravokotna je, a kaže navzgor, torej v telo. Obrni jo."
+      "(0, 0, -1)": "Navzdol je prav, a dno je nagnjeno. Poglej koeficiente pri $x$, $y$ in $z$ v $x+z=0$."
+      "(1, 0, -1)": "Ta ni pravokotna na ravnino. V $(1,0,1)$ obrni predznak pri obeh enicah."
+    check: "tuple(-Matrix([x,y,-x]).diff(x).cross(Matrix([x,y,-x]).diff(y)))"
+  - say: "Skalarni produkt polja in te normale na dnu."
+    line: "\\vec V\\cdot\\vec n=\\left(x,\\,e^{z^2},\\,x^2+y^2\\right)\\cdot(-1,0,-1)=@"
+    answer: "-x-x^2-y^2"
+    also: ["-r cos(phi)-r^2"]
+    hint: "Prva krat prva, druga krat druga, tretja krat tretja, nato seštej."
+    wrong:
+      "-x+x^2+y^2": "Tudi tretja komponenta normale je $-1$."
+      "-x-e^(z^2)-x^2-y^2": "Druga komponenta normale je 0, zato $e^{z^2}$ izgine."
+      "-x-e^(x^2)-x^2-y^2": "Druga komponenta normale je 0, zato eksponentni člen izgine."
+    why: "Zato se dno splača: grdi člen je izginil."
+    check: "Matrix([x,exp(z**2),x**2+y**2]).dot(Matrix([-1,0,-1]))"
+  - say: "Integriraj po krogu $r\\le2$. Člen $-x$ da 0, ker se leva in desna polovica izničita. Ostane $-r^2$."
+    line: "\\iint_{S_2}\\vec V\\cdot d\\vec S=\\int_0^{2\\pi}d\\varphi\\int_0^2(-r^2)\\,r\\,dr=@"
+    answer: "-8pi"
+    hint: "$\\int_0^2r^3\\,dr=\\frac{16}{4}=4$"
+    wrong:
+      "8pi": "Minus iz $-r^2$ ostane. Skozi dno teče tok v telo."
+      "-16pi/3": "Manjka faktor $r$: integriraš $-r^3$."
+      "-4": "To je notranji integral. Pomnoži še z $2\\pi$."
+    check: "integrate((-r*cos(phi)-r**2)*r,(r,0,2),(phi,0,2*pi))"
+  - say: "Od celote odštej dno. Pazi na predznak."
+    line: "\\Phi=\\iiint_W-\\iint_{S_2}=@"
+    answer: "16pi"
+    hint: "$8\\pi-(-8\\pi)$"
+    wrong:
+      "0": "Dno odšteješ, njegov pretok pa je že negativen: minus in minus da plus."
+      "-16pi": "Trojni integral je $+8\\pi$, dno pa $-8\\pi$. Odštej v tem vrstnem redu."
+    why: "Skozi dno priteče $8\\pi$, v telesu nastane $8\\pi$, skozi kupolo zato odteče $16\\pi$."
+    check: |-
+      N = Matrix([x,y,4-x**2-x-y**2]).diff(x).cross(Matrix([x,y,4-x**2-x-y**2]).diff(y))
+      f = expand(Matrix([x,0,x**2+y**2]).dot(N))
+      integrate(expand(f.subs({x:r*cos(phi),y:r*sin(phi)},simultaneous=True)*r),(r,0,2),(phi,0,2*pi))

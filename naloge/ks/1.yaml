@@ -1,0 +1,277 @@
+id: ks-1
+title: Od glasu do bitov
+goal: Izračunaš bitno hitrost govora in čas prenosa datoteke, narišeš signal BFSK in določiš mejo kanala.
+page: ks/1-1
+keys: ["^"]
+tasks:
+- paper: "P1 str. 20–30, primer digitalizacije govora"
+  name: Digitalizacija govora
+  ask: |-
+    Telefon digitalizira govor, v katerem so frekvence do $4\ \mathrm{kHz}$.
+
+    a) Kolikšna je najnižja vzorčevalna frekvenca in koliko časa mine med vzorcema?
+
+    b) Višino signala razdelimo na enake pasove, kvante, in vsakemu damo kodo s 3 biti: od ničle navzgor 000, 001, …, od ničle navzdol 100, 101, … Kodiraj vzorec A na sliki, ki je na višini $-1{,}85$ kvanta.
+
+    c) Kolikšna je bitna hitrost, če ima vzorec 8 bitov?
+
+    d) Čemu služi filter pred vzorčenjem in kaj je kvantizacijski šum?
+  idea: "Vse povesta dve števili: koliko vzorcev na sekundo in koliko bitov na vzorec. Njun zmnožek je **bitna hitrost**."
+  figure:
+    box: [-1.8, 9.8, -4.3, 4.3]
+    axes: [t, U]
+    note: "Delček govora, dolg 1 ms."
+    items:
+    - {curve: "(t, 0)", t: [-0.3, 8.6], look: dark}
+    - {curve: "(t, -0.65-1.5cos(pi t/6)+0.63sin(pi t/6)+0.87cos(pi t/3)+0.5sin(pi t/3)+1.2cos(pi t/2)+0.08sin(pi t/2)+0.42cos(2pi t/3)-0.48sin(2pi t/3))", t: [-0.3, 8.04], look: main}
+    - {point: "(8, 0)", label: "1 ms"}
+    - {curve: "(0, t)", t: [0, 0.34], look: dark, after: 2}
+    - {curve: "(1, t)", t: [-1.31, 0], look: dark, after: 2}
+    - {curve: "(2, t)", t: [-1.85, 0], look: dark, after: 2}
+    - {curve: "(3, t)", t: [-0.55, 0], look: dark, after: 2}
+    - {curve: "(4, t)", t: [0, 0.35], look: dark, after: 2}
+    - {curve: "(5, t)", t: [0, 1.25], look: dark, after: 2}
+    - {curve: "(6, t)", t: [0, 0.94], look: dark, after: 2}
+    - {curve: "(7, t)", t: [0, 0.5], look: dark, after: 2}
+    - {curve: "(8, t)", t: [0, 0.96], look: dark, after: 2}
+    - {point: "(0, 0.34)", after: 2}
+    - {point: "(1, -1.31)", after: 2}
+    - {point: "(2, -1.85)", label: "A"}
+    - {point: "(3, -0.55)", after: 2}
+    - {point: "(4, 0.35)", after: 2}
+    - {point: "(5, 1.25)", after: 2}
+    - {point: "(6, 0.94)", after: 2}
+    - {point: "(7, 0.5)", after: 2}
+    - {point: "(8, 0.96)", after: 2}
+    - {curve: "(t, 4)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, 3)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, 2)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, 1)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, -1)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, -2)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, -3)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {curve: "(t, -4)", t: [-0.3, 8.6], look: dash, after: 3}
+    - {point: "(-1.4, 3.1)", label: "011", after: 4}
+    - {point: "(-1.4, 2.1)", label: "010", after: 4}
+    - {point: "(-1.4, 1.1)", label: "001", after: 4}
+    - {point: "(-1.4, 0.1)", label: "000", after: 4}
+    - {point: "(-1.4, -0.9)", label: "100", after: 4}
+    - {point: "(-1.4, -1.9)", label: "101", after: 4}
+    - {point: "(-1.4, -2.9)", label: "110", after: 4}
+    - {point: "(-1.4, -3.9)", label: "111", after: 4}
+  final: {answer: "64", line: "R=@\\ \\mathrm{kbit/s}"}
+  steps:
+  - say: "**Vzorčenje** je merjenje signala v enakih razmikih. Da nihanja ne zgrešiš, rabiš vsaj dva vzorca na nihaj, tudi pri najvišji frekvenci."
+    line: "f_{vz}=2\\cdot f_{max}=@\\ \\mathrm{Hz}"
+    answer: "8000"
+    hint: "$f_{max}=4\\ \\mathrm{kHz}=4000\\ \\mathrm{Hz}$"
+    wrong: {"4000": "To je en vzorec na nihaj. Rabiš vsaj dva.", "2000": "Frekvenco množiš z 2, ne deliš.", "8": "To je v kHz. Vrstica je v Hz."}
+    why: "8000 vzorcev vsako sekundo."
+    check: "2*4*1000"
+  - say: "V eni sekundi je 8000 vzorcev. Koliko časa je med dvema? Zapiši v mikrosekundah, $1\\ \\mathrm{s}=10^6\\ \\mu\\mathrm{s}$."
+    line: "T_{vz}=\\frac{1}{f_{vz}}=@\\ \\mu\\mathrm{s}"
+    answer: "125"
+    hint: "Milijon mikrosekund razdeli na 8000 delov."
+    wrong: {"1/8000": "To je v sekundah. Množi še z $10^6$.", "0.125": "To je v milisekundah. Množi še s 1000.", "250": "To je razmik pri 4000 vzorcih na sekundo."}
+    why: "Na sliki so zdaj vsi vzorci te milisekunde."
+    check: "Rational(10**6, 2*4000)"
+  - say: "Zdaj **kvantizacija**: višino razdeliš na enake pasove, **kvante**, in vsak dobi svojo kodo. Koliko različnih kod sestaviš s 3 biti?"
+    line: "N=@"
+    answer: "8"
+    hint: "Vsak bit ima dve možnosti: $2\\cdot2\\cdot2$."
+    wrong: {"6": "Možnosti se množijo, ne seštevajo: $2\\cdot2\\cdot2$.", "9": "Osnova je 2, število bitov je eksponent: $2^3$."}
+    why: "Na sliki so štirje kvanti nad ničlo in štirje pod njo, meje med njimi so črtkane."
+    check: "len({format(k,'03b') for k in range(2**3)})"
+  - say: "Kode gredo na tej sliki od ničle navzgor 000, 001, 010, 011 in od ničle navzdol 100, 101, 110, 111. Vzorec A je na višini $-1{,}85$ kvanta. Napiši njegovo kodo."
+    line: "A\\;\\to\\;@"
+    answer: "101"
+    hint: "Na sliki preštej pasove od ničle navzdol do pike A."
+    wrong: {"110": "To je tretji pas pod ničlo, od $-2$ do $-3$. Vzorec A je še nad $-2$.", "001": "To je drugi pas nad ničlo. Vzorec A je pod njo, zato se koda začne z 1.", "100": "To je prvi pas, od 0 do $-1$. Vzorec A je nižje."}
+    why: "Prvih pet vzorcev na sliki je 000 101 101 100 000. To je že digitalni govor."
+    check: "100+int(bin(int(1.85))[2:])"
+  - say: "V telefoniji ima vzorec 8 bitov. Pomnoži vzorce na sekundo z biti na vzorec."
+    line: "R=f_{vz}\\cdot n=@\\ \\mathrm{kbit/s}"
+    answer: "64"
+    hint: "$8000\\cdot8$ bitov na sekundo, nato deli s 1000."
+    wrong: {"2048": "Množiš s številom kvantov, 256. Pošlješ pa samo kodo kvanta, ki ima 8 bitov.", "64000": "To je v bit/s. Vrstica je v kbit/s.", "24": "To velja za 3 bite na vzorec."}
+    why: "Ta številka je na prosojnici in si jo zapomni: telefonski govor je 64 kbit/s."
+    check: "Rational(2*4000*8, 1000)"
+  - say: "V mikrofon pride tudi pisk s 7 kHz. Zakaj ga mora filter odstraniti **pred** vzorčenjem?"
+    pick:
+    - {a: "Ker bi sicer nastalo preveč vzorcev", why: "Število vzorcev določi $f_{vz}$. Ostane 8000 na sekundo, s filtrom ali brez."}
+    - {a: "Ker bi bil po vzorčenju videti kot nižji ton", ok: true}
+    - {a: "Ker filter odpravi kvantizacijski šum", why: "Ta šum nastane šele po vzorčenju, pri zaokroževanju."}
+    why: "To je **prekrivanje** (aliasing). Pisk s 7 kHz bi se po vzorčenju z 8 kHz slišal kot ton z 1 kHz in ga ne bi bilo več mogoče ločiti od govora."
+  - say: "Kaj dobiš in kaj plačaš, ko s 3 bitov na vzorec preideš na 8?"
+    pick:
+    - {a: "Kvantizacijskega šuma ni več, bitna hitrost je večja", why: "Kvant je ožji, a vsak vzorec še vedno zaokrožiš. Šum se zmanjša, nikoli pa ne izgine."}
+    - {a: "Prenašaš višje frekvence, bitna hitrost je enaka", why: "Najvišjo frekvenco določa $f_{vz}$, ne število bitov. Hitrost pa je $f_{vz}\\cdot n$."}
+    - {a: "Manjši kvantizacijski šum, a večja bitna hitrost", ok: true}
+    why: "**Kvantizacijski šum** je posledica zaokroževanja vzorcev na kvante. Z 8 biti je kvantov 256 namesto 8, zato je največja napaka 32-krat manjša."
+- paper: "Vaja 8, avditorna str. 5, primera 1 in 2; c) Vaja 8, str. 2 (hitrost dodana)"
+  name: Čas prenosa datoteke
+  ask: |-
+    Računaj brez dodatnih izgub in režije.
+
+    a) Datoteko velikosti $10\ \mathrm{kB}$ prenašamo s hitrostjo $1200\ \mathrm{bit/s}$. Koliko sekund traja prenos?
+
+    b) Kakšno povprečno hitrost potrebujemo, da datoteko velikosti $1\ \mathrm{GB}$ prenesemo v $10\ \mathrm{s}$?
+
+    c) Merilnik na telefonu pokaže $20\ \mathrm{Mbit/s}$. Koliko časa se prenaša datoteka velikosti $700\ \mathrm{MB}$?
+  idea: "Čas je število bitov, deljeno s hitrostjo. Past so enote: **datoteke so v bajtih in štejejo po 1024, hitrosti so v bitih in štejejo po 1000.**"
+  figure:
+    box: [-0.6, 8.9, -0.8, 9.2]
+    axes: [t, biti]
+    slide: {name: s, from: 0, to: 6, start: 2, label: "čas (1 razdelek = 10 s)"}
+    note: "Primer a. Vodoravno čas, navpično že poslani biti. Strmina črte je hitrost."
+    items:
+    - {curve: "(t, 0)", t: [0, 8], look: dark}
+    - {curve: "(0, t)", t: [0, 9], look: dark}
+    - {point: "(5, 0)", label: "50 s"}
+    - {point: "(0, 5)", label: "50 000 bit"}
+    - {curve: "(t, 1.2t)", t: [0, s], look: main}
+    - {point: "(s, 1.2s)"}
+    - {curve: "(t, 8.192)", t: [0, 8], look: dash, after: 1}
+    - {point: "(0, 8.192)", label: "vsa datoteka", after: 1}
+    - {curve: "(t, 1.2t)", t: [0, 6.8267], look: main, after: 2}
+    - {curve: "(6.8267, t)", t: [0, 8.192], look: dash, after: 2}
+    - {point: "(6.8267, 8.192)", after: 2}
+    - {point: "(6.8267, 0)", label: "68,3 s", after: 2}
+  steps:
+  - say: "Hitrost je v bitih, zato v bite pretvori tudi datoteko. Vpišeš lahko kar račun, na primer 3*1024, število pa brez presledka in pike za tisočice."
+    line: "10\\ \\mathrm{kB}=@\\ \\mathrm{bit}"
+    answer: "81920"
+    hint: "1 kB ima 1024 bajtov, vsak bajt pa 8 bitov."
+    wrong: {"10240": "To so bajti. Vsak ima 8 bitov.", "80000": "Pri datotekah je kilo 1024, ne 1000.", "81.92": "Vrstica je v bitih. Napiši brez pike za tisočice.", "81*920": "Presledek pomeni krat. Napiši število skupaj."}
+    check: "10*1024*8"
+  - say: "Vsako sekundo odide 1200 bitov. V koliko sekundah odidejo vsi? Zaokroži na eno ali dve decimalki."
+    line: "t=\\frac{\\text{biti}}{\\text{hitrost}}=@\\ \\mathrm{s}"
+    answer: "68.27"
+    also: ["81920/1200", "68.3", "68.2", "68.26", "68"]
+    hint: "$81\\,920$ deli s $1200$."
+    wrong: {"10240/1200": "Zgoraj so bajti, spodaj biti. Vzemi bite.", "80000/1200": "Kilobajt ima 1024 bajtov, ne 1000.", "1200/81920": "Ulomek je obrnjen: biti so zgoraj, hitrost spodaj."}
+    why: "Na sliki črta tu doseže velikost datoteke. V rešitvah vaj piše 68,2 s, ker je odrezano in ne zaokroženo."
+    check: "round(float(Rational(10*1024*8, 1200)), 2)"
+  - say: "Zdaj b). Koliko bitov ima 1 GB? Od bajta do gigabajta so trije koraki po 1024. Pusti kar kot zmnožek s potenco."
+    line: "1\\ \\mathrm{GB}=@\\ \\mathrm{bit}"
+    answer: "8*1024^3"
+    hint: "$1024\\cdot1024\\cdot1024$ bajtov, vsak po 8 bitov."
+    wrong: {"1024^3": "To so bajti. Množi še z 8.", "8*10^9": "Pri datotekah množiš s 1024, ne s 1000.", "8*1024^2": "To je 1 MB. Za GB rabiš še en faktor 1024."}
+    check: "prod([1024]*3)*8"
+  - say: "To mora oditi v 10 s. Deli s časom in pretvori v Mbit/s. Pri hitrostih je mega $10^6$."
+    line: "R=@\\ \\mathrm{Mbit/s}"
+    answer: "858.993"
+    also: ["8*1024^3/10^7", "859", "858.9"]
+    hint: "$\\dfrac{8\\cdot1024^3}{10\\cdot10^6}$"
+    wrong: {"819.2": "Tu je hitrost deljena s $1024^2$. Pri hitrostih je mega $10^6$.", "1024^3/10^7": "To so megabajti na sekundo. Manjka faktor 8.", "858993459.2": "To je v bit/s. Deli še z $10^6$."}
+    why: "Hitro preveri: 1 GB je približno 8 Gbit, v 10 s torej nekaj nad 800 Mbit/s."
+    check: "round(float(Rational(8*1024**3, 10*10**6)), 3)"
+  - say: "Primer c) reši v enem kosu: 700 MB pri 20 Mbit/s."
+    line: "t=@\\ \\mathrm{s}"
+    answer: "293.6"
+    also: ["700*8*1024^2/(20*10^6)", "294", "293"]
+    hint: "$700\\cdot1024^2\\cdot8$ bitov deli z $20\\cdot10^6$ bit/s."
+    wrong: {"35": "Megabajti so tu deljeni z megabiti. Množi še z 8.", "280": "Dobra ocena na pamet. Za točen rezultat je MB enak $1024^2$ bajtov.", "700*1024^2/(20*10^6)": "To so bajti, deljeni z biti na sekundo. Množi še z 8."}
+    why: "Skoraj 5 minut. Na pamet: $700\\cdot8/20=280$ s, zaradi 1024 še približno 5 % več."
+    check: "round(float(Rational(700*1024**2*8, 20*10**6)), 1)"
+- paper: "P1 str. 47, naloga BFSK; d) P1 str. 51 (številke dodane)"
+  name: Signal BFSK in meja kanala
+  ask: |-
+    Bite pošiljamo z **BFSK**. Knjižnica ima dva simbola, oba trajata $1\ \mathrm{ms}$ in imata amplitudo $1\ \mathrm{V}$:
+
+    bit 1 je simbol s frekvenco $100\ \mathrm{kHz}$, bit 0 je simbol s frekvenco $120\ \mathrm{kHz}$.
+
+    a) Nariši prvih $5\ \mathrm{ms}$ signala za niz 10011. Enote na oseh so obvezne.
+
+    b) Nariši frekvenčni spekter tega signala.
+
+    c) Kako lahko povečamo bitno hitrost in kaj nas pri tem omejuje?
+
+    d) Kanal prepušča frekvence od $90$ do $130\ \mathrm{kHz}$, moč signala $S$ je pri sprejemu 7-krat večja od moči šuma $N$, torej $S/N=7$. Kolikšna je njegova največja kapaciteta?
+  idea: "Po žici ne gredo enice in ničle, ampak koščki nihanja, **simboli**. Za vsak bit vzameš pravi simbol in ga prilepiš za prejšnjega."
+  figure:
+    box: [-0.6, 11.8, -7.3, 2.8]
+    axes: [t, U]
+    note: "Zgoraj časovni potek, spodaj spekter, kjer je vodoravno frekvenca. Nihajev je v resnici veliko več, razlika v gostoti pa je pretirana."
+    items:
+    - {curve: "(t, 0)", t: [0, 10.4], look: dark}
+    - {curve: "(0, t)", t: [-1.3, 1.5], look: dark}
+    - {point: "(0, 1)", label: "1 V"}
+    - {point: "(10, 0)", label: "5 ms"}
+    - {point: "(0.6, 1.9)", label: "1"}
+    - {point: "(2.6, 1.9)", label: "0"}
+    - {point: "(4.6, 1.9)", label: "0"}
+    - {point: "(6.6, 1.9)", label: "1"}
+    - {point: "(8.6, 1.9)", label: "1"}
+    - {curve: "(t, sin(4pi t))", t: [0, 2], look: main, after: 3}
+    - {curve: "(t, sin(7pi t))", t: [2, 4], look: main, after: 3}
+    - {curve: "(t, sin(7pi t))", t: [4, 6], look: main, after: 3}
+    - {curve: "(t, sin(4pi t))", t: [6, 8], look: main, after: 3}
+    - {curve: "(t, sin(4pi t))", t: [8, 10], look: main, after: 3}
+    - {curve: "(t, -6)", t: [0, 10.4], look: dark, after: 4}
+    - {curve: "(t, -6+3e^(-((t-10/3)/0.15)^2)+2e^(-((t-20/3)/0.15)^2))", t: [0, 10], look: main, after: 4}
+    - {point: "(10/3, -3)", label: "100 kHz", after: 4}
+    - {point: "(20/3, -4)", label: "120 kHz", after: 4}
+    - {curve: "(5/3, t)", t: [-7, -4.2], look: dash, after: 7}
+    - {curve: "(25/3, t)", t: [-7, -4.2], look: dash, after: 7}
+    - {point: "(5/3, -7)", label: "90 kHz", after: 7}
+    - {point: "(25/3, -7)", label: "130 kHz", after: 7}
+  steps:
+  - say: "Vsak bit zamenjaj z njegovo frekvenco. Napiši pet števil po vrsti, ločenih z vejico."
+    line: "10011\\;\\to\\;@\\ \\mathrm{kHz}"
+    answer: "(100, 120, 120, 100, 100)"
+    hint: "Prvi bit je 1, torej 100. Drugi je 0, torej 120."
+    wrong: {"(120, 100, 100, 120, 120)": "Zamenjana sta simbola: 1 je 100 kHz, 0 je 120 kHz.", "(100, 100, 120, 120, 100)": "Bite beri od leve proti desni, kot so zapisani.", "(1, 0, 0, 1, 1)": "To so še biti. Namesto vsakega napiši frekvenco simbola."}
+    why: "Vsako število velja 1 ms, skupaj 5 ms."
+    check: "tuple({'1':100,'0':120}[b] for b in '10011')"
+  - say: "Koliko nihajev bi bilo treba narisati v prvi milisekundi? Frekvenca $f$ pove število nihajev na sekundo, simbol pa traja $T=1$ ms."
+    line: "f\\cdot T=@"
+    answer: "100"
+    hint: "$100\\,000\\cdot0{,}001$"
+    wrong: {"100000": "Toliko jih je v celi sekundi. Simbol traja tisočinko tega.", "0.01": "To je trajanje enega nihaja v ms. Koliko jih gre v 1 ms?"}
+    why: "Pri 120 kHz jih je 120. Toliko se jih ne da narisati, zato nariši nekaj nihajev in zraven napiši frekvenco."
+    check: "100*10**3*Rational(1,1000)"
+  - say: "Na os x napiši čas [ms], na os y napetost [V]. Kaj se na risbi spremeni, ko za bitom 1 pride bit 0?"
+    pick:
+    - {a: "Nihaji so gostejši, višina ostane 1 V", ok: true}
+    - {a: "Signal pade na 0 V", why: "To bi bil ASK, kjer se spreminja amplituda. Tu imata oba simbola 1 V."}
+    - {a: "Nihaji so redkejši, višina ostane 1 V", why: "Bit 0 ima 120 kHz, torej več nihajev v isti milisekundi."}
+    why: "Črka F v **BFSK** pomeni frekvenco: samo ta loči simbola."
+  - say: "Zdaj **spekter**. Na osi x je frekvenca [kHz], na osi y amplituda [V]. Kaj narišeš?"
+    pick:
+    - {a: "En vrh pri 110 kHz", why: "S povprečno frekvenco signal nikoli ne niha. V njem sta samo 100 in 120 kHz."}
+    - {a: "Pet vrhov, za vsak bit enega", why: "Spekter ne kaže vrstnega reda. Trije biti z isto frekvenco dajo samo en vrh."}
+    - {a: "Dva vrhova, pri 100 in 120 kHz", ok: true}
+    why: "Vrh pri 100 kHz je nekoliko višji, ker se simbol za 1 pojavi trikrat, simbol za 0 pa dvakrat."
+  - say: "Vsak simbol nosi en bit in traja 1 ms. Kolikšna je **bitna hitrost**?"
+    line: "R=@\\ \\mathrm{bit/s}"
+    answer: "1000"
+    hint: "Koliko milisekund je v eni sekundi?"
+    wrong: {"100000": "To je frekvenca nihanja. Zanima te, koliko bitov gre mimo v sekundi.", "5000": "Pet bitov traja 5 ms, ne 1 ms.", "1": "To je v kbit/s. Vrstica je v bit/s."}
+    check: "1/Rational(1,1000)"
+  - say: "Pojdi hitreje. En način so krajši simboli. Drugi je večja knjižnica: vzemi 8 različnih simbolov, vsak naj še vedno traja 1 ms. Kolikšna je hitrost zdaj?"
+    line: "R=@\\ \\mathrm{bit/s}"
+    answer: "3000"
+    hint: "Koliko bitov rabiš, da izbereš enega od 8 simbolov?"
+    wrong: {"8000": "8 simbolov ni 8 bitov. En simbol izbereš s 3 biti, ker je $2^3=8$.", "1000": "To je **simbolna hitrost**. Vsak simbol zdaj nosi več bitov."}
+    why: "Simbolna hitrost ostane 1000 simbolov na sekundo, bitna pa je trikrat večja."
+    check: "log(8,2)/Rational(1,1000)"
+  - say: "Oba načina imata ceno. Katero? **Pasovna širina** je širina pasu frekvenc, ki ga signal zasede."
+    pick:
+    - {a: "Krajši simboli rabijo manj pasovne širine, več simbolov pa več časa", why: "Ravno obratno: krajši simbol ima širši spekter. Trajanje simbola pa ostane 1 ms."}
+    - {a: "Krajši simboli rabijo več pasovne širine, več simbolov pa se v šumu teže loči", ok: true}
+    - {a: "Cene ni, omejuje te le oprema", why: "Tudi s popolno opremo ostaneta omejen frekvenčni pas in šum."}
+    why: "To je odgovor na c). Pasovna širina in šum sta tudi edini količini v formuli za kapaciteto."
+  - say: "**Shannon-Hartley** pove največjo možno hitrost. $B$ je širina pasu med črtkanima črtama, $S/N$ pa razmerje moči signala in šuma."
+    line: "C=B\\log_2\\left(1+\\tfrac{S}{N}\\right)=@\\ \\mathrm{kbit/s}"
+    answer: "120"
+    hint: "$B=130-90$ kHz. Na katero potenco daš 2, da dobiš 8?"
+    wrong: {"280": "Manjka logaritem: $\\log_2(1+7)$.", "320": "$\\log_2 8$ ni 8. Vprašaj se, katera potenca števila 2 je 8.", "390": "$B$ je širina pasu, ne najvišja frekvenca.", "120000": "To je v bit/s. Vrstica je v kbit/s."}
+    why: "Naš BFSK pošilja 1 kbit/s, torej je do meje še daleč."
+    check: "(130-90)*log(1+7,2)"
+  - say: "Kaj bolj poveča kapaciteto tega kanala: dvakrat večji $B$ pri istem $S/N$ ali dvakrat močnejši signal?"
+    pick:
+    - {a: "Dvakrat močnejši signal", why: "Moč je znotraj logaritma: $40\\cdot\\log_2 15\\approx156$ kbit/s."}
+    - {a: "Oboje enako", why: "$B$ stoji pred logaritmom, $S$ pa v njem. Izračunaj oba primera."}
+    - {a: "Dvakrat večji $B$", ok: true}
+    why: "Dvakrat širši pas da 240 kbit/s, dvakrat močnejši signal samo približno 156 kbit/s."

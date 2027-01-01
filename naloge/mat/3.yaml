@@ -1,0 +1,265 @@
+id: mat-3
+title: Integral s parametrom
+goal: Odvajaš integral po parametru in z odvodom najdeš stacionarne točke ali pokažeš, da je funkcija konstantna.
+page: mat/1-4
+keys: [sin, cos, pi, "^"]
+tasks:
+- paper: "K1_2026 no. 2"
+  pts: 15
+  name: Stacionarna točka
+  ask: |-
+    Dana je funkcija, podana z integralom s parametrom:
+    $$F(t)=\int_t^{2t}(x-t-1)\,dx,\qquad t\in\mathbb R.$$
+    Poišči stacionarne točke funkcije $F$, izračunaj vrednost integrala v vsaki od njih in jih klasificiraj.
+  idea: "$F(t)$ je ploščina med dvema stenama, $x=t$ in $x=2t$, $t$ pa je gumb. Ko ga zavrtiš, ploščino spremenijo tri stvari: **premica**, **desna stena** in **leva stena**. Vsaka da en člen odvoda. Stacionarne točke zahteva skoraj polovica nalog te teme."
+  figure:
+    box: [-0.2, 4.8, -1.5, 1.5]
+    axes: [x, f]
+    slide: {name: s, from: 0.3, to: 2, start: 1.5, label: "parameter t"}
+    note: "Premica je $x-t-1$, obarvana je ploščina med stenama. Pod osjo šteje negativno."
+    items:
+    - {area: "(s+s(3-abs(t-1)-abs(t-2))/2, (s(3-abs(t-1)-abs(t-2))/2-1)(1-abs(t-1)+abs(t-2))/2)", t: [0, 3]}
+    - {curve: "(t, t-s-1)", t: ["s-0.3", "s+2.3"], look: soft}
+    - {curve: "(t, t-s-1)", t: [s, "2s"], look: main}
+    - {point: "(s, 0)", label: t}
+    - {point: "(2s, 0)", label: 2t}
+    - {arrow: "(0.5, 0)", at: "(2s, 1.2)", label: "b′ = 2", after: 4}
+    - {arrow: "(0.25, 0)", at: "(s, -1.25)", label: "a′ = 1", after: 5}
+    - {curve: "(t, t^2/2-t)", t: [0, 2.6], look: dark, after: 8}
+    - {point: "(s, s^2/2-s)", label: "F(t)", after: 8}
+    - {point: "(1, -1/2)", label: min, after: 8}
+  final: {answer: "(1, -1/2)", line: "\\left(t,\\,F(t)\\right)=@"}
+  steps:
+  - say: "To vrstico zapiši pri vsaki nalogi te teme. Meji sta $a=t$ in $b=2t$, $f=x-t-1$. Pri stenah je vsakič **višina krat hitrost stene**."
+    line: "F'(t)=\\int_a^b\\frac{\\partial f}{\\partial t}\\,dx+f(b,t)\\,b'-f(a,t)\\,a'"
+  - say: "Prvi člen. Zraven $d$ stoji $x$, zato je **parameter** $t$. Odvajaj po njem, $x$ je zdaj navadno število."
+    line: "\\frac{\\partial}{\\partial t}(x-t-1)=@"
+    answer: "-1"
+    hint: "Črka $t$ nastopa samo v členu $-t$."
+    wrong: {"1": "To je odvod po $x$. Odvajaš po $t$, pred njim pa je minus.", "0": "$x$ in $1$ odpadeta, $-t$ pa ne."}
+    check: "diff(x-t-1, t)"
+  - say: "To integriraj po $x$ med stenama."
+    line: "\\int_t^{2t}(-1)\\,dx=@"
+    answer: "-t"
+    hint: "Število krat dolžina intervala. Interval je dolg $2t-t$."
+    wrong: {"-1": "Pomnoži še z dolžino intervala $2t-t$.", "t": "Integriraš $-1$, minus ostane.", "-3t": "Meji odšteješ: $2t-t$."}
+    check: "integrate(diff(x-t-1, t), (x, t, 2*t))"
+  - say: "Desna stena. Višina: v $x-t-1$ vstavi $x=2t$. Hitrost: odvod meje $2t$. Zmnoži."
+    line: "f(b,t)\\cdot b'=@"
+    answer: "2(t-1)"
+    hint: "Višina je $2t-t-1$, hitrost pa $(2t)'$."
+    wrong: {"t-1": "To je samo višina. Meja $2t$ se premika s hitrostjo 2.", "2t-1": "Z 2 pomnoži celo višino, tudi $-1$.", "2": "To je samo hitrost. Pomnoži jo z višino pri $x=2t$."}
+    check: "(x-t-1).subs(x, 2*t)*diff(2*t, t)"
+  - say: "Enako za levo steno, $x=t$. Minus iz formule pusti za naslednji korak."
+    line: "f(a,t)\\cdot a'=@"
+    answer: "-1"
+    hint: "Višina je $t-t-1$, hitrost $(t)'=1$."
+    wrong: {"1": "Višina je $t-t-1$, torej negativna. Minus iz formule pride šele, ko sešteješ.", "0": "Leva stena se tudi premika: $(t)'=1$. In $t-t-1$ ni 0."}
+    check: "(x-t-1).subs(x, t)*diff(t, t)"
+  - say: "Sestavi: prvi člen plus desna stena **minus** leva stena."
+    line: "F'(t)=@"
+    answer: "t-1"
+    hint: "$-t+(2t-2)-(-1)$"
+    wrong: {"t-3": "Leva stena je $-1$ in jo odšteješ: $-(-1)=+1$.", "t-2": "Manjka člen leve stene."}
+    why: "Tu lahko preveriš naravnost: $F(t)=\\frac{t^2}{2}-t$ ima res odvod $t-1$. Pri naslednjih dveh nalogah te poti ne bo."
+    check: "expand(diff(integrate(x-t-1, (x, t, 2*t)), t))"
+  - say: "**Stacionarna točka** je tam, kjer je $F'(t)=0$, torej samo pri $t=1$. Kolikšen je tam integral?"
+    line: "F(1)=\\int_1^2(x-2)\\,dx=@"
+    answer: "-1/2"
+    hint: "$\\left[\\frac{x^2}{2}-2x\\right]_1^2=(2-4)-\\left(\\frac12-2\\right)$"
+    wrong: {"-9/2": "Pri spodnji meji odštej cel oklepaj: $-\\left(\\frac12-2\\right)=-\\frac12+2$.", "1/2": "Zgornja meja minus spodnja: $-2-\\left(-\\frac32\\right)$."}
+    check: "integrate(x-t-1, (x, t, 2*t)).subs(t, 1)"
+  - say: "**Klasificiraj** pomeni: minimum ali maksimum? Odloči drugi odvod, $F''(t)=(t-1)'=1$."
+    pick:
+    - {a: "Lokalni minimum, ker je $F''(1)>0$", ok: true}
+    - {a: "Lokalni maksimum, ker je $F''(1)>0$", why: "Pozitiven drugi odvod pomeni skledo, torej dno."}
+    - {a: "Lokalni maksimum, ker je $F(1)<0$", why: "Vrednost funkcije o tem ne pove nič. Poglej predznak $F''$."}
+    why: "Odgovor: edina stacionarna točka je $t=1$, tam je lokalni minimum z vrednostjo $-\\frac12$. Temna krivulja na sliki je $F$, najnižja je pri $t=1$."
+- paper: "2026_1 no. 3"
+  pts: 15
+  name: Pokaži, da je konstantna
+  ask: |-
+    Pokaži, da je integral s parametrom
+    $$f(y)=\int_{\frac{\pi}{2y}}^{\frac{\pi}{4y}}\frac{\cos(2xy)}{x}\,dx$$
+    konstantna funkcija.
+  idea: "**Konstantna** pomeni, da je odvod povsod 0. Integrala samega ne znaš izračunati, ker moti $\\frac1x$. Ko odvajaš po $y$, pa se $\\frac1x$ pokrajša. Na tem stoji večina nalog te teme."
+  figure:
+    box: [-0.1, 3.4, -1.5, 0.9]
+    axes: [x, ""]
+    slide: {name: s, from: 0.5, to: 2, start: 1, label: "parameter y"}
+    note: "Povleci $y$: ko raste, se lik oži in poglablja, ploščina pa ostane ista. Zgornja meja je tu na levi."
+    items:
+    - {area: "(pi/(4s)(5-abs(t-1)-abs(t-2))/2, cos(pi(5-abs(t-1)-abs(t-2))/4)4s/pi/((5-abs(t-1)-abs(t-2))/2)(1-abs(t-1)+abs(t-2))/2)", t: [0, 3]}
+    - {curve: "(t, cos(2s t)/t)", t: ["0.66/s", 3.4], look: soft}
+    - {curve: "(t, cos(2s t)/t)", t: ["pi/(4s)", "pi/(2s)"], look: main}
+    - {point: "(pi/(4s), 0)", label: b}
+    - {point: "(pi/(2s), 0)", label: a}
+    - {arrow: "(-0.2pi/(4s^2), 0)", at: "(pi/(4s), 0.4)", label: "b′", after: 5}
+    - {arrow: "(-0.2pi/(2s^2), 0)", at: "(pi/(2s), 0.4)", label: "a′", after: 5}
+  steps:
+  - say: "Spet sestavljaš tri člene: integral odvoda, plus zgornja meja, minus spodnja meja. Za prvega odvajaj po parametru. To je $y$, ker zraven $d$ stoji $x$. Pazi na odvod notranje funkcije $2xy$."
+    line: "\\frac{\\partial}{\\partial y}\\,\\frac{\\cos(2xy)}{x}=@"
+    answer: "-2sin(2xy)"
+    hint: "$-\\sin(2xy)\\cdot 2x\\cdot\\frac1x$"
+    wrong:
+      "-sin(2xy)/x": "Manjka odvod notranje funkcije: $(2xy)'$ po $y$ je $2x$."
+      "2sin(2xy)": "Odvod kosinusa ima minus."
+      "-2y sin(2xy)/x": "Notranjo funkcijo $2xy$ odvajaš po $y$, zato ostane $2x$."
+    why: "$\\frac1x$ je izginil. To zdaj znaš integrirati."
+    check: "diff(cos(2*x*y)/x, y)"
+  - say: "Integriraj po $x$, zaenkrat brez mej. Zdaj je $y$ navadno število."
+    line: "\\int-2\\sin(2xy)\\,dx=@"
+    answer: "cos(2xy)/y"
+    hint: "$\\int\\sin(kx)\\,dx=-\\frac{\\cos(kx)}{k}$, tu je $k=2y$."
+    wrong:
+      "2cos(2xy)": "Deliti moraš še s številom pred $x$, to je $2y$."
+      "-cos(2xy)/y": "Integral sinusa je minus kosinus, minus pa že imaš. Skupaj plus."
+      "cos(2xy)/x": "Integriraš po $x$, zato deliš z $2y$ in ne z $2x$."
+    check: "integrate(-2*sin(2*x*y), x)"
+  - say: "Vstavi meji. Zgoraj je $2xy=\\frac\\pi2$, spodaj $2xy=\\pi$."
+    line: "\\left[\\frac{\\cos(2xy)}{y}\\right]_{\\pi/(2y)}^{\\pi/(4y)}=@"
+    answer: "1/y"
+    hint: "$\\cos\\frac\\pi2=0$ in $\\cos\\pi=-1$. Zgoraj minus spodaj."
+    wrong: {"-1/y": "Spodnjo mejo odšteješ, tam pa je že $-\\frac1y$.", "1": "Ne izgubi $y$ v imenovalcu."}
+    check: "integrate(-2*sin(2*x*y), (x, pi/(2*y), pi/(4*y)))"
+  - say: "Člen za zgornjo mejo $b=\\frac{\\pi}{4y}$. Najprej izračunaj višino, mogoče hitrosti sploh ne rabiš."
+    line: "\\frac{\\cos(2by)}{b}\\cdot b'=@"
+    answer: "0"
+    hint: "$2by=\\frac\\pi2$. Koliko je $\\cos\\frac\\pi2$?"
+    wrong: {"-1/y": "To bi bilo, če bi bil $\\cos\\frac\\pi2$ enak 1. Poglej na krožnico."}
+    check: "(cos(2*x*y)/x).subs(x, pi/(4*y))*diff(pi/(4*y), y)"
+  - say: "Pri spodnji meji višina ni 0, zato rabiš njeno hitrost. Odvajaj mejo po $y$."
+    line: "a'=\\left(\\frac{\\pi}{2y}\\right)'=@"
+    answer: "-pi/(2y^2)"
+    hint: "$\\left(\\frac1y\\right)'=-\\frac{1}{y^2}$, $\\frac\\pi2$ pa samo prepiši."
+    wrong:
+      "pi/(2y^2)": "Odvod od $\\frac1y$ ima minus. Na sliki gre stena v levo, ko $y$ raste."
+      "pi/2": "$y$ je v imenovalcu. Piši $\\frac\\pi2\\,y^{-1}$ in odvajaj."
+      "-pi/2 y^2": "To se prebere kot $-\\frac\\pi2\\cdot y^2$. Imenovalec daj v oklepaj: $(2y^2)$."
+    check: "diff(pi/(2*y), y)"
+  - say: "Zdaj višina pri $a=\\frac{\\pi}{2y}$ krat ta hitrost. Minus iz formule pusti za naslednji korak."
+    line: "\\frac{\\cos(2ay)}{a}\\cdot a'=@"
+    answer: "1/y"
+    hint: "Višina: $\\frac{\\cos\\pi}{\\pi/(2y)}=-\\frac{2y}{\\pi}$"
+    wrong:
+      "-1/y": "$\\cos\\pi=-1$ in tudi $a'$ je negativen. Minus krat minus je plus."
+      "-2y/pi": "To je samo višina. Pomnoži jo z $a'$."
+      "pi/(2y^2)": "Kosinus deli še z $a=\\frac{\\pi}{2y}$."
+    check: "(cos(2*x*y)/x).subs(x, pi/(2*y))*diff(pi/(2*y), y)"
+  - say: "Sestavi vse tri: integral plus zgornja meja minus spodnja meja."
+    line: "f'(y)=@"
+    answer: "0"
+    hint: "Prvi člen je $\\frac1y$, drugi $0$, tretji $\\frac1y$ z minusom."
+    wrong: {"2/y": "Člen za spodnjo mejo odšteješ.", "1/y": "Manjka člen za spodnjo mejo."}
+    check: "f = cos(2*x*y)/x\na, b = pi/(2*y), pi/(4*y)\nsimplify(integrate(diff(f, y), (x, a, b)) + f.subs(x, b)*diff(b, y) - f.subs(x, a)*diff(a, y))"
+  - say: "Kaj zapišeš kot sklep?"
+    pick:
+    - {a: "$f'(y)=0$ za vsak $y$, zato je $f$ konstantna", ok: true}
+    - {a: "$f'(y)=0$, zato je $f(y)=0$", why: "Odvod 0 pomeni, da se vrednost ne spreminja. Ploščina na sliki ni 0."}
+    - {a: "$f$ ima stacionarno točko $y=0$", why: "Pri $y=0$ meji sploh ne obstajata. Odvod je 0 pri vsakem dovoljenem $y$."}
+    why: "Hiter preizkus: z $u=xy$ dobiš $\\int_{\\pi/2}^{\\pi/4}\\frac{\\cos2u}{u}\\,du$, kjer $y$ ni več."
+- paper: "2023_1 no. 4"
+  pts: 25
+  name: Diferencialna enačba in ekstremi
+  ask: |-
+    Naj za $x>0$ velja
+    $$y(x)=\int_1^{\frac{\pi}{6x}}\frac{\sin(xz)}{z}\,dz.$$
+    (a) Pokaži, da funkcija $y(x)$ ustreza diferencialni enačbi $xy''+y'=-\cos x$.
+
+    (b) Poišči vse lokalne minimume in maksimume funkcije $y(x)$.
+  idea: "Diferencialne enačbe ne rešuješ. Izračunaš $y'$ in $y''$ ter vstaviš na levo stran. Isti $y'$ nato rabiš še za ekstreme. Ko imaš enkrat pravi $y'$, je največ dela za tabo."
+  figure:
+    box: [-0.3, 11, -4.8, 2]
+    axes: [x, y]
+    slide: {name: s, from: 0.6, to: 4.5, start: 1.6, label: "x"}
+    note: "Graf $y(x)$, navpično povečan 3-krat. Povleci $x$ in ga nariši."
+    items:
+    - {curve: "(t, 1.5471-7.576sin(0.0469t)-3.1111sin(0.2308t)-1.7067sin(0.5t)-0.9333sin(0.7692t)-0.3729sin(0.9531t))", t: [0.05, 10], look: soft, after: 9}
+    - {curve: "(t, 1.5471-7.576sin(0.0469t)-3.1111sin(0.2308t)-1.7067sin(0.5t)-0.9333sin(0.7692t)-0.3729sin(0.9531t))", t: [0.05, s], look: main}
+    - {curve: "(s+t, 1.5471-7.576sin(0.0469s)-3.1111sin(0.2308s)-1.7067sin(0.5s)-0.9333sin(0.7692s)-0.3729sin(0.9531s)-3t sin(s)/s)", t: [-0.6, 0.6], look: dark, after: 4}
+    - {point: "(s, 1.5471-7.576sin(0.0469s)-3.1111sin(0.2308s)-1.7067sin(0.5s)-0.9333sin(0.7692s)-0.3729sin(0.9531s))"}
+    - {point: "(pi, -4.009)", label: "π: min", after: 9}
+    - {point: "(2pi, -2.707)", label: "2π: max", after: 9}
+    - {point: "(3pi, -3.477)", label: "3π: min", after: 9}
+  steps:
+  - say: "Črke so zamenjane: zraven $d$ je $z$, zato je parameter $x$. Odvajaj po njem."
+    line: "\\frac{\\partial}{\\partial x}\\,\\frac{\\sin(xz)}{z}=@"
+    answer: "cos(xz)"
+    hint: "Notranja funkcija je $xz$, njen odvod po $x$ je $z$."
+    wrong:
+      "cos(xz)/z": "Manjka odvod notranje funkcije, torej $z$. Z njim se imenovalec pokrajša."
+      "x cos(xz)/z": "Notranja funkcija $xz$ ima po $x$ odvod $z$, ne $x$."
+      "-cos(xz)": "Odvod sinusa nima minusa."
+    check: "diff(sin(x*z)/z, x)"
+  - say: "Integriraj po $z$ in vstavi obe meji. Velja $\\sin\\frac\\pi6=\\frac12$."
+    line: "\\int_1^{\\pi/(6x)}\\cos(xz)\\,dz=@"
+    answer: "(1/2-sin x)/x"
+    hint: "$\\left[\\frac{\\sin(xz)}{x}\\right]_{z=1}^{z=\\pi/(6x)}$"
+    wrong:
+      "1/2-sin x": "Pri integriranju po $z$ deliš s številom pred $z$, to je $x$."
+      "(sin x-1/2)/x": "Zgornja meja minus spodnja."
+      "1/(2x)": "Tudi spodnja meja $z=1$ nekaj da: $\\frac{\\sin x}{x}$."
+      "1/2-sin x/x": "Deli oba člena z $x$."
+    check: "integrate(cos(x*z), (z, 1, pi/(6*x)))"
+  - say: "Člen za zgornjo mejo $b=\\frac{\\pi}{6x}$: višina krat hitrost. Skoraj vse se pokrajša."
+    line: "\\frac{\\sin(xb)}{b}\\cdot b'=@"
+    answer: "-1/(2x)"
+    hint: "$\\frac{1/2}{\\pi/(6x)}\\cdot\\left(-\\frac{\\pi}{6x^2}\\right)$"
+    wrong:
+      "1/(2x)": "Hitrost je negativna: $\\left(\\frac{\\pi}{6x}\\right)'=-\\frac{\\pi}{6x^2}$."
+      "3x/pi": "To je samo višina. Pomnoži še z $b'$."
+      "-pi/(12x^2)": "Sinus deli še z $b=\\frac{\\pi}{6x}$."
+      "-1/2 x": "To se prebere kot $-\\frac12\\cdot x$. Imenovalec daj v oklepaj: $(2x)$."
+    check: "(sin(x*z)/z).subs(z, pi/(6*x))*diff(pi/(6*x), x)"
+  - say: "Kaj pa spodnja meja 1? Premisli, ali se premika, nato sestavi vse skupaj."
+    line: "y'(x)=@"
+    answer: "-sin x/x"
+    hint: "Spodnja meja je stalna, zato je njen člen 0. Seštej $\\frac{1/2-\\sin x}{x}$ in $-\\frac{1}{2x}$."
+    wrong:
+      "(1-sin x)/x": "Člen za zgornjo mejo je $-\\frac{1}{2x}$ in ga prišteješ. Polovici se odštejeta."
+      "-sin x/x-sin x": "Meja 1 se ne premika, njena hitrost je 0. Tega člena ni."
+      "-sin x": "Ne izgubi $x$ v imenovalcu."
+    why: "Temna črta na sliki je zdaj tangenta s tem naklonom."
+    check: "f = sin(x*z)/z\nb = pi/(6*x)\nsimplify(integrate(diff(f, x), (z, 1, b)) + f.subs(z, b)*diff(b, x))"
+  - say: "Za enačbo rabiš še $y''$. Odvajaj ulomek."
+    line: "y''(x)=@"
+    answer: "(sin x-x cos x)/x^2"
+    hint: "$-\\,\\frac{(\\sin x)'\\cdot x-\\sin x\\cdot(x)'}{x^2}$"
+    wrong:
+      "(x cos x-sin x)/x^2": "Manjka minus, ki je pred ulomkom v $y'$."
+      "-cos x": "Števca in imenovalca ne odvajaš vsakega posebej. Uporabi pravilo za ulomek."
+      "(-sin x-x cos x)/x^2": "Minus pred ulomkom obrne oba predznaka v števcu."
+    check: "diff(-sin(x)/x, x)"
+  - say: "Vstavi v levo stran $xy''+y'$. Najprej prvi del, $y''$ pomnoži z $x$."
+    line: "x\\,y''=@"
+    answer: "sin x/x-cos x"
+    hint: "En $x$ se pokrajša, v imenovalcu ostane $x$. Ulomek razdeli na dva."
+    wrong:
+      "sin x-x cos x": "Imenovalec je $x^2$, z $x$ se pokrajša samo enkrat."
+      "sin x/x-x cos x": "Tudi drugi člen deli z $x$."
+    why: "Prišteješ $y'=-\\frac{\\sin x}{x}$ in ostane $-\\cos x$. Del (a) je dokazan."
+    check: "expand(x*diff(-sin(x)/x, x))"
+  - say: "Del (b). Ekstremi so lahko samo tam, kjer je $y'=0$, torej $\\sin x=0$. Zapiši vse ničle s $k$."
+    line: "x_k=@,\\quad k=1,2,3,\\dots"
+    answer: "k pi"
+    hint: "Prva pozitivna ničla sinusa je $\\pi$, naslednja $2\\pi$."
+    wrong:
+      "2k pi": "Sinus je 0 tudi pri $\\pi$, $3\\pi$, …"
+      "pi/2+k pi": "To so ničle kosinusa."
+      "pi": "To je samo prva. Zapiši vse, s črko $k$."
+    why: "$k$ je samo pozitiven, ker naloga zahteva $x>0$."
+    check: "k*solve(sin(x), x)[0]"
+  - say: "Minimum ali maksimum? Bližnjica: pri $y'=0$ ti enačba iz (a) da kar $x\\,y''=-\\cos x$. Začni s $k=1$."
+    line: "y''(\\pi)=@"
+    answer: "1/pi"
+    hint: "$\\pi\\cdot y''(\\pi)=-\\cos\\pi$"
+    wrong:
+      "-1/pi": "$\\cos\\pi=-1$, pred njim pa je še minus."
+      "1": "To je $\\pi\\cdot y''(\\pi)$. Deli še s $\\pi$."
+    check: "diff(-sin(x)/x, x).subs(x, pi)"
+  - say: "Zdaj vsi naenkrat: $y''(k\\pi)=-\\frac{\\cos(k\\pi)}{k\\pi}$. Kosinus je pri lihih $k$ enak $-1$, pri sodih $1$."
+    pick:
+    - {a: "Lihi $k$: minimum, sodi $k$: maksimum", ok: true}
+    - {a: "Lihi $k$: maksimum, sodi $k$: minimum", why: "Pri $k=1$ je $y''=\\frac1\\pi>0$. Pozitiven drugi odvod pomeni minimum."}
+    - {a: "Povsod minimum", why: "Poglej $k=2$: $y''(2\\pi)=-\\frac{1}{2\\pi}$, to je negativno."}
+    why: "Zapiši še razlog: $y''(k\\pi)=-\\frac{(-1)^k}{k\\pi}$."

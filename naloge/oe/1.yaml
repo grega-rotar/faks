@@ -1,0 +1,248 @@
+id: oe-1
+title: Enote, tok, napetost, Ohm
+goal: Iz toka in upornosti izračunaš naboj, moč in toploto, poiščeš presek žice in efektivno vrednost toka.
+page: oe/1-1
+keys: [sqrt, pi, "^"]
+tasks:
+- paper: "Predloga nalog OE I in II, 2.12"
+  name: Naboj in toplota
+  ask: |-
+    Skozi upor $R=10\ \Omega$ v eni minuti enakomerno povečujemo tok od $0$ do $20\ \mathrm A$, nato ga izklopimo.
+
+    Koliko toplote se na uporu sprosti do trenutka, ko skozenj steče polovica celotnega naboja?
+  idea: "Dva integrala: **naboj** je ploščina pod tokom, **toplota** je ploščina pod močjo. Najprej poišči, kdaj steče polovica naboja, nato seštej toploto do takrat. Integral moči rabiš tudi pri vsaki izpitni nalogi o toploti."
+  figure:
+    box: [-0.7, 7, -0.7, 4.8]
+    axes: [t, i]
+    slide: {name: s, from: 0, to: 6, start: 2, label: "čas t"}
+    note: "Povleci čas. Pobarvana ploščina pod tokom je naboj, ki je stekel do takrat."
+    items:
+    - {area: "(s(0.5t+0.5-0.5abs(t-1)), 2s/3 (1-abs(t-1)))", t: [0, 2]}
+    - {curve: "(t, 2t/3)", t: [0, 6], look: main}
+    - {curve: "(6, 4t)", t: [0, 1], look: soft}
+    - {curve: "(6t, 4)", t: [0, 1], look: soft}
+    - {arrow: "(0, 0)", at: "(-0.078, 3.96)", label: "20 A"}
+    - {arrow: "(0, 0)", at: "(5.542, -0.54)", label: "60 s"}
+    - {curve: "(4.243, 2.828t)", t: [0, 1], look: dash, after: 4}
+    - {arrow: "(0, 0)", at: "(3.722, -0.54)", label: "42,4 s", after: 4}
+    - {curve: "(t, t^2/9)", t: [0, 6], look: dark, after: 5}
+    - {arrow: "(0, 0)", at: "(4.772, 2.09)", label: "moč p", after: 5}
+    - {arrow: "(0, 0)", at: "(1.822, 1.79)", label: "tok i", after: 5}
+  final: {answer: "20sqrt(2)", line: "W=@\\ \\mathrm{kJ}\\quad(\\text{na 2 decimalki})"}
+  steps:
+  - say: "**Tok** pove, koliko **naboja** steče vsako sekundo: $1\\ \\mathrm A$ je $1$ coulomb ($\\mathrm C$) na sekundo. Tu raste od $0$ do $20\\ \\mathrm A$ v $60\\ \\mathrm s$. Zapiši ga kot funkcijo časa $t$ v sekundah, z ulomkom."
+    line: "i(t)=@\\ \\mathrm A"
+    answer: "t/3"
+    hint: "Premica skozi izhodišče: $i=k\\,t$. Pri $t=60$ mora dati $20$."
+    wrong:
+      "20": "To je šele zadnja vrednost. Na začetku je tok $0$."
+      "20t": "To bi bilo $20\\ \\mathrm A$ že po eni sekundi. Do tja pa traja $60$ sekund."
+      "3t": "Obrnjen ulomek. Pri $t=60$ bi dalo $180\\ \\mathrm A$."
+    check: "x=Symbol('x'); solve(x*60-20, x)[0]*t"
+  - say: "Pri stalnem toku bi naboj bil tok krat čas. Ker se tok spreminja, sešteješ majhne koščke $i\\,dt$, to je ploščina pod grafom. Koliko naboja steče v celi minuti?"
+    line: "Q=\\int_0^{60}i\\,dt=@\\ \\mathrm C"
+    answer: "600"
+    hint: "Ploščina trikotnika z osnovnico $60$ in višino $20$."
+    wrong:
+      "1200": "To bi bilo, če bi vso minuto teklo $20\\ \\mathrm A$. Pod premico je samo trikotnik."
+      "20": "To je tok na koncu. Naboj je ploščina pod celim grafom."
+    check: "integrate(t/3, (t,0,60))"
+  - say: "Kdaj steče polovica, še ne veš. Zato izračunaj naboj do poljubnega časa $T$."
+    line: "Q(T)=\\int_0^{T}\\frac t3\\,dt=@"
+    answer: "T^2/6"
+    also: ["t^2/6"]
+    hint: "$\\int t\\,dt=\\frac{t^2}{2}$"
+    wrong:
+      "T^2/3": "Integral od $t$ je $\\frac{t^2}{2}$. Manjka polovica."
+      "T/3": "To je tok ob času $T$. Naboj je njegov integral."
+    check: "integrate(t/3, (t,0,T))"
+  - say: "Polovica celotnega naboja je $300\\ \\mathrm C$. Kdaj steče? Koren lahko pustiš."
+    line: "\\frac{T^2}{6}=300\\;\\Rightarrow\\;T=@\\ \\mathrm s"
+    answer: "30sqrt(2)"
+    also: ["42.4"]
+    hint: "$T^2=1800$"
+    wrong:
+      "30": "Polovica časa še ni polovica naboja. Na začetku je tok majhen, zato do $30\\ \\mathrm s$ steče šele četrtina."
+      "1800": "To je $T^2$. Koreni."
+    why: "To je približno $42{,}4\\ \\mathrm s$."
+    check: "solve(T**2/6-integrate(t/3, (t,0,60))/2, T)[0]"
+  - say: "Zdaj toplota. **Moč** pove, koliko energije se sprosti vsako sekundo: napetost krat tok. Po **Ohmovem zakonu** je napetost na uporu $u=R\\,i$, zato je $p=u\\,i=R\\,i^2$. Vstavi svoj tok."
+    line: "p(t)=R\\,i^2=@\\ \\mathrm W"
+    answer: "10t^2/9"
+    hint: "$10\\cdot\\left(\\frac t3\\right)^2$"
+    wrong:
+      "10t/3": "To je napetost $R\\,i$. Za moč jo pomnoži še s tokom."
+      "10t^2/3": "Kvadriraj tudi trojko: $\\left(\\frac t3\\right)^2=\\frac{t^2}{9}$."
+      "t^2/9": "To je samo $i^2$. Pomnoži še z $R=10\\ \\Omega$."
+    check: "i_=solve(Symbol('x')*60-20, Symbol('x'))[0]*t; u_=10*i_; u_*i_"
+  - say: "**Toplota** je energija, torej moč, sešteta po času. Integriraj do $T=30\\sqrt2\\ \\mathrm s$. Vati krat sekunde dajo joule, rezultat zapiši v kilojoulih."
+    line: "W=\\int_0^{T}\\frac{10\\,t^2}{9}\\,dt=@\\ \\mathrm{kJ}"
+    answer: "20sqrt(2)"
+    also: ["28.3"]
+    hint: "$\\int t^2\\,dt=\\frac{t^3}{3}$, zato je $W=\\frac{10\\,T^3}{27}$. Na koncu deli s $1000$."
+    wrong:
+      "20000sqrt(2)": "To je prav v joulih. Za kilojoule deli s $1000$."
+      "60sqrt(2)": "To je končna moč krat čas. Moč pa ves čas raste, zato jo moraš integrirati."
+      "40": "To je polovica vse toplote. Polovica naboja ne prinese polovice toplote, ker je moč odvisna od kvadrata toka."
+    why: "Uradni rezultat je $28{,}3\\ \\mathrm{kJ}$. Cela minuta da $80\\ \\mathrm{kJ}$, večina toplote torej pride na koncu, ko je tok velik."
+    check: "integrate(10*(t/3)**2, (t,0,sqrt(1800)))/1000"
+- paper: "K2_2022 no. 5"
+  name: Najtanjša dovoljena žica
+  ask: |-
+    Idealni transformator ima na primarnem navitju napetost $U_\mathrm{prim}=230\ \mathrm V$. Na sekundarno navitje je priključeno povsem ohmsko breme (navaden upor) z napetostjo $U_\mathrm{sek}=10\ \mathrm V$ in tokom $I_\mathrm{sek}=5\ \mathrm A$.
+
+    Določi najmanjši premer žice primarnega navitja, da v njej **nikoli** ne bo presežena tokova gostota $J=14\ \mathrm{A/mm^2}$. Podane so efektivne vrednosti harmoničnih (sinusnih) količin.
+  idea: "O transformatorju rabiš samo to, da nima izgub: **moč $UI$ je na obeh straneh enaka**. Potem je to naloga o žici: tok, presek, premer. Past je beseda »nikoli«."
+  figure:
+    box: [-0.6, 7.2, -2.5, 2.8]
+    axes: [t, i]
+    note: "Tok v primarnem navitju skozi eno periodo."
+    items:
+    - {curve: "(t, 2sin(t))", t: [0, 2pi], look: main}
+    - {curve: "(t, sqrt(2))", t: [0, 2pi], look: dash, after: 1}
+    - {arrow: "(0, 0)", at: "(4.719, 1.387)", label: "0,217 A", after: 1}
+    - {curve: "(pi/2, t)", t: [0, 2], look: soft, after: 2}
+    - {point: "(pi/2, 2)", label: "0,307 A", after: 2}
+  final: {answer: "2sqrt(50sqrt(2)/(230*14pi))", line: "d=@\\ \\mathrm{mm}"}
+  steps:
+  - say: "Na sekundarni strani poznaš napetost in tok, torej tudi moč. Enaka moč gre skozi primarno navitje. Kolikšen tok teče tam? Računaj na tri decimalke."
+    line: "I_\\mathrm{prim}=@\\ \\mathrm A"
+    answer: "50/230"
+    hint: "Moč je $10\\cdot5=50\\ \\mathrm W$, zato je $230\\cdot I_\\mathrm{prim}=50$."
+    wrong:
+      "5*23": "Razmerje je obrnjeno. Kjer je napetost višja, je tok **manjši**."
+      "230/50": "Obrnjen ulomek. Iz $P=UI$ sledi $I=\\frac PU$."
+      "5": "To je tok v sekundarnem navitju. Primarno ima 23-krat višjo napetost."
+    check: "Rational(10*5, 230)"
+  - say: "To je **efektivna vrednost**, nekakšno povprečje toka, ki niha kot sinus. »Nikoli« pa pomeni, da šteje vrh, torej **amplituda**. Pri sinusu se razlikujeta za faktor $\\sqrt2$. Kolikšna je amplituda?"
+    line: "I_\\mathrm{m}=@\\ \\mathrm A"
+    answer: "50/230*sqrt(2)"
+    hint: "Vrh je večji od povprečja, torej množi."
+    wrong:
+      "50/230/sqrt(2)": "Poglej sliko: vrh mora biti **nad** efektivno vrednostjo. Množi s $\\sqrt2$."
+      "50/230": "To je še efektivna vrednost. Ob vrhu sinusa bi bila gostota prevelika."
+    check: "Rational(10*5, 230)/sqrt(Rational(1,2))"
+  - say: "**Tokova gostota** je tok na ploščino preseka, $J=\\frac IA$. Podana je v $\\mathrm{A/mm^2}$, zato dobiš $A$ kar v $\\mathrm{mm^2}$ in ni treba nič pretvarjati."
+    line: "A=@\\ \\mathrm{mm^2}"
+    answer: "50sqrt(2)/(230*14)"
+    also: ["0.0219"]
+    hint: "Iz $J=\\frac IA$ izrazi $A=\\frac IJ$, za $I$ vzemi amplitudo."
+    wrong:
+      "14*230/(50sqrt(2))": "Obrnjen ulomek. Preveri z enotami: $\\frac{\\mathrm A}{\\mathrm{A/mm^2}}=\\mathrm{mm^2}$."
+      "14*50sqrt(2)/230": "Množenje da $\\mathrm{A^2/mm^2}$, to ni ploščina. Tok deli z gostoto."
+      "50/(230*14)": "Tu je efektivna vrednost. Vstavi amplitudo iz prejšnjega koraka."
+    check: "solve(Rational(10*5,230)*sqrt(2)/a-14, a)[0]"
+  - say: "Presek je krog, $A=\\pi\\left(\\frac d2\\right)^2$. Izrazi premer, dve decimalki sta dovolj."
+    line: "d=@\\ \\mathrm{mm}"
+    answer: "2sqrt(50sqrt(2)/(230*14pi))"
+    hint: "$d=2\\sqrt{\\frac A\\pi}$"
+    wrong:
+      "sqrt(50sqrt(2)/(230*14pi))": "To je polmer. Naloga sprašuje po premeru."
+      "sqrt(50sqrt(2)/(230*14))": "To je koren iz ploščine, kot da bi bila žica kvadratna. Manjka $\\pi$."
+    why: "Uradni rezultat je $0{,}17\\ \\mathrm{mm}$. Z efektivno vrednostjo bi bilo $0{,}14\\ \\mathrm{mm}$ in žica bi bila pretanka."
+    check: "solve(Rational(10*5,230)*sqrt(2)/(pi*(d/2)**2)-14, d)[0]"
+- paper: "K2_2021 no. 1"
+  name: Efektivna vrednost toka
+  ask: |-
+    Zanka z uporom $R=200\ \Omega$ obkroža feromagnetni steber. Magnetni pretok $\Phi$ v njem v prvih $10\ \mathrm{\mu s}$ enakomerno naraste z $0$ na $10\ \mathrm{mVs}$, miruje do $20\ \mathrm{\mu s}$, do $40\ \mathrm{\mu s}$ enakomerno pade na $-10\ \mathrm{mVs}$, miruje do $50\ \mathrm{\mu s}$ in do $70\ \mathrm{\mu s}$ spet naraste na $10\ \mathrm{mVs}$. Nato se vzorec ponavlja.
+
+    Izračunaj efektivno vrednost toka $i$, ki je pozitiven, kadar pretok narašča. Samoindukcijo (vpliv polja, ki ga ustvari ta isti tok) zanemari.
+  idea: "Pot je vedno ista: graf pretoka → napetost → **Ohm** → tok → **efektivna vrednost**. Zadnji korak pride na izpit tudi kot celotna naloga: z žagasto napetostjo ali s pravokotnimi sunki."
+  figure:
+    box: [-1.2, 8.4, -5.6, 2.3]
+    axes: [t, ""]
+    note: "Zgoraj pretok, spodaj tok. Čas je v µs."
+    items:
+    - {arrow: "(0, 0)", at: "(-0.072, 1.75)", label: "Φ"}
+    - {curve: "(t, 1.5t)", t: [0, 1], look: dark}
+    - {curve: "(t, 1.5)", t: [1, 2], look: dark}
+    - {curve: "(t, 4.5-1.5t)", t: [2, 4], look: dark}
+    - {curve: "(t, -1.5)", t: [4, 5], look: dark}
+    - {curve: "(t, 1.5t-9)", t: [5, 7], look: dark}
+    - {curve: "(t, 1.5)", t: [7, 7.8], look: dark}
+    - {arrow: "(0, 0)", at: "(0.778, 1.42)", label: "10 mVs"}
+    - {arrow: "(0, 0)", at: "(3.478, -2.15)", label: "−10 mVs"}
+    - {arrow: "(0, 0)", at: "(0.578, -0.6)", label: "10"}
+    - {arrow: "(0, 0)", at: "(1.578, -0.6)", label: "20"}
+    - {arrow: "(0, 0)", at: "(3.578, -0.08)", label: "40"}
+    - {arrow: "(0, 0)", at: "(4.578, -0.08)", label: "50"}
+    - {arrow: "(0, 0)", at: "(6.578, -0.6)", label: "70"}
+    - {arrow: "(0, 0)", at: "(5.848, -0.6)", label: "60", after: 4}
+    - {curve: "(t, 1.5t)", t: [0, 1], look: main, after: 1}
+    - {curve: "(t, -4)", t: [-0.3, 7.8], look: soft, after: 2}
+    - {arrow: "(0, 0)", at: "(-0.072, -2.7)", label: "i", after: 2}
+    - {curve: "(0.5+0.5abs(t-1)-0.5abs(t-2), -2.5-0.5abs(t-1)-0.5abs(t-2))", t: [0, 3], look: main, after: 2}
+    - {arrow: "(0, 0)", at: "(-0.972, -3.3)", label: "5 A", after: 2}
+    - {curve: "(3+1abs(t-1)-1abs(t-2), -5.5+0.5abs(t-1)+0.5abs(t-2))", t: [0, 3], look: main, after: 3}
+    - {arrow: "(0, 0)", at: "(3.928, -5.25)", label: "−5 A", after: 3}
+    - {curve: "(6, t)", t: [-5.4, 1.9], look: dash, after: 4}
+    - {curve: "(6+1abs(t-1)-1abs(t-2), -2.5-0.5abs(t-1)-0.5abs(t-2))", t: [0, 3], look: main, after: 5}
+    - {curve: "(t, -4)", t: [1, 2], look: main, after: 5}
+    - {curve: "(t, -4)", t: [4, 5], look: main, after: 5}
+    - {curve: "(t, -3.184)", t: [0, 6], look: dash, after: 7}
+    - {arrow: "(0, 0)", at: "(1.978, -3.25)", label: "4,08 A", after: 7}
+  final: {answer: "sqrt(50/3)", line: "I_\\mathrm{ef}=@\\ \\mathrm A\\quad(\\text{na 2 decimalki})"}
+  steps:
+  - say: "Ko se **magnetni pretok** (količina polja skozi zanko) spreminja, v zanki nastane **inducirana napetost**. Velika je toliko, kolikor je strma črta na grafu: $u=\\frac{d\\Phi}{dt}$. Vzemi prvih $10\\ \\mathrm{\\mu s}$. Mili je $10^{-3}$, mikro je $10^{-6}$."
+    line: "u=\\frac{10\\ \\mathrm{mVs}}{10\\ \\mathrm{\\mu s}}=@\\ \\mathrm V"
+    answer: "1000"
+    hint: "$\\frac{10^{-3}}{10^{-6}}=10^{3}$"
+    wrong:
+      "1": "Predponi se ne pokrajšata: mili je $10^{-3}$, mikro pa $10^{-6}$."
+      "1/1000": "Eksponenta odšteješ: $-3-(-6)=+3$."
+    check: "diff(10*Rational(1,1000)/(10*Rational(1,10**6))*t, t)"
+  - say: "Ta napetost poganja tok skozi upor $200\\ \\Omega$."
+    line: "i=@\\ \\mathrm A"
+    answer: "5"
+    hint: "Ohmov zakon: $i=\\frac uR$."
+    wrong:
+      "200000": "Napetost **deliš** z upornostjo. $200\\ \\mathrm{kA}$ bi žico stalilo."
+      "1/5": "Obrnjen ulomek, $i=\\frac uR$."
+    check: "Rational(10,1000)/Rational(10,10**6)/200"
+  - say: "Zdaj odsek od $20$ do $40\\ \\mathrm{\\mu s}$, kjer pretok pade z $10$ na $-10\\ \\mathrm{mVs}$. Združi oba koraka."
+    line: "i=@\\ \\mathrm A"
+    answer: "-5"
+    hint: "Sprememba je $-20\\ \\mathrm{mVs}$ v $20\\ \\mathrm{\\mu s}$."
+    wrong:
+      "-10": "Pretok se res spremeni za dvakrat več, a za to porabi tudi dvakrat več časa."
+      "-5/2": "Od $10$ do $-10\\ \\mathrm{mVs}$ je $20\\ \\mathrm{mVs}$, ne $10$."
+      "5": "Pretok pada, zato je strmina negativna in tok teče nazaj."
+    check: "Rational(-10-10,1000)/Rational(40-20,10**6)/200"
+  - say: "Za povprečje rabiš **periodo**, čas, po katerem se vzorec ponovi. Graf gre pri $t=0$ skozi ničlo navzgor. Kdaj to naredi naslednjič?"
+    line: "T=@\\ \\mathrm{\\mu s}"
+    answer: "60"
+    hint: "Med $50$ in $70\\ \\mathrm{\\mu s}$ pretok raste z $-10$ na $10\\ \\mathrm{mVs}$. Ničla je na sredini."
+    wrong:
+      "30": "Tam gre skozi ničlo navzdol. To je šele polovica."
+      "70": "Tam je pretok na vrhu, začetek pa je v ničli. Primerjaj enaki točki."
+    check: "solve(-10+Rational(20,20)*(t-50), t)[0]"
+  - say: "Kjer pretok miruje, ni napetosti in ni toka. Koliko časa v eni periodi tok sploh teče, v katerokoli smer?"
+    line: "t_\\mathrm{tok}=@\\ \\mathrm{\\mu s}"
+    answer: "40"
+    hint: "Od $60\\ \\mathrm{\\mu s}$ odštej oba ravna odseka."
+    wrong:
+      "20": "Štejejo tudi odseki s tokom $+5\\ \\mathrm A$: $0$ do $10$ in $50$ do $60\\ \\mathrm{\\mu s}$."
+      "50": "Ravna odseka sta dva: $10$ do $20$ in $40$ do $50\\ \\mathrm{\\mu s}$."
+      "60": "Na ravnih odsekih toka ni. Odštej ju."
+    check: "60-(20-10)-(50-40)"
+  - say: "**Efektivna vrednost** je stalni tok, ki bi upor enako grel. Moč je $Ri^2$, zato povprečiš **kvadrat** toka: ploščina pod $i^2$, deljena s periodo."
+    line: "\\frac1T\\int_0^T i^2\\,dt=@\\ \\mathrm{A^2}"
+    answer: "50/3"
+    also: ["16.7"]
+    hint: "Kvadrat je $25$, kadar tok teče, sicer $0$. Torej $\\frac{25\\cdot40}{60}$."
+    wrong:
+      "25": "Kvadrat je $25$ samo $40\\ \\mathrm{\\mu s}$ od $60$."
+      "0": "Povprečje toka je res nič. Kvadrat pa ni nikoli negativen, zato se nič ne odšteje."
+      "10/3": "Tok najprej kvadriraj, šele potem povpreči."
+    check: "(integrate(5**2,(t,0,10))+integrate((-5)**2,(t,20,40))+integrate(5**2,(t,50,60)))/Integer(60)"
+  - say: "Ostane še koren."
+    line: "I_\\mathrm{ef}=@\\ \\mathrm A"
+    answer: "sqrt(50/3)"
+    also: ["4.1", "4.083"]
+    hint: "$\\sqrt{\\frac{50}{3}}$"
+    wrong:
+      "50/3": "To je še povprečje kvadrata. Koreni."
+      "5/sqrt(2)": "Deljenje s $\\sqrt2$ velja samo za sinus. Tu so pravokotni sunki."
+      "10/3": "To je povprečje brez predznaka. Kvadriraj, povpreči, koreni, v tem vrstnem redu."
+    why: "Uradno $4{,}08\\ \\mathrm A$. Pri žagasti napetosti z vrhom $30\\ \\mathrm V$ (izpit 9. 2. 2026, naloga 1) narediš isto, le da je $u^2$ treba integrirati: $\\frac{30}{\\sqrt3}=17{,}32\\ \\mathrm V$."
+    check: "sqrt((integrate(5**2,(t,0,10))+integrate((-5)**2,(t,20,40))+integrate(5**2,(t,50,60)))/Integer(60))"

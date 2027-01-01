@@ -241,41 +241,66 @@ def plain(body):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
 
 
-def cards():
-    """Guided lessons from kartice/: every text becomes HTML, formulas stay for the browser."""
-    class Plain:       # $...$ is maths here
-        name, lang = "kartice", "sl"
+def rich(text):
+    """Short text of a guided problem: $maths$ for the browser, **bold**, an empty line is a break."""
+    if text in (None, ""):
+        return ""
+    kept = []
 
-    def short(text):
-        return inline(str(text), {"slugs": []}, Plain) if text not in (None, "") else ""
+    def keep(m):
+        kept.append(f'<div class="tex">{html.escape(m[1].strip())}</div>' if m[1] else f'<span class="tex">{html.escape(m[2])}</span>')
+        return f"\x00{len(kept) - 1}\x00"
 
+    out = html.escape(re.sub(r"\$\$(.+?)\$\$|\$(.+?)\$", keep, str(text).strip(), flags=re.S))
+    out = re.sub(r"\n[ \t]*\n", "<br><br>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", out, flags=re.S))
+    out = re.sub("\x00(\\d+)\x00", lambda m: kept[int(m[1])], out)
+    return re.sub(r"(<br><br>)?\s*(<div.*?</div>)\s*(<br><br>)?", r"\2", out, flags=re.S)
+
+
+def source(paper):
+    """K1_2026 no. 1 -> 1. kolokvij 2026, naloga 1"""
+    m = re.fullmatch(r"K(\d)_(\d{4}) no\. (\w+)", paper)
+    if m:
+        return f"{m[1]}. kolokvij {m[2]}, naloga {m[3]}"
+    m = re.fullmatch(r"(\d{4})_(\d\d)_(\d\d) no\. (\w+)", paper)
+    if m:
+        return f"Izpit {int(m[3])}. {int(m[2])}. {m[1]}, naloga {m[4]}"
+    m = re.fullmatch(r"(\d{4})_(\d) no\. (\w+)", paper)
+    return f"Izpit {m[1]}, {m[2]}. rok, naloga {m[3]}" if m else html.escape(paper)
+
+
+def topics():
+    """Guided problems from naloge/."""
     out = {}
-    for file in sorted((ROOT / "kartice").glob("*/*.yaml")):
-        lesson = yaml.safe_load(file.read_text())
-        for c in lesson["cards"]:
-            for k in ("check", "v"):
-                c.pop(k, None)
-            for k in ("say", "ask", "steps", "match", "build", "text", "why", "hint"):
-                if k in c:
-                    c[k] = short(c[k])
-            for o in c.get("pick", []):
-                o.pop("v", None)
-                o["a"], o["why"] = short(o["a"]), short(o.get("why"))
-            for s in c.get("list", []):
-                s["do"] = short(s["do"])
-            if "pairs" in c:
-                c["pairs"] = [[short(x) for x in p] for p in c["pairs"]]
-            for k in ("answer", "extra"):
-                if k in c:
-                    c[k] = [short(x) for x in c[k]]
-            if "also" in c:
-                c["also"] = [[short(x) for x in a] for a in c["also"]]
-            if "wrong" in c:
-                c["wrong"] = {k: short(v) for k, v in c["wrong"].items()}
-            if "lab" in c:
-                c["lab"] = {k: short(v) if k in ("task", "done") else v for k, v in c["lab"].items()}
-        page, _, part = lesson["page"].rpartition("/")
-        out[lesson["id"]] = {**lesson, "page": page, "part": part, "title": short(lesson["title"]), "goal": short(lesson["goal"])}
+    for file in sorted((ROOT / "naloge").glob("*/*.yaml"), key=lambda f: (f.parent.name, int(f.stem))):
+        try:
+            topic = yaml.safe_load(file.read_text())
+            tasks = []
+            for x in topic["tasks"]:
+                steps = []
+                for s in x["steps"]:
+                    s.pop("check", None)
+                    s = {**s, **{k: rich(s[k]) for k in ("say", "hint", "why") if k in s}}
+                    if "answer" in s:
+                        s["answer"] = str(s["answer"])
+                    if "also" in s:
+                        s["also"] = [str(a) for a in s["also"]]
+                    if "wrong" in s:
+                        s["wrong"] = {str(k): rich(v) for k, v in s["wrong"].items()}
+                    if "pick" in s:
+                        s["pick"] = [{**o, "a": rich(o["a"]), **({"why": rich(o["why"])} if o.get("why") else {})} for o in s["pick"]]
+                    steps.append(s)
+                fig = x.get("figure")
+                if fig:
+                    fig = {**fig, **({"note": rich(fig["note"])} if fig.get("note") else {})}
+                    if fig.get("slide"):
+                        fig["slide"] = {**fig["slide"], "label": rich(fig["slide"].get("label", fig["slide"]["name"]))}
+                final = {**x["final"], "answer": str(x["final"]["answer"])} if x.get("final") else None
+                tasks.append({"name": rich(x["name"]), "source": source(str(x["paper"])), "ask": rich(x["ask"]), "idea": rich(x["idea"]), "steps": steps,
+                              **({"pts": x["pts"]} if x.get("pts") else {}), **({"figure": fig} if fig else {}), **({"final": final} if final else {})})
+            out[topic["id"]] = {"id": topic["id"], "title": rich(topic["title"]), "goal": rich(topic["goal"]), "page": topic["page"], "keys": topic.get("keys", []), "tasks": tasks}
+        except Exception as e:  # noqa: BLE001
+            print(f"left out {file.relative_to(ROOT)}: {type(e).__name__} {e}")
     return out
 
 
@@ -313,14 +338,12 @@ def main():
         for b in blocks:
             for id, _ in b["lessons"]:
                 first.setdefault(id, len(first))
-    guided = cards()
-    write("cards.js", "cards", guided)
-    for blocks in plan.values():       # "lessons 0.1–0.4" in the plan -> the guided lessons
+    guided = topics()
+    write("tasks.js", "tasks", guided)
+    by_page = {x["page"]: x["id"] for x in guided.values()}
+    for blocks in plan.values():
         for b in blocks:
-            b["cards"] = []
-            m = re.search(r"[Ll]essons? 0\.(\d)(?:–0\.(\d))?", re.sub("<[^>]+>", "", " ".join(b["en"])))
-            if m and "mat" in b["subjects"]:
-                b["cards"] = [f"mat-0.{n}" for n in range(int(m[1]), int(m[2] or m[1]) + 1) if f"mat-0.{n}" in guided]
+            b["topics"] = [by_page[id_] for id_, part in b["lessons"] if id_ in by_page and not part]
     subjects = []
     for folder, short, _, lessons, exam in SUBJECTS:
         out = []

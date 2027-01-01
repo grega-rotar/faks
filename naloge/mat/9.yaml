@@ -1,0 +1,323 @@
+id: mat-9
+title: Ploskovni integrali
+goal: Izračunaš povprečje in površino na sferi ter pretok skozi ukrivljeno ploskev.
+page: mat/2-6
+keys: [sin, cos, sqrt, ^, pi, phi]
+tasks:
+- paper: "2026_1 no. 4"
+  pts: 25
+  name: Povprečna temperatura polsfere
+  ask: |-
+    Povprečno temperaturo na ploskvi $\mathcal S$ izračunamo po formuli
+    $$\overline T=\frac{1}{\operatorname{pov}(\mathcal S)}\iint_{\mathcal S}T(x,y,z)\,dS,$$
+    kjer je $T$ temperatura na ploskvi (v °C) in $\operatorname{pov}(\mathcal S)$ površina ploskve. Izračunaj povprečno temperaturo na polsferi
+    $$x^2+y^2+z^2=1,\quad z\ge0,$$
+    če je $T(x,y,z)=30y^2$.
+  idea: "Polsfero razrežeš na drobne ploščice, na vsaki pomnožiš temperaturo s ploščino $dS$ in vse sešteješ. Ves trik je v tem, kako velika je ploščica. Enako rešiš naloge z nabojem ali maso na sferi."
+  figure:
+    box: [-1.2, 1.2, -1.2, 1.2, 0, 1.3]
+    slide: {name: s, from: 0.1, to: pi/2, start: 0.8, label: "kot u"}
+    note: "Kot $u$ meriš od osi $z$, kot $v$ gre naokoli."
+    items:
+    - {surface: "(sin(u)cos(v), sin(u)sin(v), cos(u))", u: [0, pi/2], v: [0, 2pi]}
+    - {curve: "(0, 0, t)", t: [0, 1], look: dash}
+    - {curve: "(t sin(s)cos(1), t sin(s)sin(1), t cos(s))", t: [0, 1], look: dark}
+    - {point: "(sin(s)cos(1), sin(s)sin(1), cos(s))"}
+    - {curve: "(sin(s)cos(t), sin(s)sin(t), cos(s))", t: [0, 2pi], look: main, after: 2}
+    - {arrow: "(0.4cos(s)cos(1), 0.4cos(s)sin(1), -0.4sin(s))", at: "(sin(s)cos(1), sin(s)sin(1), cos(s))", label: "du", after: 4}
+    - {arrow: "(-0.4sin(s)sin(1), 0.4sin(s)cos(1), 0)", at: "(sin(s)cos(1), sin(s)sin(1), cos(s))", label: "sin u dv", after: 4}
+  final: {answer: "10", line: "\\overline T=@\\ {}^\\circ\\mathrm C"}
+  steps:
+  - say: "Začni z imenovalcem. Površina cele sfere je $4\\pi R^2$. Koliko je polsfera s polmerom 1?"
+    line: "\\operatorname{pov}(\\mathcal S)=@"
+    answer: "2pi"
+    hint: "Vstavi $R=1$ in vzemi polovico."
+    wrong:
+      "4pi": "To je cela sfera. Pogoj $z\\ge0$ pusti samo zgornjo polovico."
+      "2pi/3": "To je prostornina polkrogle. Tu rabiš površino lupine."
+      "3pi": "Dno ni del ploskve. Polsfera je samo ukrivljena lupina."
+    check: "Rational(1,2)*integrate(integrate(sin(u),(u,0,pi)),(v,0,2*pi))"
+  - say: "Točko na sferi opišeš z dvema kotoma: $u$ od osi $z$ in $v$ naokoli od osi $x$ (na predavanjih $\\vartheta$ in $\\varphi$). Višina je $z=\\cos u$, oddaljenost od osi $z$ pa $\\sin u$. Zapiši $x$ in $y$."
+    line: "(x,\\,y)=@"
+    answer: "(sin(u)cos(v), sin(u)sin(v))"
+    hint: "Na tej višini ležiš na krožnici s polmerom $\\sin u$. Obhodiš jo s $\\cos v$ in $\\sin v$."
+    wrong:
+      "(cos(v), sin(v))": "To je krožnica s polmerom 1. Na višini $\\cos u$ je polmer samo $\\sin u$."
+      "(cos(u)cos(v), cos(u)sin(v))": "Kot $u$ meriš od osi $z$. Na vrhu je $u=0$ in tam mora biti oddaljenost od osi 0."
+      "(sin(u)sin(v), sin(u)cos(v))": "Kot $v$ začne pri osi $x$: pri $v=0$ mora biti $y=0$."
+    check: "(sqrt(1-cos(u)**2)*cos(v), sqrt(1-cos(u)**2)*sin(v))"
+  - say: "Do kod gresta kota, da pokriješ ravno polsfero $z\\ge0$?"
+    pick:
+    - {a: "$0\\le u\\le\\pi,\\;\\;0\\le v\\le2\\pi$", why: "Pri $u=\\pi$ je $z=\\cos\\pi=-1$. To je že južni pol."}
+    - {a: "$0\\le u\\le\\tfrac\\pi2,\\;\\;0\\le v\\le2\\pi$", ok: true}
+    - {a: "$0\\le u\\le\\tfrac\\pi2,\\;\\;0\\le v\\le\\pi$", why: "Kot $v$ gre do $\\pi$ samo pol kroga naokoli. Pokrijejo se le točke z $y\\ge0$."}
+    why: "Od vrha ($u=0$) do roba ($u=\\frac\\pi2$) in enkrat naokoli."
+  - say: "Zdaj ploščica. Navzdol po sferi je dolga $du$. Naokoli leži na krožnici s polmerom $\\sin u$. Kaj manjka pred $du\\,dv$?"
+    line: "dS=@\\,du\\,dv"
+    answer: "sin(u)"
+    hint: "Dolžina loka je polmer krat kot, torej je druga stranica $\\sin u\\,dv$. Zmnoži stranici."
+    wrong:
+      "1": "Potem bi bile ploščice pri vrhu enako široke kot ob robu. Premakni drsnik proti 0 in poglej."
+      "cos(u)": "$\\cos u$ je višina. Širino določa polmer krožnice."
+      "sin(u)^2": "Samo ena stranica ima faktor $\\sin u$, druga je $du$."
+    why: "Pri polmeru $R$ je $dS=R^2\\sin u\\,du\\,dv$. Isto dobiš z $\\sqrt{EG-F^2}$, a to se splača znati na pamet."
+    check: |-
+      r = Matrix([sin(u)*cos(v), sin(u)*sin(v), cos(u)])
+      n = r.diff(u).cross(r.diff(v))
+      sqrt(simplify(n.dot(n)))
+  - say: "V $T=30y^2$ vstavi $y=\\sin u\\sin v$ in pomnoži z $dS$."
+    line: "T\\,dS=@\\,du\\,dv"
+    answer: "30sin(u)^3 sin(v)^2"
+    hint: "$30(\\sin u\\sin v)^2\\cdot\\sin u$. Združi potence od $\\sin u$."
+    wrong:
+      "30sin(u)^2 sin(v)^2": "To je samo $T$. Manjka še $\\sin u$ iz $dS$."
+      "30sin(u)^3 sin(v)": "Kvadriraj cel $y$, tudi $\\sin v$."
+    check: |-
+      r = Matrix([sin(u)*cos(v), sin(u)*sin(v), cos(u)])
+      n = r.diff(u).cross(r.diff(v))
+      30*r[1]**2*sqrt(simplify(n.dot(n)))
+  - say: "Integral razpade na produkt: en del ima samo $v$, drugi samo $u$. Najprej $v$."
+    line: "\\int_0^{2\\pi}\\sin^2v\\,dv=@"
+    answer: "pi"
+    hint: "$\\sin^2v=\\frac{1-\\cos2v}{2}$, kosinus pa da po celem krogu 0."
+    wrong:
+      "0": "To velja za $\\sin v$. Kvadrat ni nikoli negativen, zato se nič ne odšteje."
+      "2pi": "Manjka $\\frac12$ iz $\\sin^2v=\\frac{1-\\cos2v}{2}$."
+    check: "integrate(sin(v)**2,(v,0,2*pi))"
+  - say: "Še $u$. En $\\sin u$ odcepi, ostalo je $1-\\cos^2u$. Nova spremenljivka je $t=\\cos u$."
+    line: "\\int_0^{\\pi/2}\\sin^3u\\,du=@"
+    answer: "2/3"
+    hint: "Meji $0$ in $\\frac\\pi2$ postaneta $t=1$ in $t=0$. Minus iz $dt=-\\sin u\\,du$ ju obrne: $\\int_0^1(1-t^2)\\,dt$."
+    wrong:
+      "-2/3": "$dt=-\\sin u\\,du$. Ta minus obrne meji, zato integriraš od 0 do 1."
+      "4/3": "To je od $0$ do $\\pi$, torej za celo sfero."
+      "1/4": "$\\frac{\\sin^4u}{4}$ ni pravi integral: pri odvodu dobiš še $\\cos u$."
+    check: "integrate(sin(u)**3,(u,0,pi/2))"
+  - say: "Sestavi: 30 krat oba integrala, nato deli s površino."
+    line: "\\overline T=\\frac{1}{2\\pi}\\cdot30\\cdot\\pi\\cdot\\frac23=@\\ {}^\\circ\\mathrm C"
+    answer: "10"
+    hint: "Integral je $20\\pi$."
+    wrong:
+      "20pi": "To je integral. Za povprečje ga deli še s površino $2\\pi$."
+      "20": "V imenovalcu je $2\\pi$, ne samo $\\pi$."
+    why: "Smiselno: $T$ je med 0 in 30, povprečje pa nekje vmes."
+    check: "integrate(integrate(30*(sin(u)*sin(v))**2*sin(u),(u,0,pi/2)),(v,0,2*pi))/(2*pi)"
+- paper: "2023_4 no. 5"
+  pts: 25
+  name: Pretok skozi parabolični cilinder
+  ask: |-
+    Izračunaj pretok vode skozi parabolični cilinder
+    $$S:\ y=x^2,\quad\text{kjer }0\le x\le2\text{ in }0\le z\le3,$$
+    če je vektor hitrosti vode enak $\vec V(x,y,z)=(y,2,xz)$.
+  idea: "Ploskev je mreža v reki. Šteje samo tisti del hitrosti, ki gre naravnost skozi, torej v smeri **normale**. To izračuna skalarni produkt $\\vec V\\cdot(\\vec r_u\\times\\vec r_v)$. Postopek je pri vsakem **pretoku** enak."
+  figure:
+    box: [-0.5, 3.5, -0.5, 5, 0, 3.5]
+    slide: {name: s, from: 0, to: 2, start: 1.5, label: "x = u"}
+    note: "Vektorja $\\vec n$ in $\\vec V$ bosta narisana trikrat krajša."
+    items:
+    - {surface: "(u, u^2, v)", u: [0, 2], v: [0, 3]}
+    - {curve: "(t, t^2, 0)", t: [0, 2], look: soft}
+    - {curve: "(t, t^2, 3)", t: [0, 2], look: soft}
+    - {curve: "(t, t^2, 1.5)", t: [0, 2], look: main, after: 1}
+    - {curve: "(s, s^2, t)", t: [0, 3], look: main, after: 1}
+    - {point: "(s, s^2, 1.5)"}
+    - {arrow: "(2s/3, -1/3, 0)", at: "(s, s^2, 1.5)", label: n, after: 3}
+    - {arrow: "(s^2/3, 2/3, s/2)", at: "(s, s^2, 1.5)", label: V, after: 5}
+  final: {answer: "12", line: "\\iint_S\\vec V\\cdot d\\vec S=@\\quad(\\text{za normalo z }n_y<0)"}
+  steps:
+  - say: "Ploskev opiši z dvema parametroma. Prosta sta $x$ in $z$, zato vzemi $x=u$ in $z=v$."
+    line: "\\vec r(u,v)=@"
+    answer: "(u, u^2, v)"
+    hint: "Srednja koordinata je $y=x^2$."
+    wrong:
+      "(u, v, u^2)": "Zamenjani sta druga in tretja koordinata. Kvadrat je pri $y$, $z$ je prost."
+      "(u, v^2, v)": "$y$ je kvadrat od $x$, torej od $u$."
+    check: |-
+      X, Z = u, v
+      (X, X**2, Z)
+  - say: "Kam te premakne majhna sprememba $u$? Odvajaj po $u$, $v$ pri tem miruje."
+    line: "\\vec r_u=@"
+    answer: "(1, 2u, 0)"
+    hint: "Vsako koordinato posebej: $u$, $u^2$ in $v$."
+    wrong:
+      "(1, 2u, 1)": "$v$ pri odvodu po $u$ miruje kot številka, zato je tretja 0."
+      "(1, 2u, v)": "$v$ je tu konstanta, njen odvod je 0."
+    why: "Po $v$ gre še hitreje: $\\vec r_v=(0,0,1)$."
+    check: "tuple(diff(c,u) for c in (u, u**2, v))"
+  - say: "**Normala** stoji pravokotno na ploskev. Dobiš jo z vektorskim produktom obeh, njena dolžina pa je kar velikost ploščice. Vrstni red naj bo $\\vec r_u\\times\\vec r_v$."
+    line: "\\vec n=(1,2u,0)\\times(0,0,1)=@"
+    answer: "(2u, -1, 0)"
+    hint: "Recept za $\\vec a\\times\\vec b$: $(a_2b_3-a_3b_2,\\;a_3b_1-a_1b_3,\\;a_1b_2-a_2b_1)$"
+    wrong:
+      "(2u, 1, 0)": "Srednja komponenta je $a_3b_1-a_1b_3=0-1$."
+      "(-2u, 1, 0)": "To je $\\vec r_v\\times\\vec r_u$, torej nasprotna smer. Poglej vrstni red."
+      "(0, 0, 0)": "To bi dobili pri vzporednih vektorjih. Ne množi prve s prvo in druge z drugo, ampak navzkriž."
+    check: "tuple(Matrix([u,u**2,v]).diff(u).cross(Matrix([u,u**2,v]).diff(v)))"
+  - say: "Pri pretoku smer šteje, naloga pa ne pove, na katero stran. Kaj narediš?"
+    pick:
+    - {a: "Vzamem $|\\vec n|$, ker potem smer ni pomembna", why: "Dolžino normale rabiš pri masi in površini. Pri pretoku bi s tem izgubili ravno smer."}
+    - {a: "Izračunam za obe smeri in seštejem", why: "Nasprotni smeri data nasproten predznak, vsota bi bila vedno 0."}
+    - {a: "Izberem $\\vec n=(2u,-1,0)$ in to zapišem", ok: true}
+    why: "Če piše »zunanja stran« ali »stran od izhodišča«, najprej preveri smer in po potrebi obrni predznak."
+  - say: "Koliko je hitrost **na ploskvi**? V $\\vec V=(y,2,xz)$ vstavi svojo parametrizacijo."
+    line: "\\vec V=@"
+    answer: "(u^2, 2, uv)"
+    hint: "$x=u$, $y=u^2$, $z=v$"
+    wrong:
+      "(u, 2, uv)": "Prva komponenta je $y$, ta pa je $u^2$."
+      "(y, 2, xz)": "Zamenjaj $x$, $y$ in $z$ s parametroma, drugače ne moreš integrirati."
+    check: "tuple(c.subs({x:u, y:u**2, z:v}, simultaneous=True) for c in (y, Integer(2), x*z))"
+  - say: "Koliko vode gre naravnost skozi? Skalarni produkt hitrosti in normale."
+    line: "\\vec V\\cdot\\vec n=@"
+    answer: "2u^3-2"
+    hint: "$u^2\\cdot2u+2\\cdot(-1)+uv\\cdot0$"
+    wrong:
+      "2u^3+2": "Druga komponenta normale je $-1$."
+      "2u^3-2+uv": "Tretja komponenta normale je 0, zato $uv$ odpade."
+      "(2u^3-2)sqrt(4u^2+1)": "Pri pretoku ni korena. Velikost ploščice je že v dolžini $\\vec n$."
+      "(2u^3, -2, 0)": "Skalarni produkt je število. Komponente še seštej."
+    why: "Za $u<1$ je to negativno: tam teče voda proti normali. Premakni drsnik in poglej kot med puščicama."
+    check: "Matrix([u**2,2,u*v]).dot(Matrix([u,u**2,v]).diff(u).cross(Matrix([u,u**2,v]).diff(v)))"
+  - say: "Integriraj najprej po $v$, saj ga v funkciji sploh ni."
+    line: "\\int_0^3(2u^3-2)\\,dv=@"
+    answer: "6u^3-6"
+    hint: "Integral konstante je konstanta krat dolžina intervala, torej krat 3."
+    wrong:
+      "2u^3-2": "Integral konstante po $v$ od 0 do 3 da še faktor 3."
+      "6u^3-2": "S 3 pomnoži oba člena."
+      "u^4/2-2u": "Integriraš po $v$, ne po $u$. $u$ tu miruje."
+    check: "integrate(2*u**3-2,(v,0,3))"
+  - say: "In še po $u$."
+    line: "\\int_0^2(6u^3-6)\\,du=@"
+    answer: "12"
+    hint: "$\\left(\\frac{6u^4}{4}-6u\\right)\\Big|_0^2$"
+    wrong:
+      "18": "V $-6u$ vstavi tudi 2."
+      "36": "Drugi člen ima minus: $24-12$, ne $24+12$."
+      "84": "Deljenje s 4 manjka: integral od $u^3$ je $\\frac{u^4}{4}$."
+    why: "Z nasprotno normalo bi dobili $-12$. Zato k rezultatu vedno pripiši izbrano normalo."
+    check: "integrate(integrate(Matrix([u**2,2,u*v]).dot(Matrix([1,2*u,0]).cross(Matrix([0,0,1]))),(v,0,3)),(u,0,2))"
+- paper: "2024_3 no. 4"
+  pts: 30
+  name: Izrezan del sfere
+  ask: |-
+    V podjetju izdelujejo končni izdelek iz belo pobarvanega polizdelka, ki ga opisuje neenačba
+    $$x^2+y^2+z^2\le16.$$
+    Del tega polizdelka izrežejo. Obdržijo tisti del, za katerega velja
+    $$z^2\ge(x-4)^2+y^2.$$
+    Ploskve, ki pri tem nastanejo na novo, obarvajo z modro barvo.
+
+    Belo pobarvani del je rahlo poškodovan in ga je treba v celoti ponovno pobarvati. Moder del je ostal nepoškodovan. Koliko decilitrov bele barve je za to potrebno, če je poraba $\frac{1}{4(\pi-2)}\,\frac{\text{dl}}{\text{dm}^2}$? Enota v koordinatnem sistemu je 1 dm.
+  idea: "Pogoj z $z^2$ opiše dvojni stožec z vrhom v $(4,0,0)$: en del gre navzgor, drugi navzdol. Bela je samo stara površina, torej **del sfere** znotraj njega. Modrih ploskev ne računaš. Poglej od zgoraj: bel kos leži nad premaknjenim krogom, to pa je naloga za polarne koordinate. Skoraj enak račun je bil tudi v K1_2025, K1_2022 in 2023_3."
+  figure:
+    box: [-4, 4.5, -4, 4, -4, 4]
+    slide: {name: s, from: -1.5, to: 1.5, start: 0.6, label: "kot φ"}
+    note: "Kroglo in stožca lahko obračaš. Oba bela kosa sta enaka."
+    items:
+    - {surface: "(4sin(u)cos(v), 4sin(u)sin(v), 4cos(u))", u: [0, pi], v: [0, 2pi]}
+    - {surface: "(4-4u cos(v)^2, -4u cos(v)sin(v), -4u cos(v))", u: [0, 1], v: [pi/2, 3pi/2]}
+    - {surface: "(4-4u cos(v)^2, -4u cos(v)sin(v), 4u cos(v))", u: [0, 1], v: [pi/2, 3pi/2]}
+    - {area: "(2+2cos(t), 2sin(t), 4sin(t/2))", t: [0, 2pi], after: 1}
+    - {curve: "(2+2cos(t), 2sin(t), 4sin(t/2))", t: [0, 2pi], look: main, after: 1}
+    - {curve: "(2+2cos(t), 2sin(t), -4sin(t/2))", t: [0, 2pi], look: main, after: 1}
+    - {curve: "(2+2cos(t), 2sin(t), 0)", t: [0, 2pi], look: dash, after: 1}
+    - {curve: "(t cos(s), t sin(s), 0)", t: [0, 4cos(s)], look: dark, after: 2}
+    - {curve: "(t cos(s), t sin(s), sqrt(16-t^2))", t: [0, 4cos(s)], look: dark, after: 5}
+  final: {answer: "8", line: "@\\ \\mathrm{dl}"}
+  steps:
+  - say: "Nad katerim delom ravnine $xy$ leži beli kos? Na sferi je $z^2=16-x^2-y^2$. Vstavi to v pogoj stožca in poenostavi."
+    line: "16-x^2-y^2\\ge(x-4)^2+y^2\\;\\Rightarrow\\;x^2+y^2\\le @"
+    answer: "4x"
+    hint: "$(x-4)^2=x^2-8x+16$. Obe šestnajstici odpadeta, nato deli z 2."
+    wrong:
+      "8x": "Levo ostane $2x^2+2y^2$. Deli še z 2."
+      "-4x": "$-8x$ prestaviš na drugo stran, zato postane $+8x$."
+      "4x-8": "Poglej šestnajstici: na vsaki strani je ena, zato se odštejeta."
+    why: "To je krog $(x-2)^2+y^2\\le2^2$, ki gre skozi izhodišče. Na sliki je črtkan."
+    check: |-
+      d = expand((x-4)**2+y**2-(16-x**2-y**2))
+      expand(x**2+y**2-d/2)
+  - say: "Preidi na polarne koordinate: $x^2+y^2=r^2$ in $x=r\\cos\\varphi$. Do kod gre $r$?"
+    line: "0\\le r\\le @"
+    answer: "4cos(phi)"
+    hint: "$r^2\\le4r\\cos\\varphi$, deli z $r$."
+    wrong:
+      "2": "2 je polmer kroga, a $r$ meriš od izhodišča, ne od središča kroga."
+      "4": "To velja samo pri $\\varphi=0$. Meja je odvisna od kota."
+      "4r cos(phi)": "Na levi je $r^2$, zato se en $r$ krajša."
+    why: "Krog leži desno od osi $y$, zato je $-\\frac\\pi2\\le\\varphi\\le\\frac\\pi2$. Premakni drsnik."
+    check: "[q for q in solve((r*cos(phi)-2)**2+(r*sin(phi))**2-4, r) if q != 0][0].simplify()"
+  - say: "Zdaj $dS$ na zgornji polovici $z=\\sqrt{16-x^2-y^2}$. Koren v $dS=\\sqrt{1+z_x^2+z_y^2}\\,dx\\,dy$ pove, kolikokrat je poševna ploščica večja od svoje sence na tleh. Rabiš odvoda $z_x$ in $z_y$. Najlažje gre, če kar $x^2+y^2+z^2=16$ odvajaš po $x$. Ker je $z$ odvisen od $x$, je odvod od $z^2$ enak $2z\\,z_x$. V rezultatu pusti $z$."
+    line: "2x+2z\\,z_x=0\\;\\Rightarrow\\;z_x=@"
+    answer: "-x/z"
+    also: ["-x/sqrt(16-x^2-y^2)"]
+    hint: "$2x$ prestavi na desno in deli z $2z$."
+    wrong:
+      "x/z": "Ko $2x$ prestaviš na desno, dobi minus."
+      "-z/x": "Ulomek je obrnjen: deliš s tem, kar stoji ob $z_x$."
+      "-x": "Deli še z $z$."
+    why: "Enako je $z_y=-\\frac yz$."
+    check: "solve(diff(x**2+y**2+Function('f')(x)**2-16, x).subs(diff(Function('f')(x),x), t).subs(Function('f')(x), z).subs(t, Symbol('q')), Symbol('q'))[0]"
+  - say: "Vstavi v koren in daj na skupni imenovalec $z^2$. Števec že poznaš."
+    line: "\\sqrt{1+\\tfrac{x^2}{z^2}+\\tfrac{y^2}{z^2}}=@"
+    answer: "4/z"
+    also: ["4/sqrt(16-x^2-y^2)", "4/sqrt(16-r^2)"]
+    hint: "V števcu je $z^2+x^2+y^2$, to pa je na tej sferi 16."
+    wrong:
+      "sqrt(x^2+y^2+z^2)/z": "Prav, a pojdi še korak naprej: koliko je $x^2+y^2+z^2$ na tej sferi?"
+      "16/z": "Koren velja tudi za števec: $\\sqrt{16}=4$."
+      "16/z^2": "To je še pod korenom."
+      "1/z": "$x^2+y^2+z^2$ je tu 16, ne 1."
+    why: "Na sferi s polmerom $R$ je to vedno $\\frac Rz$. Splača se zapomniti."
+    check: "sqrt(simplify((1+x**2/z**2+y**2/z**2).subs(x**2, 16-y**2-z**2)))"
+  - say: "Vse zapiši z $r$. Velja $z=\\sqrt{16-r^2}$, $dx\\,dy$ pa prinese še en faktor."
+    line: "dS=@\\,dr\\,d\\varphi"
+    answer: "4r/sqrt(16-r^2)"
+    hint: "$dx\\,dy=r\\,dr\\,d\\varphi$"
+    wrong:
+      "4/sqrt(16-r^2)": "Manjka $r$ iz $dx\\,dy=r\\,dr\\,d\\varphi$."
+      "4r/z": "Prav, le $z$ še zamenjaj s $\\sqrt{16-r^2}$."
+      "4r/(16-r^2)": "$z$ je koren iz $16-r^2$."
+    check: |-
+      f = sqrt(16-x**2-y**2)
+      s = sqrt(1+diff(f,x)**2+diff(f,y)**2).subs({x:r*cos(phi), y:r*sin(phi)}, simultaneous=True)
+      simplify(s)*r
+  - say: "Poišči nedoločeni integral po $r$. Tisti $r$ v števcu je ravno to, kar rabiš za $t=16-r^2$."
+    line: "\\int\\frac{4r}{\\sqrt{16-r^2}}\\,dr=@"
+    answer: "-4sqrt(16-r^2)"
+    hint: "$dt=-2r\\,dr$, zato dobiš $-2\\int\\frac{dt}{\\sqrt t}$."
+    wrong:
+      "4sqrt(16-r^2)": "Preveri z odvodom: notranji odvod je $-2r$, zato manjka minus."
+      "-2sqrt(16-r^2)": "$\\int\\frac{dt}{\\sqrt t}=2\\sqrt t$, ne $\\sqrt t$."
+      "-8sqrt(16-r^2)": "$4r\\,dr$ je $-2\\,dt$, ne $-4\\,dt$."
+    check: "integrate(4*r/sqrt(16-r**2), r)"
+  - say: "Vstavi meji. Krog je simetričen, zato vzemi samo $0\\le\\varphi\\le\\frac\\pi2$, kjer je $\\sin\\varphi\\ge0$, in na koncu podvoji."
+    line: "-4\\sqrt{16-r^2}\\,\\Big|_0^{4\\cos\\varphi}=@"
+    answer: "16-16sin(phi)"
+    hint: "Zgoraj: $\\sqrt{16-16\\cos^2\\varphi}=4\\sin\\varphi$. Spodaj: $\\sqrt{16}=4$."
+    wrong:
+      "-16sin(phi)": "Spodnja meja $r=0$ ne da 0, ampak $-4\\cdot4$. To odšteješ."
+      "16sin(phi)-16": "Predznaka sta obrnjena: zgornja meja minus spodnja."
+      "16-4sin(phi)": "$\\sqrt{16\\sin^2\\varphi}$ je $4\\sin\\varphi$, pred korenom pa je še 4."
+      "16-16cos(phi)": "$1-\\cos^2\\varphi=\\sin^2\\varphi$"
+    why: "Tu je past. Koren je $4|\\sin\\varphi|$. Brez absolutne vrednosti bi se pri integralu od $-\\frac\\pi2$ do $\\frac\\pi2$ sinus odštel in rezultat bi bil napačen."
+    check: "integrate(4*r/sqrt(16-r**2), r).subs(r,4*cos(phi)).subs(cos(phi)**2,1-sin(phi)**2)-integrate(4*r/sqrt(16-r**2), r).subs(r,0)"
+  - say: "Še integral po $\\varphi$. Ena dvojka je za polovico kroga, druga za spodnji beli kos."
+    line: "P=2\\cdot2\\int_0^{\\pi/2}(16-16\\sin\\varphi)\\,d\\varphi=@"
+    answer: "32pi-64"
+    hint: "$\\int_0^{\\pi/2}\\sin\\varphi\\,d\\varphi=1$"
+    wrong:
+      "8pi-16": "To je samo integral. Pomnoži še s 4."
+      "16pi-32": "Ena dvojka manjka: dve polovici kroga in dva bela kosa."
+      "32pi+64": "Integral od $\\sin\\varphi$ med temi mejami je $+1$, pred njim pa stoji minus: $16\\cdot\\frac\\pi2-16$."
+      "32pi": "Integral sinusa od 0 do $\\frac\\pi2$ je 1, ne 0."
+    why: "Izpostavi: $P=32(\\pi-2)\\approx36{,}5\\ \\mathrm{dm}^2$. Isti $\\pi-2$ je tudi v podatku o porabi, to je dober znak."
+    check: "4*integrate(16-16*sin(phi),(phi,0,pi/2))"
+  - say: "Površina krat poraba."
+    line: "32(\\pi-2)\\cdot\\frac{1}{4(\\pi-2)}=@\\ \\mathrm{dl}"
+    answer: "8"
+    hint: "$\\pi-2$ se krajša."
+    wrong:
+      "4": "Tako pride, če šteješ samo zgornji beli kos. Uporabi celo površino $32(\\pi-2)$."
+      "128": "Porabo množiš, 4 pa je v imenovalcu."
+    check: "4*integrate(16-16*sin(phi),(phi,0,pi/2))/(4*(pi-2))"

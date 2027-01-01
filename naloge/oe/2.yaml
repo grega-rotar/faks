@@ -1,0 +1,257 @@
+id: oe-2
+title: Zaporedno, vzporedno, Kirchhoff, delilnik
+goal: Ugotoviš, kako se med upori razdelita tok in napetost, ter vezje skrčiš na en vir in en upor.
+page: oe/1-2
+keys: ["^", e, pi]
+tasks:
+- paper: "2022_06_30 no. 2"
+  name: Tok se razdeli
+  ask: |-
+    Okrogel vodnik s polmerom $r=2\ \mathrm{mm}$ ima jedro iz zlata s polmerom $r_\mathrm{Au}=1\ \mathrm{mm}$, okoli njega pa je baker. Specifični prevodnosti sta $\gamma_\mathrm{Au}=41\cdot10^6\ \mathrm{S/m}$ in $\gamma_\mathrm{Cu}=57\cdot10^6\ \mathrm{S/m}$. V vodniku je tok $I=1\ \mathrm{A}$, v vsakem materialu enakomerno razporejen.
+
+    Izračunaj gostoto magnetnega pretoka $B$ na meji med zlatom in bakrom.
+  idea: "Naloga je videti magnetna, v resnici pa je **vzporedna vezava**. Zlato in baker povezujeta ista konca vodnika, zato sta dva vzporedna upora in si tok $1\\ \\mathrm{A}$ razdelita."
+  figure:
+    box: [-2.6, 2.6, -3.4, 2.3]
+    axes: ["", ""]
+    note: "Prerez vodnika. Jedro ima polmer 1 mm, cel vodnik 2 mm. Tok teče proti tebi."
+    items:
+    - {area: "(cos t, sin t)", t: [0, 2pi]}
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: dark}
+    - {curve: "(2cos t, 2sin t)", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(-0.7, 0.015)", label: "Au"}
+    - {arrow: "(0, 0)", at: "(-1.83, 0.015)", label: "Cu"}
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: main, after: 1}
+    - {curve: "(t, -2.9)", t: [-2, 2], look: soft, after: 4}
+    - {curve: "(t, -2.9)", t: [-2, -1.226], look: main, after: 4}
+    - {arrow: "(0, 0)", at: "(-2.15, -2.835)", label: "zlato 0,19 A", after: 4}
+    - {arrow: "(0, 0)", at: "(0.05, -2.835)", label: "baker 0,81 A", after: 4}
+    - {arrow: "(0, 1.2)", at: "(1, 0)", label: "B", after: 5}
+  final: {answer: "200*41/212", line: "B=@\\ \\mathrm{\\mu T}\\quad(\\text{na 2 decimalki})"}
+  steps:
+  - say: "Najprej se odloči, kaj sploh iščeš. Pri okroglem vodniku polje na neki krožnici ustvarja samo tok, ki teče **znotraj** nje (to pove **Amperov zakon**). Meja je krožnica s polmerom 1 mm. Kateri tok torej šteje?"
+    pick:
+    - {a: "Samo tok v zlatu", ok: true}
+    - {a: "Ves tok, 1 A", why: "Šteje samo tok znotraj krožnice. Baker je zunaj nje."}
+    - {a: "Samo tok v bakru", why: "Baker leži zunaj krožnice s polmerom 1 mm, zato k polju na njej ne prispeva."}
+    why: "Torej najprej rabiš $I_\\mathrm{Au}$, polje je na koncu ena vrstica."
+  - say: "Kako se tok razdeli, pove **prevodnost** $G=\\frac1R=\\frac{\\gamma S}{l}$: kjer je večja, teče več toka. $\\gamma$ je lastnost snovi, $S$ presek, $l$ dolžina. Za zlato je $S_\\mathrm{Au}=\\pi\\cdot1^2=\\pi$. Koliko $\\mathrm{mm^2}$ ima bakreni kolobar?"
+    line: "S_\\mathrm{Cu}=@\\ \\mathrm{mm^2}"
+    answer: "3pi"
+    hint: "Cel krog s polmerom 2 minus krog s polmerom 1."
+    wrong: {"4pi": "To je cel krog. Odštej luknjo, v kateri je zlato.", "pi": "Polmerov ne odštevaj pred kvadriranjem: $2^2-1^2$ ni $(2-1)^2$."}
+    check: "pi*2**2-pi*1**2"
+  - say: "Primerjaj prevodnosti $\\gamma S$. Dolžina $l$, $\\pi$ in $10^6$ so pri obeh enaki, zato se pokrajšajo."
+    line: "G_\\mathrm{Au}:G_\\mathrm{Cu}=41\\,:\\,@"
+    answer: "171"
+    hint: "Zlato ima $41\\cdot1$. Baker ima $57$ krat trikrat večji presek."
+    wrong: {"57": "To je samo $\\gamma$. Baker ima tudi trikrat večji presek.", "228": "Presek bakra je $3\\pi$, ne $4\\pi$."}
+    check: "41*(57*pi*(2**2-1))/(41*pi*1**2)"
+  - say: "Na obeh je ista napetost, zato dobi vsak tolikšen del toka, kolikšen je njegov del skupne prevodnosti. To je **tokovni delilnik**. Lahko pustiš ulomek."
+    line: "I_\\mathrm{Au}=I\\,\\frac{G_\\mathrm{Au}}{G_\\mathrm{Au}+G_\\mathrm{Cu}}=@\\ \\mathrm{A}"
+    answer: "41/212"
+    hint: "Vseh delov je $41+171$, zlato jih ima 41."
+    wrong: {"41/171": "Deli z vsoto obeh, ne samo z bakrom.", "171/212": "To je tok v bakru. Pri prevodnostih je v števcu tisti, ki ga iščeš."}
+    why: "To je 0,193 A. Ostalih 0,807 A teče po bakru."
+    check: "G=41*pi; K=57*3*pi; U=1/(G+K); G*U"
+  - say: "Še polje na razdalji $\\rho=1\\ \\mathrm{mm}$ od osi: $B=\\frac{\\mu_0I}{2\\pi\\rho}$, formula je na listu, ki ga dobiš na izpitu. Vsak amper da $200\\ \\mathrm{\\mu T}$. Zapiši na dve decimalki."
+    line: "B=\\frac{4\\pi\\cdot10^{-7}\\cdot I_\\mathrm{Au}}{2\\pi\\cdot10^{-3}}=@\\ \\mathrm{\\mu T}"
+    answer: "200*41/212"
+    also: ["38.7", "38.6"]
+    hint: "$200\\cdot0{,}193$"
+    wrong: {"200": "To bi bilo, če bi ves 1 A tekel po zlatu. Vstavi $I_\\mathrm{Au}$.", "100*41/212": "Razdalja je 1 mm, torej do meje, ne do roba vodnika."}
+    why: "$B\\approx38{,}7\\ \\mathrm{\\mu T}$."
+    check: "4*pi*Rational(1,10**7)*Rational(41,41+3*57)/(2*pi*Rational(1,1000))*10**6"
+- paper: "Predloga nalog OE I in II, 3.15"
+  name: Največja moč na uporu
+  ask: |-
+    Vir $32\ \mathrm{V}$ je prek upora $4\ \Omega$ priključen na spojišče A. Od A gresta navzdol dve veji: v prvi je spremenljivi upor $R$ in pod njim vir $6\ \mathrm{V}$ (plus je zgoraj), v drugi zaporedno upora $3\ \Omega$ in $9\ \Omega$.
+
+    $R$ nastavimo tako, da je moč na njem največja. Kolikšna je ta moč?
+  idea: "Vse razen $R$ stisneš v **en vir in en upor** (**Theveninovo nadomestno vezje**). Isti trik hočejo drugi kolokviji 2021, 2024, 2025 in 2026, le s kompleksnimi števili namesto upornosti."
+  figure:
+    box: [-1, 13, -1, 10.6]
+    axes: [R, P]
+    slide: {name: s, from: 0, to: 12, start: 9, label: "upor R"}
+    note: "Zgoraj vezje. Ko bo spodaj narisana še moč, z drsnikom spreminjaj R."
+    items:
+    - {curve: "(0.8+0.7cos t, 7.2+0.7sin t)", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(0.314, 7.067)", label: "+"}
+    - {arrow: "(0, 0)", at: "(0.314, 6.415)", label: "−"}
+    - {arrow: "(0, 0)", at: "(1.376, 6.746)", label: "32 V"}
+    - {curve: "(0.2+0.6t+0.6abs(t-1), 8.7+0.8t-0.8abs(t-1))", t: [0, 2], look: dark}
+    - {curve: "(2+0.8t-0.8abs(t-1)-0.8abs(t-2)+0.8abs(t-3), 10.4-0.3t+0.3abs(t-1)-0.3abs(t-2)-0.3abs(t-3))", t: [0, 4], look: dark}
+    - {arrow: "(0, 0)", at: "(1.926, 9.708)", label: "4 Ω"}
+    - {curve: "(t, 9.5)", t: [3.6, 6.7], look: dark}
+    - {point: "(5.2, 9.5)", label: "A"}
+    - {curve: "(6.7+0.8t-0.8abs(t-1)-0.8abs(t-2)+0.8abs(t-3), 10.4-0.3t+0.3abs(t-1)-0.3abs(t-2)-0.3abs(t-3))", t: [0, 4], look: dark}
+    - {arrow: "(0, 0)", at: "(6.626, 9.708)", label: "3 Ω"}
+    - {curve: "(9.4+1.1t-1.1abs(t-1), 10.2-0.7t-0.7abs(t-1))", t: [0, 2], look: dark}
+    - {curve: "(10.2+0.3t-0.3abs(t-1)-0.3abs(t-2)+0.3abs(t-3), 9.7-0.8t+0.8abs(t-1)-0.8abs(t-2)-0.8abs(t-3))", t: [0, 4], look: dark}
+    - {arrow: "(0, 0)", at: "(10.676, 6.858)", label: "9 Ω"}
+    - {curve: "(5.65-4.85abs(t-1)+4.85abs(t-2), 4.25+0.75abs(t-1)+0.75abs(t-2))", t: [0, 3], look: dark}
+    - {curve: "(5.2, t)", t: [8.85, 9.5], look: dark}
+    - {curve: "(4.9+0.3t-0.3abs(t-1)-0.3abs(t-2)+0.3abs(t-3), 10.25-0.7t+0.7abs(t-1)-0.7abs(t-2)-0.7abs(t-3))", t: [0, 4], look: main}
+    - {arrow: "(0, 0)", at: "(5.376, 7.708)", label: "R"}
+    - {curve: "(5.2, t)", t: [6.75, 7.45], look: dark}
+    - {curve: "(5.2+0.7cos t, 6.05+0.7sin t)", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(4.714, 5.917)", label: "+"}
+    - {arrow: "(0, 0)", at: "(4.714, 5.265)", label: "−"}
+    - {arrow: "(0, 0)", at: "(5.776, 5.596)", label: "6 V"}
+    - {curve: "(5.2, t)", t: [5, 5.35], look: dark}
+    - {arrow: "(0, -3.8)", at: "(8.1, 9)", after: 2}
+    - {arrow: "(0, 0)", at: "(8.026, 6.908)", label: "24 V", after: 2}
+    - {arrow: "(0, 0)", at: "(8.026, 6.308)", label: "brez R", after: 2}
+    - {curve: "(t, 36t/(t+3)^2)", t: [0, 12], look: main, after: 5}
+    - {point: "(s, 36s/(s+3)^2)", after: 5}
+    - {curve: "(3, t)", t: [0, 3], look: dash, after: 6}
+    - {arrow: "(0, 0)", at: "(2.176, -0.942)", label: "3 Ω", after: 6}
+    - {point: "(3, 3)", label: "27 W", after: 7}
+  final: {answer: "27", line: "P_\\mathrm{max}=@\\ \\mathrm{W}"}
+  steps:
+  - say: "Najprej poišči napetost novega vira. Zato $R$ odklopi: na njegovem mestu ostaneta prosti **sponki**. V srednji veji zdaj ni toka, ostane ena zanka z 32 V in tremi zaporednimi upori. Kolikšen tok teče po njej?"
+    line: "I=@\\ \\mathrm{A}"
+    answer: "2"
+    hint: "$\\frac{32}{4+3+9}$"
+    wrong: {"8": "Tok teče tudi skozi $3\\ \\Omega$ in $9\\ \\Omega$, ne samo skozi $4\\ \\Omega$.", "32/7": "Manjka še upor $9\\ \\Omega$."}
+    check: "solve(32-4*x-3*x-9*x, x)[0]"
+  - say: "Kolikšna je napetost med spojiščem A in spodnjim vodom? To je navaden **napetostni delilnik**: vsak upor dobi $R\\,I$."
+    line: "U_A=@\\ \\mathrm{V}"
+    answer: "24"
+    hint: "Od A do spodaj greš čez $3+9=12\\ \\Omega$."
+    wrong: {"8": "To je napetost na $4\\ \\Omega$. Od A navzdol ostane razlika do 32 V.", "18": "To je samo na $9\\ \\Omega$. Od A navzdol greš tudi čez $3\\ \\Omega$."}
+    check: "Rational(32*(3+9),4+3+9)"
+  - say: "Na sponkah ni vseh 24 V. Pojdi od A čez sponki in skozi vir 6 V navzdol (**II. Kirchhoffov zakon**): $24=U_\\mathrm{Th}+6$."
+    line: "U_\\mathrm{Th}=@\\ \\mathrm{V}"
+    answer: "18"
+    hint: "Vir 6 V ima plus zgoraj, zato svoj del napetosti zasede."
+    wrong: {"30": "Plus vira je zgoraj, obrnjen proti A. Napetosti se odštejeta.", "24": "V tej veji je še vir 6 V."}
+    check: "x=Symbol('x'); solve(24-x-6, x)[0]"
+  - say: "Še upornost novega vira. Idealni vir nima upornosti, zato si namesto obeh misli žico in poglej s sponk v vezje: iz A gre do spodnjega voda ena pot čez $4\\ \\Omega$, druga čez $3+9$."
+    line: "R_\\mathrm{Th}=@\\ \\Omega"
+    answer: "3"
+    hint: "$\\frac{4\\cdot12}{4+12}$"
+    wrong: {"16": "Poti se začneta in končata v istih točkah, zato sta vzporedni, ne zaporedni.", "12/7": "V drugi poti je tudi $9\\ \\Omega$.", "1/3": "To je $\\frac1R$. Obrni."}
+    why: "Vir 18 V s $3\\ \\Omega$ se za $R$ obnaša natanko tako kot celo vezje."
+    check: "1/(Rational(1,4)+Rational(1,3+9))"
+  - say: "Priklopi $R$ nazaj na ta vir. Tok je $\\frac{18}{3+R}$. Zapiši moč na $R$."
+    line: "P(R)=R\\,I^2=@"
+    answer: "R(18/(R+3))^2"
+    also: ["r(18/(r+3))^2"]
+    hint: "Tok kvadriraj in pomnoži z $R$."
+    wrong: {"18^2/R": "Na $R$ ni vseh 18 V, del jih ostane na $3\\ \\Omega$.", "18^2/(R+3)": "To je moč na obeh uporih skupaj. Samo na $R$ je $R\\,I^2$.", "R*18/(R+3)": "To je napetost na $R$. Za moč tok kvadriraj."}
+    why: "Premakni drsnik: pri majhnem $R$ ni napetosti, pri velikem ni toka. Vmes je vrh."
+    check: "V=solve((32-x)/4-x/12-(x-6)/R, x)[0]; factor((V-6)**2/R)"
+  - say: "Kje je vrh? Enačba $P'(R)=0$ da vedno isti odgovor: takrat je $R$ enak upornosti $R_\\mathrm{Th}$ nadomestnega vira. Te ni treba vsakič odvajati."
+    line: "R=@\\ \\Omega"
+    answer: "3"
+    hint: "$R_\\mathrm{Th}$ je iz četrtega koraka."
+    wrong: {"0": "Pri $R=0$ je tok največji, napetosti na $R$ pa ni. Moč je 0.", "18": "To je napetost. Iščeš upornost $R_\\mathrm{Th}$."}
+    check: "[v for v in solve(diff(R*(18/(R+3))**2,R),R) if v>0][0]"
+  - say: "Vstavi $R=3$ v moč."
+    line: "P_\\mathrm{max}=@\\ \\mathrm{W}"
+    answer: "27"
+    hint: "Tok je $\\frac{18}{6}=3\\ \\mathrm{A}$."
+    wrong: {"108": "Na $R$ je samo polovica od 18 V, torej 9 V.", "54": "To je moč na obeh uporih skupaj. Na $R$ je polovica.", "9": "Tok moraš kvadrirati: $3\\cdot3^2$."}
+    why: "V splošnem: $P_\\mathrm{max}=\\frac{U_\\mathrm{Th}^2}{4R_\\mathrm{Th}}$."
+    check: "(R*(18/(R+3))**2).subs(R,3)"
+  - say: "Preveri v prvotnem vezju. Skozi $R$ teče 3 A, zato je $U_A=6+3\\cdot3=15\\ \\mathrm{V}$. Kolikšen tok zdaj priteče v A skozi $4\\ \\Omega$?"
+    line: "I_4=@\\ \\mathrm{A}"
+    answer: "17/4"
+    hint: "Na $4\\ \\Omega$ je razlika $32-15$."
+    wrong: {"2": "Ta tok je tekel, ko je bil $R$ odklopljen.", "8": "Na $4\\ \\Omega$ ni vseh 32 V, ampak razlika do $U_A$.", "15/4": "Na $4\\ \\Omega$ je $32-15$, ne $15$."}
+    why: "Iz A odteče $3+\\frac{15}{12}=4{,}25\\ \\mathrm{A}$. Ravno toliko priteče, torej **I. Kirchhoffov zakon** drži."
+    check: "3+Rational(15,3+9)"
+- paper: "2023_06_14 no. 4"
+  name: Delilnik s stikalom
+  ask: |-
+    V trenutku $t=0$ s stikalom priključimo prazen kondenzator na enosmerni vir z $U_g=6\ \mathrm{kV}$ in notranjo upornostjo $R_g=3\ \mathrm{M\Omega}$. Kondenzator ima $C=2\ \mathrm{nF}$, njegova izolacija pa ni popolna: vzporedno s $C$ je upornost $R=6\ \mathrm{M\Omega}$.
+
+    Kolikšna je moč izgub v izolaciji (na uporu $R$) $6\ \mathrm{ms}$ po vklopu?
+  idea: "Naloga s stikalom je bila na 7 od zadnjih 8 izpitov. Večina dela je to, kar že znaš: **delilnik** pove, kje se napetost ustavi, **vzporedna vezava** pa, kako hitro pride tja."
+  figure:
+    box: [-2.2, 14.4, -1, 10.7]
+    axes: [t, u]
+    slide: {name: s, from: -2, to: 14, start: -1, label: "čas t"}
+    note: "Zgoraj vezje, spodaj napetost na kondenzatorju. Povleci čas čez 0 in stikalo se sklene."
+    items:
+    - {curve: "(0.8+0.75cos t, 7.85+0.75sin t)", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(0.224, 7.678)", label: "+"}
+    - {arrow: "(0, 0)", at: "(0.224, 6.96)", label: "−"}
+    - {arrow: "(0, 0)", at: "(1.416, 7.312)", label: "6 kV"}
+    - {curve: "(0.1+0.7t+0.7abs(t-1), 9.15+0.55t-0.55abs(t-1))", t: [0, 2], look: dark}
+    - {curve: "(2.2+0.8t-0.8abs(t-1)-0.8abs(t-2)+0.8abs(t-3), 10.6-0.3t+0.3abs(t-1)-0.3abs(t-2)-0.3abs(t-3))", t: [0, 4], look: dark}
+    - {arrow: "(0, 0)", at: "(1.716, 9.854)", label: "3 MΩ"}
+    - {curve: "(t, 9.7)", t: [3.8, 5.4], look: dark}
+    - {curve: "(5.4+1.2t cos(0.6(0.5-(abs(20s+1)-abs(20s-1))/4)), 9.7+1.2t sin(0.6(0.5-(abs(20s+1)-abs(20s-1))/4)))", t: [0, 1], look: dark}
+    - {point: "(5.4, 9.7)"}
+    - {point: "(6.6, 9.7)"}
+    - {arrow: "(0, 0)", at: "(4.916, 8.604)", label: "t = 0"}
+    - {curve: "(9.3+2.7t-2.7abs(t-1), 10.225-0.525t-0.525abs(t-1))", t: [0, 2], look: dark}
+    - {curve: "(11.7+0.3t-0.3abs(t-1)-0.3abs(t-2)+0.3abs(t-3), 10.25-0.8t+0.8abs(t-1)-0.8abs(t-2)-0.8abs(t-3))", t: [0, 4], look: dark}
+    - {arrow: "(0, 0)", at: "(12.116, 7.304)", label: "6 MΩ"}
+    - {curve: "(6.4-5.6abs(t-1)+5.6abs(t-2), 5.425+0.025t+0.525abs(t-1)+0.55abs(t-2))", t: [0, 3], look: dark}
+    - {curve: "(8.6, t)", t: [8, 9.7], look: dark}
+    - {curve: "(8.6, t)", t: [6, 7.6], look: dark}
+    - {curve: "(t, 8)", t: [7.9, 9.3], look: main}
+    - {curve: "(t, 7.6)", t: [7.9, 9.3], look: main}
+    - {arrow: "(0, 0)", at: "(9.116, 7.254)", label: "2 nF"}
+    - {curve: "(t, 4)", t: [0, 14], look: dash, after: 2}
+    - {arrow: "(0, 0)", at: "(-0.134, 3.854)", label: "4 kV", after: 2}
+    - {curve: "(t, t)", t: [0, 4], look: soft, after: 4}
+    - {curve: "(4, t)", t: [0, 4], look: soft, after: 4}
+    - {arrow: "(0, 0)", at: "(2.716, -1.096)", label: "τ = 4 ms", after: 4}
+    - {curve: "(t, 0)", t: [-2, 0], look: main, after: 5}
+    - {curve: "(t, 4-4e^(-t/4))", t: [0, 14], look: main, after: 5}
+    - {point: "(s, 4-4e^(-(s+abs(s))/8))", after: 5}
+    - {curve: "(6, t)", t: [0, 3.107], look: dash, after: 6}
+    - {point: "(6, 3.107)", after: 6}
+    - {arrow: "(0, 0)", at: "(5.966, 2.054)", label: "3,11 kV", after: 6}
+  final: {answer: "(4-4e^(-3/2))^2/6", line: "P(6\\ \\mathrm{ms})=@\\ \\mathrm{W}\\quad(\\text{na 2 decimalki})"}
+  steps:
+  - say: "Začni s koncem: dolgo po vklopu se nič več ne spreminja. Skozi **kondenzator** teče tok $i=C\\,u'$, torej samo, dokler se njegova napetost spreminja. Kaj je takrat v vezju?"
+    pick:
+    - {a: "Skozenj ni toka, zato si ga lahko misliš odklopljenega", ok: true}
+    - {a: "Je kot žica, zato je na $R$ napetost 0", why: "To velja za prazen kondenzator takoj po vklopu, pri $t=0$."}
+    - {a: "Vzame polovico toka iz vira", why: "Napetost se ne spreminja več, zato je $u'=0$ in toka vanj ni."}
+    why: "Ostaneta samo $R_g$ in $R$ zaporedno."
+  - say: "Do katere napetosti se torej nabije? Ista je kot na $R$."
+    line: "U_\\infty=@\\ \\mathrm{kV}"
+    answer: "4"
+    hint: "Delilnik: $6\\cdot\\frac{6}{3+6}$. MΩ se pokrajšajo."
+    wrong: {"6": "Skozi $R_g$ in $R$ ves čas teče tok, zato na $R_g$ nekaj napetosti ostane.", "2": "To je napetost na $R_g$. V števec daj $R=6$."}
+    check: "x=Symbol('x'); solve((6-x)/3-x/6, x)[0]"
+  - say: "Kako hitro pride tja? Odvisno od upornosti, ki jo vidi kondenzator. Kot prej: namesto vira si misli žico in poglej s plošč kondenzatorja v vezje."
+    line: "R_\\mathrm{Th}=@\\ \\mathrm{M\\Omega}"
+    answer: "2"
+    hint: "Iz zgornje plošče gresta do spodnje dve poti: čez $R_g$ in čez $R$."
+    wrong: {"9": "To je zaporedno. Zgornji konec obeh uporov je na isti plošči, spodnji na drugi, zato sta vzporedna.", "6": "Vir je zdaj žica, zato pelje druga pot tudi čez $R_g$.", "3": "Tudi čez $R$ lahko teče tok. Upoštevaj obe poti.", "1/2": "To je $\\frac1{R}$. Obrni."}
+    check: "1/(Rational(1,3)+Rational(1,6))"
+  - say: "Iz tega sledi **časovna konstanta** $\\tau=R_\\mathrm{Th}C$, merilo za hitrost polnjenja. Priročno: $\\mathrm{M\\Omega}\\cdot\\mathrm{nF}=\\mathrm{ms}$."
+    line: "\\tau=@\\ \\mathrm{ms}"
+    answer: "4"
+    hint: "$2\\ \\mathrm{M\\Omega}\\cdot2\\ \\mathrm{nF}$"
+    wrong: {"12": "To je $R\\cdot C$. Vzemi upornost iz prejšnjega koraka.", "0.004": "To je v sekundah. Tu pišeš v ms.", "1": "Pri kondenzatorju množiš: $\\tau=RC$."}
+    check: "(2*10**6)*(2*Rational(1,10**9))*1000"
+  - say: "Napetost kondenzatorja ne more skočiti, zato začne pri 0 in se bliža 4 kV. Pot je vedno $u=U_\\infty+(u_0-U_\\infty)e^{-t/\\tau}$. $u_0$ je začetna napetost, $U_\\infty$ končna. Vstavi, $t$ je v ms. Eksponent piši v oklepaju."
+    line: "u(t)=@\\ \\mathrm{kV}"
+    answer: "4-4e^(-t/4)"
+    hint: "$u_0=0$, $U_\\infty=4$, $\\tau=4$."
+    wrong: {"4e^(-t/4)": "To je praznjenje: pri $t=0$ bi bilo že 4 kV.", "4-4e^(-4t)": "V eksponentu $t$ deliš s $\\tau$.", "4+4e^(-t/4)": "Pri $t=0$ mora priti 0. Poglej predznak pred $e$."}
+    check: "f=Function('f'); dsolve(Eq((6-f(t))/3, f(t)/6+2*f(t).diff(t)), f(t), ics={f(0):0}).rhs"
+  - say: "Kolikšna je napetost po 6 ms? Zapiši z $e$ ali kot decimalko."
+    line: "u(6\\ \\mathrm{ms})=@\\ \\mathrm{kV}"
+    answer: "4-4e^(-3/2)"
+    also: ["3.1"]
+    hint: "$\\frac64=1{,}5$ in $e^{-1{,}5}\\approx0{,}223$."
+    wrong: {"4e^(-3/2)": "To je tisto, kar do 4 kV še manjka. Odštej od 4.", "4-4e^(-2/3)": "Ulomek je obrnjen: v eksponentu je $\\frac{t}{\\tau}=\\frac64$.", "1-e^(-3/2)": "To je delež. Pomnoži s 4 kV."}
+    why: "To je 3,11 kV."
+    check: "4*(1-exp(-Rational(6,4)))"
+  - say: "Moč v izolaciji je $P=\\frac{u^2}{R}$. Priročno: $\\mathrm{kV^2/M\\Omega}=\\mathrm{W}$."
+    line: "P=@\\ \\mathrm{W}"
+    answer: "(4-4e^(-3/2))^2/6"
+    also: ["1.6", "1.612"]
+    hint: "$\\frac{3{,}11^2}{6}$"
+    wrong: {"(4-4e^(-3/2))^2/2": "Upornost $2\\ \\mathrm{M\\Omega}$ je bila samo za $\\tau$. Izolacija ima $R=6\\ \\mathrm{M\\Omega}$.", "(4-4e^(-3/2))/6": "To je tok v mA. Za moč napetost kvadriraj.", "16/6": "To je moč po dolgem času, pri 4 kV. Vzemi napetost pri 6 ms."}
+    why: "$P\\approx1{,}61\\ \\mathrm{W}$."
+    check: "u=4*(1-exp(-Rational(6,4))); (u*1000)**2/(6*10**6)"

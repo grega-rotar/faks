@@ -193,8 +193,8 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 
 | Day | Time | Subject | Topic | What to do |
 |---|---|---|---|---|
-| **Fri 1 Jan** | 18:00–20:30 | Mat III | Fractions, derivatives, integrals | Step 0, lessons 0.1–0.4. Minute by minute in [PLAN.md](<Matematika III/PLAN.md#the-first-evening-minute-by-minute>). |
-| **Sat 2 Jan** | 09:00–12:00 | Mat III | Sine, vectors, circles, then curves | Lessons 0.5–0.7, then start step 1. Sklop 01. |
+| **Fri 1 Jan** | 18:00–20:30 | Mat III | Curves | Step 1. Sklop 01. |
+| **Sat 2 Jan** | 09:00–12:00 | Mat III | Surfaces | Step 2. Sklop 02. |
 |  | 14:00–17:00 | Mat III | Curves, surfaces, tangent plane | Steps 1 and 2, first three problems each. Sklop 02. Last 30 min: Mathematica Sklop 01. |
 |  | 18:00–20:00 | KS + OE II | KS: From a voice to bits. OE II: Units, charge, current, voltage, Ohm | KS 60 min with the first hour from the [KS plan](<Komunikacijski sistemi/PLAN.md>), OE II from 19:00. [KS lesson L1](<Komunikacijski sistemi/LESSONS.md>) (P1). [OE II lesson F1](<Osnove elektrotehnike II/LESSONS-1.md>). |
 | **Sun 3 Jan** | 09:00–12:00 | Mat III | Integral with a parameter | Step 3. Sklop 03. |

@@ -1,0 +1,276 @@
+id: mat-12
+title: Kompleksne funkcije in enačbe
+goal: Ugotoviš, kje je kompleksna funkcija odvedljiva, določiš jo iz pogoja analitičnosti in rešiš enačbo s sin z.
+page: mat/3-2
+keys: [i, pi, ln, ^]
+tasks:
+- paper: "2022_2 no. 3"
+  pts: 10
+  name: Kje je funkcija odvedljiva
+  ask: |-
+    Kaj lahko poveš o zveznosti, kaj o odvedljivosti in kaj o analitičnosti funkcije
+    $$f(z)=xy+y+i\left(2y^2+x-3y\right)$$
+    kompleksne spremenljivke $z=x+iy$? Odgovor utemelji.
+  idea: "Funkcijo razdeli na $f=u+iv$ in preveri dve enačbi s parcialnimi odvodi. Tu vsaka od njiju da eno premico, odgovor pa je njuno presečišče."
+  figure:
+    box: [-4.5, 1.5, -1.5, 3]
+    axes: [Re, Im]
+    items:
+    - {curve: "(t, 1)", t: [-4.5, 1.5], look: soft, after: 3}
+    - {curve: "(-2, t)", t: [-1.5, 3], look: soft, after: 5}
+    - {point: "(-2, 1)", label: "z₀", after: 6}
+    - {curve: "(-2+0.7cos t, 1+0.7sin t)", t: [0, 2pi], look: dash, after: 6}
+  final: {answer: "-2+i", line: "f\\text{ je odvedljiva samo v }z=@"}
+  steps:
+  - say: "Najprej funkcijo razdeli: $u=xy+y$ je realni del, $v=2y^2+x-3y$ pa stoji ob $i$. Kje je $f$ **zvezna**, torej brez skokov?"
+    pick:
+    - {a: "Povsod, ker sta $u$ in $v$ polinoma", ok: true}
+    - {a: "Samo tam, kjer je odvedljiva", why: "Obratno: odvedljiva funkcija je zvezna, zvezna pa ni nujno odvedljiva."}
+    - {a: "Povsod razen v $z=0$", why: "Nikjer ne deliš, zato tudi pri $z=0$ ni težav."}
+  - say: "$f$ je **odvedljiva** tam, kjer veljata obe **Cauchy-Riemannovi enačbi**: $u_x=v_y$ in $u_y=-v_x$. Indeks pove, po čem odvajaš, druga črka je takrat konstanta. Izračunaj oba odvoda za prvo."
+    line: "(u_x,\\;v_y)=@"
+    answer: "(y, 4y-3)"
+    hint: "Pri $u_x$ je $y$ konstanta, pri $v_y$ je konstanta $x$."
+    wrong:
+      "(x+1, 1)": "To sta $u_y$ in $v_x$. Poglej indeks: $u$ odvajaš po $x$, $v$ pa po $y$."
+      "(y+1, 4y-3)": "Člen $y$ v $u$ nima $x$, zato je njegov odvod po $x$ enak 0."
+      "(y, 4y)": "V $v$ je še člen $-3y$."
+    check: |-
+      u = x*y+y
+      v = 2*y**2+x-3*y
+      (diff(u,x), diff(v,y))
+  - say: "Izenači ju."
+    line: "y=4y-3\\;\\Rightarrow\\;y=@"
+    answer: "1"
+    hint: "$3y=3$"
+    wrong: {"-1": "Ko $4y$ prestaviš na levo, dobiš $-3y=-3$. Oba minusa se pokrajšata."}
+    why: "Prva enačba velja samo na vodoravni premici $y=1$."
+    check: |-
+      u = x*y+y
+      v = 2*y**2+x-3*y
+      solve(diff(u,x)-diff(v,y), y)[0]
+  - say: "Še druga enačba. Pazi na minus pred $v_x$."
+    line: "(u_y,\\;-v_x)=@"
+    answer: "(x+1, -1)"
+    hint: "$v_x$ je odvod od $2y^2+x-3y$ po $x$. Nato mu obrni predznak."
+    wrong:
+      "(x+1, 1)": "To je $v_x$. Enačba ima $-v_x$."
+      "(x, -1)": "V $u$ je še člen $+y$, njegov odvod po $y$ je 1."
+    check: |-
+      u = x*y+y
+      v = 2*y**2+x-3*y
+      (diff(u,y), -diff(v,x))
+  - say: "Kaj pove o $x$?"
+    line: "x+1=-1\\;\\Rightarrow\\;x=@"
+    answer: "-2"
+    hint: "Na obeh straneh odštej 1."
+    wrong: {"0": "To dobiš iz $x+1=1$. Na desni je $-1$."}
+    check: |-
+      r = Symbol("r")
+      u = r*y+y
+      v = 2*y**2+r-3*y
+      solve(diff(u,y)+diff(v,r), r)[0]
+  - say: "Veljati morata obe hkrati, torej presečišče premic. Zapiši ga kot kompleksno število."
+    line: "z_0=x+iy=@"
+    answer: "-2+i"
+    hint: "$x=-2$, $y=1$"
+    wrong:
+      "1-2i": "Zamenjani koordinati: $x$ je realni del, $y$ stoji ob $i$."
+      "(-2, 1)": "Točka je prava, zapiši jo še kot $x+iy$."
+    check: |-
+      p, q = symbols("p q")
+      u = p*q+q
+      v = 2*q**2+p-3*q
+      s = solve([diff(u,p)-diff(v,q), diff(u,q)+diff(v,p)], [p,q], dict=True)[0]
+      s[p]+I*s[q]
+  - say: "**Analitična** v točki pomeni: odvedljiva v njej in še v nekem krogu okrog nje. Poglej črtkani krog na sliki. Kakšen je sklep?"
+    pick:
+    - {a: "Odvedljiva samo v $-2+i$, analitična nikjer", ok: true}
+    - {a: "Odvedljiva in analitična samo v $-2+i$", why: "V krogu okrog $-2+i$ enačbi v drugih točkah ne veljata hkrati. Za analitičnost ena točka ni dovolj."}
+    - {a: "Odvedljiva na obeh premicah, analitična v presečišču", why: "Na vsaki premici velja samo ena enačba. Za odvedljivost rabiš obe."}
+    why: "Na list napiši tudi razlog: »enačbi veljata samo v eni točki, zato v nobeni okolici«."
+- paper: "2025_2 no. 2"
+  pts: 15
+  name: Določi konstante in f(z)
+  ask: |-
+    V funkcijah
+    $$u=axy^3+bx^3y\quad\text{in}\quad v=x^4+cx^2y^2+y^4$$
+    določi realne konstante $a,b,c$ tako, da bo funkcija $f=u+iv$ analitična.
+
+    Nato funkcijo $f=f(z)$ kompleksne spremenljivke $z=x+iy$ tudi poišči.
+  idea: "Zdaj morata Cauchy-Riemannovi enačbi veljati **za vse** $x$ in $y$. To gre samo, če se na obeh straneh ujemajo koeficienti pri enakih členih."
+  final: {answer: "i z^4", line: "f(z)=@"}
+  steps:
+  - say: "Prva enačba je $u_x=v_y$. Začni z levo stranjo, $u=axy^3+bx^3y$."
+    line: "u_x=@"
+    answer: "ay^3+3bx^2y"
+    hint: "Črke $a$, $b$ in $y$ so tu konstante. Odvod od $x^3$ je $3x^2$."
+    wrong:
+      "3axy^2+bx^3": "To je odvod po $y$. Odvajaj po $x$."
+      "ay^3+bx^2y": "Pri odvodu od $x^3$ pride spredaj 3."
+    check: "diff(a*x*y**3+b*x**3*y, x)"
+  - say: "Še desna stran, $v=x^4+cx^2y^2+y^4$."
+    line: "v_y=@"
+    answer: "2cx^2y+4y^3"
+    hint: "Člen $x^4$ nima $y$, zato odpade."
+    wrong:
+      "4x^3+2cxy^2": "To je $v_x$. Zdaj rabiš odvod po $y$."
+      "4x^3+2cx^2y+4y^3": "$x^4$ je pri odvodu po $y$ konstanta, torej 0."
+    check: "diff(x**4+c*x**2*y**2+y**4, y)"
+  - say: "Primerjaj člena z $y^3$ na levi in desni."
+    line: "ay^3+3bx^2y=4y^3+2cx^2y\\;\\Rightarrow\\;a=@"
+    answer: "4"
+    hint: "Na levi je pred $y^3$ število $a$. Kaj je na desni?"
+    wrong: {"2c": "To je koeficient pri $x^2y$. Poglej $y^3$.", "2c/3": "To dobiš pri $x^2y$ in velja za $b$."}
+    why: "Člena z $x^2y$ dasta še $3b=2c$. To prihrani za preizkus."
+    check: |-
+      p, q, r = symbols("p q r")
+      u = p*x*y**3+q*x**3*y
+      v = x**4+r*x**2*y**2+y**4
+      solve(Poly(diff(u,x)-diff(v,y), x, y).coeffs()+Poly(diff(u,y)+diff(v,x), x, y).coeffs(), [p,q,r])[p]
+  - say: "Druga enačba je $u_y=-v_x$. Levo stran že imaš, izračunaj desno."
+    line: "3axy^2+bx^3=-v_x=@"
+    answer: "-4x^3-2cxy^2"
+    hint: "Najprej $v_x=4x^3+2cxy^2$, nato obrni predznak obema členoma."
+    wrong:
+      "4x^3+2cxy^2": "To je $v_x$. V enačbi je pred njim minus."
+      "-4x^3+2cxy^2": "Minus velja za oba člena."
+    check: "-diff(x**4+c*x**2*y**2+y**4, x)"
+  - say: "Spet primerjaj: pri $x^3$ dobiš $b$, pri $xy^2$ pa $c$. Uporabi $a=4$."
+    line: "(b,\\;c)=@"
+    answer: "(-4, -6)"
+    hint: "Pri $xy^2$: $3a=-2c$, torej $12=-2c$."
+    wrong:
+      "(-4, 6)": "$12=-2c$. Poglej predznak pri $c$."
+      "(4, -6)": "Na desni je $-4x^3$."
+      "(-6, -4)": "Vrstni red je $b$, nato $c$."
+    why: "Preizkus s prihranjeno enačbo $3b=2c$: $-12=-12$. Drži."
+    check: |-
+      p, q, r = symbols("p q r")
+      u = p*x*y**3+q*x**3*y
+      v = x**4+r*x**2*y**2+y**4
+      s = solve(Poly(diff(u,x)-diff(v,y), x, y).coeffs()+Poly(diff(u,y)+diff(v,x), x, y).coeffs(), [p,q,r])
+      (s[q], s[r])
+  - say: "Imaš $u=4xy^3-4x^3y$ in $v=x^4-6x^2y^2+y^4$, iščeš pa zapis z $z$. Trik: postavi $y=0$, ker je tam $z=x$."
+    line: "f(x)=u(x,0)+i\\,v(x,0)=@"
+    answer: "i x^4"
+    hint: "V $u$ ima vsak člen $y$, zato ostane 0. V $v$ preživi samo en člen."
+    wrong:
+      "x^4": "$v$ je imaginarni del, zato ga pomnoži z $i$."
+      "0": "To je samo $u(x,0)$. Dodaj še $i\\,v(x,0)$."
+    check: |-
+      u = 4*x*y**3-4*x**3*y
+      v = x**4-6*x**2*y**2+y**4
+      (u+I*v).subs(y,0)
+  - say: "Vrednosti na realni osi analitično funkcijo že povsem določijo. Zato samo zamenjaj $x$ z $z$."
+    line: "f(z)=@"
+    answer: "i z^4"
+    hint: "$i$ ostane, spremeni se samo $x$."
+    wrong:
+      "z^4": "Manjka $i$ iz prejšnjega koraka."
+      "i x^4": "To velja samo na realni osi. Napiši z $z$."
+    why: "Preizkus v $z=1+i$: iz $u$ in $v$ dobiš $0+i(1-6+1)=-4i$, iz formule pa $i(1+i)^4=-4i$."
+    check: |-
+      p, q = symbols("p q")
+      f = 4*p*q**3-4*p**3*q+I*(p**4-6*p**2*q**2+q**4)
+      expand(f.subs({p: (z+w)/2, q: (z-w)/(2*I)}, simultaneous=True))
+- paper: "2026_1 no. 5"
+  name: Enačba s sin z
+  ask: |-
+    Reši kompleksno enačbo
+    $$\sin z=\frac{8i}{15}.$$
+    To je del (a) naloge. Del (b) je integral, ki uporabi te rešitve.
+  idea: "Sinus zapiši z $e^{iz}$ in označi $w=e^{iz}$. Ostane **kvadratna enačba** za $w$. Skoraj enaka naloga je bila na kolokvijih ali izpitih v letih 2022, 2023, 2025 in 2026."
+  figure:
+    box: [-2.4, 2.4, -2, 2]
+    axes: [Re, Im]
+    slide: {name: s, from: 0, to: 4pi, start: 0.8, label: "kot x"}
+    note: "Ravnina števil w = e^(iz). Črtkani žarek ima kot x."
+    items:
+    - {curve: "(1.95t cos(s), 1.95t sin(s))", t: [0, 1], look: dash}
+    - {point: "(3/5, 0)", label: "w₁", after: 4}
+    - {point: "(-5/3, 0)", label: "w₂", after: 4}
+    - {curve: "(3/5 cos t, 3/5 sin t)", t: [0, 2pi], look: soft, after: 5}
+    - {arrow: "(3/5 cos(s), 3/5 sin(s))", at: "(0, 0)", after: 5}
+    - {curve: "(5/3 cos t, 5/3 sin t)", t: [0, 2pi], look: soft, after: 7}
+    - {arrow: "(5/3 cos(s), 5/3 sin(s))", at: "(0, 0)", after: 7}
+  steps:
+  - say: "Velja $\\sin z=\\frac{e^{iz}-e^{-iz}}{2i}$. Označi $w=e^{iz}$. Kaj je potem $e^{-iz}$?"
+    line: "\\sin z=\\frac{1}{2i}\\left(w-@\\right)"
+    answer: "1/w"
+    hint: "Minus v eksponentu pomeni obratno vrednost: $e^{-iz}=\\frac{1}{e^{iz}}$."
+    wrong:
+      "-w": "Minus je v eksponentu, ne pred potenco. $e^{-2}$ ni $-e^2$."
+      "e^(-iz)": "Res je, a zapiši s črko $w$, da je v enačbi samo ena neznanka."
+    check: "simplify(exp(-I*z)).subs(z, log(w)/I)"
+  - say: "Znebi se ulomka: obe strani pomnoži z $2i$."
+    line: "w-\\frac1w=2i\\cdot\\frac{8i}{15}=@"
+    answer: "-16/15"
+    hint: "$i\\cdot i=-1$"
+    wrong:
+      "16/15": "$i\\cdot i=-1$, zato se predznak obrne."
+      "16i/15": "Množiš dva $i$, ne enega. $i^2=-1$."
+      "4/15": "Z $2i$ množiš, ne deliš."
+    why: "$i$ je izginil. Od tu naprej je enačba za $w$ čisto realna."
+    check: "2*I*8*I/15"
+  - say: "Pomnoži z $15w$ in vse prestavi na levo. Zapiši celo enačbo."
+    line: "@"
+    answer: "15w^2+16w-15=0"
+    hint: "$w\\cdot w=w^2$, $\\frac1w\\cdot w=1$, na desni pa nastane $-16w$."
+    wrong:
+      "15w^2-16w-15=0": "Na desni je $-16w$. Na levi dobi plus."
+      "15w^2+1=0": "Z $w$ pomnoži tudi desno stran."
+      "15w^2+16w=0": "$\\frac1w\\cdot 15w=15$, ta člen ne izgine."
+    check: "expand(15*w*(w-1/w-2*I*8*I/15))"
+  - say: "Reši kvadratno enačbo. Koren se lepo izide. Napiši obe rešitvi z vejico vmes."
+    line: "w_{1,2}=@"
+    answer: "3/5, -5/3"
+    set: true
+    hint: "$w=\\frac{-16\\pm\\sqrt{256+900}}{30}$ in $\\sqrt{1156}=34$."
+    wrong:
+      "-3/5, 5/3": "Predznaka sta obrnjena. V formuli je $-b=-16$."
+      "6/5, -10/3": "Deliš z $2a=30$, ne s 15."
+    why: "Hiter preizkus: produkt rešitev je $\\frac{-15}{15}=-1$."
+    check: "solve(15*w**2+16*w-15, w)"
+  - say: "Zdaj nazaj k $z=x+iy$: $w=e^{i(x+iy)}=e^{-y}\\,e^{ix}$. Število $e^{ix}$ leži na krožnici s polmerom 1 pri kotu $x$, zato je $e^{-y}$ velikost števila $w$, $x$ pa njegov kot. Vzemi $w_1=\\frac35$ in najprej velikost."
+    line: "e^{-y}=\\tfrac35\\;\\Rightarrow\\;y=@"
+    answer: "ln(5/3)"
+    hint: "Logaritmiraj: $-y=\\ln\\frac35$. Minus obrne ulomek."
+    wrong:
+      "ln(3/5)": "To je $-y$. Obrni še predznak."
+      "ln(5)/3": "Cel ulomek daj v oklepaj: ln(5/3)."
+    why: "Velja $-\\ln\\frac35=\\ln\\frac53$. V uradnih rešitvah piše $\\log$, to je isti logaritem."
+    check: |-
+      r = Symbol("r", real=True)
+      solve(exp(-r)-Rational(3,5), r)[0]
+  - say: "Še kot. $w_1=\\frac35$ leži na desni strani realne osi, kot je 0. Zavrti žarek na sliki: po vsakem polnem krogu kaže spet tja. Zapiši **vse** $z=x+iy$."
+    line: "z_1=@,\\quad k\\in\\mathbb Z"
+    answer: "2k pi + i ln(5/3)"
+    also: ["-2k pi + i ln(5/3)"]
+    hint: "$x=0+2k\\pi$, $y$ iz prejšnjega koraka stoji ob $i$."
+    wrong:
+      "i ln(5/3)": "To je le ena rešitev. Kotu dodaj $2k\\pi$."
+      "2k pi + ln(5/3)": "Logaritem je $y$, torej stoji ob $i$."
+      "k pi + i ln(5/3)": "Po pol kroga žarek kaže v levo. Rabiš cele kroge."
+      "2k pi - i ln(5/3)": "$y=\\ln\\frac53$ je pozitiven, zato je pred $i$ plus."
+    check: "expand((log(Rational(3,5))+I*(0+2*k*pi))/I)"
+  - say: "Enako za $w_2=-\\frac53$. Kakšna sta velikost in kot med $0$ in $2\\pi$?"
+    line: "\\left(|w_2|,\\;\\arg w_2\\right)=@"
+    answer: "(5/3, pi)"
+    also: ["(5/3, -pi)"]
+    hint: "Velikost je razdalja do izhodišča, torej pozitivna. Kje leži $w_2$ na sliki?"
+    wrong:
+      "(-5/3, 0)": "Velikost ni nikoli negativna. Minus se skrije v kot."
+      "(5/3, 0)": "Kot 0 bi imelo število $+\\frac53$. $w_2$ leži na levi."
+    check: "(Abs(-Rational(5,3)), arg(-Rational(5,3)))"
+  - say: "Zapiši še drugo družino rešitev. Pazi: $e^{-y}=\\frac53$."
+    line: "z_2=@,\\quad k\\in\\mathbb Z"
+    answer: "pi + 2k pi - i ln(5/3)"
+    also: ["-pi + 2k pi - i ln(5/3)", "pi - 2k pi - i ln(5/3)", "-pi - 2k pi - i ln(5/3)"]
+    hint: "$x=\\pi+2k\\pi$ in $y=-\\ln\\frac53$."
+    wrong:
+      "2k pi - i ln(5/3)": "Manjka kot števila $w_2$, torej $\\pi$."
+      "pi + 2k pi + i ln(5/3)": "$e^{-y}=\\frac53$ je več kot 1, zato je $y$ negativen."
+      "pi - i ln(5/3)": "Dodaj še $2k\\pi$, tudi pri drugi rešitvi."
+    why: "Odgovor sta obe družini skupaj. Pri $\\cos z$ gre enako, le začneš s $\\frac12\\left(w+\\frac1w\\right)$."
+    check: "expand((log(Rational(5,3))+I*(pi+2*k*pi))/I)"

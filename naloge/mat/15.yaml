@@ -1,0 +1,236 @@
+id: mat-15
+title: Realni integrali z residui
+goal: Integral s kosinusom po celem obratu in integral do neskončno izračunaš z enim samim residuumom.
+page: mat/3-5
+keys: [i, pi, sqrt, ^]
+tasks:
+- paper: "2026_4 no. 3"
+  pts: 15
+  name: Čas enega obrata
+  ask: |-
+    Kotna hitrost vrtečega se dela stroja je odvisna od njegovega kotnega položaja in je podana z $\omega(\varphi)=5+3\cos\varphi$. Čas, potreben za en celoten obrat, je tako
+    $$T_1=\int_0^{2\pi}\frac{1}{5+3\cos\varphi}\,d\varphi.$$
+    S pomočjo **izreka o residuih** izračunaj integral in določi čas $T_1$.
+  idea: "Ko gre $\\varphi$ od 0 do $2\\pi$, obhodi $z=e^{i\\varphi}$ ravno enkrat enotsko krožnico. Integral zato prepišeš v $z$ in ga prebereš iz enega residuuma. Na izpitih 2025 in 2026 je bila taka naloga trikrat, vsakič za 15 točk."
+  figure:
+    box: [-3.6, 1.6, -1.5, 1.5]
+    axes: [Re, Im]
+    slide: {name: s, from: 0, to: 2pi, start: 0.9, label: "kot φ"}
+    items:
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: soft}
+    - {curve: "(cos t, sin t)", t: [0, s], look: main}
+    - {point: "(cos(s), sin(s))", label: z}
+    - {curve: "(cos(s), t)", t: [0, "sin(s)"], look: dash, after: 1}
+    - {curve: "(t, 0)", t: [0, "cos(s)"], look: dark, after: 1}
+    - {point: "(-1/3, 0)", label: "−1/3", after: 4}
+    - {point: "(-3, 0)", label: "−3", after: 4}
+    - {area: "(cos t, sin t)", t: [0, 2pi], after: 5}
+  final: {answer: "pi/2", line: "T_1=@"}
+  steps:
+  - say: "Nova spremenljivka je $z=e^{i\\varphi}$. Odvajaj jo po $\\varphi$ in izrazi $d\\varphi$ z $z$ in $dz$."
+    line: "d\\varphi=@\\;dz"
+    answer: "1/(iz)"
+    hint: "$dz=i\\,e^{i\\varphi}\\,d\\varphi=iz\\,d\\varphi$. Deli z $iz$."
+    wrong:
+      "iz": "To je $\\frac{dz}{d\\varphi}$. Rabiš obratno: $d\\varphi$ na eni strani, torej deli."
+      "1/z": "Manjka $i$ iz odvoda eksponenta: $(e^{i\\varphi})'=i\\,e^{i\\varphi}$."
+      "z/i": "Če misliš 1 deljeno z $iz$, napiši oklepaj: 1/(iz)."
+    check: "1/diff(exp(I*phi),phi).subs(phi,-I*log(z))"
+  - say: "Zdaj kosinus. Velja $z=\\cos\\varphi+i\\sin\\varphi$ in $\\frac1z=e^{-i\\varphi}=\\cos\\varphi-i\\sin\\varphi$. V vsoti se sinusa odštejeta, zato je $\\cos\\varphi=\\frac12\\left(z+\\frac1z\\right)$. Vstavi v imenovalec."
+    line: "5+3\\cos\\varphi=@"
+    answer: "5+3/2(z+1/z)"
+    hint: "Namesto $\\cos\\varphi$ napiši polovico oklepaja $\\left(z+\\frac1z\\right)$."
+    wrong:
+      "5+3(z+1/z)": "Kosinus je **polovica** vsote $z+\\frac1z$."
+      "5+3z/2": "To je samo polovica od $z$. Manjka še $\\frac1z$."
+      "5+3z": "Ulomek z $2z$ spodaj rabi oklepaj: 3/(2z)."
+    why: "$\\cos\\varphi$ je na sliki vodoravna črta od 0 do sence točke $z$."
+    check: "5+3*cos(phi).rewrite(exp).subs(phi,-I*log(z))"
+  - say: "Spodaj je zdaj $iz\\left(5+\\frac32z+\\frac3{2z}\\right)$. Oklepaj pomnoži z $z$, ki stoji pred njim, in še z 2, da ulomkov ni več. Ista 2 gre tudi v števec, $i$ pa pred integral: $T_1=\\frac2i\\oint\\frac{dz}{\\ldots}$. Znak $\\oint$ pomeni integral po celi krožnici."
+    line: "2z\\left(5+\\tfrac32z+\\tfrac{3}{2z}\\right)=@"
+    answer: "3z^2+10z+3"
+    hint: "Vsak člen posebej: $2z\\cdot5$, $2z\\cdot\\frac32z$, $2z\\cdot\\frac3{2z}$."
+    wrong:
+      "3z^2+5z+3": "Z 2 pomnoži tudi petico."
+      "3z^2/2+5z+3/2": "To je množeno samo z $z$. Dodaj še 2."
+    check: "expand(2*z*(5+Rational(3,2)*z+3/(2*z)))"
+  - say: "Kje je imenovalec enak 0? To so **poli**. Napiši obe ničli, ločeni z vejico."
+    line: "3z^2+10z+3=0\\;\\Rightarrow\\;z_{1,2}=@"
+    answer: "-1/3, -3"
+    set: true
+    hint: "$z=\\frac{-10\\pm\\sqrt{100-36}}{6}$"
+    wrong:
+      "-1, -9": "Deliš z $2a$, to je s 6, ne z 2."
+      "1/3, 3": "V formuli je spredaj $-b$, torej $-10$."
+    check: "solve(3*z**2+10*z+3, z)"
+  - say: "Izrek šteje samo pole **znotraj** krožnice $|z|=1$. Kateri so to?"
+    pick:
+    - {a: "Samo $-\\frac13$", ok: true}
+    - {a: "Oba", why: "$|-3|=3$, to je zunaj. Poglej sliko."}
+    - {a: "Nobeden, ker sta oba negativna", why: "Predznak ni pomemben. Šteje oddaljenost od 0, torej $|z|$."}
+    why: "Na izpitu zapiši razlog: $\\left|-\\frac13\\right|<1$ in $|-3|>1$."
+  - say: "**Residuum** je število, ki pove, koliko pol prispeva k integralu. Za $-\\frac13$: imenovalec razstavi v $3\\left(z+\\frac13\\right)(z+3)$, pokrij faktor, ki je tam 0, in v ostalo vstavi $z=-\\frac13$."
+    line: "\\operatorname*{res}_{z=-1/3}\\frac{1}{3z^2+10z+3}=@"
+    answer: "1/8"
+    hint: "Ostane $\\frac{1}{3(z+3)}$. Vstavi $-\\frac13$."
+    wrong:
+      "3/8": "Izpadla je trojka pred oklepajema. Ta ostane v imenovalcu."
+      "8": "To je imenovalec. Residuum je 1 deljeno s tem."
+    check: "residue(1/(3*z**2+10*z+3), z, -Rational(1,3))"
+  - say: "Integral po krožnici je $2\\pi i$ krat residuum. Spredaj te čaka še $\\frac2i$."
+    line: "T_1=\\frac2i\\oint_{|z|=1}\\frac{dz}{3z^2+10z+3}=@"
+    answer: "pi/2"
+    hint: "$\\frac2i\\cdot2\\pi i\\cdot\\frac18$"
+    wrong:
+      "pi i/4": "To je samo $2\\pi i\\cdot\\frac18$. Pomnoži še s $\\frac2i$."
+      "pi/4": "Izpadla je dvojka iz $\\frac2i$."
+      "pi i/2": "$\\frac1i\\cdot i=1$, zato $i$ izgine. Realni integral mora dati realno število."
+    why: "Preveri z oceno: hitrost je med 2 in 8, zato je čas med $\\frac{2\\pi}8$ in $\\frac{2\\pi}2$. Drži."
+    check: "2/I*2*pi*I*residue(1/(3*z**2+10*z+3), z, -Rational(1,3))"
+- paper: "2025_4 no. 3"
+  pts: 15
+  name: Ničli s korenom
+  ask: |-
+    S pomočjo izreka o residuih izračunaj
+    $$\int_0^{2\pi}\frac{1}{2+\cos x}\,dx.$$
+  idea: "Isti postopek, zdaj v štirih večjih korakih. Novo je to, da sta ničli s korenom: z oceno povej, katera je znotraj, residuum pa dobiš z odvodom, brez razstavljanja."
+  figure:
+    box: [-4.2, 1.6, -1.6, 1.6]
+    axes: [Re, Im]
+    slide: {name: s, from: 0, to: 2pi, start: 0.9, label: "kot x"}
+    items:
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: soft}
+    - {curve: "(cos t, sin t)", t: [0, s], look: main}
+    - {point: "(cos(s), sin(s))", label: z}
+    - {area: "(cos t, sin t)", t: [0, 2pi], after: 2}
+    - {point: "(-2+sqrt(3), 0)", label: "z₁", after: 2}
+    - {point: "(-2-sqrt(3), 0)", label: "z₂", after: 2}
+  final: {answer: "2pi/sqrt(3)", line: "\\int_0^{2\\pi}\\frac{dx}{2+\\cos x}=@"}
+  steps:
+  - say: "Vstavi $\\cos x=\\frac12\\left(z+\\frac1z\\right)$ in $dx=\\frac{dz}{iz}$, nato odpravi ulomke. Spredaj je že $\\frac2i$. Kaj ostane spodaj?"
+    line: "\\int_0^{2\\pi}\\frac{dx}{2+\\cos x}=\\frac2i\\oint_{|z|=1}\\frac{dz}{@}"
+    answer: "z^2+4z+1"
+    hint: "Izračunaj $2z\\left(2+\\frac z2+\\frac1{2z}\\right)$."
+    wrong:
+      "z^2+2z+1": "Dvojka iz $2+\\cos x$ se pomnoži z $2z$, ne samo z $z$."
+      "z^2/2+2z+1/2": "Tu je še polovica. Dvojka je že v $\\frac2i$, zato z njo pomnoži tudi imenovalec."
+      "z^2+4z": "$2z\\cdot\\frac1{2z}$ ni 0."
+    check: "expand(2*z*(2+(z+1/z)/2))"
+  - say: "Reši $z^2+4z+1=0$ in napiši **samo** ničlo, ki je znotraj enotske krožnice. Pomagaj si s $\\sqrt3\\approx1{,}7$."
+    line: "z_1=@"
+    answer: "-2+sqrt(3)"
+    hint: "$z=\\frac{-4\\pm\\sqrt{12}}2$ in $\\sqrt{12}=2\\sqrt3$. Katera je bližje 0?"
+    wrong:
+      "-2-sqrt(3)": "To je približno $-3{,}7$, torej zunaj."
+      "2-sqrt(3)": "V formuli je spredaj $-b=-4$."
+      "-4+2sqrt(3)": "Deli še z 2, oba člena."
+      "-4+sqrt(3)": "Z 2 deliš tudi $-4$, ne samo korena."
+    why: "$z_1\\approx-0{,}3$ in $z_2\\approx-3{,}7$. Zmnožek ničel je 1, zato je pri takih nalogah vedno ena znotraj in druga zunaj."
+    check: "[r for r in solve(z**2+4*z+1, z) if abs(N(r))<1][0]"
+  - say: "Pri enojni ničli je residuum od $\\frac1{Q}$, kjer je $Q$ imenovalec, kar $\\frac{1}{Q'(z_1)}$. Odvajaj $Q$ in vstavi $z_1=-2+\\sqrt3$."
+    line: "\\operatorname*{res}_{z=z_1}\\frac{1}{z^2+4z+1}=@"
+    answer: "1/(2sqrt(3))"
+    hint: "$Q'(z)=2z+4$. Vstavi: $2(-2+\\sqrt3)+4$."
+    wrong:
+      "2sqrt(3)": "To je $Q'(z_1)$. Residuum je 1 deljeno s tem."
+      "sqrt(3)/2": "Če misliš 1 deljeno z $2\\sqrt3$, napiši oklepaj: 1/(2sqrt(3))."
+      "1/(2+2sqrt(3))": "V $2z+4$ se z 2 pomnoži cel $z_1$, tudi $-2$."
+      "1/(-4+2sqrt(3))": "Odvod je $2z+4$. Štirica je izpadla."
+    why: "Isto da pokrivanje faktorja: $\\frac1{z_1-z_2}=\\frac1{2\\sqrt3}$."
+    check: "residue(1/(z**2+4*z+1), z, -2+sqrt(3))"
+  - say: "Zloži: konstanta spredaj, $2\\pi i$ in residuum."
+    line: "\\int_0^{2\\pi}\\frac{dx}{2+\\cos x}=@"
+    answer: "2pi/sqrt(3)"
+    hint: "$\\frac2i\\cdot2\\pi i\\cdot\\frac1{2\\sqrt3}$"
+    wrong:
+      "pi/sqrt(3)": "Izpadla je dvojka iz $\\frac2i$."
+      "pi i/sqrt(3)": "To je samo $2\\pi i$ krat residuum. Manjka še $\\frac2i$."
+      "2pi i/sqrt(3)": "$\\frac1i\\cdot i=1$. V rezultatu $i$ ne sme ostati."
+    why: "V rešitvah piše $\\frac{2\\pi\\sqrt3}3$, kar je isto. Hitra kontrola za vsak tak integral: $\\int_0^{2\\pi}\\frac{dx}{a+b\\cos x}=\\frac{2\\pi}{\\sqrt{a^2-b^2}}$, če je $a>|b|$."
+    check: "2/I*2*pi*I*residue(1/(z**2+4*z+1), z, -2+sqrt(3))"
+- paper: "2025_2 no. 3"
+  pts: 15
+  name: Integral do neskončno
+  ask: |-
+    S pomočjo integracije v kompleksnem izračunaj
+    $$\int_0^\infty\frac{12x^2}{(x^2+9)^2}\,dx.$$
+  idea: "Krožnice tu ni, zato pot skleneš po svoje: po realni osi od $-R$ do $R$ in nazaj po velikem **polkrogu** nad njo. Ko gre $R$ v neskončno, polkrog ne prispeva nič in ostane samo iskani integral."
+  figure:
+    box: [-6, 6, -4, 6]
+    axes: [Re, Im]
+    slide: {name: s, from: 1, to: 5.5, start: 2, label: "polmer R"}
+    items:
+    - {curve: "(t, 0)", t: [0, s], look: dark}
+    - {curve: "(t, 0)", t: ["-s", s], look: main, after: 1}
+    - {point: "(s, 0)", label: R}
+    - {point: "(-s, 0)", label: "−R", after: 1}
+    - {curve: "(s*cos(t), s*sin(t))", t: [0, pi], look: main, after: 2}
+    - {area: "(s*cos(t), s*sin(t))", t: [0, pi], after: 2}
+    - {point: "(0, 3)", label: "3i", after: 3}
+    - {point: "(0, -3)", label: "−3i", after: 3}
+  final: {answer: "pi", line: "\\int_0^\\infty\\frac{12x^2}{(x^2+9)^2}\\,dx=@"}
+  steps:
+  - say: "Za polkrog rabiš celo realno os, integral pa se začne pri 0. Funkcija je **soda**: pri $-x$ ima isto vrednost kot pri $x$. Kateri faktor pride spredaj?"
+    line: "\\int_0^\\infty\\frac{12x^2}{(x^2+9)^2}\\,dx=@\\cdot\\int_{-\\infty}^\\infty\\frac{12x^2}{(x^2+9)^2}\\,dx"
+    answer: "1/2"
+    hint: "Leva in desna stran grafa imata enako ploščino."
+    wrong: {"2": "Obratno: integral po celi osi je dvakrat večji od iskanega."}
+    check: |-
+      q = Symbol("q", real=True)
+      f = 12*q**2/(q**2+9)**2
+      integrate(f,(q,0,oo))/integrate(f,(q,-oo,oo))
+  - say: "Smeš dodati polkrog? Samo če njegov prispevek izgine, ko $R$ raste. Dolg je $\\pi R$, funkcija na njem pa je velika približno $\\frac{12R^2}{R^4}$. Poglej zmnožek."
+    pick:
+    - {a: "Da, ker gre zmnožek proti 0", ok: true}
+    - {a: "Da, polkrog nikoli ne prispeva nič", why: "Pri $\\frac{x^2}{x^2+9}$ bi prispeval. To moraš preveriti vsakič."}
+    - {a: "Ne, ker je polkrog vedno daljši in prispeva vedno več", why: "Dolžina raste kot $R$, funkcija pa pada kot $\\frac1{R^2}$. Zmnožek gre v 0."}
+    why: "$\\pi R\\cdot\\frac{12}{R^2}=\\frac{12\\pi}R\\to0$. Na izpitu zapiši pogoj: stopnja imenovalca (4) je vsaj za 2 večja od stopnje števca (2)."
+  - say: "Polkrog je zgoraj, zato štejejo samo poli nad realno osjo. Kateri je to?"
+    line: "z^2+9=0\\;\\Rightarrow\\;z_0=@"
+    answer: "3i"
+    hint: "$z^2=-9$, izmed obeh rešitev vzemi tisto s pozitivnim imaginarnim delom."
+    wrong:
+      "-3i": "Ta je pod realno osjo, polkrog pa je zgoraj."
+      "3": "$3^2+9=18$. Rabiš $z^2=-9$."
+      "9i": "$(9i)^2=-81$. Manjka koren."
+    why: "Na sliki povleci $R$ čez 3 in pol pride v polkrog."
+    check: "[r for r in solve(z**2+9, z) if im(r)>0][0]"
+  - say: "Imenovalec je $(z-3i)^2(z+3i)^2$, zato je $3i$ **pol druge stopnje**. Pokrij $(z-3i)^2$. Kaj ostane od funkcije?"
+    line: "g(z)=(z-3i)^2\\cdot\\frac{12z^2}{(z^2+9)^2}=@"
+    answer: "12z^2/(z+3i)^2"
+    hint: "Števec ostane, spodaj ostane samo drugi faktor."
+    wrong:
+      "12z^2/(z+3i)": "Cel imenovalec je na kvadrat, zato tudi $z+3i$."
+      "12z^2/(z-3i)^2": "Ta faktor gre v 0, zato pokrij prav njega. Ostane drugi."
+      "12/(z+3i)^2": "Števec $12z^2$ ostane cel."
+    check: "cancel((z-3*I)**2*12*z**2/((z-3*I)**2*(z+3*I)**2))"
+  - say: "Pri polu druge stopnje je residuum **odvod** $g'(3i)$. Najprej odvajaj. Hitreje gre, če vidiš $g=12\\left(\\frac{z}{z+3i}\\right)^2$."
+    line: "g'(z)=@"
+    answer: "72iz/(z+3i)^3"
+    hint: "$24\\cdot\\frac{z}{z+3i}\\cdot\\left(\\frac{z}{z+3i}\\right)'$, zadnji odvod pa je $\\frac{3i}{(z+3i)^2}$."
+    wrong:
+      "12z/(z+3i)": "Števca in imenovalca ne odvajaš vsakega zase. Uporabi pravilo za kvocient."
+      "24z/(z+3i)": "Manjka odvod notranje funkcije $\\frac{z}{z+3i}$."
+      "24z/(z+3i)^2": "Odvajan je samo števec. Tudi imenovalec je odvisen od $z$."
+      "-72iz/(z+3i)^3": "Vrstni red v števcu kvocienta: odvod zgornjega krat spodnji **minus** zgornji krat odvod spodnjega."
+    check: "factor(diff(12*z**2/(z+3*I)**2, z))"
+  - say: "Vstavi $z=3i$ in okrajšaj. Pazi: $i^2=-1$ in $i^3=-i$."
+    line: "\\operatorname*{res}_{z=3i}f(z)=g'(3i)=\\frac{72i\\cdot3i}{(6i)^3}=@"
+    answer: "-i"
+    hint: "Zgoraj $-216$, spodaj $-216i$. Ostane $\\frac1i$."
+    wrong:
+      "i": "$\\frac1i=-i$, ker je $i\\cdot(-i)=1$."
+      "1": "Spodaj je $(6i)^3=-216i$, torej $i$ ostane v imenovalcu."
+      "3": "To je $g(3i)$. Vstavi v odvod $g'$."
+    check: "residue(12*z**2/(z**2+9)**2, z, 3*I)"
+  - say: "Integral po celi osi je $2\\pi i$ krat residuum. Dodaj še faktor iz prvega koraka."
+    line: "\\int_0^\\infty\\frac{12x^2}{(x^2+9)^2}\\,dx=@"
+    answer: "pi"
+    hint: "$\\frac12\\cdot2\\pi i\\cdot(-i)$"
+    wrong:
+      "2pi": "To je integral od $-\\infty$ do $\\infty$. Iskana je polovica."
+      "-pi": "$i\\cdot(-i)=+1$. Funkcija je povsod pozitivna ali 0, zato minus ne more biti prav."
+    why: "Kontrola: $i$ je izginil in rezultat je pozitiven, tako kot funkcija."
+    check: |-
+      q = Symbol("q", real=True)
+      integrate(12*q**2/(q**2+9)**2,(q,0,oo))

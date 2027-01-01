@@ -1,0 +1,310 @@
+id: mat-11
+title: Stokes
+goal: Krivuljni integral po zanki v prostoru zamenjaš z integralom čez ravno ploskev in določiš pravi predznak.
+page: mat/2-8
+keys: [pi, phi, sin, cos, ^, sqrt]
+tasks:
+- paper: "2022_4 no. 5"
+  pts: 30
+  name: Ravnina in valj
+  ask: |-
+    Z uporabo ustreznega integralskega izreka izračunaj
+    $$\int_{\mathcal C}(y^2-z^2-y+2z)\,dx+(z^2-x^2-3z+4x)\,dy+(x^2-y^2-5x+6y)\,dz,$$
+    kjer je $\mathcal C$ presek ploskev $x+y+z=4$ in $x^2+y^2=4$, orientiran v smeri urinega kazalca, gledano iz izhodišča.
+  idea: "$\\mathcal C$ je žica, čeznjo napneš milno opno $S$. **Stokesov izrek**: $\\oint_{\\mathcal C}\\vec V\\cdot d\\vec r=\\iint_S\\operatorname{rot}\\vec V\\cdot d\\vec S$. Namesto hoje po žici sešteješ vrtinčenje skozi opno, to pa je tu skoraj brez integriranja."
+  figure:
+    box: [-3, 3, -3, 3, 0, 7.3]
+    slide: {name: s, from: 0, to: 2pi, start: 0.6, label: "pot po krivulji"}
+    items:
+    - {surface: "(2cos(v), 2sin(v), u)", u: [0, 7], v: [0, 2pi]}
+    - {point: "(0, 0, 0)", label: oko}
+    - {curve: "(2cos t, 2sin t, 4-2cos t-2sin t)", t: [0, 2pi], look: main}
+    - {point: "(2cos(s), 2sin(s), 4-2cos(s)-2sin(s))"}
+    - {surface: "(u cos(v), u sin(v), 4-u cos(v)-u sin(v))", u: [0, 2], v: [0, 2pi], after: 1}
+    - {arrow: "(1, 1, 1)", at: "(0, 0, 4)", label: n, after: 6}
+    - {arrow: "(-sin(s), cos(s), sin(s)-cos(s))", at: "(2cos(s), 2sin(s), 4-2cos(s)-2sin(s))", after: 6}
+    - {area: "(2cos t, 2sin t, 0)", t: [0, 2pi], after: 7}
+  final: {answer: "20pi", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
+  steps:
+  - say: "Izrek velja za vsako ploskev, ki ima za rob točno $\\mathcal C$. Katera je najlažja?"
+    pick:
+    - {a: "Del ravnine $x+y+z=4$ znotraj valja", ok: true}
+    - {a: "Plašč valja pod krivuljo", why: "Ta ima še spodnji rob. Rob ploskve mora biti samo $\\mathcal C$."}
+    - {a: "Krog $x^2+y^2\\le4$ na tleh", why: "Njegov rob je krožnica pri $z=0$, $\\mathcal C$ pa leži višje in poševno."}
+    why: "Ravna opna ima povsod isto normalo. Zato skoraj vedno vzameš kos ravnine."
+  - say: "Pred $dx$, $dy$, $dz$ stojijo $P$, $Q$, $R$. **Rotor** je $(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$, kjer indeks pove, po čem odvajaš. Začni s prvo komponento."
+    line: "R_y-Q_z=@"
+    answer: "9-2y-2z"
+    hint: "$R_y=-2y+6$ in $Q_z=2z-3$. Drugo odštej v oklepaju."
+    wrong:
+      "3-2y-2z": "Minus pred oklepajem obrne oba člena: $-(2z-3)=-2z+3$."
+      "2y+2z-9": "Obrnjen vrstni red. Prvi je $R_y$, odšteješ $Q_z$."
+    check: |-
+      Q = z**2-x**2-3*z+4*x
+      R = x**2-y**2-5*x+6*y
+      diff(R,y)-diff(Q,z)
+  - say: "Druga komponenta. Pazi, tu je $P$ prvi in $R$ drugi."
+    line: "P_z-R_x=@"
+    answer: "7-2x-2z"
+    hint: "$P_z=-2z+2$ in $R_x=2x-5$."
+    wrong:
+      "2x+2z-7": "To je $R_x-P_z$. Pri drugi komponenti je vrstni red $P_z-R_x$."
+      "-3-2x-2z": "$-(2x-5)=-2x+5$, torej $+5$."
+    check: |-
+      P = y**2-z**2-y+2*z
+      R = x**2-y**2-5*x+6*y
+      diff(P,z)-diff(R,x)
+  - say: Še tretja, enaka kot pri Greenu.
+    line: "Q_x-P_y=@"
+    answer: "5-2x-2y"
+    hint: "$Q_x=-2x+4$ in $P_y=2y-1$."
+    wrong: {"3-2x-2y": "$-(2y-1)=-2y+1$, torej $4+1$."}
+    check: |-
+      P = y**2-z**2-y+2*z
+      Q = z**2-x**2-3*z+4*x
+      diff(Q,x)-diff(P,y)
+  - say: "Opna je $z=f(x,y)=4-x-y$. Ko spremeniš samo $x$ ali samo $y$, greš po njej v smeri $\\vec r_x=(1,0,f_x)$ ali $\\vec r_y=(0,1,f_y)$. Pravokotno na obe stoji **normala** $\\vec r_x\\times\\vec r_y=(-f_x,\\,-f_y,\\,1)$."
+    line: "\\vec r_x\\times\\vec r_y=@"
+    answer: "(1, 1, 1)"
+    hint: "$f_x=-1$, $f_y=-1$. Pred obema je še minus."
+    wrong:
+      "(-1, -1, 1)": "Prvi dve sta $f_x$ in $f_y$. V normali imata nasproten predznak."
+      "(1/sqrt(3), 1/sqrt(3), 1/sqrt(3))": "Ne krajšaj na dolžino 1. Ta dolžina popravi ploščino, ko integriraš po $dx\\,dy$."
+    why: "Ta vektor gre naravnost v izrek: $d\\vec S=(1,1,1)\\,dx\\,dy$, le stran mora biti prava. To preveriš zdaj."
+    check: "tuple(Matrix([1,0,diff(4-x-y,x)]).cross(Matrix([0,1,diff(4-x-y,y)])))"
+  - say: "Zdaj predznak. Oko je v izhodišču in vidi krivuljo teči **v smeri urinega kazalca**. Uporabi desno roko: prsti gredo po krivulji, palec je normala. Kam kaže?"
+    pick:
+    - {a: "Stran od izhodišča: $(1,1,1)$", ok: true}
+    - {a: "Proti izhodišču: $(-1,-1,-1)$", why: "Palec kaže proti očesu, kadar oko vidi **nasprotno** smer urinega kazalca."}
+    - {a: "Vseeno je, rezultat bo enak", why: "Z obrnjeno normalo dobiš nasproten predznak."}
+    why: "Pomisli na uro na steni: prsti sledijo kazalcem, palec kaže v steno, stran od tebe."
+  - say: "Skalarno pomnoži rotor z $(1,1,1)$, torej seštej komponente. Rezultat poenostavi z enačbo ravnine."
+    line: "\\operatorname{rot}\\vec V\\cdot(1,1,1)=@"
+    answer: "5"
+    hint: "Vsota je $21-4(x+y+z)$. Koliko je na opni $x+y+z$?"
+    wrong:
+      "21-4x-4y-4z": "Vsota je prava. Vstavi še $x+y+z=4$, ker si na tej ravnini."
+      "17": "$x+y+z=4$ moraš pomnožiti še s 4."
+    why: "Vse črke izginejo in ostane konstanta. Pri teh nalogah se to zgodi pogosto."
+    check: |-
+      P = y**2-z**2-y+2*z
+      Q = z**2-x**2-3*z+4*x
+      R = x**2-y**2-5*x+6*y
+      simplify((diff(R,y)-diff(Q,z)+diff(P,z)-diff(R,x)+diff(Q,x)-diff(P,y)).subs(z,4-x-y))
+  - say: "Integriraš po $dx\\,dy$, torej čez senco opne na tleh. To je krog $x^2+y^2\\le4$."
+    line: "\\iint_D 5\\,dx\\,dy=@"
+    answer: "20pi"
+    hint: "Integral konstante je konstanta krat ploščina. Polmer je 2."
+    wrong:
+      "20sqrt(3)pi": "Tu je vzeta ploščina nagnjene opne. Nagib je že v normali $(1,1,1)$, zato vzemi samo senco."
+      "4pi": "To je ploščina sence. Pomnoži jo še s 5."
+      "80pi": "$x^2+y^2=4$ pomeni polmer 2, ne 4."
+    check: "integrate(5*r,(r,0,2),(t,0,2*pi))"
+- paper: "2025_4 no. 5"
+  pts: 30
+  name: Trikotnik v prostoru
+  ask: |-
+    S pomočjo ustreznega integralskega izreka izračunaj $\int_{\mathcal C}\vec V\cdot d\vec r$, kjer je
+    $$\vec V=\left(e^{x^3}-2x^2z,\;\sin(y^4)-8xy,\;x+2y+3z\right)$$
+    in so $\mathcal C$ stranice trikotnika z oglišči $T_1(1,0,0)$, $T_2(0,1,0)$, $T_3(0,0,1)$, orientirane v nasprotni smeri urinega kazalca, gledano iz izhodišča.
+  idea: "$e^{x^3}$ in $\\sin(y^4)$ nimata lepega integrala, zato se ti po stranicah zatakne. Rotor ju izbriše. Novo v tej nalogi: normala je **obrnjena** in na koncu ostane pravi dvojni integral."
+  figure:
+    box: [-0.2, 1.3, -0.2, 1.3, 0, 1.2]
+    slide: {name: s, from: 0, to: 1, start: 0.3, label: "izbrani x"}
+    items:
+    - {point: "(0, 0, 0)", label: oko}
+    - {point: "(1, 0, 0)", label: T₁}
+    - {point: "(0, 1, 0)", label: T₂}
+    - {point: "(0, 0, 1)", label: T₃}
+    - {curve: "(1-t, t, 0)", t: [0, 1], look: main}
+    - {curve: "(0, 1-t, t)", t: [0, 1], look: main}
+    - {curve: "(t, 0, 1-t)", t: [0, 1], look: main}
+    - {point: "(s, 0, 0)", label: x}
+    - {surface: "(u, v(1-u), (1-u)(1-v))", u: [0, 1], v: [0, 1], after: 2}
+    - {arrow: "(-0.3, -0.3, -0.3)", at: "(1/3, 1/3, 1/3)", label: n, after: 3}
+    - {arrow: "(-0.25, 0, 0.25)", at: "(0.6, 0, 0.4)", after: 3}
+    - {arrow: "(0, 0.25, -0.25)", at: "(0, 0.4, 0.6)", after: 3}
+    - {arrow: "(0.25, -0.25, 0)", at: "(0.4, 0.6, 0)", after: 3}
+    - {area: "((1-abs(t-1)+abs(1-abs(t-1)))/2, (1-abs(t-2)+abs(1-abs(t-2)))/2, 0)", t: [0, 3], after: 4}
+    - {curve: "(s, t, 0)", t: [0, "1-s"], look: dark, after: 4}
+  final: {answer: "1", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
+  steps:
+  - say: "Rotor v enem kosu: $(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$. Grda člena odpadeta: $e^{x^3}$ je v $P$, ki ga odvajaš samo po $y$ in $z$, $\\sin(y^4)$ pa v $Q$, ki ga odvajaš samo po $x$ in $z$."
+    line: "\\operatorname{rot}\\vec V=@"
+    answer: "(2, -2x^2-1, -8y)"
+    hint: "$R_y=2$, $Q_z=0$. $P_z=-2x^2$, $R_x=1$. $Q_x=-8y$, $P_y=0$."
+    wrong:
+      "(2, 2x^2+1, -8y)": "Druga komponenta je $P_z-R_x$, ne obratno."
+      "(2, -2x^2+1, -8y)": "$R_x=1$ odšteješ, ne prišteješ."
+      "(2, -2x^2-1, 8y)": "Tretja je $Q_x-P_y$. Člen $-8xy$ je v $Q$, zato minus ostane."
+    check: |-
+      P = exp(x**3)-2*x**2*z
+      Q = sin(y**4)-8*x*y
+      R = x+2*y+3*z
+      (diff(R,y)-diff(Q,z), diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y))
+  - say: "Za opno vzemi kar trikotnik. Poišči ravnino skozi vsa tri oglišča in izrazi $z$."
+    line: "z=@"
+    answer: "1-x-y"
+    hint: "V vseh treh točkah je vsota koordinat enaka. Koliko?"
+    wrong: {"x+y-1": "Vstavi $T_3(0,0,1)$: dobiš $z=-1$. Predznaki so obrnjeni."}
+    why: "Vsako oglišče ima vsoto koordinat 1, torej $x+y+z=1$."
+    check: "expand(z-Matrix([[x-1,y,z],[-1,1,0],[-1,0,1]]).det())"
+  - say: "$\\vec r_x\\times\\vec r_y=(1,1,1)$ kaže stran od izhodišča. Oko v izhodišču pa vidi **nasprotno** smer urinega kazalca. Zapiši normalo, ki ustreza."
+    line: "\\vec n=@"
+    answer: "(-1, -1, -1)"
+    hint: "Desna roka: pri nasprotni smeri urinega kazalca kaže palec proti očesu."
+    wrong:
+      "(1, 1, 1)": "Ta kaže stran od očesa. Prava je pri smeri urinega kazalca, tu pa piše nasprotna."
+      "(1, 1, -1)": "Obrniti moraš cel vektor, vse tri komponente."
+      "(-1/sqrt(3), -1/sqrt(3), -1/sqrt(3))": "Smer je prava. Na dolžino 1 pa ne krajšaj, ker integriraš po $dx\\,dy$."
+    why: "Na izpitu zapiši $\\vec n=\\vec r_y\\times\\vec r_x$. Zamenjan vrstni red je isto kot minus."
+    check: "tuple(Matrix([0,1,-1]).cross(Matrix([1,0,-1])))"
+  - say: "Skalarno pomnoži rotor in normalo. Rezultat gre potem pod integral po $dx\\,dy$."
+    line: "\\operatorname{rot}\\vec V\\cdot\\vec n=@"
+    answer: "2x^2+8y-1"
+    hint: "$2\\cdot(-1)+(-2x^2-1)(-1)+(-8y)(-1)$"
+    wrong:
+      "1-2x^2-8y": "To je z normalo $(1,1,1)$. Vzemi obrnjeno."
+      "2x^2+8y+3": "Prvi člen je $2\\cdot(-1)=-2$."
+      "2x^2+8y+1": "Konstanti sta $-2$ in $+1$. Seštej ju znova."
+    check: |-
+      P = exp(x**3)-2*x**2*z
+      Q = sin(y**4)-8*x*y
+      R = x+2*y+3*z
+      -(diff(R,y)-diff(Q,z))-(diff(P,z)-diff(R,x))-(diff(Q,x)-diff(P,y))
+  - say: "Senca opne na tleh je trikotnik. Izberi $x$ med 0 in 1 in poglej temno črto na sliki: $y$ gre od 0 do kod?"
+    line: "0\\le y\\le @"
+    answer: "1-x"
+    hint: "Poševna stranica je tam, kjer je $z=0$: $x+y=1$."
+    wrong:
+      "1": "To bi bil kvadrat. Pri večjem $x$ je črta krajša."
+      "1-x-y": "To je višina $z$. Na robu sence je $z=0$, iz tega izrazi $y$."
+    check: "solve(1-x-y, y)[0]"
+  - say: "Notranji integral. Integriraš po $y$, zato je $2x^2-1$ konstanta."
+    line: "\\int_0^{1-x}(2x^2+8y-1)\\,dy=@"
+    answer: "(2x^2-1)(1-x)+4(1-x)^2"
+    hint: "Primitivna funkcija je $(2x^2-1)y+4y^2$. Vstavi $y=1-x$. Oklepajev ni treba odpraviti."
+    wrong:
+      "(2x^2-1)(1-x)+8(1-x)^2": "Integral od $8y$ je $4y^2$."
+      "(2x^2-1)(1-x)+4(1-x)": "Ko vstaviš mejo v $4y^2$, jo moraš kvadrirati."
+    why: "Brez oklepajev: $-2x^3+6x^2-7x+3$."
+    check: "integrate(2*x**2+8*y-1,(y,0,1-x))"
+  - say: "Še zunanji integral po $x$. Vsak člen posebej."
+    line: "\\int_0^1(-2x^3+6x^2-7x+3)\\,dx=@"
+    answer: "1"
+    hint: "$-\\frac{x^4}{2}+2x^3-\\frac{7x^2}{2}+3x$ pri $x=1$."
+    wrong: {"0": "To je vrednost pod integralom pri $x=1$. Najprej vsak člen integriraj."}
+    why: "Z napačno normalo dobiš $-1$. Ves račun je enak, zato smer preveri na koncu še enkrat."
+    check: "integrate(integrate(2*x**2+8*y-1,(y,0,1-x)),(x,0,1))"
+- paper: "2024_2 no. 5"
+  pts: 30
+  name: Ravnina in paraboloid
+  ask: |-
+    S pomočjo ustreznega integralskega izreka izračunaj $\int_{\mathcal C}\vec V\cdot d\vec r$, kjer je
+    $$\vec V=\left(2xz,\;e^{z^2}-x^2,\;\sin(y^2)-32xy\right)$$
+    in je $\mathcal C$ presek paraboloida $x^2+y^2-2z=0$ in ravnine $y+2z=0$, orientiran v smeri urinega kazalca, gledano iz izhodišča.
+
+    Ravnina gre skozi izhodišče, zato opis smeri ni enoličen. Vzemi normalo **navzdol**, tako kot uradna rešitev.
+  idea: "Začni z normalo, ne z rotorjem. Pokaže ti, katerega dela rotorja sploh ne rabiš. Nato poiščeš senco krivulje, ki tokrat ni podana in nima središča v izhodišču."
+  figure:
+    box: [-1.2, 1.2, -1.3, 1.2, -0.3, 1]
+    slide: {name: s, from: 0, to: 2pi, start: 0.8, label: "pot po krivulji"}
+    items:
+    - {surface: "(u cos(v), u sin(v), u^2/2)", u: [0, 1.2], v: [0, 2pi]}
+    - {surface: "(u, v, -v/2)", u: [-0.8, 0.8], v: [-1.3, 0.3]}
+    - {curve: "(cos t/2, sin t/2-1/2, 1/4-sin t/4)", t: [0, 2pi], look: main}
+    - {point: "(cos(s)/2, -sin(s)/2-1/2, 1/4+sin(s)/4)"}
+    - {arrow: "(0, 0.25, 0.5)", at: "(0, -1/2, 1/4)", label: "rₓ × r_y", after: 1}
+    - {arrow: "(0, -0.25, -0.5)", at: "(0, -1/2, 1/4)", label: n, after: 4}
+    - {arrow: "(-0.35sin(s), -0.35cos(s), 0.175cos(s))", at: "(cos(s)/2, -sin(s)/2-1/2, 1/4+sin(s)/4)", after: 4}
+    - {area: "(cos t/2, sin t/2-1/2, 0)", t: [0, 2pi], after: 6}
+    - {point: "(0, -1/2, 0)", label: "središče sence", after: 6}
+  final: {answer: "2pi", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
+  steps:
+  - say: "Opna je kos ravnine $y+2z=0$, torej $z=-\\frac y2$. Zapiši njeno normalo $\\vec r_x\\times\\vec r_y=(-z_x,\\,-z_y,\\,1)$."
+    line: "\\vec r_x\\times\\vec r_y=@"
+    answer: "(0, 1/2, 1)"
+    hint: "$z_x=0$ in $z_y=-\\frac12$."
+    wrong:
+      "(0, -1/2, 1)": "Na drugem mestu je $z_y$. V normali stoji $-z_y$."
+      "(0, 1, 2)": "Smer je prava, dolžina pa ne. Za $dx\\,dy$ mora biti tretja komponenta 1."
+    check: "tuple(Matrix([1,0,diff(-y/2,x)]).cross(Matrix([0,1,diff(-y/2,y)])))"
+  - say: "Rotor pride v skalarni produkt s tem vektorjem. Katere komponente rotorja ti zato ni treba računati?"
+    pick:
+    - {a: "Prve, $R_y-Q_z$", ok: true}
+    - {a: "Druge, $P_z-R_x$", why: "Ta se množi z $\\frac12$, zato ostane."}
+    - {a: "Tretje, $Q_x-P_y$", why: "Ta se množi z 1, zato ostane."}
+    why: "Množi se z 0. Ravno v njej bi bila $2y\\cos(y^2)$ in $2z\\,e^{z^2}$, torej vse grdo."
+  - say: "Izračunaj samo drugo in tretjo komponento ter ju zapiši kot par."
+    line: "(P_z-R_x,\\;Q_x-P_y)=@"
+    answer: "(2x+32y, -2x)"
+    hint: "$P_z=2x$, $R_x=-32y$, $Q_x=-2x$, $P_y=0$."
+    wrong:
+      "(2x-32y, -2x)": "$R_x=-32y$ odšteješ, zato dobiš plus."
+      "(2x+32y, 2x)": "V $Q$ je $-x^2$, zato je $Q_x=-2x$."
+      "(2x+32y, -2x-2z)": "$P=2xz$ nima $y$, zato je $P_y=0$."
+    check: |-
+      P = 2*x*z
+      Q = exp(z**2)-x**2
+      R = sin(y**2)-32*x*y
+      (diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y))
+  - say: "Normala naj kaže navzdol: $\\vec n=\\left(0,-\\frac12,-1\\right)$. Na izpitu izbiro zapiši z enim stavkom. Zdaj skalarni produkt."
+    line: "\\operatorname{rot}\\vec V\\cdot\\vec n=@"
+    answer: "x-16y"
+    hint: "$-\\frac12(2x+32y)+(-1)(-2x)$"
+    wrong:
+      "16y-x": "To je z normalo navzgor. Obrni predznak."
+      "-3x-16y": "$(-1)\\cdot(-2x)=+2x$."
+      "-32y": "Druga komponenta normale je $-\\frac12$, ne $-1$."
+    why: "V izrazu ni $z$, zato ni treba ničesar nadomestiti."
+    check: |-
+      P = 2*x*z
+      Q = exp(z**2)-x**2
+      R = sin(y**2)-32*x*y
+      n = Matrix([0,1,-Rational(1,2)]).cross(Matrix([1,0,0]))
+      expand(Matrix([diff(R,y)-diff(Q,z), diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y)]).dot(n))
+  - say: "Čez katero območje? Senco krivulje dobiš, ko iz obeh enačb izločiš $z$. Iz ravnine je $2z=-y$, vstavi v paraboloid."
+    line: "x^2+y^2=@"
+    answer: "-y"
+    hint: "Paraboloid pravi $x^2+y^2=2z$."
+    wrong:
+      "-y/2": "To je $z$. V paraboloidu stoji $2z$."
+      "y": "Iz $y+2z=0$ sledi $2z=-y$."
+    check: "(2*z).subs(z, -y/2)"
+  - say: "Prestavi $y$ na levo in dopolni do popolnega kvadrata, da vidiš krog."
+    line: "x^2+\\left(y+\\tfrac12\\right)^2=@"
+    answer: "1/4"
+    hint: "$y^2+y=\\left(y+\\frac12\\right)^2-\\frac14$"
+    wrong:
+      "1/2": "$\\left(\\frac12\\right)^2=\\frac14$. To je kvadrat polmera."
+      "-1/4": "Ko $-\\frac14$ prestaviš na desno, postane plus."
+      "0": "Kvadrat doda $\\frac14$ na levi, zato ga prištej še na desni."
+    why: "Krog s središčem $\\left(0,-\\frac12\\right)$ in polmerom $\\frac12$."
+    check: "expand(x**2+(y+Rational(1,2))**2-(x**2+y**2+y))"
+  - say: "**Polarne koordinate** postavi v središče kroga. $x=r\\cos\\varphi$ ostane, $y$ pa se premakne."
+    line: "y=@"
+    answer: "r sin phi-1/2"
+    hint: "V središču, pri $r=0$, mora biti $y=-\\frac12$."
+    wrong:
+      "r sin phi": "S tem je središče v izhodišču. Dodaj še premik."
+      "r sin phi+1/2": "Središče je pri $y=-\\frac12$. Preveri z $r=0$."
+    why: "Zdaj so meje lepe: $0\\le r\\le\\frac12$ in $0\\le\\varphi\\le2\\pi$."
+    check: "-Rational(1,2)+r*sin(phi)"
+  - say: "Vstavi $x$ in $y$ v $x-16y$."
+    line: "x-16y=@"
+    answer: "r cos phi-16r sin phi+8"
+    hint: "$-16\\cdot\\left(-\\frac12\\right)$ je pozitivno."
+    wrong:
+      "r cos phi-16r sin phi-8": "Minus krat minus je plus: $-16\\cdot\\left(-\\frac12\\right)=8$."
+      "r cos phi-16r sin phi-1/2": "S 16 pomnoži tudi premik."
+    check: "expand((x-16*y).subs({x: r*cos(phi), y: r*sin(phi)-Rational(1,2)}))"
+  - say: "Integral kosinusa in sinusa čez cel krog je 0, ostane samo 8. Ne pozabi, da je $dx\\,dy=r\\,dr\\,d\\varphi$."
+    line: "\\int_0^{2\\pi}\\!\\!\\int_0^{1/2}8\\,r\\,dr\\,d\\varphi=@"
+    answer: "2pi"
+    hint: "$8\\cdot\\frac{r^2}{2}$ od 0 do $\\frac12$ je 1."
+    wrong:
+      "8pi": "Integriraj $8r$, ne $8$. Faktor $r$ ti da $\\frac{r^2}{2}$."
+      "pi": "$4r^2$ pri $r=\\frac12$ je 1, kot pa teče do $2\\pi$."
+      "4pi": "Integral od $8r$ je $4r^2$, ne $8r^2$."
+    why: "Hitra kontrola: 8 krat ploščina kroga $\\frac\\pi4$ je $2\\pi$. Z normalo navzgor bi bilo $-2\\pi$."
+    check: "integrate(expand((x-16*y).subs({x: r*cos(phi), y: r*sin(phi)-Rational(1,2)})*r),(r,0,Rational(1,2)),(phi,0,2*pi))"

@@ -1,0 +1,241 @@
+id: mat-5
+title: Trojni integral
+goal: Prebereš meje telesa, izbereš prave koordinate in izračunaš maso.
+page: mat/1-6
+keys: [sqrt, ^, pi, sin, cos, theta]
+tasks:
+- paper: "2025_3 no. 2"
+  pts: 15
+  name: Masa piramide
+  ask: |-
+    Izračunaj maso telesa, določenega z
+    $$x\ge0,\quad y\ge0,\quad z\ge0\quad\text{in}\quad z\le1-x-y,$$
+    če je gostota telesa enaka $\rho=x$.
+  idea: "Masa je vsota gostote po vsem telesu. Seštevaš po vrsti: **po $z$ en stolpič, po $y$ ena stena iz stolpičev, po $x$ vse stene.** Ko so meje prave, so integrali kratki."
+  figure:
+    box: [0, 1.15, 0, 1.15, 0, 1.15]
+    axes: [x, y, z]
+    slide: {name: s, from: 0, to: 1, start: 0.3, label: "stena pri x"}
+    items:
+    - {surface: "(u, v(1-u), (1-u)(1-v))", u: [0, 1], v: [0, 1]}
+    - {curve: "(t, 0, 1-t)", t: [0, 1], look: soft}
+    - {curve: "(0, t, 1-t)", t: [0, 1], look: soft}
+    - {curve: "(t, 1-t, 0)", t: [0, 1], look: soft}
+    - {curve: "(s, 0.35(1-s), 0.65(1-s)t)", t: [0, 1], look: main}
+    - {point: "(s, 0.35(1-s), 0)"}
+    - {curve: "(s, (1-s)t, 0)", t: [0, 1], look: dash, after: 2}
+    - {surface: "(s, u(1-s), v(1-u)(1-s))", u: [0, 1], v: [0, 1], after: 4}
+    - {curve: "(s, (1-s)t, (1-s)(1-t))", t: [0, 1], look: dark, after: 4}
+  final: {answer: "1/24", line: "m=@"}
+  steps:
+  - say: "Na sliki je en stolpič. Stoji na tleh, torej pri $z=0$. Pri katerem $z$ se dotakne strehe?"
+    line: "0\\le z\\le @"
+    answer: "1-x-y"
+    hint: "Zgornjo mejo za $z$ že imaš v zadnji neenačbi naloge."
+    wrong: {"1": "Tako visok je le stolpič v kotu, pri $x=y=0$. Drugje je streha nižja."}
+    check: "h = Symbol('h'); solve(h-(1-x-y), h)[0]"
+  - say: "Zdaj tla. Telo sega do tam, kjer se streha spusti na $z=0$. Do katerega $y$ prideš pri izbranem $x$?"
+    line: "0=1-x-y\\;\\Rightarrow\\;0\\le y\\le @"
+    answer: "1-x"
+    hint: "Iz $0=1-x-y$ izrazi $y$."
+    wrong: {"1": "S to mejo bi bila tla kvadrat. Na sliki so trikotnik, zato je meja odvisna od $x$.", "x-1": "Predznak: $y$ prestavi na levo, $x$ ostane na desni z minusom."}
+    why: "$x$ gre od $0$ do $1$, ker je pri $x=1$ stena dolga $0$."
+    check: "h = Symbol('h'); solve(1-x-h, h)[0]"
+  - say: "Zloži meje v trojni integral. Levi integral je zunanji, desni je notranji in ga računaš prvega. Kateri zapis je pravi?"
+    pick:
+    - {a: "$\\displaystyle\\int_0^{1-x-y}\\!dz\\int_0^{1-x}\\!dy\\int_0^1x\\,dx$", why: "V zunanji meji ostaneta $x$ in $y$, zato rezultat ne bi bil število. Zunaj sta vedno številki."}
+    - {a: "$\\displaystyle\\int_0^1\\!dx\\int_0^{1-x}\\!dy\\int_0^{1-x-y}\\!x\\,dz$", ok: true}
+    - {a: "$\\displaystyle\\int_0^1\\!dx\\int_0^1\\!dy\\int_0^{1-x-y}\\!x\\,dz$", why: "Tla niso kvadrat. Zgornja meja za $y$ je $1-x$."}
+    why: "Meja sme vsebovati samo spremenljivke, ki stojijo bolj zunaj. Računaš od znotraj navzven."
+  - say: "Najprej stolpič. Integriraš po $z$, zato sta $x$ in $y$ tu navadni števili."
+    line: "\\int_0^{1-x-y}x\\,dz=@"
+    answer: "x(1-x-y)"
+    hint: "Integral konstante je konstanta krat dolžina intervala. Konstanta je $x$."
+    wrong:
+      "1-x-y": "To je samo višina stolpiča. Manjka gostota $x$."
+      "(1-x-y)^2/2": "To je integral od $z$. Pod integralom je $x$, ta pa je konstanta."
+      "x^2/2": "Integriraš po $z$, ne po $x$."
+    check: "integrate(x, (z, 0, 1-x-y))"
+  - say: "Zdaj stolpiče sešteješ v steno. Po $y$ je $1-x$ število. Pusti ga skupaj v oklepaju, pa bo krajše."
+    line: "x\\int_0^{1-x}\\big((1-x)-y\\big)\\,dy=@"
+    answer: "x(1-x)^2/2"
+    hint: "Piši $a=1-x$. Potem je $\\int_0^a(a-y)\\,dy=a^2-\\frac{a^2}2$."
+    wrong:
+      "(1-x)^2/2": "Izginil je $x$ pred integralom."
+      "x(1-x)^2": "To je samo prvi člen. Odštej še $\\int_0^{1-x}y\\,dy$."
+      "x(1-x)/2": "Ko vstaviš $y=1-x$, dobiš kvadrat: $(1-x)^2$."
+    why: "Razpisano: $\\frac12(x-2x^2+x^3)$. To rabiš v zadnjem koraku."
+    check: "integrate(integrate(x, (z, 0, 1-x-y)), (y, 0, 1-x))"
+  - say: "Še vse stene skupaj, od $x=0$ do $x=1$."
+    line: "m=\\frac12\\int_0^1(x-2x^2+x^3)\\,dx=@"
+    answer: "1/24"
+    hint: "$\\frac12\\left(\\frac12-\\frac23+\\frac14\\right)$"
+    wrong: {"1/12": "Pozabljena je $\\frac12$ pred integralom."}
+    why: "Hitra kontrola: piramida ima prostornino $\\frac16$, gostota pa je povsod največ $1$. Masa mora biti manjša od $\\frac16$."
+    check: "integrate(integrate(integrate(x, (z, 0, 1-x-y)), (y, 0, 1-x)), (x, 0, 1))"
+- paper: "K1_2023 no. 4"
+  pts: 20
+  name: Masa in težišče čaše
+  ask: |-
+    Izračunaj maso telesa, ki je omejeno s ploskvama
+    $$z=\sqrt[4]{x^2+y^2}\quad\text{in}\quad z=\sqrt2$$
+    in ima gostoto enako $\rho(x,y,z)=z$.
+
+    Napiši še trikratni integral za $z$-koordinato težišča telesa. Tega integrala ni treba izračunati.
+  idea: "Vidiš $x^2+y^2$, krogle pa ni? To so **cilindrične koordinate**: $r$ je razdalja od osi $z$, $\\varphi$ je kot okoli nje, $z$ ostane. Potem je vse kot prej, le da pod integral dodaš še faktor $r$."
+  figure:
+    box: [-2.2, 2.2, -2.2, 2.2, 0, 2]
+    axes: [x, y, z]
+    slide: {name: s, from: 0, to: 1.98, start: 0.8, label: "razdalja r"}
+    items:
+    - {surface: "(u cos(v), u sin(v), sqrt(u))", u: [0, 2], v: [0, 2pi]}
+    - {curve: "(s t, 0, 0)", t: [0, 1], look: dash}
+    - {point: "(s, 0, sqrt(s))"}
+    - {curve: "(s, 0, sqrt(s)+(sqrt(2)-sqrt(s))t)", t: [0, 1], look: main, after: 2}
+    - {curve: "(2cos t, 2sin t, sqrt(2))", t: [0, 2pi], look: dark, after: 3}
+    - {curve: "(2cos t, 2sin t, 0)", t: [0, 2pi], look: dash, after: 3}
+    - {surface: "(s cos(u), s sin(u), sqrt(s)+(sqrt(2)-sqrt(s))v)", u: [0, 2pi], v: [0, 1], after: 5}
+    - {point: "(0, 0, 6sqrt(2)/7)", label: T, after: 7}
+  final: {answer: "4pi/3", line: "m=@"}
+  steps:
+  - say: "Prvo ploskev zapiši z $r$. Velja $x^2+y^2=r^2$."
+    line: "z=\\sqrt[4]{r^2}=@"
+    answer: "sqrt(r)"
+    hint: "Četrti koren je potenca $\\frac14$, torej $r^{2\\cdot\\frac14}$."
+    wrong: {"r": "To bi bil navadni koren iz $r^2$. Tu je četrti.", "r^1/2": "Eksponent daj v oklepaj: r^(1/2). Lahko napišeš tudi sqrt(r).", "r^2": "Koren potenco zmanjša: $2\\cdot\\frac14=\\frac12$."}
+    check: "root(r**2, 4)"
+  - say: "Stolpič gre od dna do strehe. Katera ploskev je dno? Preizkusi na sredini, pri $r=0$."
+    pick:
+    - {a: "dno $z=\\sqrt r$, streha $z=\\sqrt2$", ok: true}
+    - {a: "dno $z=\\sqrt2$, streha $z=\\sqrt r$", why: "Pri $r=0$ je $\\sqrt r=0$, to pa je pod $\\sqrt2$."}
+    - {a: "dno $z=0$, streha $z=\\sqrt r$", why: "Ravnine $z=0$ v nalogi ni. To bi bil prostor pod čašo."}
+    why: "Torej $\\sqrt r\\le z\\le\\sqrt2$. Telo je vsebina čaše, polne do roba."
+  - say: "Kako široka so tla? Čaša se konča tam, kjer se dno in streha srečata."
+    line: "\\sqrt r=\\sqrt2\\;\\Rightarrow\\;r=@"
+    answer: "2"
+    hint: Kvadriraj obe strani.
+    wrong: {"sqrt(2)": "To je $\\sqrt r$. Kvadriraj, da dobiš $r$.", "4": "En kvadrat je dovolj: $(\\sqrt2)^2=2$."}
+    why: "Projekcija na tla je cel krog: $0\\le r\\le2$ in $0\\le\\varphi\\le2\\pi$."
+    check: "solve(sqrt(r)-sqrt(2), r)[0]"
+  - say: "Kaj pride pod integral? Gostota $\\rho=z$ krat faktor cilindričnih koordinat."
+    line: "m=\\int_0^{2\\pi}\\!d\\varphi\\int_0^2\\!dr\\int_{\\sqrt r}^{\\sqrt2}@\\;dz"
+    answer: "z r"
+    hint: "Faktor je razdalja od osi, torej $r$. Pred njim je še gostota."
+    wrong: {"z": "Manjka faktor $r$. Daleč od osi je isti košček kota $d\\varphi$ širši.", "r": "To da prostornino. Za maso dodaj gostoto $z$."}
+    why: "Kot $d\\varphi$ na razdalji $r$ pokrije lok $r\\,d\\varphi$. Od tod faktor $r$, ki mu na izpitu rečejo **Jacobijeva determinanta**: $J=r$."
+    check: "z*Matrix([r*cos(phi), r*sin(phi)]).jacobian([r, phi]).det().simplify()"
+  - say: "Integriraj po $z$. Pri tem je $r$ število."
+    line: "r\\cdot\\frac{z^2}2\\Big|_{\\sqrt r}^{\\sqrt2}=@"
+    answer: "r-r^2/2"
+    hint: "$(\\sqrt2)^2=2$ in $(\\sqrt r)^2=r$. Zgornja minus spodnja."
+    wrong:
+      "1-r/2": "Izginil je faktor $r$ spredaj."
+      "2r-r^2": "Deliti je treba še z 2."
+      "r^2/2-r": "Obratno: zgornja meja minus spodnja."
+    check: "integrate(z*r, (z, sqrt(r), sqrt(2)))"
+  - say: "Integriraj še po $r$. Od $\\varphi$ ni nič odvisno, zato kot prispeva kar $2\\pi$."
+    line: "m=2\\pi\\int_0^2\\left(r-\\frac{r^2}2\\right)dr=@"
+    answer: "4pi/3"
+    hint: "$2\\pi\\left(\\frac{r^2}2-\\frac{r^3}6\\right)$ pri $r=2$: v oklepaju je $2-\\frac86$."
+    wrong:
+      "2/3": "To je samo integral po $r$. Pomnoži še z $2\\pi$."
+      "-4pi/3": "Masa ni nikoli negativna. Integral od $\\frac{r^2}2$ je $\\frac{r^3}6$, ne $\\frac{r^3}3$."
+    check: "integrate(integrate(integrate(z*r, (z, sqrt(r), sqrt(2))), (r, 0, 2)), (phi, 0, 2*pi))"
+  - say: "Še **težišče**. To je povprečna višina, pri kateri šteje masa: $z_T=\\frac1m\\iiint_Vz\\,\\rho\\,dV$. Meje ostanejo iste. Kaj je zdaj pod integralom?"
+    line: "z_T=\\frac3{4\\pi}\\int_0^{2\\pi}\\!d\\varphi\\int_0^2\\!dr\\int_{\\sqrt r}^{\\sqrt2}@\\;dz"
+    answer: "z^2 r"
+    hint: "Kar je bilo pod integralom za maso, pomnoži še z $z$."
+    wrong: {"z r": "To je spet integral za maso. Dodaj še en $z$.", "z^2": "Faktor $r$ mora ostati."}
+    why: "Tu se na izpitu ustaviš. Za $x_T$ namesto $z$ dodaš $x$, a je tu zaradi simetrije $x_T=y_T=0$."
+    check: "z*z*Matrix([r*cos(phi), r*sin(phi)]).jacobian([r, phi]).det().simplify()"
+- paper: "2026_3 no. 5"
+  pts: 25
+  name: Ali polica zdrži
+  ask: |-
+    V podjetju izdelujejo zaščitni kovinski pokrov. Postavljen v koordinatni sistem je določen z neenačbama
+    $$x^2+y^2+z^2\le1\quad\text{in}\quad y\ge0.$$
+    Gostota tako postavljenega izdelka je (v ustreznih enotah)
+    $$\rho=\sqrt{x^2+y^2+(z-2)^2}.$$
+    Izdelati želijo 20 kosov. Računsko utemelji, ali smejo vse skladiščiti na polici z nosilnostjo 80 kg.
+  idea: "Krogla okoli izhodišča pomeni **sferične koordinate**. Gostota je razdalja do točke $P(0,0,2)$ in ta koren je videti grd. Trik: **najprej integriraj po $\\vartheta$**, ker tako koren izgine s substitucijo. Skoraj enaka naloga je bila tudi na kolokviju 2024."
+  figure:
+    box: [-1.2, 1.2, -0.4, 1.4, -1.2, 2.2]
+    axes: [x, y, z]
+    slide: {name: s, from: 0, to: pi, start: 1.1, label: "kot ϑ"}
+    note: "Puščica ρ je razdalja do P. Premikaj ϑ: kdaj je najkrajša in kdaj najdaljša?"
+    items:
+    - {surface: "(sin(u)cos(v), sin(u)sin(v), cos(u))", u: [0, pi], v: [0, pi]}
+    - {curve: "(cos t, 0, sin t)", t: [0, 2pi], look: soft}
+    - {point: "(0, 0, 2)", label: P}
+    - {point: "(0, 0.7sin(s), 0.7cos(s))"}
+    - {arrow: "(0, 0.7sin(s), 0.7cos(s))", at: "(0, 0, 0)", label: r}
+    - {arrow: "(0, -0.7sin(s), 2-0.7cos(s))", at: "(0, 0.7sin(s), 0.7cos(s))", label: "ρ"}
+    - {curve: "(0, 0.7sin t, 0.7cos t)", t: [0, s], look: main, after: 3}
+    - {curve: "(0, 0.7sin t, 0.7cos t)", t: [0, pi], look: dash, after: 5}
+    - {surface: "(0.7sin(u)cos(v), 0.7sin(u)sin(v), 0.7cos(u))", u: [0, pi], v: [0, pi], after: 7}
+  final: {answer: "7pi/5", line: "m_1=@"}
+  steps:
+  - say: "Meje. Tu je $r$ razdalja od izhodišča. Kot $\\vartheta$ meriš od osi $z$ navzdol, $\\varphi$ pa okoli nje. Cela krogla ima $0\\le\\varphi\\le2\\pi$. Kaj ostane pri $y=r\\sin\\varphi\\sin\\vartheta\\ge0$?"
+    line: "0\\le r\\le1,\\;\\;0\\le\\vartheta\\le\\pi,\\;\\;0\\le\\varphi\\le @"
+    answer: "pi"
+    hint: "$r$ in $\\sin\\vartheta$ nista negativna, zato mora biti $\\sin\\varphi\\ge0$."
+    wrong: {"2pi": "To je cela krogla. Pogoj $y\\ge0$ odreže polovico.", "pi/2": "To je le četrtina krogle. $x$ sme biti tudi negativen."}
+    check: "max(solveset(sin(Symbol('p', real=True)) >= 0, Symbol('p', real=True), Interval.Ropen(0, 2*pi)).boundary)"
+  - say: "Gostota. Razpiši $(z-2)^2$, nato uporabi $x^2+y^2+z^2=r^2$ in $z=r\\cos\\vartheta$."
+    line: "x^2+y^2+(z-2)^2=@"
+    answer: "r^2-4r cos(theta)+4"
+    hint: "$x^2+y^2+z^2-4z+4$. Prve tri skupaj so $r^2$. Kot napišeš kot theta."
+    wrong:
+      "r^2-4z+4": "Prav do sem. Zamenjaj še $z$ z $r\\cos\\vartheta$."
+      "r^2+4": "$(z-2)^2$ ima tudi srednji člen $-4z$."
+      "r^2-4r sin(theta)+4": "$\\vartheta$ meriš od osi $z$, zato je $z=r\\cos\\vartheta$."
+    why: "Gostota je koren iz tega."
+    check: "X, Y, Q = r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta); simplify(X**2+Y**2+(Q-2)**2)"
+  - say: "Zapiši maso. $\\vartheta$ damo najbolj noter, ker gre ta integral prvi. Košček krogle ima stranice $dr$, $r\\,d\\vartheta$ in $r\\sin\\vartheta\\,d\\varphi$. Zmnoži jih in dopiši faktor, ki stoji pred $dr\\,d\\vartheta\\,d\\varphi$."
+    line: "m_1=\\int_0^\\pi\\!d\\varphi\\int_0^1\\!dr\\int_0^\\pi\\!\\sqrt{r^2-4r\\cos\\vartheta+4}\\cdot @\\;d\\vartheta"
+    answer: "r^2 sin(theta)"
+    hint: "V treh stranicah se $r$ pojavi dvakrat, sinus pa enkrat."
+    wrong: {"r": "To je faktor cilindričnih koordinat. Tu sta od $r$ odvisni dve stranici.", "r^2": "Manjka še $\\sin\\vartheta$. Blizu osi $z$ so koščki ožji.", "r sin(theta)": "$r$ je na kvadrat."}
+    why: "Same številke v mejah, zato smeš vrstni red menjati. Ob korenu zdaj stoji $\\sin\\vartheta$, in ravno to rabiš za substitucijo."
+    check: "simplify(Matrix([r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]).jacobian([r, theta, phi]).det())"
+  - say: "Nova spremenljivka naj bo vse pod korenom: $t=r^2-4r\\cos\\vartheta+4$. Odvajaj po $\\vartheta$, $r$ je število."
+    line: "dt=@\\;d\\vartheta"
+    answer: "4r sin(theta)"
+    hint: "$(\\cos\\vartheta)'=-\\sin\\vartheta$, pred njim pa je $-4r$."
+    wrong: {"-4r sin(theta)": "Dva minusa: eden je že v $-4r$, drugi pride od odvoda kosinusa.", "2r-4cos(theta)": "To je odvod po $r$. Odvajaj po $\\vartheta$."}
+    why: "Zato je $r^2\\sin\\vartheta\\,d\\vartheta=\\frac r4\\,dt$ in sinusa ni več."
+    check: "diff(r**2-4*r*cos(theta)+4, theta)"
+  - say: "Nove meje. Pri $\\vartheta=0$ je $t=r^2-4r+4=(2-r)^2$. Kaj pa pri $\\vartheta=\\pi$?"
+    line: "\\vartheta=\\pi:\\quad t=@"
+    answer: "(2+r)^2"
+    hint: "$\\cos\\pi=-1$"
+    wrong: {"(2-r)^2": "$\\cos\\pi=-1$, zato se srednji člen prišteje.", "r^2+4": "To je pri $\\vartheta=\\frac\\pi2$, kjer je kosinus $0$."}
+    why: "Poglej sliko: $\\sqrt t$ je dolžina puščice $\\rho$. Zgoraj meri $2-r$, spodaj $2+r$."
+    check: "(r**2-4*r*cos(theta)+4).subs(theta, pi)"
+  - say: "Integral od $\\sqrt t$ je $\\frac23t^{3/2}$. Vstavi meji. Potenca $\\frac32$ pomeni: najprej koren, nato na tretjo."
+    line: "\\frac r4\\cdot\\frac23\\,t^{3/2}\\Big|_{(2-r)^2}^{(2+r)^2}=\\frac r6\\Big(@\\Big)"
+    answer: "(2+r)^3-(2-r)^3"
+    hint: "$\\big((2+r)^2\\big)^{3/2}=(2+r)^3$. Enako spodnja meja, vmes je minus."
+    wrong:
+      "(r+2)^3-(r-2)^3": "Pazi na koren: $\\sqrt{(r-2)^2}=|r-2|$. Ker je $r\\le1$, je to $2-r$."
+      "(2+r)^2-(2-r)^2": "Po korenu dobiš $2+r$ in $2-r$, nato ju daj na tretjo."
+    why: "Na izpitu zapiši tudi, zakaj je $|r-2|=2-r$: ker je $0\\le r\\le1$."
+    check: "simplify(6/r*integrate(r/4*sqrt(t), (t, (2-r)**2, (2+r)**2)))"
+  - say: "Odpravi oklepaja: $(2\\pm r)^3=8\\pm12r+6r^2\\pm r^3$. Pri odštevanju $8$ in $6r^2$ izgineta. Kaj ostane poleg $4r^2$?"
+    line: "\\frac r6\\big((2+r)^3-(2-r)^3\\big)=4r^2+@"
+    answer: "r^4/3"
+    hint: "V oklepaju ostane $24r+2r^3$. Vse krat $\\frac r6$."
+    wrong: {"r^3/3": "Pred oklepajem je $\\frac r6$, zato se potenca zviša za 1.", "r^4/6": "$r^3$ nastopi dvakrat: $r^3-(-r^3)=2r^3$.", "2r^3": "Pomnoži še s $\\frac r6$."}
+    check: "expand(r/6*((2+r)**3-(2-r)**3)) - 4*r**2"
+  - say: "Ostaneta $r$ in $\\varphi$. Po $\\varphi$ dobiš samo dolžino intervala, to je $\\pi$."
+    line: "m_1=\\pi\\int_0^1\\left(4r^2+\\frac{r^4}3\\right)dr=@"
+    answer: "7pi/5"
+    hint: "$\\frac43+\\frac1{15}=\\frac{21}{15}$"
+    wrong: {"7/5": "Manjka $\\pi$ od integrala po $\\varphi$.", "14pi/5": "Kot $\\varphi$ gre le do $\\pi$, ker je to polovica krogle."}
+    check: "pi*integrate(r/6*((2+r)**3-(2-r)**3), (r, 0, 1))"
+  - say: "20 kosov tehta $20\\cdot\\frac{7\\pi}5=28\\pi$ kg. Zdrži polica z 80 kg?"
+    pick:
+    - {a: "Da, ker je $28<80$", why: "Izgubljen je $\\pi$. Masa je $28\\pi$."}
+    - {a: "Da, ker je $28\\pi\\approx80$", why: "Za utemeljitev je to preveč na grobo. Oceni $\\pi$ navzdol, s $3$."}
+    - {a: "Ne, ker je $28\\pi>28\\cdot3=84>80$", ok: true}
+    why: "Kalkulatorja ni, zato vzameš $\\pi>3$. Ta stavek z oceno je del odgovora."

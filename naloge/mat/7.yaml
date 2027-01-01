@@ -1,0 +1,278 @@
+id: mat-7
+title: Krivuljni integrali
+goal: Izračunaš naboj ali maso krivulje in integral vektorskega polja po preseku dveh ploskev.
+page: mat/2-3
+keys: [sin, cos, sqrt, ^, pi, phi]
+tasks:
+- paper: "2022_4 no. 2"
+  pts: 15
+  name: Naboj na vijačnici
+  ask: |-
+    Izračunaj količino električnega naboja $Q$ na krivulji
+    $$\vec r(t)=\left(1+2\sin\tfrac t5,\;2\cos\tfrac t5,\;1-\tfrac45t\right)$$
+    od točke $A(1,2,1)$ do točke $B\left(2,\sqrt3,1-\tfrac{2\pi}{3}\right)$, če je dolžinska gostota naboja enaka $\rho=2|y|$.
+  idea: "Kot dolžina krivulje, le da vsak košček pomnožiš z njegovo gostoto: $Q=\\int\\rho\\,ds$, kjer je $ds=|\\dot{\\vec r}|\\,dt$. To je **krivuljni integral 1. vrste**. Enako računaš maso, zato je ta naloga na izpitu skoraj vsako leto."
+  figure:
+    box: [-0.5, 3, 0, 2.5, -2.5, 2]
+    slide: {name: s, from: 0, to: 2.6, start: 1.2, label: "parameter t"}
+    note: "Črtkana črta je razdalja |y| do stene y = 0. Daljša kot je, več naboja je na tistem koščku."
+    items:
+    - {surface: "(u, 0, v)", u: [-0.3, 2.8], v: [-2.3, 1.8]}
+    - {curve: "(1+2sin(t/5), 2cos(t/5), 1-4t/5)", t: [-1, 4], look: soft}
+    - {curve: "(1+2sin(t/5), 2cos(t/5), 1-4t/5)", t: [0, s], look: main, after: 1}
+    - {point: "(1, 2, 1)", label: A}
+    - {point: "(2, sqrt(3), 1-2pi/3)", label: B}
+    - {point: "(1+2sin(s/5), 2cos(s/5), 1-4s/5)"}
+    - {arrow: "(2cos(s/5)/5, -2sin(s/5)/5, -4/5)", at: "(1+2sin(s/5), 2cos(s/5), 1-4s/5)", label: v, after: 2}
+    - {curve: "(1+2sin(s/5), 2t cos(s/5), 1-4s/5)", t: [0, 1], look: dash, after: 3}
+  final: {answer: "4sqrt(5)", line: "Q=@"}
+  steps:
+  - say: "Najprej meji. V točki $A$ je $z=1$, torej $t_A=0$. Kaj pa v $B$? Spet poglej $z$."
+    line: "1-\\tfrac45t=1-\\tfrac{2\\pi}{3}\\;\\Rightarrow\\;t_B=@"
+    answer: "5pi/6"
+    hint: "Ostane $\\frac45t=\\frac{2\\pi}3$. Množi s $\\frac54$."
+    wrong:
+      "2pi/3": "To je še $\\frac45t$. Izrazi $t$."
+      "8pi/15": "Ulomek je obrnjen: množiš s $\\frac54$, ne s $\\frac45$."
+    why: "Preveri še $x$: $1+2\\sin\\frac\\pi6=2$. Drži."
+    check: "solve(1-4*t/5-(1-2*pi/3), t)[0]"
+  - say: "Zdaj $ds$. Zanj rabiš hitrost, zato odvajaj vse tri koordinate."
+    line: "\\dot{\\vec r}(t)=@"
+    answer: "(2/5 cos(t/5), -2/5 sin(t/5), -4/5)"
+    hint: "Prva: $2\\cos\\frac t5\\cdot\\frac15$."
+    wrong:
+      "(2cos(t/5), -2sin(t/5), -4/5)": "Manjka odvod notranje funkcije $\\frac t5$, torej faktor $\\frac15$."
+      "(2/5 cos(t/5), 2/5 sin(t/5), -4/5)": "Odvod kosinusa ima minus."
+    check: "tuple(diff(c,t) for c in (1+2*sin(t/5), 2*cos(t/5), 1-4*t/5))"
+  - say: "Dolžina tega vektorja: kvadriraj, seštej, koren."
+    line: "ds=|\\dot{\\vec r}(t)|\\,dt=@\\;dt"
+    answer: "2/sqrt(5)"
+    hint: "$\\sqrt{\\frac4{25}+\\frac{16}{25}}$, ker je $\\sin^2+\\cos^2=1$."
+    wrong:
+      "4/5": "To je še pod korenom: $\\sqrt{\\frac{20}{25}}=\\sqrt{\\frac45}$."
+      "6/5": "Dolžin ne seštevaš. Najprej kvadrati, na koncu en koren."
+    check: "simplify(sqrt(sum(diff(c,t)**2 for c in (1+2*sin(t/5), 2*cos(t/5), 1-4*t/5))))"
+  - say: "Še gostota $\\rho=2|y|$. Vstavi $y$ s krivulje. Kot $\\frac t5$ gre od $0$ do $\\frac\\pi6$, tam je kosinus pozitiven in absolutna vrednost odpade."
+    line: "\\rho=2|y|=@"
+    answer: "4cos(t/5)"
+    hint: "$y=2\\cos\\frac t5$, pred njim pa je še 2."
+    wrong:
+      "2cos(t/5)": "To je samo $y$. Gostota je $2|y|$."
+      "4cos t": "V kosinusu ostane $\\frac t5$."
+      "2+4sin(t/5)": "To je $2x$. Gostota je odvisna od druge koordinate."
+    check: "2*Abs(2*cos(t/5)).subs(Abs(cos(t/5)), cos(t/5))"
+  - say: "Zmnoži: $\\rho\\,ds=\\frac{8}{\\sqrt5}\\cos\\frac t5\\,dt$. Kaj je integral od $\\cos\\frac t5$?"
+    line: "Q=\\tfrac{8}{\\sqrt5}\\int_0^{5\\pi/6}\\cos\\tfrac t5\\,dt=\\tfrac8{\\sqrt5}\\Big[\\,@\\,\\Big]_0^{5\\pi/6}"
+    answer: "5sin(t/5)"
+    hint: "Preveri z odvodom: odvod rezultata mora dati točno $\\cos\\frac t5$."
+    wrong:
+      "sin(t/5)": "Odvod tega je $\\frac15\\cos\\frac t5$. Popravi faktor."
+      "1/5 sin(t/5)": "Pri odvajanju množiš s $\\frac15$, pri integriranju pa s 5."
+      "-5sin(t/5)": "Minus dobiš pri integralu sinusa, tu pa je kosinus."
+    check: "integrate(cos(t/5), t)"
+  - say: "Vstavi meji."
+    line: "Q=\\tfrac{40}{\\sqrt5}\\left(\\sin\\tfrac\\pi6-\\sin0\\right)=@"
+    answer: "4sqrt(5)"
+    hint: "$\\sin\\frac\\pi6=\\frac12$ in $\\frac{20}{\\sqrt5}=\\frac{20\\sqrt5}{5}$."
+    wrong:
+      "8sqrt(5)": "$\\sin\\frac\\pi6$ je $\\frac12$, ne 1."
+      "20sqrt(5)": "$\\sqrt5$ je v imenovalcu: $\\frac{20}{\\sqrt5}$."
+    why: "Pri 1. vrsti gre $t$ vedno od manjšega k večjemu, tudi če je $A$ pri večjem $t$. Naboj s pozitivno gostoto ne more biti negativen."
+    check: "integrate(4*cos(t/5)*2/sqrt(5), (t,0,5*pi/6))"
+- paper: "K2_2025 no. 4"
+  pts: 25
+  name: Naboj na polarni krivulji
+  ask: |-
+    Izračunaj, koliko naboja $Q$ je na polarno podani krivulji
+    $$r=5\varphi^2,$$
+    kjer je $-1\le\varphi\le0$, če je dolžinska gostota naboja enaka
+    $$\rho=\varphi^2+1.$$
+  idea: "Spet $Q=\\int\\rho\\,ds$, parameter je kar kot $\\varphi$. Ko se kot malo spremeni, se premakneš za $dr$ po žarku in za $r\\,d\\varphi$ pravokotno nanj. Pitagora da **$ds=\\sqrt{r^2+\\dot r^2}\\,d\\varphi$**. Ista krivulja je bila na izpitu že trikrat, samo meji sta drugi."
+  figure:
+    box: [-0.5, 4.5, -4.7, 0.5]
+    axes: [x, y]
+    slide: {name: s, from: -1, to: -0.15, start: -0.85, label: "kot φ"}
+    note: "Puščici kažeta premik pri majhni spremembi kota, zelo povečano. Stranica, ki zapre trikotnik, je ds."
+    items:
+    - {curve: "(5t^2 cos t, 5t^2 sin t)", t: [-1, 0], look: soft}
+    - {curve: "(5t^2 cos t, 5t^2 sin t)", t: [-1, s], look: main, after: 3}
+    - {curve: "(5s^2 t cos(s), 5s^2 t sin(s))", t: [0, 1], look: dash}
+    - {point: "(5s^2 cos(s), 5s^2 sin(s))"}
+    - {arrow: "(-5s^2 sin(s)/4, 5s^2 cos(s)/4)", at: "(5s^2 cos(s), 5s^2 sin(s))", label: "r dφ"}
+    - {arrow: "(10s cos(s)/4, 10s sin(s)/4)", at: "(5s^2 cos(s)-5s^2 sin(s)/4, 5s^2 sin(s)+5s^2 cos(s)/4)", label: dr}
+    - {arrow: "(10s cos(s)/4-5s^2 sin(s)/4, 10s sin(s)/4+5s^2 cos(s)/4)", at: "(5s^2 cos(s), 5s^2 sin(s))", after: 2}
+  final: {answer: "8", line: "Q=@"}
+  steps:
+  - say: "Za $ds$ rabiš $r$, ki ga že imaš, in njegov odvod po kotu."
+    line: "\\dot r=\\frac{dr}{d\\varphi}=@"
+    answer: "10phi"
+    hint: "Odvajaj $5\\varphi^2$ po $\\varphi$."
+    wrong: {"5phi": "Manjka faktor 2 iz odvoda $\\varphi^2$."}
+    check: "diff(5*phi**2, phi)"
+  - say: "Vstavi pod koren: $r^2+\\dot r^2$."
+    line: "ds=\\sqrt{\\,@\\,}\\;d\\varphi"
+    answer: "25phi^4+100phi^2"
+    hint: "$(5\\varphi^2)^2+(10\\varphi)^2$"
+    wrong:
+      "5phi^4+10phi^2": "Kvadriraj tudi števili 5 in 10."
+      "5phi^2+10phi": "Manjkata kvadrata: $r^2+\\dot r^2$."
+      "100phi^2": "To je samo $\\dot r^2$. Prištej še $r^2$."
+    why: "Isto dobiš z $x=r\\cos\\varphi$, $y=r\\sin\\varphi$ in $\\dot x^2+\\dot y^2$, le da je dlje. Na izpitu lahko greš po tej poti, če formule nimaš na listu."
+    check: "simplify(diff(5*phi**2*cos(phi),phi)**2+diff(5*phi**2*sin(phi),phi)**2)"
+  - say: "Izpostavi $25\\varphi^2$ in ga daj pred koren. Koren iz kvadrata je **absolutna vrednost**: $\\sqrt{\\varphi^2}=|\\varphi|$. Tu je past: $\\varphi$ gre od $-1$ do $0$. Kako $5|\\varphi|$ zapišeš brez absolutne vrednosti?"
+    line: "\\sqrt{25\\varphi^2(\\varphi^2+4)}=5|\\varphi|\\sqrt{\\varphi^2+4}=\\big(@\\big)\\cdot\\sqrt{\\varphi^2+4}"
+    answer: "-5phi"
+    hint: "Poskusi $\\varphi=-1$: priti mora $+5$. Kaj narediš s predznakom?"
+    wrong:
+      "5phi": "Preveri pri $\\varphi=-1$: $5|\\varphi|=5$, $5\\varphi$ pa je $-5$. Zapiši brez absolutne vrednosti, tako da bo pozitivno."
+      "-25phi": "Koreniti moraš tudi 25."
+    why: "Če ta minus spregledaš, dobiš $Q=-8$. Če gre kot čez 0, integral pri $0$ razdeli na dva dela."
+    check: |-
+      q=Symbol('q', negative=True)
+      sqrt(25*q**2).subs(q, phi)
+  - say: "Zdaj imaš $Q=\\int_{-1}^0(\\varphi^2+1)(-5\\varphi)\\sqrt{\\varphi^2+4}\\,d\\varphi$. Vzemi novo spremenljivko za to, kar je pod korenom: $u=\\varphi^2+4$. Kaj postane gostota?"
+    line: "\\varphi^2+1=@"
+    answer: "u-3"
+    hint: "Iz $u=\\varphi^2+4$ izrazi $\\varphi^2$ in prištej 1."
+    wrong:
+      "u-4": "To je $\\varphi^2$. Prištej še 1."
+      "u+5": "$\\varphi^2=u-4$, štirica gre na drugo stran z minusom."
+    check: "solve(phi**2+4-u, phi**2)[0]+1"
+  - say: "Še diferencial. Iz $u=\\varphi^2+4$ sledi $du=2\\varphi\\,d\\varphi$."
+    line: "-5\\varphi\\,d\\varphi=@\\;du"
+    answer: "-5/2"
+    hint: "$\\varphi\\,d\\varphi=\\frac{du}2$"
+    wrong:
+      "5/2": "Minus ostane."
+      "-10": "Deliš z 2, ne množiš: $\\varphi\\,d\\varphi=\\frac{du}{2}$."
+      "-5": "$\\varphi\\,d\\varphi$ je samo polovica $du$."
+    check: "simplify(-5*phi/diff(phi**2+4, phi))"
+  - say: "Nova spremenljivka ima novi meji. Koliko je $u$ pri $\\varphi=-1$ in koliko pri $\\varphi=0$? Napiši v tem vrstnem redu."
+    line: "(u_1,\\,u_2)=@"
+    answer: "(5, 4)"
+    hint: "Vstavi v $u=\\varphi^2+4$."
+    wrong:
+      "(4, 5)": "Števili sta pravi, vrstni red ne. Spodnja meja je tista od $\\varphi=-1$."
+      "(3, 4)": "$(-1)^2=+1$."
+      "(-1, 0)": "To sta še meji za $\\varphi$."
+    why: "Spodnja meja je večja od zgornje. Če ju zamenjaš, se obrne predznak in minus pred $\\frac52$ izgine."
+    check: "((-1)**2+4, 0**2+4)"
+  - say: "Zmnoži $\\frac52(u-3)\\sqrt u=\\frac52u^{3/2}-\\frac{15}2u^{1/2}$ in integriraj vsak člen."
+    line: "Q=\\int_4^5\\tfrac52(u-3)\\sqrt u\\,du=\\Big[\\,@\\,\\Big]_4^5"
+    answer: "u^(5/2)-5u^(3/2)"
+    hint: "Integral od $u^{3/2}$ je $\\frac25u^{5/2}$, integral od $u^{1/2}$ pa $\\frac23u^{3/2}$."
+    wrong:
+      "u^5/2-5u^3/2": "Eksponent daj v oklepaj: u^(5/2)-5u^(3/2)."
+      "u^(5/2)-3u^(3/2)": "Drugi člen: $\\frac{15}2\\cdot\\frac23=5$."
+      "5/2 u^(5/2)-15/2 u^(3/2)": "Potenci sta pravi, manjka pa deljenje z novima eksponentoma $\\frac52$ in $\\frac32$."
+    check: "expand(integrate(expand(Rational(5,2)*(u-3)*sqrt(u)), u))"
+  - say: "Vstavi meji. Pri $u=5$ se člena lepo odštejeta: $25\\sqrt5-25\\sqrt5=0$."
+    line: "Q=0-\\left(4^{5/2}-5\\cdot4^{3/2}\\right)=@"
+    answer: "8"
+    hint: "$4^{5/2}=2^5=32$ in $4^{3/2}=2^3=8$."
+    wrong: {"-8": "V oklepaju je $32-40=-8$, pred njim pa je še minus.", "-72": "V oklepaju je med členoma minus, zato se zadnji člen na koncu prišteje: $-32+40$."}
+    why: "Hitra kontrola: gostota in dolžina sta pozitivni, zato mora biti tudi $Q$ pozitiven."
+    check: "integrate((p**2+1)*5*p*sqrt(p**2+4), (p,0,1))"
+- paper: "2025_1 no. 4"
+  pts: 30
+  name: Polje po preseku ploskev
+  ask: |-
+    Dan je krivuljni integral
+    $$\int_C2y\,dx+x\,dz.$$
+    (a) Računsko utemelji, ali je dan krivuljni integral neodvisen od integracijske poti $C$.
+
+    (b) Izračunaj dan krivuljni integral za primer, ko je krivulja $C$ presek ploskev $z=x^2+y^2$ in $z=2y+3$, orientirana v smeri urinega kazalca gledano iz $T(0,0,0)$.
+  idea: "To je **krivuljni integral 2. vrste**: polje $\\vec V=(2y,0,x)$ te na poti potiska naprej ali nazaj, ti pa seštevaš $\\vec V\\cdot\\dot{\\vec r}\\,dt$. Korena tu ni, šteje pa smer. Del (a) je samo en rotor, zato ga vzemi najprej."
+  figure:
+    box: [-3.2, 3.2, -3.2, 3.6, 0, 10]
+    slide: {name: s, from: 0, to: 2pi, start: 0.7, label: "parameter t"}
+    note: "T leži pod krivuljo. Na koncu se pokažeta še polje V in hitrost v: ko kažeta v podobno smer, integral raste, ko si nasprotujeta, pada."
+    items:
+    - {surface: "(u cos(v), u sin(v), u^2)", u: [0, 3.1], v: [0, 2pi]}
+    - {surface: "(u, v, 2v+3)", u: [-2.6, 2.6], v: [-1.5, 3.4]}
+    - {point: "(0, 0, 0)", label: T}
+    - {curve: "(2cos t, 1+2sin t, 0)", t: [0, 2pi], look: dash, after: 3}
+    - {curve: "(2cos t, 1+2sin t, 5+4sin t)", t: [0, 2pi], look: main, after: 5}
+    - {point: "(2cos(s), 1+2sin(s), 5+4sin(s))", after: 5}
+    - {arrow: "(-sin(s), cos(s), 2cos(s))", at: "(2cos(s), 1+2sin(s), 5+4sin(s))", label: v, after: 6}
+    - {arrow: "(0.3(2+4sin(s)), 0, 0.6cos(s))", at: "(2cos(s), 1+2sin(s), 5+4sin(s))", label: V, after: 6}
+  steps:
+  - say: "(a) Integral je neodvisen od poti samo, če je polje potencialno, torej če je njegov rotor nič. Pred $dx$ stoji $P=2y$, $dy$ ni, zato $Q=0$, pred $dz$ stoji $R=x$. Zapis $R_y$ pomeni odvod $R$ po $y$."
+    line: "\\operatorname{rot}\\vec V=(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)=@"
+    answer: "(0, -1, -2)"
+    hint: "Različna od nič sta samo odvoda $R_x=1$ in $P_y=2$."
+    wrong:
+      "(0, 1, 2)": "Oba odvoda imata v formuli pred sabo minus."
+      "(0, 1, -2)": "Druga komponenta je $P_z-R_x=0-1$."
+      "(0, -2, -1)": "Zamenjano: $R_x$ gre v drugo komponento, $P_y$ v tretjo."
+      "(0, 0, -1)": "$x$ stoji pred $dz$, zato je to $R$, ne $Q$."
+    check: "P,Q,R=2*y,Integer(0),x\n(diff(R,y)-diff(Q,z), diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y))"
+  - say: "Kaj iz tega zapišeš pri (a)?"
+    pick:
+    - {a: "Ni neodvisen od poti, ker $\\operatorname{rot}\\vec V\\ne\\vec0$", ok: true}
+    - {a: "Je neodvisen, ker je prva komponenta rotorja 0", why: "Nič morajo biti vse tri komponente."}
+    - {a: "Je neodvisen, ker je rotor konstanten", why: "Konstanten ni dovolj, biti mora ničelni vektor."}
+    why: "Zato bližnjice s potencialom ni in krivuljo moraš zares parametrizirati."
+  - say: "(b) Presek: izenači oba $z$, torej $x^2+y^2=2y+3$, in dopolni do popolnega kvadrata."
+    line: "x^2+(y-1)^2=@"
+    answer: "4"
+    hint: "$y^2-2y=(y-1)^2-1$. Enico prestavi k trojki."
+    wrong:
+      "3": "$(y-1)^2$ ima še $+1$, ki ga moraš prišteti tudi na desni."
+      "2": "Ko $-1$ prestaviš na desno, postane $+1$: $3+1$."
+    why: "Od zgoraj vidiš krožnico s središčem $(0,1)$ in polmerom 2."
+    check: "expand(x**2+(y-1)**2-(x**2+y**2-2*y-3))"
+  - say: "Zdaj smer. Točka $T$ je pod krivuljo, ti pa jo želiš obhoditi, kot da gledaš od zgoraj. Kako kroži od zgoraj?"
+    pick:
+    - {a: "V nasprotni smeri urinega kazalca", ok: true}
+    - {a: "V smeri urinega kazalca", why: "Predstavljaj si uro na stropu in poglej skozi njo z druge strani: kazalca se vrtita obratno. Od spodaj gledaš gor, od zgoraj pa dol."}
+    why: "Torej navadni $\\cos t,\\ \\sin t$ z rastočim $t$ že gresta v pravo smer. Pri napačni smeri bi se obrnil predznak integrala."
+  - say: "Parametriziraj v tej smeri. Za $x$ in $y$ vzemi središče plus polmer krat $(\\cos t,\\sin t)$, $z$ pa dobiš iz ravnine $z=2y+3$."
+    line: "\\vec r(t)=@"
+    answer: "(2cos t, 1+2sin t, 5+4sin t)"
+    also: ["(-2sin t, 1+2cos t, 5+4cos t)", "(2sin t, 1-2cos t, 5-4cos t)", "(-2cos t, 1-2sin t, 5-4sin t)"]
+    hint: "$y=1+2\\sin t$ vstavi v $2y+3$."
+    wrong:
+      "(2cos t, 1+2sin t, 3+4sin t)": "$2y+3=2(1+2\\sin t)+3$. Z 2 pomnoži tudi enico."
+      "(2cos t, 2sin t, 3+4sin t)": "Središče je pri $y=1$, ne v izhodišču."
+      "(4cos t, 1+4sin t, 5+8sin t)": "4 je kvadrat polmera."
+      "(2sin t, 1+2cos t, 5+4cos t)": "To leži na krivulji, kroži pa od zgoraj v smeri urinega kazalca."
+      "(2cos t, 1-2sin t, 5-4sin t)": "To leži na krivulji, kroži pa od zgoraj v smeri urinega kazalca."
+    check: "X,Y=2*cos(t),1+2*sin(t)\n(X, Y, simplify(X**2+Y**2))"
+  - say: "Odvajaj $\\vec r=(2\\cos t,\\,1+2\\sin t,\\,5+4\\sin t)$."
+    line: "\\dot{\\vec r}(t)=@"
+    answer: "(-2sin t, 2cos t, 4cos t)"
+    hint: "Konstanti 1 in 5 odpadeta."
+    wrong:
+      "(2sin t, 2cos t, 4cos t)": "Odvod kosinusa ima minus."
+      "(-2sin t, 1+2cos t, 5+4cos t)": "Odvod konstante je 0."
+    check: "tuple(diff(c,t) for c in (2*cos(t), 1+2*sin(t), 5+4*sin(t)))"
+  - say: "Prvi člen: $2y\\,dx$. Namesto $y$ vstavi krivuljo, namesto $dx$ pa $\\dot x\\,dt$."
+    line: "2y\\,\\dot x=@"
+    answer: "-4sin t-8sin(t)^2"
+    hint: "$2(1+2\\sin t)\\cdot(-2\\sin t)$. Lahko pustiš tudi kot produkt. Kvadrat sinusa napišeš sin(t)^2."
+    wrong:
+      "2+4sin t": "To je samo $2y$. Pomnoži še z $\\dot x=-2\\sin t$."
+      "-2sin t-4sin(t)^2": "To je $y\\,\\dot x$. V integralu je $2y$."
+      "4sin t+8sin(t)^2": "$\\dot x=-2\\sin t$ ima minus."
+      "-4sin t-4sin(t)^2": "$2\\cdot2\\sin t\\cdot(-2\\sin t)=-8\\sin^2t$."
+    check: "expand(2*(1+2*sin(t))*diff(2*cos(t),t))"
+  - say: "Drugi člen: $x\\,dz$. Člena z $dy$ ni, zato $\\dot y$ sploh ne rabiš."
+    line: "x\\,\\dot z=@"
+    answer: "8cos(t)^2"
+    hint: "$2\\cos t\\cdot4\\cos t$, število pred kvadratom kosinusa."
+    wrong:
+      "4cos(t)^2": "To je $x\\,\\dot y$. Pred $dz$ stoji $x$, zato rabiš $\\dot z$."
+      "8cos t": "Množiš dva kosinusa, zato je kvadrat."
+      "2cos(t)(5+4sin t)": "To je $x\\cdot z$. Rabiš odvod $\\dot z$."
+    check: "2*cos(t)*diff(5+4*sin(t),t)"
+  - say: "Seštej in integriraj čez cel krog. Tam je $\\int\\sin t\\,dt=0$, $\\int\\sin^2t\\,dt$ in $\\int\\cos^2t\\,dt$ pa sta oba enaka $\\pi$."
+    line: "\\int_0^{2\\pi}\\left(-4\\sin t-8\\sin^2t+8\\cos^2t\\right)dt=@"
+    answer: "0"
+    hint: "$-4\\cdot0-8\\pi+8\\pi$"
+    wrong:
+      "-8pi": "Prištej še $8\\int\\cos^2t\\,dt$."
+      "-16pi": "Pred $8\\cos^2t$ je plus."
+      "16pi": "Pred $8\\sin^2t$ je minus."
+    why: "Pozor, to ni v nasprotju z (a). Neodvisnost bi zahtevala 0 na vsaki sklenjeni krivulji, tu se je izšlo samo na tej."
+    check: "integrate(2*(1+2*sin(t))*(-2*sin(t))+2*cos(t)*4*cos(t), (t,0,2*pi))"

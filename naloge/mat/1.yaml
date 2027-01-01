@@ -1,0 +1,181 @@
+id: mat-1
+title: Krivulje
+goal: Poiščeš dolžino krivulje, tangento in presek dveh ploskev.
+page: mat/1-2
+keys: [sin, cos, sqrt, pi]
+tasks:
+- paper: "2025_2 no. 1"
+  pts: 15
+  name: Dolžina krivulje
+  ask: |-
+    Podana je krivulja
+    $$\vec r(t)=\left(4\sin\tfrac{3t}{13},\;4\cos\tfrac{3t}{13},\;\tfrac{5t}{13}+1\right).$$
+    Izračunaj dolžino loka od $A(0,4,1)$ do $B\left(2\sqrt3,\,2,\,1+\tfrac{5\pi}{9}\right)$. Ali je krivulja podana z naravno parametrizacijo?
+  idea: "Misli si, da je $t$ čas in $\\vec r(t)$ lega muhe. **Dolžina = hitrost krat čas**, torej integral hitrosti. Rabiš samo dvoje: od kdaj do kdaj in kako hitro."
+  figure:
+    box: [-5, 5, -5, 5, 0, 4]
+    slide: {name: s, from: 0, to: "13pi/9", start: 1.2, label: "čas t"}
+    items:
+    - {curve: "(4sin(3t/13), 4cos(3t/13), 5t/13+1)", t: [-7, 14], look: soft}
+    - {curve: "(4sin(3t/13), 4cos(3t/13), 5t/13+1)", t: [0, s], look: main, after: 2}
+    - {point: "(0, 4, 1)", label: A}
+    - {point: "(2sqrt(3), 2, 1+5pi/9)", label: B}
+    - {point: "(4sin(3s/13), 4cos(3s/13), 5s/13+1)"}
+    - {arrow: "(36cos(3s/13)/13, -36sin(3s/13)/13, 15/13)", at: "(4sin(3s/13), 4cos(3s/13), 5s/13+1)", label: v, after: 3}
+  final: {answer: "13pi/9", line: "\\ell=@"}
+  steps:
+  - say: "Kdaj je muha v točki $A(0,4,1)$? Vzemi najlažjo koordinato, to je $z$."
+    line: "\\tfrac{5t}{13}+1=1\\;\\Rightarrow\\;t_A=@"
+    answer: "0"
+    hint: Na obeh straneh odštej 1.
+    wrong: {"13/5": "To bi bilo, če bi bil $z=2$. V točki $A$ je $z=1$."}
+    check: "solve(5*t/13+1-1, t, dict=False, positive=None) or 0"
+  - say: "In kdaj je v $B$? Spet iz $z$."
+    line: "\\tfrac{5t}{13}+1=1+\\tfrac{5\\pi}{9}\\;\\Rightarrow\\;t_B=@"
+    answer: "13pi/9"
+    hint: "Ostane $\\frac{5t}{13}=\\frac{5\\pi}{9}$. Množi s 13 in deli s 5."
+    wrong: {"5pi/9": "To je še $\\frac{5t}{13}$. Izrazi $t$.", "25pi/117": "Ulomek je obrnjen: množiš s $\\frac{13}{5}$."}
+    why: "Preveri še $x$: kot je $\\frac{3}{13}\\cdot\\frac{13\\pi}{9}=\\frac\\pi3$ in $4\\sin\\frac\\pi3=2\\sqrt3$. Drži."
+    check: "solve(5*t/13+1-(1+5*pi/9), t)[0]"
+  - say: "Zdaj hitrost. Odvajaj vsako koordinato po $t$. Ne pozabi na odvod notranje funkcije $\\frac{3t}{13}$."
+    line: "\\dot{\\vec r}(t)=@"
+    answer: "(12/13 cos(3t/13), -12/13 sin(3t/13), 5/13)"
+    hint: "Prva: $4\\cos\\frac{3t}{13}\\cdot\\frac{3}{13}$. Napiši kot vektor: (prva, druga, tretja)."
+    wrong:
+      "(4cos(3t/13), -4sin(3t/13), 5/13)": "Manjka odvod notranje funkcije, torej faktor $\\frac{3}{13}$."
+      "(12/13 cos(3t/13), 12/13 sin(3t/13), 5/13)": "Odvod kosinusa ima minus."
+    check: "tuple(diff(c,t) for c in (4*sin(3*t/13), 4*cos(3*t/13), 5*t/13+1))"
+  - say: "To je puščica na sliki. Kako hitra je muha, pove njena dolžina: kvadriraj, seštej, koren. Velja $\\sin^2+\\cos^2=1$."
+    line: "|\\dot{\\vec r}(t)|=\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}=@"
+    answer: "1"
+    hint: "$\\frac{144}{169}(\\cos^2+\\sin^2)+\\frac{25}{169}$"
+    wrong: {"17/13": "Dolžin ne seštevaš. Najprej kvadrati, na koncu en koren."}
+    why: "$\\sqrt{\\frac{144+25}{169}}=\\sqrt{\\frac{169}{169}}=1$"
+    check: "simplify(sqrt(sum(diff(c,t)**2 for c in (4*sin(3*t/13), 4*cos(3*t/13), 5*t/13+1))))"
+  - say: Dolžina je integral hitrosti od prvega do drugega časa.
+    line: "\\ell=\\int_0^{13\\pi/9}1\\,dt=@"
+    answer: "13pi/9"
+    hint: Integral od 1 je kar dolžina intervala.
+    check: "integrate(1,(t,0,13*pi/9))"
+  - say: "Še drugo vprašanje. **Naravna parametrizacija** pomeni, da gre točka ves čas s hitrostjo 1. Jo imaš?"
+    pick:
+    - {a: "Da, ker je $|\\dot{\\vec r}(t)|=1$ za vsak $t$", ok: true}
+    - {a: "Ne, ker se smer hitrosti spreminja", why: "Smer se sme spreminjati. Šteje samo, kako velika je hitrost."}
+    - {a: "Da, ker je $t_A=0$", why: "Kje začneš, ni pomembno. Šteje velikost hitrosti."}
+    why: Na izpitu ta razlog tudi zapiši, drugače izgubiš točke.
+- paper: "K1_2023 no. 5"
+  name: Tangenta in normalna ravnina
+  ask: |-
+    Podana je krivulja
+    $$\vec r(t)=(\cos t-\sin t,\;-\cos t-\sin t,\;-t).$$
+    Izračunaj dolžino loka med $T_1(1,-1,0)$ in $T_2(-1,1,\pi)$. Nato določi tangentno premico in normalno ravnino v točki $T_3\left(-1,-1,-\tfrac\pi2\right)$.
+  idea: "Hitrost ti da vse naenkrat: njena velikost da dolžino, njena smer pa **tangento** in **normalo ravnine**."
+  figure:
+    box: [-3, 3, -3, 3, -4, 4]
+    slide: {name: s, from: "-pi", to: pi, start: 0, label: "čas t"}
+    items:
+    - {curve: "(cos t-sin t, -cos t-sin t, -t)", t: ["-pi", pi], look: soft}
+    - {curve: "(cos t-sin t, -cos t-sin t, -t)", t: ["-pi", 0], look: main, after: 1}
+    - {point: "(1, -1, 0)", label: T₁}
+    - {point: "(-1, 1, pi)", label: T₂}
+    - {point: "(-1, -1, -pi/2)", label: T₃, after: 4}
+    - {curve: "(-1-t, -1+t, -pi/2-t)", t: [-1.6, 1.6], look: dark, after: 6}
+    - {point: "(cos(s)-sin(s), -cos(s)-sin(s), -s)"}
+    - {arrow: "(-sin(s)-cos(s), sin(s)-cos(s), -1)", at: "(cos(s)-sin(s), -cos(s)-sin(s), -s)", label: v, after: 2}
+  steps:
+  - say: "Najprej časa. $T_1$ je pri $t=0$, ker je tam $z=0$. Kaj pa $T_2(-1,1,\\pi)$?"
+    line: "-t=\\pi\\;\\Rightarrow\\;t_2=@"
+    answer: "-pi"
+    wrong: {"pi": "Tretja koordinata je $-t$, ne $t$."}
+    hint: "Poglej $z$: $-t=\\pi$."
+    why: "Preveri: $\\cos(-\\pi)-\\sin(-\\pi)=-1$. Drži. Čas je negativen, a to nič ne moti."
+    check: "-pi if (cos(-pi)-sin(-pi), -cos(-pi)-sin(-pi), pi) == (-1, 1, pi) else nan"
+  - say: Odvajaj vse tri koordinate.
+    line: "\\dot{\\vec r}(t)=@"
+    answer: "(-sin t-cos t, sin t-cos t, -1)"
+    hint: "$(\\cos t)'=-\\sin t$ in $(\\sin t)'=\\cos t$. Pazi na minuse v drugi."
+    wrong:
+      "(-sin t-cos t, -sin t-cos t, -1)": "Druga: odvod od $-\\cos t$ je $+\\sin t$."
+      "(sin t-cos t, sin t-cos t, -1)": "Prva: odvod od $\\cos t$ je $-\\sin t$."
+    check: "tuple(diff(c,t) for c in (cos(t)-sin(t), -cos(t)-sin(t), -t))"
+  - say: "Kvadriraj in seštej. Mešana člena $2\\sin t\\cos t$ se odštejeta."
+    line: "|\\dot{\\vec r}(t)|=@"
+    answer: "sqrt(3)"
+    hint: "$(\\sin t+\\cos t)^2+(\\sin t-\\cos t)^2=2$. Prištej še $(-1)^2$."
+    wrong: {"3": "To je še pod korenom.", "sqrt(2)": "Manjka tretja koordinata: $(-1)^2=1$."}
+    check: "simplify(sqrt(sum(diff(c,t)**2 for c in (cos(t)-sin(t), -cos(t)-sin(t), -t))))"
+  - say: "Integriraj od manjšega do večjega časa, torej od $-\\pi$ do $0$."
+    line: "\\ell=\\int_{-\\pi}^{0}\\sqrt3\\,dt=@"
+    answer: "sqrt(3) pi"
+    wrong: {"-sqrt(3) pi": "Dolžina ne more biti negativna. Spodnja meja je manjši čas."}
+    hint: Hitrost je stalna, zato samo množi z dolžino intervala.
+    check: "integrate(sqrt(3),(t,-pi,0))"
+  - say: "Zdaj $T_3\\left(-1,-1,-\\frac\\pi2\\right)$. Kateri čas je to in kakšna je tam hitrost?"
+    line: "t_3=\\tfrac\\pi2,\\qquad\\dot{\\vec r}\\left(\\tfrac\\pi2\\right)=@"
+    answer: "(-1, 1, -1)"
+    hint: "Vstavi $\\sin\\frac\\pi2=1$ in $\\cos\\frac\\pi2=0$."
+    wrong: {"(-1, -1, -pi/2)": "To je točka, rabiš pa hitrost. Vstavi v odvod."}
+    check: "tuple(diff(c,t).subs(t,pi/2) for c in (cos(t)-sin(t), -cos(t)-sin(t), -t))"
+  - say: "**Tangentna premica** gre skozi $T_3$ v smeri hitrosti. Parameter na premici naj bo $u$."
+    line: "\\vec r_T(u)=@"
+    answer: "(-1-u, -1+u, -pi/2-u)"
+    also: ["(-1+u, -1-u, -pi/2+u)"]
+    hint: "Točka plus $u$ krat smer: prva koordinata je $-1+u\\cdot(-1)$."
+    wrong: {"(-1, 1, -1)": "To je samo smer. Dodaj še točko $T_3$."}
+    check: "tuple(p+u*d for p,d in zip((-1,-1,-pi/2),(-1,1,-1)))"
+  - say: "**Normalna ravnina** stoji pravokotno na krivuljo, zato je hitrost kar njena normala: $-x+y-z=d$. Vstavi $T_3$ in zapiši celo enačbo."
+    line: "@"
+    answer: "-x+y-z=pi/2"
+    hint: "$d=-(-1)+(-1)-\\left(-\\frac\\pi2\\right)$"
+    wrong: {"-x+y-z=0": "Izračunaj še desno stran: v levo vstavi koordinate $T_3$.", "-x+y-z=-pi/2": "$z=-\\frac\\pi2$ in pred njim je minus, skupaj plus."}
+    check: "-(x+1)+(y+1)-(z+pi/2)"
+- paper: "K1_2026 no. 1"
+  pts: 15
+  name: Presek dveh ploskev
+  ask: "Poišči parametrizacijo presečišča paraboloida $z=x^2+y^2$ in ravnine $z=2x$."
+  idea: "Ravnina odreže skledo in rob reza je krivulja. Poglej jo od zgoraj: tam je **krožnica**, to pa znaš obhoditi s $\\cos$ in $\\sin$. Isti trik rabiš pozneje pri Stokesu."
+  figure:
+    box: [-1.5, 2.5, -2, 2, 0, 5]
+    slide: {name: s, from: 0, to: 2pi, start: 0.8, label: "parameter t"}
+    items:
+    - {surface: "(u cos(v), u sin(v), u^2)", u: [0, 2.1], v: [0, 2pi]}
+    - {surface: "(u, v, 2u)", u: [0, 2.3], v: [-1.5, 1.5]}
+    - {curve: "(1+cos t, sin t, 0)", t: [0, 2pi], look: dash, after: 2}
+    - {curve: "(1+cos t, sin t, 2+2cos t)", t: [0, 2pi], look: main, after: 4}
+    - {point: "(1+cos(s), sin(s), 2+2cos(s))", after: 4}
+  final: {answer: "(1+cos t, sin t, 2+2cos t)", line: "\\vec r(t)=@"}
+  steps:
+  - say: "Na preseku sta oba $z$ enaka. Izenači ju in se znebiš $z$."
+    line: "x^2+y^2=@"
+    answer: "2x"
+    hint: "Desna stran druge enačbe $z=2x$."
+    wrong: {"z": "Ravno $z$ želiš odstraniti. Zamenjaj ga z $2x$."}
+    check: "2*x"
+  - say: "To je krožnica, le da ji ni videti. Prestavi $2x$ na levo in dopolni do popolnega kvadrata."
+    line: "(x-1)^2+y^2=@"
+    answer: "1"
+    hint: "$x^2-2x=(x-1)^2-1$"
+    wrong: {"0": "$(x-1)^2$ vsebuje še $+1$, ki ga moraš prišteti tudi na desni.", "-1": "Ko $-1$ prestaviš na desno, postane $+1$."}
+    why: "Krožnica s središčem $(1,0)$ in polmerom 1. To je črtkana krivulja na sliki."
+    check: "expand((x-1)**2+y**2-(x**2+y**2-2*x))"
+  - say: "Obhodi jo. Točka na krožnici je središče plus polmer krat $(\\cos t,\\sin t)$."
+    line: "(x,\\,y)=@"
+    answer: "(1+cos t, sin t)"
+    also: ["(1+sin t, cos t)", "(1+cos t, -sin t)"]
+    hint: "Središče je $(1,0)$, polmer 1."
+    wrong: {"(cos t, sin t)": "To je krožnica okoli izhodišča. Prištej še središče.", "(cos t-1, sin t)": "Središče je pri $x=+1$."}
+    check: "(1+1*cos(t), 0+1*sin(t))"
+  - say: "Manjka še višina. Vzemi preprostejšo ploskev, torej ravnino $z=2x$, in $x=1+\\cos t$."
+    line: "z=@"
+    answer: "2+2cos t"
+    also: ["2+2sin t"]
+    hint: "Vstavi $x$ v $2x$."
+    wrong: {"1+2cos t": "Z 2 pomnoži oba člena."}
+    check: "2*(1+cos(t))"
+  - say: Zloži vse tri koordinate skupaj. To je odgovor.
+    line: "\\vec r(t)=@,\\quad 0\\le t<2\\pi"
+    answer: "(1+cos t, sin t, 2+2cos t)"
+    also: ["(1+sin t, cos t, 2+2sin t)", "(1+cos t, -sin t, 2+2cos t)"]
+    hint: "$(x,\\,y,\\,z)$ iz zadnjih dveh korakov."
+    why: "Preveri v skledi: $(1+\\cos t)^2+\\sin^2t=2+2\\cos t$. To je res $z$."
+    check: "(1+cos(t), sin(t), simplify((1+cos(t))**2+sin(t)**2))"

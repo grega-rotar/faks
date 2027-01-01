@@ -29,7 +29,7 @@ const long = (s) => { const x = nice(s, { weekday: "long", day: "numeric", month
 let META = null, BY = {}, SUB = {};
 const PAGES = { sl: {}, en: {} }, INDEX = {};
 window.FAKS = {
-  cards(all) { CARDS = all; },
+  tasks(all) { TOPICS_ = all; },
   meta(m) {
     META = m;
     for (const s of m.subjects) { SUB[s.id] = s; s.steps = s.lessons.filter((l) => !l.intro); for (const l of s.lessons) { l.subject = s; BY[l.id] = l; } }
@@ -88,7 +88,7 @@ function clean(raw) {
 function cleanPages(raw) {
   const out = { done: {}, at: {} };
   for (const [k, v] of Object.entries(raw?.done || {})) if (Array.isArray(v)) out.done[k.slice(0, 60)] = [v[0] ? 1 : 0, +v[1] || 0];
-  for (const [k, v] of Object.entries(raw?.at || {})) if (typeof v === "string") out.at[k] = v;
+  for (const [k, v] of Object.entries(raw?.at || {})) if (typeof v === "string" && v.length < 6000) out.at[k.slice(0, 60)] = v;
   return out;
 }
 const json = (k) => { try { return JSON.parse(read(k)); } catch { return null; } };
@@ -103,7 +103,8 @@ function merge(a, b) {
   s.mocks.sort((x, y) => x.date.localeCompare(y.date));
   if (o.t > s.t) { s.session = o.session; s.running = o.running; s.t = o.t; }
   for (const [id, v] of Object.entries(r.done)) if (!p.done[id] || v[1] > p.done[id][1]) p.done[id] = v;
-  p.at = { ...r.at, ...p.at };
+  const when = (v) => { try { return JSON.parse(v).t || 0; } catch { return 0; } };
+  for (const [id, v] of Object.entries(r.at)) if (!(id in p.at) || (id.startsWith("n/") && when(v) > when(p.at[id]))) p.at[id] = v; // steps of a problem: the newer ones
   return { s, p };
 }
 const SERVER = location.protocol.startsWith("http");
@@ -122,10 +123,10 @@ async function sync() {
     const now = merge({ s: S, p: P }, both); // a mark made while this was on its way stays
     S = now.s; P = now.p; keep();
     if (offline) { offline = false; side(); }
-    if (JSON.stringify([S, P]) !== before) { side(); if (!typing()) render(true); }
+    if (JSON.stringify([S, P]) !== before) { side(); if (!typing()) render(true); else W.refresh(); }
   } catch { if (!offline) { offline = true; side(); } }
 }
-const typing = () => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName) || here.page === "naloga" || here.page === "vaja" || here.page === "poskus" || here.page === "u";
+const typing = () => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName) || here.page === "naloga" || here.page === "vaja" || here.page === "poskus" || here.page === "r";
 function keep() { if (!(store("faks-v1", JSON.stringify(S)) && store("faks-pages", JSON.stringify(P)))) toast(L("Brskalnik ne shranjuje napredka.", "This browser does not save progress.")); }
 function save() { keep(); if (SERVER) { clearTimeout(sending); sending = setTimeout(sync, 800); } }
 const saveS = () => { S.t = Date.now(); save(); };
@@ -136,7 +137,7 @@ const doneIn = (s) => s.steps.filter((l) => isDone(l.id)).length;
 const nextIn = (s) => s.steps.find((l) => !isDone(l.id));
 const nextExam = () => META.subjects.find((s) => s.exam >= today());
 const blockId = (day, i) => `dan/${day}/${i}`;
-const blockDone = (day, i, b) => P.done[blockId(day, i)] ? isDone(blockId(day, i)) : b.cards.length && b.cards.every(cardDone) ? true : b.lessons.length > 0 && !b.papers.length && b.lessons.every(([id]) => isDone(id));
+const blockDone = (day, i, b) => P.done[blockId(day, i)] ? isDone(blockId(day, i)) : b.topics.length && b.topics.length === b.lessons.length && b.topics.every(topicDone) ? true : b.lessons.length > 0 && !b.papers.length && b.lessons.every(([id]) => isDone(id));
 
 /* past questions: solved first time is done; missed ones come back after 1, 3 and 7 days, never later than the day before the exam */
 const REPEAT = [1, 3, 7], markOf = (id) => S.log[id]?.mark || "", solved = (ids) => ids.filter((id) => markOf(id) === "ok").length;
@@ -157,6 +158,7 @@ const ICON = {
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', book: '<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.7c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500v13.700"/>',
   list: '<path d="M9 6h11.500M9 12h11.500M9 18h11.500M4 6h.01M4 12h.01M4 18h.01"/>', paper: '<path d="M6 3.500h8l4.500 4.500v12.500H6zM14 3.500V8h4.500M9 13h6M9 16.500h6"/>',
   again: '<path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/>', find: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
+  photo: '<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20v10.500H4z"/><circle cx="12" cy="13.500" r="3.200"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', spark: '<path d="M12 4l1.800 5.200L19 11l-5.200 1.800L12 18l-1.800-5.200L5 11l5.200-1.800z"/>', eye: '<path d="M3 12s3.300-6 9-6 9 6 9 6-3.300 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>', hintmark: '<path d="M9.500 18.500h5M10.500 21h3M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.100 1 1.800h5c0-.7.4-1.300 1-1.800A6 6 0 0 0 12 3z"/>',
   check: '<path d="m5.500 12.500 4.500 4.500 8.500-10"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>', left: '<path d="M19 12H5M11 6l-6 6 6 6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', light: '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>',
 };
@@ -191,18 +193,17 @@ const top_ = (crumbs) => { $("#top").innerHTML = `<button class="burger" data-ac
 
 /* ---------- today and the calendar ---------- */
 const subjectNames = (b) => b.subjects.map((id) => SUB[id].name).join(", ");
-/* what to open in a block, in order: guided lessons if there are any, else the written ones, then mock exams */
-function itemsOf(b) {
-  if (b.cards.length && lang === "sl") return b.cards.map((x) => ({ ...guided(x), goal: CARDS[x].goal, guided: x }));
-  return [...b.lessons.map(([id, part]) => ({ href: `#/${id}${part ? `/${part}` : ""}`, title: part && b.lessons.length === 1 ? b[lang][0] : step(id).name, done: isDone(id) })),
-    ...b.papers.map((p) => ({ href: `#/izpit/${p}`, title: `${L("Poskusni izpit", "Mock exam")} ${esc(paperOf(p)?.title || "")}`, done: false }))];
+/* what to open in a block, in order: a topic's problems if it has any, else the written lesson, then mock exams */
+function groupsOf(b) {
+  return [...b.lessons.map(([id, part]) => { const x = part ? null : topicOn(id); return x ? { title: x.title, goal: x.goal, done: topicDone(x.id), items: taskItems(x.id) } : { title: part && b.lessons.length === 1 ? b[lang][0] : step(id).name, done: isDone(id), href: `#/${id}${part ? `/${part}` : ""}` }; }),
+    ...b.papers.map((p) => ({ title: `${L("Poskusni izpit", "Mock exam")} ${esc(paperOf(p)?.title || "")}`, done: false, href: `#/izpit/${p}` }))];
 }
 function pageToday() {
   const day = today(), blocks = META.days[day] || [], exam = META.subjects.find((s) => s.exam === day), next = nextExam(), due = dueNow();
   const at = blocks.findIndex((b, i) => !blockDone(day, i, b)), b = blocks[at], later = Object.keys(META.days).find((d) => d > day);
   top_([[L("Danes", "Today"), ""]]);
-  const items = b ? itemsOf(b) : [], now = items.find((x) => !x.done), going = now?.guided && +P.at[`k/${now.guided}`] > 0;
-  const big = now ? `<p class="over">${subjectNames(b)}</p><h1>${now.title}</h1><p class="goal">${now.goal || (now.title === b[lang][0] ? "" : b[lang][0])}</p><a class="btn main start" href="${now.href}">${going ? L("Nadaljuj", "Continue") : L("Začni", "Start")}${icon("right")}</a>${items.length > 1 ? trail(items, true) : ""}`
+  const all = b ? groupsOf(b) : [], now = all.find((x) => !x.done), task = now?.items?.find((x) => !x.done), rest = all.filter((x) => x !== now && !x.done);
+  const big = now ? `<p class="over">${subjectNames(b)}</p><h1>${now.title}</h1><p class="goal">${now.goal || (now.title === b[lang][0] ? "" : b[lang][0])}</p><a class="btn main start" href="${task?.href || now.href}">${task && (task.going || now.items[0].done) ? L("Nadaljuj", "Continue") : L("Začni", "Start")}${icon("right")}</a>${now.items ? trail(now.items, true) : ""}${rest.length ? `<p class="soft then">${L("Potem", "Then")}: ${rest.map((x) => x.title).join(", ")}</p>` : ""}`
     : b ? `<p class="over">${subjectNames(b)}</p><h1>${b[lang][0]}</h1><p class="goal">${b[lang][1] || ""}</p><button class="btn main start" data-act="block" data-day="${day}" data-i="${at}">${L("Opravljeno", "Done")}</button>`
     : `<p class="over">${long(day)}</p><h1>${exam ? `${L("Danes je izpit", "Exam day")}: ${exam.name}` : blocks.length ? L("Za danes je to vse", "That's all for today") : L("Danes je prosto", "Nothing planned today")}</h1>${later ? `<p class="goal">${between(day, later) === 1 ? L("Jutri", "Tomorrow") : long(later)}, ${META.days[later][0].time.split("–")[0]}: ${META.days[later][0][lang][0]}.</p>` : ""}`;
   view.innerHTML = `<div class="glow"></div><div class="today">
@@ -233,9 +234,8 @@ const subjectHead = (s) => { const n = between(today(), s.exam); return head(s.n
 function pageSubject(s) {
   const next = nextIn(s), intros = s.lessons.filter((l) => l.intro);
   top_([[s.name, s.id]]);
-  const own = lang === "sl" ? Object.keys(CARDS).filter((x) => x.startsWith(`${s.id}-`)) : [];
-  view.innerHTML = subjectHead(s) + tabs(s, "") + (own.length ? `<section class="own"><h2>${L("Vodene lekcije", "Guided lessons")}</h2>${trail(own.map(guided), true)}</section><h2 class="all">${L("Vse lekcije", "All lessons")}</h2>` : "") + `<ol class="flow steps">${s.steps.map((l) => { const x = split(l), ok = isDone(l.id); return `<li class="${ok ? "done" : l === next ? "now" : ""}"><button class="node" data-act="lesson" data-id="${l.id}" aria-pressed="${ok}" aria-label="${L("Končano", "Done")}: ${esc(step(l.id).full.replace(/<[^>]+>/g, ""))}">${ok || !x.code ? icon("check") : x.code}</button>
-    <a class="go" href="#/${l.id}"><span><b>${x.name}</b>${x.label && !x.code ? `<small>${x.label}</small>` : ""}${l === next ? `<small class="tagline">${doneIn(s) ? L("Naslednja lekcija", "Next lesson") : L("Začni tukaj", "Start here")}</small>` : ""}</span>${icon("right")}</a></li>`; }).join("")}</ol>
+  view.innerHTML = subjectHead(s) + tabs(s, "") + `<ol class="flow steps">${s.steps.map((l) => { const x = split(l), ok = isDone(l.id); return `<li class="${ok ? "done" : l === next ? "now" : ""}"><button class="node" data-act="lesson" data-id="${l.id}" aria-pressed="${ok}" aria-label="${L("Končano", "Done")}: ${esc(step(l.id).full.replace(/<[^>]+>/g, ""))}">${ok || !x.code ? icon("check") : x.code}</button>
+    <a class="go" href="#/${topicOn(l.id) ? `r/${topicOn(l.id).id}` : l.id}"><span><b>${x.name}</b>${topicOn(l.id) ? `<small>${topicOn(l.id).tasks.map((q) => q.name).join(", ")}</small>` : x.label && !x.code ? `<small>${x.label}</small>` : ""}${l === next ? `<small class="tagline">${doneIn(s) ? L("Naslednja lekcija", "Next lesson") : L("Začni tukaj", "Start here")}</small>` : ""}</span>${icon("right")}</a></li>`; }).join("")}</ol>
     <section class="sec"><h2>${L("O lekcijah", "About the lessons")}</h2><div class="row">${intros.map((l, i) => `<a class="btn" href="#/${l.id}">${intros.length > 1 ? `${L("Uvod", "Introduction")} ${i + 1}` : L("Uvod", "Introduction")}</a>`).join("")}</div></section>`;
 }
 async function pageText(id, anchor) {
@@ -246,7 +246,8 @@ async function pageText(id, anchor) {
   if (location.hash !== route) return;
   if (!body) { view.innerHTML = head(L("Strani ni mogoče odpreti", "This page can't be opened"), L("Preveri povezavo in poskusi znova.", "Check the connection and try again.")); return; }
   const i = l ? s.steps.indexOf(l) : -1, next = i >= 0 ? s.steps[i + 1] : l?.intro ? s.lessons[s.lessons.indexOf(l) + 1] : null, saved = P.at[id];
-  view.innerHTML = (plan ? subjectHead(s) + tabs(s, "/nacrt") : "") + `<div class="lesson"><article class="text ${l ? "" : "wide-text"}">${body}
+  const own = l && topicOn(id);
+  view.innerHTML = (plan ? subjectHead(s) + tabs(s, "/nacrt") : "") + `<div class="lesson"><article class="text ${l ? "" : "wide-text"}">${own ? `<p class="to-task"><a class="btn main" href="#/r/${own.id}">${L("Rešuj naloge", "Solve the problems")}${icon("right")}</a></p>` : ""}${body}
     ${l ? `<footer class="end row between">${i > 0 ? `<a class="btn" href="#/${s.steps[i - 1].id}">${icon("left")}${L("Nazaj", "Back")}</a>` : "<span></span>"}<span class="row">${l.intro ? "" : `<button class="btn ${isDone(id) ? "" : "main"}" data-act="finish" data-id="${id}">${isDone(id) ? `${icon("check")}${L("Končano, označi kot nedokončano", "Done, mark as not done")}` : L("Lekcija končana", "Finish the lesson")}</button>`}${next && (isDone(id) || l.intro) ? `<a class="btn main" href="#/${next.id}">${L("Naprej", "Next")}: ${step(next.id).label || step(next.id).name}${icon("right")}</a>` : ""}</span></footer>` : ""}</article>
     <nav class="toc" aria-label="${L("Na tej strani", "On this page")}"></nav></div>`;
   const text = $(".text");
@@ -462,11 +463,11 @@ function route() {
 function render(same) {
   const r = route(), old = here;
   if (!same && r.text && old.page === r.page && $(".text") && r.anchor) { here = r; jump(r.anchor); return; }
-  clearInterval(timer); timer = keys = spy = null; here = r; side(); document.body.classList.toggle("focus", r.page === "u" && !!CARDS[r.arg]);
+  clearInterval(timer); timer = keys = spy = null; here = r; side(); document.body.classList.remove("chat"); document.body.classList.toggle("focus", r.page === "r" && !!TOPICS_[r.arg]);
   const y = scrollY, { page, arg } = r;
   let wait;
   if (r.text) wait = r.page === "vodic" || BY[r.page] || r.page.endsWith("nacrt") ? pageText(page, same ? "" : r.anchor) : lost();
-  else if (page === "u") pageLearn(arg); else if (page === "") pageToday(); else if (page === "koledar") pageCalendar();
+  else if (page === "r") pageTask(arg, +r.more); else if (page === "") pageToday(); else if (page === "koledar") pageCalendar();
   else if (r.subject) arg === "naloge" ? pageProblems(SUB[page]) : arg ? lost() : pageSubject(SUB[page]);
   else if (page === "teme") pageTopics(); else if (page === "tema") pageTopic(arg); else if (page === "izpiti") pagePapers(); else if (page === "izpit") pagePaper(arg);
   else if (page === "napake") pageMistakes(); else if (page === "poskus") pageMock(arg);
@@ -477,7 +478,7 @@ function render(same) {
 }
 
 addEventListener("scroll", () => { places[location.hash] = scrollY; }, { passive: true });
-addEventListener("hashchange", () => { back = !clicked && location.hash in places; clicked = false; render(); if (!here.anchor && here.page !== "u") view.focus({ preventScroll: true }); });
+addEventListener("hashchange", () => { back = !clicked && location.hash in places; clicked = false; render(); if (!here.anchor && here.page !== "r") view.focus({ preventScroll: true }); });
 history.scrollRestoration = "manual";
 function begin() {
   document.documentElement.lang = lang; render(); sync();

@@ -26,9 +26,9 @@ Read only the part you need: `grep -n '^## '` a guide first, then that range of 
 - `originals/<Subject>/`: the untouched files (`0 Info`, `1 Predavanja`, `2 Vaje`, `3 Naloge in izpiti`, `4 Literatura`). New files go here.
 - `<Subject>/`: guides, and `text/` with the copies.
 - `index.html`, `html/`: **the study app, what the user reads.** One page, hand-written in `html/assets/app.js` and `app.css`. `html/data/` is generated from the guides, never edit it.
-- `kartice/<subject>/*.yaml`: **guided lessons, how the user actually learns.** One small idea per screen, something to drag or answer, a reason for every wrong answer. Played by `html/assets/learn.js` at `#/u/mat-0.1`. Copy the style of `kartice/mat/0.1.yaml`.
+- `naloge/<subject>/<n>.yaml`: **topics as real exam problems, how the user actually learns.** They write the steps, each is checked at once, a figure grows with the solution. Format and level: `naloge/README.md`, model: `naloge/mat/1.yaml`. Shown by `html/assets/learn.js` at `#/r/mat-1`, typed maths is read by `html/assets/math.js`.
 - `slovensko/`: the Slovenian version of every guide, same path. The app shows it by default, the English one behind a switch.
-- `server/server.mjs`: serves the app on localhost and keeps the progress of all devices in `~/.local/state/faks/progress.json`. Runs as the user service `faks` (port 4717). After a change to it: `systemctl --user restart faks`.
+- `server/server.mjs`: serves the app and keeps the progress of all devices in `~/.local/state/faks/progress.json`. Port 4717 is the private network, port 4727 goes to the internet and needs the password (set at `/geslo` on 4717). It also runs the tutor, command in `FAKS_TUTOR`. User services `faks` and `cloudflared-faks`. After a change: `systemctl --user restart faks`.
 - `app/`: past questions as images. `app/data.js` and `app/img/` are generated, `app/index.html` only leads to the app.
 - `Matematika III/PLAN.html`: an older hand-made page, not part of the app.
 - `tools/`: scripts.
@@ -40,7 +40,7 @@ Read only the part you need: `grep -n '^## '` a guide first, then that range of 
 | You changed | Run |
 |---|---|
 | any guide (`STUDY.md`, `PLAN.md`, `LESSONS*.md`) | make the same change in `slovensko/`, then `uv run tools/pages.py` (4 s). Headings must match one to one, or the page falls back to English |
-| a guided lesson in `kartice/` | `uv run tools/check_cards.py` (recalculates every answer), then `uv run tools/pages.py` |
+| a topic in `naloge/` | `uv run tools/check_tasks.py mat/2` (works every answer out again), then `uv run tools/pages.py` |
 | added a file to `originals/` | `uv run tools/text.py` (only new files are converted) |
 | typed out an exam or scan | `python3 tools/questions.py` |
 | `STUDY.md` or a math step in `PLAN.md` | `uv run app/build.py --plan` (only reads the plans again, a second) |
@@ -54,7 +54,7 @@ A text copy that starts with `<!-- transcribed` was typed from a scan. The tools
 ## Rules
 
 - Commit and push finished work to `main`, short message, no attribution lines.
-- The reader starts from zero: short sentences, plain English, Slovenian exam terms in bold, every step shown. Recalculate every number with a script.
+- The reader knows school maths (fractions, powers, simple derivatives) and nothing of the university topics. Start from an exam problem and explain only what it needs. Short sentences, plain English, Slovenian exam terms in bold, every step shown. Recalculate every number with a script.
 - Everything the user reads is a page of the app, never a link to a `.md` file. Slovenian, works offline from `index.html` too. No claude.ai artifacts.
 - Slovenian text says "ti" and has no gendered forms about the reader.
 - Some files in `originals/*/0 Info` list other students' numbers and scores. Never copy them into text or guides.

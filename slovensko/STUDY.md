@@ -193,8 +193,8 @@ Na dneve s predavanji in vajami je samo večerni termin. Če se ti termini ne uj
 
 | Dan | Ura | Predmet | Tema | Kaj narediti |
 |---|---|---|---|---|
-| **pet 1. jan** | 18:00–20:30 | Mat III | Ulomki, odvodi, integrali | Korak 0, lekcije 0.1–0.4. Razpored po minutah je v [načrtu](<Matematika III/PLAN.md#the-first-evening-minute-by-minute>). |
-| **sob 2. jan** | 09:00–12:00 | Mat III | Sinus, vektorji, krožnice, nato krivulje | Lekcije 0.5–0.7, nato začni korak 1. Sklop 01. |
+| **pet 1. jan** | 18:00–20:30 | Mat III | Krivulje | Korak 1. Sklop 01. |
+| **sob 2. jan** | 09:00–12:00 | Mat III | Ploskve | Korak 2. Sklop 02. |
 |  | 14:00–17:00 | Mat III | Krivulje, ploskve, tangentna ravnina | Koraka 1 in 2, pri vsakem prve tri naloge. Sklop 02. Zadnjih 30 min: Mathematica Sklop 01. |
 |  | 18:00–20:00 | KS + OE II | KS: Od glasu do bitov. OE II: Enote, naboj, tok, napetost, Ohm | KS 60 min po prvi uri iz [načrta za KS](<Komunikacijski sistemi/PLAN.md>), OE II od 19:00. [KS, lekcija L1](<Komunikacijski sistemi/LESSONS.md>) (P1). [OE II, lekcija F1](<Osnove elektrotehnike II/LESSONS-1.md>). |
 | **ned 3. jan** | 09:00–12:00 | Mat III | Integral s parametrom | Korak 3. Sklop 03. |
