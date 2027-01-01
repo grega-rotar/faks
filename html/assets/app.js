@@ -126,7 +126,7 @@ async function sync() {
     if (JSON.stringify([S, P]) !== before) { side(); if (!typing()) render(true); else W.refresh(); }
   } catch { if (!offline) { offline = true; side(); } }
 }
-const typing = () => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName) || here.page === "naloga" || here.page === "vaja" || here.page === "poskus" || here.page === "r";
+const typing = () => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName) || here.page === "naloga" || here.page === "vaja" || here.page === "poskus" || here.page === "r" || !!document.querySelector(".ex") || document.body.classList.contains("chat");
 function keep() { if (!(store("faks-v1", JSON.stringify(S)) && store("faks-pages", JSON.stringify(P)))) toast(L("Brskalnik ne shranjuje napredka.", "This browser does not save progress.")); }
 function save() { keep(); if (SERVER) { clearTimeout(sending); sending = setTimeout(sync, 800); } }
 const saveS = () => { S.t = Date.now(); save(); };
@@ -159,6 +159,7 @@ const ICON = {
   list: '<path d="M9 6h11.500M9 12h11.500M9 18h11.500M4 6h.01M4 12h.01M4 18h.01"/>', paper: '<path d="M6 3.500h8l4.500 4.500v12.500H6zM14 3.500V8h4.500M9 13h6M9 16.500h6"/>',
   again: '<path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/>', find: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
   photo: '<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20v10.500H4z"/><circle cx="12" cy="13.500" r="3.200"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', spark: '<path d="M12 4l1.800 5.200L19 11l-5.200 1.800L12 18l-1.800-5.200L5 11l5.200-1.800z"/>', eye: '<path d="M3 12s3.300-6 9-6 9 6 9 6-3.300 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>',
+  pic: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="m5 17 4.500-4 3 2.500L16 12l4 4"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>', hintmark: '<path d="M9.500 18.500h5M10.500 21h3M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.100 1 1.800h5c0-.7.4-1.300 1-1.800A6 6 0 0 0 12 3z"/>',
   check: '<path d="m5.500 12.500 4.500 4.500 8.500-10"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>', left: '<path d="M19 12H5M11 6l-6 6 6 6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', light: '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>',
 };
@@ -256,7 +257,7 @@ async function pageText(id, anchor) {
     const x = step(id), old = $("h2", text), h = document.createElement("h1");
     h.id = old.id; h.innerHTML = `${x.label ? `<small>${x.label}</small>` : ""}${x.name}`; old.replaceWith(h);
   }
-  maths(text);
+  maths(text); alive(text);
   $$(".tick input", text).forEach((box, n) => { const k = `${id}#${n}`; box.checked = isDone(k); box.onchange = () => setDone(k, box.checked); });
   contents(text, id, l);
   if (anchor) jump(anchor);
@@ -463,7 +464,7 @@ function route() {
 function render(same) {
   const r = route(), old = here;
   if (!same && r.text && old.page === r.page && $(".text") && r.anchor) { here = r; jump(r.anchor); return; }
-  clearInterval(timer); timer = keys = spy = null; here = r; side(); document.body.classList.remove("chat"); document.body.classList.toggle("focus", r.page === "r" && !!TOPICS_[r.arg]);
+  AI.home(); clearInterval(timer); timer = keys = spy = null; here = r; side(); document.body.classList.remove("chat"); document.body.classList.toggle("focus", r.page === "r" && !!TOPICS_[r.arg]);
   const y = scrollY, { page, arg } = r;
   let wait;
   if (r.text) wait = r.page === "vodic" || BY[r.page] || r.page.endsWith("nacrt") ? pageText(page, same ? "" : r.anchor) : lost();
@@ -474,7 +475,7 @@ function render(same) {
   else if (page === "naloga") { if (!Q[arg]) lost(); else { const t = topicFor(arg); session(t ? topicName(t) : L("Naloge", "Problems"), t ? `#/tema/${t.id}` : "#/teme", [arg]); pageDo(); } }
   else if (page === "vaja") { if (arg) { const t = topicOf(arg), p = paperOf(arg); if (!t && !p) return lost(); session(t ? topicName(t) : p.title, t ? `#/tema/${arg}` : `#/izpit/${arg}`, (t || p).qs, +r.more || 0); history.replaceState(null, "", "#/vaja"); } pageDo(); }
   else lost();
-  Promise.resolve(wait).then(() => { if (same) scrollTo(0, y); else if (back) scrollTo(0, places[location.hash] || 0); else if (!r.anchor && page !== "koledar") scrollTo(0, 0); back = false; dispatchEvent(new Event("scroll")); });
+  Promise.resolve(wait).then(() => { if (same) scrollTo(0, y); else if (back) scrollTo(0, places[location.hash] || 0); else if (!r.anchor && page !== "koledar") scrollTo(0, 0); back = false; dispatchEvent(new Event("scroll")); AI.place(); });
 }
 
 addEventListener("scroll", () => { places[location.hash] = scrollY; }, { passive: true });
