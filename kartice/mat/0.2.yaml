@@ -1,0 +1,115 @@
+id: mat-0.2
+page: mat/1-1/02-derivatives
+title: Odvodi
+goal: Odvajaš vse funkcije, ki jih rabiš na izpitu.
+cards:
+- say: Odvod pove, kako strm je graf
+  text: Modra črta se grafa samo dotika. Številka je njen **naklon**, torej koliko se dvigne, ko greš za 1 v desno.
+  lab: {kind: tangent, f: square, goal: 4, task: "Povleci točko tja, kjer je naklon 4.", done: "Pri x = 2 je naklon 4. Pri x = 1 je 2. Naklon je vedno dvakrat x, zato je odvod od x² enak 2x."}
+- ask: Kje je graf x² popolnoma raven?
+  pick:
+  - {a: "Na dnu, pri x = 0", ok: true}
+  - {a: "Pri x = 1", why: "Tam se že dviga, naklon je 2."}
+  - {a: "Nikjer", why: "Na dnu se graf za trenutek ne spušča in ne dviga."}
+  why: Tam je odvod 0. Tako poiščeš najnižjo ali najvišjo točko, kar je pogosta izpitna naloga.
+- say: Eksponent skoči naprej, zgoraj ostane eden manj
+  math: "\\left(x^{\\color{#0a8fd6}{n}}\\right)'={\\color{#0a8fd6}{n}}\\,x^{n-1}\\qquad\\left(x^5\\right)'=5x^4"
+  text: "Črtica ′ pomeni »odvod«."
+- ask: Odvod od $x^3$
+  check: "diff(x**3,x)"
+  pick:
+  - {a: "$3x^2$", v: "3*x**2", ok: true}
+  - {a: "$x^2$", v: "x**2", why: "Eksponent je manjši, kot mora biti. Manjka pa 3, ki skoči naprej."}
+  - {a: "$3x^3$", v: "3*x**3", why: "3 je spredaj, zgoraj pa mora ostati eden manj."}
+  why: 3 gre naprej, zgoraj ostane 2.
+- steps: Daljši izraz odvajaš po kosih
+  start: 3x^2+5x-7
+  list:
+  - {do: "Prvi kos: 3 ostane, x² da 2x.", math: "3\\cdot2x=6x"}
+  - {do: "Drugi kos: x da 1.", math: "5\\cdot1=5"}
+  - {do: "Tretji kos: samo število se ne spreminja, zato da 0.", math: "0"}
+  - {do: Skupaj., math: "6x+5"}
+- build: Sestavi odvod od $\;4x^2-3x+8$
+  check: "diff(4*x**2-3*x+8,x)"
+  v: "8*x-3"
+  answer: ["$8x$", "$-$", "$3$"]
+  extra: ["$+$", "$8$", "$4x$", "$3x$"]
+  why: 4 · 2x = 8x, −3x da −3, samo število 8 pa izgine.
+- say: Ulomek je tudi potenca
+  math: "\\frac1x=x^{-1}\\quad\\Rightarrow\\quad\\left(\\frac1x\\right)'=-1\\cdot x^{-2}=-\\frac{1}{x^2}"
+  text: Isto pravilo, samo eksponent je negativen.
+- ask: Odvod od $\;4x^3-\frac2x$
+  check: "diff(4*x**3-2/x,x)"
+  hint: "$-\\frac2x$ je −2 krat $\\frac1x$. Minus krat minus …"
+  pick:
+  - {a: "$12x^2-\\frac{2}{x^2}$", v: "12*x**2-2/x**2", why: "Pred ulomkom sta dva minusa, eden iz naloge in eden iz odvoda. Skupaj dasta plus."}
+  - {a: "$12x^2+\\frac{2}{x^2}$", v: "12*x**2+2/x**2", ok: true}
+  - {a: "$12x^2-2$", v: "12*x**2-2", why: "Odvod od $\\frac1x$ ni 1. Zapiši ga kot $x^{-1}$."}
+  why: "$-2\\cdot\\left(-\\frac{1}{x^2}\\right)=+\\frac{2}{x^2}$"
+- say: Funkcija, ki je sama svoj odvod
+  text: e je število, približno 2,718. Pri $e^x$ je naklon v vsaki točki enak višini.
+  lab: {kind: tangent, f: exp, task: "Povleci točko in primerjaj višino z naklonom.", done: "Vedno sta enaka. Zato je $(e^x)'=e^x$."}
+- say: Štirje odvodi, ki jih rabiš vedno
+  math: "\\begin{aligned}(e^x)'&=e^x&\\qquad(\\ln x)'&=\\tfrac1x\\\\[4pt](\\sin x)'&=\\cos x&(\\cos x)'&=-\\sin x\\end{aligned}"
+  text: "Minus je samo pri kosinusu. In pozor: **log x na tvojih izpitih pomeni ln x.**"
+- match: Poveži funkcijo in odvod
+  pairs:
+  - ["$\\sin x$", "$\\cos x$"]
+  - ["$\\cos x$", "$-\\sin x$"]
+  - ["$\\ln x$", "$\\frac1x$"]
+  - ["$e^x$", "$e^x$"]
+- say: Funkcija v funkciji
+  math: "\\big(\\sin(\\underbrace{3x}_{\\text{notranja}})\\big)'=\\cos(3x)\\cdot{\\color{#0a8fd6}{3}}"
+  text: Odvajaj zunanjo, notranjo pusti pri miru. Na koncu **pomnoži z odvodom notranje**. Temu se reče verižno pravilo.
+- ask: Odvod od $\;e^{x^2}$
+  check: "diff(exp(x**2),x)"
+  hint: "Zunanja je e na nekaj in ostane ista. Notranja je x². Kakšen je njen odvod?"
+  pick:
+  - {a: "$e^{x^2}$", v: "exp(x**2)", why: "Zunanja je prav. Manjka še odvod notranje funkcije x²."}
+  - {a: "$2x\\,e^{x^2}$", v: "2*x*exp(x**2)", ok: true}
+  - {a: "$x^2e^{x^2-1}$", v: "x**2*exp(x**2-1)", why: "Pravilo »eksponent naprej« velja za x na število. Tu je x v eksponentu."}
+  why: e ostane, notranja x² da 2x.
+- ask: Odvod od $\;\ln(\cos t)$
+  check: "diff(log(cos(t)),t)"
+  hint: "Zunanja: ln nečesa da 1 deljeno s tem nečim. Notranja: cos t."
+  pick:
+  - {a: "$\\frac{1}{\\cos t}$", v: "1/cos(t)", why: "To je samo zunanja. Pomnoži še z odvodom od cos t."}
+  - {a: "$\\frac{\\sin t}{\\cos t}$", v: "sin(t)/cos(t)", why: "Skoraj. Odvod kosinusa ima minus."}
+  - {a: "$-\\frac{\\sin t}{\\cos t}$", v: "-sin(t)/cos(t)", ok: true}
+  why: "$\\frac{1}{\\cos t}\\cdot(-\\sin t)$. To je iz vaj o krivuljah, ki pridejo jutri."
+- say: Dve funkciji, ki se množita
+  math: "(f\\cdot g)'=f'\\cdot g+f\\cdot g'"
+  text: Najprej odvajaj prvo in drugo pusti. Nato prvo pusti in odvajaj drugo. Seštej.
+- build: Sestavi odvod od $\;x^2\sin x$
+  check: "diff(x**2*sin(x),x)"
+  v: "2*x*sin(x)+x**2*cos(x)"
+  answer: ["$2x$", "$\\sin x$", "$+$", "$x^2$", "$\\cos x$"]
+  also: [["$x^2$", "$\\cos x$", "$+$", "$2x$", "$\\sin x$"]]
+  extra: ["$-$", "$x$"]
+  why: "Prva odvajana krat druga, plus prva krat druga odvajana."
+- say: Dve funkciji, ki se delita
+  math: "\\left(\\frac fg\\right)'=\\frac{f'\\,g-f\\,g'}{g^2}"
+  text: Podobno kot pri množenju, le da je vmes **minus** in spodaj kvadrat. Začneš z odvodom **zgornje**.
+- ask: Odvod od $\;\frac{t}{t+1}$
+  check: "diff(t/(t+1),t)"
+  hint: "Zgoraj: 1 · (t + 1) − t · 1."
+  pick:
+  - {a: "$\\frac{1}{(t+1)^2}$", v: "1/(t+1)**2", ok: true}
+  - {a: "$1$", v: "1", why: "Zgornje in spodnje ne smeš odvajati vsakega posebej in potem deliti."}
+  - {a: "$-\\frac{1}{(t+1)^2}$", v: "-1/(t+1)**2", why: "Vrstni red je obrnjen. Začneš z odvodom zgornje funkcije."}
+  why: "$\\frac{1\\cdot(t+1)-t\\cdot1}{(t+1)^2}=\\frac{1}{(t+1)^2}$"
+- steps: Del prave izpitne naloge
+  text: "Izpit 2018, naloga 1: odvod od $2^t\\sin t$ pri t = 0."
+  start: "2^t\\cdot\\sin t"
+  check: "diff(2**t*sin(t),t).subs(t,0)"
+  v: "1"
+  list:
+  - {do: "Nov odvod: pri številu na t dodaš ln tega števila.", math: "(2^t)'=2^t\\ln2"}
+  - {do: "Množita se, zato prva odvajana krat druga plus prva krat druga odvajana.", math: "2^t\\ln2\\cdot\\sin t+2^t\\cdot\\cos t"}
+  - {do: "Vstavi t = 0. Velja 2⁰ = 1, sin 0 = 0, cos 0 = 1.", math: "1\\cdot\\ln2\\cdot0+1\\cdot1=1"}
+- match: Še zadnji štirje za na pamet
+  pairs:
+  - ["$\\sqrt x$", "$\\frac{1}{2\\sqrt x}$"]
+  - ["$\\frac1x$", "$-\\frac{1}{x^2}$"]
+  - ["$3^x$", "$3^x\\ln3$"]
+  - ["$\\arctan x$", "$\\frac{1}{1+x^2}$"]

@@ -26,19 +26,21 @@ Read only the part you need: `grep -n '^## '` a guide first, then that range of 
 - `originals/<Subject>/`: the untouched files (`0 Info`, `1 Predavanja`, `2 Vaje`, `3 Naloge in izpiti`, `4 Literatura`). New files go here.
 - `<Subject>/`: guides, and `text/` with the copies.
 - `index.html`, `html/`: **the study app, what the user reads.** One page, hand-written in `html/assets/app.js` and `app.css`. `html/data/` is generated from the guides, never edit it.
+- `kartice/<subject>/*.yaml`: **guided lessons, how the user actually learns.** One small idea per screen, something to drag or answer, a reason for every wrong answer. Played by `html/assets/learn.js` at `#/u/mat-0.1`. Copy the style of `kartice/mat/0.1.yaml`.
 - `slovensko/`: the Slovenian version of every guide, same path. The app shows it by default, the English one behind a switch.
 - `server/server.mjs`: serves the app on localhost and keeps the progress of all devices in `~/.local/state/faks/progress.json`. Runs as the user service `faks` (port 4717). After a change to it: `systemctl --user restart faks`.
 - `app/`: past questions as images. `app/data.js` and `app/img/` are generated, `app/index.html` only leads to the app.
 - `Matematika III/PLAN.html`: an older hand-made page, not part of the app.
 - `tools/`: scripts.
 
-**Look of the app:** like ProcessSpace. White canvas, faint sidebar, one blue (`#0aafff`), Mona Sans, things drawn as steps on a line, one main button per page, light and dark. No 3D, no cards in cards, no second control for the same thing.
+**Look of the app:** like ProcessSpace. White canvas, faint sidebar, one blue (`#0aafff`), Mona Sans, things drawn as steps on a line, one main button per page, light and dark. The home page shows one thing to do, without codes like "Korak 0, Sklop 01". No 3D, no cards in cards, no second control for the same thing.
 
 ## After a change
 
 | You changed | Run |
 |---|---|
 | any guide (`STUDY.md`, `PLAN.md`, `LESSONS*.md`) | make the same change in `slovensko/`, then `uv run tools/pages.py` (4 s). Headings must match one to one, or the page falls back to English |
+| a guided lesson in `kartice/` | `uv run tools/check_cards.py` (recalculates every answer), then `uv run tools/pages.py` |
 | added a file to `originals/` | `uv run tools/text.py` (only new files are converted) |
 | typed out an exam or scan | `python3 tools/questions.py` |
 | `STUDY.md` or a math step in `PLAN.md` | `uv run app/build.py --plan` (only reads the plans again, a second) |

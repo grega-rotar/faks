@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["markdown-it-py"]
+# dependencies = ["markdown-it-py", "pyyaml"]
 # ///
 """Turn the Markdown guides into the data of the web app:  uv run tools/pages.py
 
@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote, unquote
 
+import yaml
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -240,6 +241,44 @@ def plain(body):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
 
 
+def cards():
+    """Guided lessons from kartice/: every text becomes HTML, formulas stay for the browser."""
+    class Plain:       # $...$ is maths here
+        name, lang = "kartice", "sl"
+
+    def short(text):
+        return inline(str(text), {"slugs": []}, Plain) if text not in (None, "") else ""
+
+    out = {}
+    for file in sorted((ROOT / "kartice").glob("*/*.yaml")):
+        lesson = yaml.safe_load(file.read_text())
+        for c in lesson["cards"]:
+            for k in ("check", "v"):
+                c.pop(k, None)
+            for k in ("say", "ask", "steps", "match", "build", "text", "why", "hint"):
+                if k in c:
+                    c[k] = short(c[k])
+            for o in c.get("pick", []):
+                o.pop("v", None)
+                o["a"], o["why"] = short(o["a"]), short(o.get("why"))
+            for s in c.get("list", []):
+                s["do"] = short(s["do"])
+            if "pairs" in c:
+                c["pairs"] = [[short(x) for x in p] for p in c["pairs"]]
+            for k in ("answer", "extra"):
+                if k in c:
+                    c[k] = [short(x) for x in c[k]]
+            if "also" in c:
+                c["also"] = [[short(x) for x in a] for a in c["also"]]
+            if "wrong" in c:
+                c["wrong"] = {k: short(v) for k, v in c["wrong"].items()}
+            if "lab" in c:
+                c["lab"] = {k: short(v) if k in ("task", "done") else v for k, v in c["lab"].items()}
+        page, _, part = lesson["page"].rpartition("/")
+        out[lesson["id"]] = {**lesson, "page": page, "part": part, "title": short(lesson["title"]), "goal": short(lesson["goal"])}
+    return out
+
+
 def write(name, call, *values):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(f"FAKS.{call}({','.join(json.dumps(v, ensure_ascii=False, separators=(',', ':')) for v in values)});\n")
@@ -274,6 +313,14 @@ def main():
         for b in blocks:
             for id, _ in b["lessons"]:
                 first.setdefault(id, len(first))
+    guided = cards()
+    write("cards.js", "cards", guided)
+    for blocks in plan.values():       # "lessons 0.1–0.4" in the plan -> the guided lessons
+        for b in blocks:
+            b["cards"] = []
+            m = re.search(r"[Ll]essons? 0\.(\d)(?:–0\.(\d))?", re.sub("<[^>]+>", "", " ".join(b["en"])))
+            if m and "mat" in b["subjects"]:
+                b["cards"] = [f"mat-0.{n}" for n in range(int(m[1]), int(m[2] or m[1]) + 1) if f"mat-0.{n}" in guided]
     subjects = []
     for folder, short, _, lessons, exam in SUBJECTS:
         out = []
