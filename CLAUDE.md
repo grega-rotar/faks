@@ -17,6 +17,8 @@ Never open a PDF to read text. Every PDF, slide deck and notebook has a text cop
 | a word, formula or task anywhere | `grep -rn "Stokes" */text --include=*.md` |
 | figures | the original in `originals/<Subject>/`, or exam questions as images in `app/img/` |
 
+**Text copies can lose maths.** In `Digitalne strukture/text` the line above a letter (NOT) is missing, and formulas in lectures are often scrambled. For a formula that matters, render that page of the original and look at it. Copies that start with `<!-- transcribed` are safe.
+
 Read only the part you need: `grep -n '^## '` a guide first, then that range of lines. `OE II` is Osnove elektrotehnike II, `KS` Komunikacijski sistemi, `DS` Digitalne strukture.
 
 ## Folders

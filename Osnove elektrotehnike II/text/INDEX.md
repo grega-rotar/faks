@@ -5,25 +5,25 @@ Made by `uv run tools/text.py`, don't edit. The original is at the same path in 
 
 ## 1 Predavanja
 
-Scans without text, only in `originals`: Zapiski OE I (ponovitev) - 1a (str. 1-51), Zapiski OE II
-
-- Zapiski OE I (ponovitev) - 1b (str. 52-102).md · 51 p · mostly pictures, check the PDF
+- Zapiski OE I (ponovitev) - 1a (str. 1-51).md · 51 p · typed from the scan
+- Zapiski OE I (ponovitev) - 1b (str. 52-102).md · 51 p · typed from the scan
 - Zapiski OE I (ponovitev) - 2.md · 67 p
+- Zapiski OE II.md · 121 p · typed from the scan
 
 ## 2 Vaje/Avditorne - Andraž Sivec
 
 Scans without text, only in `originals`: Vaja 09 - OE 2- AS (29.4.2026)
 
-- Vaja 01 - OE 2- AS.md · 12 p · mostly pictures, check the PDF
-- Vaja 02 - OE 2- AS.md · 15 p
-- Vaja 03 - OE 2- AS.md · 15 p
-- Vaja 04 - OE 2- AS - UNI.md · 13 p
-- Vaja 05 - OE 2- AS - UNI.md · 14 p
-- Vaja 06 - OE 2- AS - UNI.md · 15 p
-- Vaja 07 - OE 2- AS - UNI.md · 12 p
-- Vaja 08 - OE 2- AS.md · 12 p
-- Vaja 09 - OE 2- AS.md · 14 p · mostly pictures, check the PDF
-- Vaja 10 - OE 2- AS.md · 17 p
+- Vaja 01 - OE 2- AS.md · 12 p · typed from the scan
+- Vaja 02 - OE 2- AS.md · 15 p · typed from the scan
+- Vaja 03 - OE 2- AS.md · 15 p · typed from the scan
+- Vaja 04 - OE 2- AS - UNI.md · 13 p · typed from the scan
+- Vaja 05 - OE 2- AS - UNI.md · 14 p · typed from the scan
+- Vaja 06 - OE 2- AS - UNI.md · 15 p · typed from the scan
+- Vaja 07 - OE 2- AS - UNI.md · 12 p · typed from the scan
+- Vaja 08 - OE 2- AS.md · 12 p · typed from the scan
+- Vaja 09 - OE 2- AS.md · 14 p · typed from the scan
+- Vaja 10 - OE 2- AS.md · 17 p · typed from the scan
 
 ## 2 Vaje/Avditorne - Andrej Krenker
 
@@ -196,17 +196,17 @@ Scans without text, only in `originals`: Izpit_OE2_UNI_1975_06_07, Izpit_OE2_UNI
 - Izpit_OE2_UNI_2023_06_30.md · 5 p
 - Izpit_OE2_UNI_2023_09_01.md · 2 p
 - Izpit_OE2_UNI_2024_01_25.md · 3 p
-- Izpit_OE2_UNI_2024_06_17.md · 2 p
-- Izpit_OE2_UNI_2024_06_28.md · 3 p
-- Izpit_OE2_UNI_2024_09_03.md · 2 p
-- Izpit_OE2_UNI_2025_01_23.md · 2 p
-- Izpit_OE2_UNI_2025_06_16.md · 3 p
-- Izpit_OE2_UNI_2025_06_27.md · 3 p
-- Izpit_OE2_UNI_2025_09_03.md · 3 p
-- Izpit_OE2_UNI_2026_02_09.md · 2 p
-- Izpit_OE2_UNI_2026_06_12.md · 2 p
-- Izpit_OE2_UNI_2026_06_29.md · 2 p
-- Izpit_OE2_UNI_2026_09_03.md · 2 p
+- Izpit_OE2_UNI_2024_06_17.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2024_06_28.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2024_09_03.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2025_01_23.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2025_06_16.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2025_06_27.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2025_09_03.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2026_02_09.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2026_06_12.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2026_06_29.md · 0 p · typed from the scan
+- Izpit_OE2_UNI_2026_09_03.md · 0 p · typed from the scan
 - izpit_OE2_UNI_1999_09_07b.md · 3 p · mostly pictures, check the PDF
 - izpit_OE2_UNI_1999_09_08.md · 3 p
 

@@ -18,7 +18,7 @@ Made by `uv run tools/text.py`, don't edit. The original is at the same path in 
 - 06 P3b - Ethernet.md · 26 p
 - 07 P4 - Internetne komunikacije - omrežja z IP.md · 41 p
 - 08 P5 - Internetne komunikacije - transport po internetnih omrežjih.md · 15 p
-- 09 P5 - Posnetek table.md · 1 p
+- 09 P5 - Posnetek table.md · 1 p · mostly pictures, check the PDF
 - 10 P6a - Osnove brezžičnih komunikacij.md · 30 p
 - 11 P6b - Wi-Fi.md · 26 p
 - 12 P7 - Mobilne komunikacije.md · 44 p

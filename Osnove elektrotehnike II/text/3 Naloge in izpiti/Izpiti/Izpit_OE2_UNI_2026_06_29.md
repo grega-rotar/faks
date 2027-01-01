@@ -1,68 +1,56 @@
-## p1
-OSNOVE ELEKTROTEHNIKE II (UN)
-Izpit, 29. 6. 2026
-1. V homogenem magnetnem polju gostote 𝐵 = 200 mT kroži s hitrostjo
- 𝑤0 = 16 m/s delec z maso 𝑚 = 2 ∙ 10−19 kg in nabojem 𝑄 = 4 ∙ 10−15 As.
- Izračunajte njegov radij kroženja.
-2.
- Pravokotna zanka s tokom 𝐼z = 7 A in vzporeden
- raven vodnik s tokom 𝐼v = 70 A ležita na isti
- ravnini. Magnetni sili na zanko in vodnik delujeta
- odbojno. Koliko dela bi opravila magnetna sila, ki
- bi zanko odrinila daleč stran od vodnika? (𝑎 =
- 22 cm, 𝑏 = 60 cm in 𝑐 = 16 cm)
-3. Na jedru iz linearnega magnetika z 𝜇𝑟 = 250 je navitje z
- 800 ovoji. Preseka širšega in ožjega dela jedra sta v
- razmerju 2 ∶ 1, srednje dolžine magnetnih poti po jedru
- in reži pa so: 𝑙1 = 40 cm, 𝑙2 = 4 cm in 𝛿 = 1 mm. V reži
- smo izmerili gostoto magnetnega pretoka 𝐵 = 1,3 T.
- Kolikšen je bil takrat tok 𝐼 v navitju?
-4. Vzporedni RC dvopol zbuja harmonični tokovni vir (𝑅 = 25 kΩ,
- 𝐶 = 100 nF, 𝑖g(𝑡) = 5 · sin(𝜔𝑡 + π/4) mA, 𝜔 = 300 rad/s).
- Izračunajte energijo, ki je v trenutku 𝑡0 = 2 ms akumulirana v
- kondenzatorju.
-5. Ob času 𝑡 = 0 s razklenemo stikalo. Kolikšen je tok
- 𝑖𝐿skozi tuljavo ob času 𝑡1 = 0,3 ms)? (𝑈𝑔 =
- 15 V, 𝑅1 = 1 kΩ, 𝑅2 = 5 kΩ in 𝐿 = 780 mH)
-Ocene bodo objavljene v študijskem informacijskem sistemu STUDIS FE: https://studisfe.uni-lj.si/.
-Rešitve nalog bodo objavljene v spletni učilnici FE: https://e.fe.uni-lj.si/.
-## p2
-OSNOVE ELEKTROTEHNIKE II (UN)
-Izpit, 29. 6. 2026, rešitve
-1. Radij kroženja določa enačba:
- 𝑟= 𝑚𝑤0
- |𝑄|𝐵 = 4 mm.
-2. Izhajamo iz enačbe za delo magnetne sile pri premiku zanke od začetne do končne lege:
- 𝐴m = 𝐼Z(𝜙K − 𝜙Z). V našem primeru sta 𝜙K in 𝜙Z magnetna pretoka toka ravnega vodnika
- skozi zanko v smeri, ki podpira lastno magnetno polje toka v zanki – torej v list papirja.
- Začetna in končna vrednost pretoka toka ravnega vodnika v list papirja skozi zanko sta
- 𝜙Z = − 𝜇0𝐼V𝑏 ln (𝑎 + 𝑐) in 𝜙K = 0,
- 2π 𝑎
- iskano delo pa je:
- 𝜇0𝐼V𝑏
- 𝐴m = 𝐼Z(𝜙K − 𝜙Z) = −𝐼Z𝜙Z = 𝐼Z ln (𝑎 + 𝑐) = 32,1 µJ.
- 2π 𝑎
-3. Iz razmerij prerezov sklepamo na razmerje gostot magnetnih pretokov,
- 𝐴𝐵1 = 2𝐴𝐵2 = 2𝐴𝐵Δ ⇒ 𝐵1 = 2𝐵Δ = 2𝐵2,
- kar uporabimo v napetostni enačbi nadomestnega magnetnega vezja,
- 𝑁𝐼 = 𝐻1𝑙1 + 𝐻2(𝑙2 −𝛿) + 𝐻Δ𝛿
- 𝑁𝐼 = 2𝐵Δ 𝑙1 + 𝐵Δ (𝑙2 − 𝛿) + 𝐵Δ𝛿 = 𝐵Δ (2𝑙1 + 𝑙2 − 𝛿+ 𝜇r𝛿)
- 𝜇0𝜇r 𝜇0𝜇r 𝜇0 𝜇0𝜇r
- 𝐵Δ
- 𝐼=
- 𝜇0𝜇r𝑁(2𝑙1 + 𝑙2 − 𝛿 + 𝜇r𝛿) = 5,63 A.
-4. Analizo opravimo najprej v kompleksnem prostoru. Kazalec toka vira in admitanca dvopola
- sta:
- 𝑖g(𝑡) = 5 · sin(𝜔𝑡 + π/4) mA = 5 · cos(𝜔𝑡 − π/4) mA → 𝐼g = 5 · e−jπ/4 mA,
- 𝑌= 1 ⁄𝑅 + j𝜔𝐶 = (40 + j30) μS.
- Kazalec napetosti dvopola je
- 𝑈 = 𝐼g ⁄𝑌 ≅ 100 · e−j1,43 V.
- V trenutku 𝑡0 ima napetost dvopola vrednost 𝑢(𝑡0) ≐ 100 · cos(𝜔𝑡0 − 1,43) V ≅ 67,6 V,
- energija v kondenzatorju pa vrednost
- 𝑊e(𝑡0) = 𝐶𝑢2(𝑡0)⁄2 ≅ 228 μJ.
-5. Tok 𝑖𝐿(𝑡) določajo začetna in končna vrednost ter časovna konstanta prehodnega pojava:
- 𝑈g 𝑈g 𝐿
- 𝐼0 = 𝑖𝐿(0+) = 𝑖𝐿(0−) = = 15 mA in 𝐼∞ = = 2,5 mA ter 𝜏 = = 130 μs.
- 𝑅1 𝑅1 + 𝑅2 𝑅1 + 𝑅2
- Od tu sledi:
- 𝑖𝐿(𝑡) = 𝐼∞ + (𝐼0 − 𝐼∞)𝑒−𝑡⁄𝜏 → 𝑖𝐿(0,3 ms) = 3,74 mA.
+<!-- transcribed from the paper -->
+# 2026_06_29, 29. 6. 2026
+## no. 1 · force torque work
+V homogenem magnetnem polju gostote $B = 200\ \mathrm{mT}$ kroži s hitrostjo $w_0 = 16\ \mathrm{m/s}$ delec z maso $m = 2\cdot10^{-19}\ \mathrm{kg}$ in nabojem $Q = 4\cdot10^{-15}\ \mathrm{As}$. Izračunajte njegov radij kroženja.
+
+[Slika: krožnica polmera $r = ?$, $\mathbf{B}$ v list ($\otimes$); delec $Q, m$ je v najnižji točki s hitrostjo $\mathbf{w}_0$ v desno.]
+
+**Solution.** Magnetna sila je centripetalna, $|Q|w_0B = mw_0^2/r$:
+$$r = \frac{mw_0}{|Q|B}$$
+
+**Result:** $r = 4\ \mathrm{mm}$
+
+## no. 2 · force torque work
+Pravokotna zanka s tokom $I_\mathrm{z} = 7\ \mathrm{A}$ in vzporeden raven vodnik s tokom $I_\mathrm{v} = 70\ \mathrm{A}$ ležita na isti ravnini. Magnetni sili na zanko in vodnik delujeta odbojno. Koliko dela bi opravila magnetna sila, ki bi zanko odrinila daleč stran od vodnika? ($a = 22\ \mathrm{cm}$, $b = 60\ \mathrm{cm}$ in $c = 16\ \mathrm{cm}$)
+
+[Slika: dolg vodoraven vodnik s tokom $I_\mathrm{v}$ v desno; nad njim zanka s stranico $b$ vzporedno z vodnikom in višino $c$, spodnja stranica je $a$ nad vodnikom. Tok $I_\mathrm{z}$ teče v zgornji stranici v desno (v smeri urnega kazalca).]
+
+**Solution.** Delo pri premiku zanke je $A_\mathrm{m} = I_\mathrm{Z}(\phi_\mathrm{K}-\phi_\mathrm{Z})$, kjer pretok vodnika skozi zanko štejemo v smeri lastnega polja zanke (v list):
+$$\phi_\mathrm{Z} = -\frac{\mu_0I_\mathrm{V}b}{2\pi}\ln\frac{a+c}{a},\qquad \phi_\mathrm{K} = 0$$
+$$A_\mathrm{m} = -I_\mathrm{Z}\phi_\mathrm{Z} = I_\mathrm{Z}\frac{\mu_0I_\mathrm{V}b}{2\pi}\ln\frac{a+c}{a}$$
+
+**Result:** $A_\mathrm{m} = 32{,}1\ \mathrm{\mu J}$
+
+## no. 3 · magnetic circuit
+Na jedru iz linearnega magnetika z $\mu_r = 250$ je navitje z 800 ovoji. Preseka širšega in ožjega dela jedra sta v razmerju $2 : 1$, srednje dolžine magnetnih poti po jedru in reži pa so: $l_1 = 40\ \mathrm{cm}$, $l_2 = 4\ \mathrm{cm}$ in $\delta = 1\ \mathrm{mm}$. V reži smo izmerili gostoto magnetnega pretoka $B = 1{,}3\ \mathrm{T}$. Kolikšen je bil takrat tok $I$ v navitju?
+
+[Slika: jedro brez razvejitev. Glavni del ima presek $A$ in srednjo pot $l_1$, navitje $NI$ je na levem stebru. V desnem stebru je odsek s srednjo potjo $l_2$ (vključno z režo), ki je narisan dvakrat širši od ostalega jedra; v njegovi sredini je reža $\delta$. Presek širšega dela je torej $2A$.]
+
+**Solution.** Pretok je povsod enak, reža je v širšem delu:
+$$AB_1 = 2AB_2 = 2AB_\Delta \Rightarrow B_1 = 2B_\Delta = 2B_2$$
+$$NI = H_1l_1 + H_2(l_2-\delta) + H_\Delta\delta = \frac{B_\Delta}{\mu_0\mu_\mathrm{r}}(2l_1+l_2-\delta+\mu_\mathrm{r}\delta)$$
+$$I = \frac{B_\Delta}{\mu_0\mu_\mathrm{r}N}(2l_1+l_2-\delta+\mu_\mathrm{r}\delta)$$
+
+**Result:** $I = 5{,}63\ \mathrm{A}$
+
+## no. 4 · AC circuits
+Vzporedni RC dvopol zbuja harmonični tokovni vir ($R = 25\ \mathrm{k\Omega}$, $C = 100\ \mathrm{nF}$, $i_\mathrm{g}(t) = 5\cdot\sin(\omega t+\pi/4)\ \mathrm{mA}$, $\omega = 300\ \mathrm{rad/s}$). Izračunajte energijo, ki je v trenutku $t_0 = 2\ \mathrm{ms}$ akumulirana v kondenzatorju.
+
+[Slika: tokovni vir $i_\mathrm{g}(t)$ (puščica navzgor), vzporedno $R$ in $C$.]
+
+**Solution.** Kazalec toka: $5\sin(\omega t+\pi/4) = 5\cos(\omega t-\pi/4)$, torej $\underline{I}_\mathrm{g} = 5\,\mathrm{e}^{-\mathrm{j}\pi/4}\ \mathrm{mA}$.
+$$\underline{Y} = 1/R + \mathrm{j}\omega C = (40+\mathrm{j}30)\ \mathrm{\mu S},\qquad \underline{U} = \underline{I}_\mathrm{g}/\underline{Y} \cong 100\,\mathrm{e}^{-\mathrm{j}1{,}43}\ \mathrm{V}$$
+$$u(t_0) \doteq 100\cos(\omega t_0-1{,}43)\ \mathrm{V} \cong 67{,}6\ \mathrm{V},\qquad W_\mathrm{e}(t_0) = \tfrac12Cu^2(t_0)$$
+
+**Result:** $W_\mathrm{e}(t_0) \cong 228\ \mathrm{\mu J}$
+
+## no. 5 · transient
+Ob času $t = 0\ \mathrm{s}$ razklenemo stikalo. Kolikšen je tok $i_L$ skozi tuljavo ob času $t_1 = 0{,}3\ \mathrm{ms}$? ($U_g = 15\ \mathrm{V}$, $R_1 = 1\ \mathrm{k\Omega}$, $R_2 = 5\ \mathrm{k\Omega}$ in $L = 780\ \mathrm{mH}$)
+
+[Slika: zanka: vir $U_\mathrm{g}$ (+ zgoraj), $R_1$ v zgornji veji, $R_2$ navpično, $L$ v spodnji veji s tokom $i_L(t)$ v levo (nazaj proti viru). Stikalo je vzporedno z $R_2$ in ga pred $t = 0$ kratko sklepa.]
+
+**Solution.** Pred razklenitvijo je $R_2$ kratko sklenjen, tok tuljave pa je zvezen:
+$$I_0 = \frac{U_\mathrm{g}}{R_1} = 15\ \mathrm{mA},\quad I_\infty = \frac{U_\mathrm{g}}{R_1+R_2} = 2{,}5\ \mathrm{mA},\quad \tau = \frac{L}{R_1+R_2} = 130\ \mathrm{\mu s}$$
+$$i_L(t) = I_\infty + (I_0-I_\infty)\mathrm{e}^{-t/\tau}$$
+
+**Result:** $i_L(0{,}3\ \mathrm{ms}) = 3{,}74\ \mathrm{mA}$

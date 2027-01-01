@@ -1,76 +1,51 @@
-## p1
-OSNOVE ELEKTROTEHNIKE II (UN)
-Izpit, 3. 9. 2026
-1. Magnetni dipolski moment enakomerno namagnetenega
- paličastega magneta znaša 50 mAm2. Izračunajte absolutno
- vrednost vektorja magnetizacije v palici z izmerami: 𝑎 =
- 5 cm in 𝑏 = 𝑐 = 0,5 cm.
-2. V prostor s homogenim magnetnim poljem gostote 𝐵 = 45 mT je umeščena tuljava, ki jo
- oblikujeta tuljavnik pravokotnega preseka s površino 𝐴 = 15 cm2 in navitje z 200 ovoji ter
- tokom 𝐼 = 3 A. Os tuljave oklepa s smerjo magnetnega polja kot 𝛼 = 78°. Izračunajte
- absolutno vrednost navora na tuljavo.
-3. Na levem stebru trikrakega jedra iz
- linearnega magnetika z 𝜇r = 443 je navitje
- z 𝑁 = 600 ovoji. Desni steber ima režo
- dolžine 𝛿 = 1 mm. Vsi deli jedra imajo
- presek 𝐴 = 16 cm2; srednje dolžine
- magnetnih poti določa relacija 𝑙D = 𝑙L =
- 4𝑙S = 48 cm. V reži smo izmerili gostoto
- 𝐵 = 130 mT. Stresanje polja ob reži
- zanemarimo. Izračunajte tok v navitju.
-4.
- Bremena z impedancami 𝑍1 = 100 Ω, 𝑍2 = (30 + j20) Ω in 𝑍3 = −j500 Ω priključimo na
- simetričen trifazni sistem 230 V/400 V v vezavi zvezda s povratnim vodnikom. Določite
- delovno moč trifaznega bremena.
-5. Elemente električnega vezja določajo vrednosti
- 𝑈g = 30 V, 𝑅1 = 100 Ω, 𝑅2 = 50 Ω in 𝐿 = 6 mH.
- Stikalo v trenutku 𝑡 = 0 s razklenemo. Določite tok
- 𝑖(𝑡) skozi vir po razklenitvi stikala.
-Ocene bodo objavljene v študijskem informacijskem sistemu STUDIS FE: https://studisfe.uni-lj.si/.
-Rešitve nalog bodo objavljene v spletni učilnici FE: https://e.fe.uni-lj.si/.
-## p2
-OSNOVE ELEKTROTEHNIKE II (UN)
-Izpit, 3. 9. 2026, rešitve
-1. Ker je trajni magnet homogeno namagneten, je:
- 𝑘
- ∑ 𝛿𝛿
- 𝑀 = 𝛿l𝛿im→0 = 𝑚
- 𝛿𝛿 𝑉 = 𝑎𝑚𝑎𝑎 = 40 kA/m.
-2. Izhajamo iz enačb za magnetni dipol:
- 𝐦 = 𝑁𝑁𝐀, 𝐌 = 𝐦 × 𝐁 ⟹ 𝑀 = |𝐌| = |𝐦 × 𝐁| = 𝑚𝑚 sin𝛼 = 𝑁𝑁𝑁𝑁 sin𝛼 = 39,6 mNm.
-3. Izhajamo iz napetostne enačbe desne zanke in upoštevamo, da je gostota magnetnega
- pretoka v reži enaka tisti v desnem stebru, 𝐵Δ = 𝐵D:
- 𝐻S𝑙S − 𝐻D(𝑙D − 𝛿)−𝐻Δ𝛿 = 𝐵S𝑙S − 𝐵D(𝑙D − 𝛿) − 𝐵D𝛿 = 0 ⟹ 𝐵S = 𝑙D − 𝛿 + 𝜇r𝛿𝐵D = 1 T.
- μ0𝜇r μ0𝜇r μ0 𝑙S
- Pretok skozi levi krak je enak vsoti skozi ostala dva, 𝜙L = 𝜙S + 𝜙D. Pri enovitem preseku
- jedra je zato 𝐵L = 𝐵S + 𝐵D = 1,13 T. Iz napetostne enačbe leve zanke dobimo še iskani tok:
- 𝑁𝑁 − 𝐻L𝑙L − 𝐻S𝑙S = 𝑁𝑁 − 𝐵L𝑙L − 𝐵S𝑙S = 0 ⟹ 𝐼 = 𝐵L𝑙L + 𝐵S𝑙S = 1,98 A.
- μ0𝜇r μ0𝜇r μ0𝜇r𝑁
-4. Kompleksne moči na bremenih so:
- 2 2 2
- 𝑆1 = 𝑈1𝐼1∗ = 𝑈e∗f = 529 VA, 𝑆2 = 𝑈e∗f = 1221 + j814 VA, 𝑆3 = 𝑈e∗f = −j106 VA
- 𝑍1 𝑍2 𝑍3
- Delovna moč 𝑃 trifaznega bremena je Re 𝑆൧= Re 𝑆1 + 𝑆2 + 𝑆3൧ = 1750 W.
-5. Po razklenitvi stikala je tok skozi vir in tuljavo tolikšen, kot je bil pred tem tok skozi tuljavo,
- ⁄ . Po razklenitvi stikala je napetostna enačba zanke
- torej 𝑖(+0) = 𝑖(−0) = 𝑈g 𝑅1
- −𝑈g + (𝑅1 + 𝑅2)𝑖 + 𝐿𝑖′ = 0 ⟹ 𝐿𝑖′ + (𝑅1 + 𝑅2)𝑖 = 𝑈g.
- Nastavek za homogeni del ima eksponentno obliko, 𝐴eλt, rešitev za partikularni del pa
- ⁄ :
- ustreza toku v zanki, ko prehodni pojav izzveni, 𝑈g (𝑅1 + 𝑅2)
- 𝑈g
- 𝑖 = + 𝐴eλ𝑡.
- 𝑅1 + 𝑅2
- Ko to vstavimo v diferencialno enačbo, sledijo karakteristični polinom, 𝐿𝐿 + (𝑅1 + 𝑅2) = 0,
- ⁄ in časovna konstanta 𝜏 = −1 ⁄𝜆 ⁄ = 40 μs. Iz
- konstanta 𝜆 = −(𝑅1 + 𝑅2) 𝐿 = 𝐿 (𝑅1 + 𝑅2)
- začetne vrednosti toka sledi tudi konstanta 𝐴:
- 𝑈g 𝑈g 𝑈g 𝑈g
- 𝑖(+0) = = + 𝐴e+0λ ⟹ 𝐴 = − .
- 𝑅1 𝑅1 + 𝑅2 𝑅1 𝑅1 + 𝑅2
- Od tu sledi rešitev:
- ⁄
- 𝑈g 𝑈g 𝑈g
- 𝑖(𝑡) = + ൬ − ൰eλ𝑡 = ൫0,2 + 0,1 ∙ e−𝑡 40 μs ൯A.
- 𝑅1
- 𝑅1 + 𝑅2 𝑅1 + 𝑅2
+<!-- transcribed from the paper -->
+# 2026_09_03, 3. 9. 2026
+## no. 1 · magnetisation
+Magnetni dipolski moment enakomerno namagnetenega paličastega magneta znaša $50\ \mathrm{mAm^2}$. Izračunajte absolutno vrednost vektorja magnetizacije v palici z izmerami: $a = 5\ \mathrm{cm}$ in $b = c = 0{,}5\ \mathrm{cm}$.
+
+[Slika: paličast magnet (kvader) dolžine $a$, globine $b$ in višine $c$; polovici sta rdeča in modra.]
+
+**Solution.** Magnet je homogeno namagneten, zato je magnetizacija kar moment na volumen:
+$$M = \lim_{\delta V\to0}\frac{\sum_k\delta m}{\delta V} = \frac mV = \frac{m}{abc}$$
+
+**Result:** $M = 40\ \mathrm{kA/m}$
+
+## no. 2 · force torque work
+V prostor s homogenim magnetnim poljem gostote $B = 45\ \mathrm{mT}$ je umeščena tuljava, ki jo oblikujeta tuljavnik pravokotnega preseka s površino $A = 15\ \mathrm{cm^2}$ in navitje z 200 ovoji ter tokom $I = 3\ \mathrm{A}$. Os tuljave oklepa s smerjo magnetnega polja kot $\alpha = 78^\circ$. Izračunajte absolutno vrednost navora na tuljavo.
+
+**Solution.** Tuljava je magnetni dipol:
+$$\mathbf{m} = NI\mathbf{A},\quad \mathbf{M} = \mathbf{m}\times\mathbf{B} \Rightarrow M = mB\sin\alpha = NIAB\sin\alpha$$
+
+**Result:** $M = 39{,}6\ \mathrm{mNm}$
+
+## no. 3 · magnetic circuit
+Na levem stebru trikrakega jedra iz linearnega magnetika z $\mu_\mathrm{r} = 443$ je navitje z $N = 600$ ovoji. Desni steber ima režo dolžine $\delta = 1\ \mathrm{mm}$. Vsi deli jedra imajo presek $A = 16\ \mathrm{cm^2}$; srednje dolžine magnetnih poti določa relacija $l_\mathrm{D} = l_\mathrm{L} = 4l_\mathrm{S} = 48\ \mathrm{cm}$. V reži smo izmerili gostoto $B = 130\ \mathrm{mT}$. Stresanje polja ob reži zanemarimo. Izračunajte tok v navitju.
+
+[Slika: trikrako jedro. Navitje $IN$ na levem stebru, leva pot $l_\mathrm{L}$ teče od zgornjega do spodnjega vozlišča čez levi steber; srednji steber ima pot $l_\mathrm{S}$; desna pot $l_\mathrm{D}$ teče čez desni steber in vključuje režo $\delta$.]
+
+**Solution.** V reži in desnem stebru je ista gostota, $B_\Delta = B_\mathrm{D}$. Desna zanka:
+$$H_\mathrm{S}l_\mathrm{S} - H_\mathrm{D}(l_\mathrm{D}-\delta) - H_\Delta\delta = 0 \Rightarrow B_\mathrm{S} = \frac{l_\mathrm{D}-\delta+\mu_\mathrm{r}\delta}{l_\mathrm{S}}B_\mathrm{D} = 1\ \mathrm{T}$$
+Vozlišče: $\phi_\mathrm{L} = \phi_\mathrm{S}+\phi_\mathrm{D}$, pri enakih presekih $B_\mathrm{L} = B_\mathrm{S}+B_\mathrm{D} = 1{,}13\ \mathrm{T}$. Leva zanka:
+$$NI - H_\mathrm{L}l_\mathrm{L} - H_\mathrm{S}l_\mathrm{S} = 0 \Rightarrow I = \frac{B_\mathrm{L}l_\mathrm{L}+B_\mathrm{S}l_\mathrm{S}}{\mu_0\mu_\mathrm{r}N}$$
+
+**Result:** $I = 1{,}98\ \mathrm{A}$
+
+## no. 4 · three-phase
+Bremena z impedancami $\underline{Z}_1 = 100\ \Omega$, $\underline{Z}_2 = (30+\mathrm{j}20)\ \Omega$ in $\underline{Z}_3 = -\mathrm{j}500\ \Omega$ priključimo na simetričen trifazni sistem $230\ \mathrm{V}/400\ \mathrm{V}$ v vezavi zvezda s povratnim vodnikom. Določite delovno moč trifaznega bremena.
+
+**Solution.** Zaradi povratnega vodnika je na vsakem bremenu fazna napetost $U_\mathrm{ef} = 230\ \mathrm{V}$, $\underline{S}_k = U_\mathrm{ef}^2/\underline{Z}_k^*$:
+$$\underline{S}_1 = 529\ \mathrm{VA},\quad \underline{S}_2 = (1221+\mathrm{j}814)\ \mathrm{VA},\quad \underline{S}_3 = -\mathrm{j}106\ \mathrm{VA}$$
+$$P = \mathrm{Re}[\underline{S}_1+\underline{S}_2+\underline{S}_3]$$
+
+**Result:** $P = 1750\ \mathrm{W}$
+
+## no. 5 · transient
+Elemente električnega vezja določajo vrednosti $U_\mathrm{g} = 30\ \mathrm{V}$, $R_1 = 100\ \Omega$, $R_2 = 50\ \Omega$ in $L = 6\ \mathrm{mH}$. Stikalo v trenutku $t = 0\ \mathrm{s}$ razklenemo. Določite tok $i(t)$ skozi vir po razklenitvi stikala.
+
+[Slika: zanka: vir $U_\mathrm{g}$ (+ zgoraj), tok $i$ iz vira v desno skozi $R_1$ v zgornji veji, $R_2$ navpično, $L$ v spodnji veji. Stikalo je vzporedno z $R_2$ in ga pred $t = 0$ kratko sklepa.]
+
+**Solution.** Tok tuljave je zvezen: $i(0^+) = i(0^-) = U_\mathrm{g}/R_1$. Po razklenitvi:
+$$Li' + (R_1+R_2)i = U_\mathrm{g} \Rightarrow i = \frac{U_\mathrm{g}}{R_1+R_2} + A\mathrm{e}^{\lambda t},\quad \lambda = -\frac{R_1+R_2}{L},\quad \tau = -\frac1\lambda = 40\ \mathrm{\mu s}$$
+Iz začetne vrednosti $A = \dfrac{U_\mathrm{g}}{R_1} - \dfrac{U_\mathrm{g}}{R_1+R_2} = 0{,}1\ \mathrm{A}$.
+
+**Result:** $i(t) = (0{,}2 + 0{,}1\,\mathrm{e}^{-t/40\ \mathrm{\mu s}})\ \mathrm{A}$

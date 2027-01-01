@@ -1,76 +1,68 @@
-## p1
-OSNOVE ELEKTROTEHNIKE II (UN)
-izpit, 17. 6. 2024
- 𝑟0
-1. V vodniku s polmerom 𝑟0 = 2 cm je luknja polmera 2. Tok v vodniku
- je 𝐼 = 4 A. Izračunajte magnetni pretok skozi zanko, ki leži v ravnini z
- osjo vodnika in ima širino 𝑎 = 10 cm in dolžino 𝑙 = 1,5 m.
-2. Izbrani transformatorski pločevini smo izmerili histerezno zanko oziroma karakteristiko H-
- B glede na pričakovano maksimalno vrednost gostote magnetnega pretoka v njej. Iz
- karakteristike smo s preštevanjem kvadratkov ocenili, da znaša (integral) ∮𝐻d𝐵 = 45 J/m3.
- Izračunajte moč histereznih izgub v W/kg, če vemo, da bo jedro transformatorja obratovalo
- pri 60 Hz in je gostota pločevine 𝜌 = 7800 kg/m3.
- NI
-3. Elektromagnet sestavljata jedro in kotva iz materiala
- permeabilnosti 9800 µ0, skupne dolžine magnetne poti 50 cm in
- preseka 10 cm2. Določite tok v navitju s 100 ovoji, da bo sila
- med jedrom in kotvo 30 N.
-4. Izračunajte delo, ki ga opravi magnetna sila pri
- premiku kvadratne zanke s tokom 𝐼2 = 4 A iz
- začetne (1) v končno lego (2), če ima premi
- vodnik tok 𝐼1 = 5 A in je oddaljenost 𝑎 = 2 m.
- L
-5. Pri določeni krožni frekvenci je fazni kot dvopolnega vezja enak nič;
- 𝐶 = 10 μF, 𝐿 = 5 mH, 𝑅 = 1 Ω. Kolikšna je takrat impedanca vezja?
- C
- R
-Ocene bodo objavljene v študijskem informacijskem sistemu STUDIS FE: https://studisfe.uni-lj.si/.
-Rešitve nalog bodo objavljene v spletni učilnici FE: https://e.fe.uni-lj.si/.
-## p2
-OSNOVE ELEKTROTEHNIKE II (UN)
-izpit. 17. 6. 2024, rešitve
-1. Vodnik z luknjo upoštevamo kot sestavek dveh tokovnih premic z
- nasprotnimi tokovi. Toka 𝐼1 in 𝐼2 izračunamo preko tokovne gostote
- vodnika 𝐽 in površin vodnika z luknjo 𝐴, polnega vodnika 𝐴1 in luknje
- 𝐴2.
- 𝐼 4𝐼
- 𝐽= 𝐼 2
- 𝐴 = π(𝑟02 −𝑟02/4) = 3π𝑟0
- 𝐼1 = 𝐽𝐴1 = 4 𝐼2 = 𝐽𝐴2 = 1
- 3 𝐼, 3 𝐼
- Pretok skozi zanko zapišemo kot vsoto (razliko) pretokov obeh premic.
- 4 1
- 2𝑎 + 𝑟0 2𝑎 + 𝑟0
- 3 𝜇0𝐼𝐼 3 𝜇0𝐼𝐼 2 2
- 𝜙 = ln 2𝑎 ln = 𝜇0𝐼𝐼 ቍ = 850 nWb .
- 2π 𝑎 − 2π 6π ቌ4 ln 2 − ln
- 𝑎 + 𝑟0 𝑎+ 𝑟0
- 2 2
-2. Moč histereznih izgub je 𝑃his. = 𝑓 ∙∮ 𝐻d𝐵 ∙𝑣𝑣𝑣𝑣𝑣𝑣𝑣jedra.
- Če to moč delimo z maso jedra, 𝑚 = 𝜌 ∙𝑣𝑣𝑣𝑣𝑣𝑣𝑣jedra,
- dobimo iskane izgube, izražene v W/kg:
- 𝑃his.
- = 0,35 W/kg.
- 𝑚 = 𝑓 ∙∮𝜌𝐻d𝐵
-3. Magnetna sila med kotvo in jedrom je Fm = 2(B2 / 2µ0)S.
- l µF
- Gostoto B določa enačba: B = µ0µrNI / l, zato je:
- I= ≅
- µ µN 0Sm
- 0 r 78,8 mA.
-4. Izračunamo magnetni pretok v začetni in končni legi zanke, ter nato delo magnetne sile:
- ln 2𝑎 ln 5𝑎
- 𝜙1 = −𝜇0𝐼1 2𝑎
- 2π 𝑎 = −2,77 μWb, 𝜙2 = −𝜇02𝐼π1 𝑎 3𝑎 = −1,02 μWb
- 𝐴m = 𝐼2(𝜙2 − 𝜙1) = 7 μJ.
-5. Izrazimo admitanco dvopolnega vezja:
- 1
- 𝑌(𝜔) = j𝜔𝜔 + = j𝜔(𝐶((𝜔𝜔)2 + 𝑅2) − 𝐿) + 𝑅.
- j𝜔𝜔 + 𝑅 = −𝜔2𝐿j𝐿𝜔+𝜔 +j𝜔𝑅𝜔𝜔 + 1 (𝜔𝜔)2 + 𝑅2
- Pri krožni frekvenci 𝜔′, ko je Im[𝑌(𝜔′)] = 𝐶((𝜔′𝐿)2 + 𝑅2) − 𝐿= 0, je fazni kot vezja enak
- nič. Takrat sta admitanca in impedanca sledeči:
- 𝑅 𝑅
- 𝑌 = = 𝑅𝑅
- (𝜔′𝐿)2 + 𝑅2 = 𝐿⁄𝐶 𝐿 in 𝑍 = 𝑅𝐿𝑅 = 500 Ω.
- Informativno: iz enačbe 𝐶((𝜔′𝐿)2 + 𝑅2) − 𝐿 = 0 sledi tudi ta krožna frekvenca:
- 𝜔′ = ඥ1 ⁄𝐿𝐿 − 𝑅2 ⁄𝐿2 = 4467,66 rad/s.
+<!-- transcribed from the paper -->
+# 2024_06_17, 17. 6. 2024
+
+## no. 1 · field and flux
+
+V vodniku s polmerom $r_0 = 2$ cm je luknja polmera $\frac{r_0}{2}$. Tok v vodniku je $I = 4$ A. Izračunajte magnetni pretok skozi zanko, ki leži v ravnini z osjo vodnika in ima širino $a = 10$ cm in dolžino $l = 1{,}5$ m.
+
+[Slika: prerez okroglega vodnika s polmerom $r_0$, tok $I$ teče v list ($\otimes$). Luknja je na levi strani: njeno središče je $r_0/2$ levo od osi vodnika, tako da se dotika osi in levega roba. Zanka je desno, v vodoravni ravnini skozi os vodnika; bližnji rob je $a$ od osi vodnika, širina zanke je $a$ (daljni rob na $2a$). Pretok $\phi$ je usmerjen navzdol.]
+
+**Solution.** Vodnik z luknjo je vsota dveh tokovnih premic z nasprotnima tokovoma: poln vodnik $I_1$ v osi in luknja $I_2$, premaknjena za $r_0/2$ levo.
+
+$J = \dfrac{I}{\pi(r_0^2 - r_0^2/4)} = \dfrac{4I}{3\pi r_0^2}$, $\quad I_1 = \frac{4}{3}I$, $\quad I_2 = \frac{1}{3}I$
+
+$\phi = \dfrac{\frac43\mu_0 I l}{2\pi}\ln\dfrac{2a}{a} - \dfrac{\frac13\mu_0 I l}{2\pi}\ln\dfrac{2a+\frac{r_0}{2}}{a+\frac{r_0}{2}} = \dfrac{\mu_0 I l}{6\pi}\left(4\ln 2 - \ln\dfrac{2a+\frac{r_0}{2}}{a+\frac{r_0}{2}}\right)$
+
+**Result:** $\phi = 850$ nWb
+
+## no. 2 · magnetisation
+
+Izbrani transformatorski pločevini smo izmerili histerezno zanko oziroma karakteristiko $H$-$B$ glede na pričakovano maksimalno vrednost gostote magnetnega pretoka v njej. Iz karakteristike smo s preštevanjem kvadratkov ocenili, da znaša (integral) $\oint H\,\mathrm{d}B = 45$ J/m³. Izračunajte moč histereznih izgub v W/kg, če vemo, da bo jedro transformatorja obratovalo pri 60 Hz in je gostota pločevine $\rho = 7800$ kg/m³.
+
+**Solution.** $P_\text{his.} = f\cdot\oint H\,\mathrm{d}B\cdot V_\text{jedra}$, masa jedra $m = \rho V_\text{jedra}$, zato
+
+$\dfrac{P_\text{his.}}{m} = \dfrac{f\oint H\,\mathrm{d}B}{\rho}$
+
+**Result:** $P_\text{his.}/m = 0{,}35$ W/kg
+
+## no. 3 · force torque work
+
+Elektromagnet sestavljata jedro in kotva iz materiala permeabilnosti $9800\,\mu_0$, skupne dolžine magnetne poti 50 cm in preseka 10 cm². Določite tok v navitju s 100 ovoji, da bo sila med jedrom in kotvo 30 N.
+
+[Slika: jedro v obliki narobe obrnjene črke U z navitjem $NI$ na zgornjem kraku; spodaj se ga brez reže dotika ravna kotva, torej sta stični ploskvi dve.]
+
+**Solution.** Sila deluje na dveh stičnih ploskvah: $F_m = 2\,\dfrac{B^2}{2\mu_0}S$. Gostota je $B = \mu_0\mu_r NI/l$, zato
+
+$I = \dfrac{l}{\mu_0\mu_r N}\sqrt{\dfrac{\mu_0 F_m}{S}}$
+
+**Result:** $I \cong 78{,}8$ mA
+
+## no. 4 · force torque work
+
+Izračunajte delo, ki ga opravi magnetna sila pri premiku kvadratne zanke s tokom $I_2 = 4$ A iz začetne (1) v končno lego (2), če ima premi vodnik tok $I_1 = 5$ A in je oddaljenost $a = 2$ m.
+
+[Slika: premi vodnik leži v osi $y$, tok $I_1$ teče v smeri $+y$. Lega (1): pravokotnik od $x = a$ do $2a$ in od $y = a$ do $3a$ (širina $a$, višina $2a$); tok $I_2$ teče po levi stranici navzdol, torej v nasprotni smeri urinega kazalca. Lega (2): pravokotnik od $x = 3a$ do $5a$ in od $y = 2a$ do $3a$ (širina $2a$, višina $a$); tok teče po spodnji stranici v desno, torej prav tako v nasprotni smeri urinega kazalca.]
+
+**Solution.** Pretok v začetni in končni legi (negativen, ker polje $I_1$ kaže nasproti normali zanke):
+
+$\phi_1 = -\dfrac{\mu_0 I_1\,2a}{2\pi}\ln\dfrac{2a}{a} = -2{,}77$ µWb, $\quad \phi_2 = -\dfrac{\mu_0 I_1\,a}{2\pi}\ln\dfrac{5a}{3a} = -1{,}02$ µWb
+
+$A_m = I_2(\phi_2 - \phi_1)$
+
+**Result:** $A_m = 7$ µJ
+
+## no. 5 · resonance coupled coils transformer
+
+Pri določeni krožni frekvenci je fazni kot dvopolnega vezja enak nič; $C = 10$ µF, $L = 5$ mH, $R = 1\ \Omega$. Kolikšna je takrat impedanca vezja?
+
+[Slika: med sponkama je kondenzator $C$, vzporedno z njim pa zaporedna veja $L$ in $R$.]
+
+**Solution.** $Y(\omega) = \mathrm{j}\omega C + \dfrac{1}{\mathrm{j}\omega L + R} = \dfrac{\mathrm{j}\omega\left(C((\omega L)^2 + R^2) - L\right) + R}{(\omega L)^2 + R^2}$
+
+Fazni kot je nič, ko je $C((\omega' L)^2 + R^2) - L = 0$, torej $(\omega' L)^2 + R^2 = L/C$. Takrat je
+
+$Y = \dfrac{R}{L/C} = \dfrac{RC}{L}, \quad Z = \dfrac{L}{RC}$
+
+Informativno: $\omega' = \sqrt{1/(LC) - R^2/L^2} = 4467{,}66$ rad/s.
+
+**Result:** $Z = 500\ \Omega$

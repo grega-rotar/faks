@@ -43,16 +43,16 @@ Made by `uv run tools/text.py`, don't edit. The original is at the same path in 
 
 ## 2 Vaje/Avditorne (as. Cafuta)
 
-- Sklop 01 - Krivulje - 2026.md · 6 p · mostly pictures, check the PDF
-- Sklop 02 - Ploskve - 2026.md · 8 p · mostly pictures, check the PDF
-- Sklop 03 - Integrali s parametrom - 2026.md · 11 p · mostly pictures, check the PDF
-- Sklop 04 - Dvojni integral - 2026.md · 16 p · mostly pictures, check the PDF
-- Sklop 05 - Trojni integrali - 2026.md · 13 p · mostly pictures, check the PDF
+- Sklop 01 - Krivulje - 2026.md · 6 p · typed from the scan
+- Sklop 02 - Ploskve - 2026.md · 8 p · typed from the scan
+- Sklop 03 - Integrali s parametrom - 2026.md · 11 p · typed from the scan
+- Sklop 04 - Dvojni integral - 2026.md · 16 p · typed from the scan
+- Sklop 05 - Trojni integrali - 2026.md · 13 p · typed from the scan
 - Sklop 06 - Teorija polja - (Divergenca in rotor) - 2026.nb.md · 1 p
-- Sklop 06 - Teorija polja - 2026.md · 11 p · mostly pictures, check the PDF
-- Sklop 07 - Krivuljni integrali - 2026.md · 9 p · mostly pictures, check the PDF
-- Sklop 08 - Ploskovni integrali - 2026.md · 9 p · mostly pictures, check the PDF
-- Sklop 09 - Integralski izreki - 2026 - NI ŠE CELOTA.md · 6 p · mostly pictures, check the PDF
+- Sklop 06 - Teorija polja - 2026.md · 11 p · typed from the scan
+- Sklop 07 - Krivuljni integrali - 2026.md · 9 p · typed from the scan
+- Sklop 08 - Ploskovni integrali - 2026.md · 9 p · typed from the scan
+- Sklop 09 - Integralski izreki - 2026 - NI ŠE CELOTA.md · 6 p · typed from the scan
 
 ## 2 Vaje/Laboratorijske (Mathematica)
 
@@ -63,79 +63,79 @@ Made by `uv run tools/text.py`, don't edit. The original is at the same path in 
 
 ## 2 Vaje/Repetitorij
 
-- R1 - Analitična geometrija.md · 13 p · mostly pictures, check the PDF
-- R2 - Integrali s parametrom, Dvojni integrali (začetek).md · 8 p · mostly pictures, check the PDF
-- R3 - Dvojni integrali (nadaljevanje) in trojni integrali.md · 14 p · mostly pictures, check the PDF
+- R1 - Analitična geometrija.md · 13 p · typed from the scan
+- R2 - Integrali s parametrom, Dvojni integrali (začetek).md · 8 p · typed from the scan
+- R3 - Dvojni integrali (nadaljevanje) in trojni integrali.md · 14 p · typed from the scan
 
 ## 3 Naloge in izpiti/Izpiti
 
 - izp_mat3_2016_1.md · 1 p
-- izp_mat3_2016_2.md · 2 p
-- izp_mat3_2016_3.md · 4 p
-- izp_mat3_2016_4.md · 4 p
-- izp_mat3_2017_1.md · 3 p
-- izp_mat3_2017_2.md · 5 p
-- izp_mat3_2017_3.md · 4 p
-- izp_mat3_2017_4.md · 4 p
-- izp_mat3_2018_1.md · 4 p
-- izp_mat3_2018_2.md · 3 p
-- izp_mat3_2018_3.md · 4 p
-- izp_mat3_2018_4.md · 3 p
-- izp_mat3_2019_1.md · 3 p
-- izp_mat3_2019_2.md · 4 p
-- izp_mat3_2019_3.md · 3 p
-- izp_mat3_2019_4.md · 4 p
-- izp_mat3_2020_1.md · 3 p
-- izp_mat3_2020_2.md · 3 p
-- izp_mat3_2020_3.md · 3 p
-- izp_mat3_2021_1.md · 3 p
-- izp_mat3_2021_2.md · 3 p
-- izp_mat3_2021_3.md · 4 p
-- izp_mat3_2021_4.md · 2 p
-- izp_mat3_2022_1.md · 4 p
-- izp_mat3_2022_2.md · 4 p
-- izp_mat3_2022_3.md · 4 p
-- izp_mat3_2022_4.md · 4 p
-- izp_mat3_2023_1.md · 4 p
-- izp_mat3_2023_2.md · 4 p
-- izp_mat3_2023_3.md · 4 p
-- izp_mat3_2023_4.md · 3 p
-- izp_mat3_2024_1.md · 4 p
-- izp_mat3_2024_2.md · 4 p
-- izp_mat3_2024_3.md · 5 p
-- izp_mat3_2025_1.md · 4 p
-- izp_mat3_2025_2.md · 4 p
-- izp_mat3_2025_3.md · 4 p
-- izp_mat3_2025_4.md · 4 p
-- izp_mat3_2026_1.md · 5 p
-- izp_mat3_2026_2.md · 3 p
-- izp_mat3_2026_3.md · 4 p
-- izp_mat3_2026_4.md · 4 p
+- izp_mat3_2016_2.md · 0 p · typed from the scan
+- izp_mat3_2016_3.md · 0 p · typed from the scan
+- izp_mat3_2016_4.md · 0 p · typed from the scan
+- izp_mat3_2017_1.md · 0 p · typed from the scan
+- izp_mat3_2017_2.md · 0 p · typed from the scan
+- izp_mat3_2017_3.md · 0 p · typed from the scan
+- izp_mat3_2017_4.md · 0 p · typed from the scan
+- izp_mat3_2018_1.md · 0 p · typed from the scan
+- izp_mat3_2018_2.md · 0 p · typed from the scan
+- izp_mat3_2018_3.md · 0 p · typed from the scan
+- izp_mat3_2018_4.md · 0 p · typed from the scan
+- izp_mat3_2019_1.md · 0 p · typed from the scan
+- izp_mat3_2019_2.md · 0 p · typed from the scan
+- izp_mat3_2019_3.md · 0 p · typed from the scan
+- izp_mat3_2019_4.md · 0 p · typed from the scan
+- izp_mat3_2020_1.md · 0 p · typed from the scan
+- izp_mat3_2020_2.md · 0 p · typed from the scan
+- izp_mat3_2020_3.md · 0 p · typed from the scan
+- izp_mat3_2021_1.md · 0 p · typed from the scan
+- izp_mat3_2021_2.md · 0 p · typed from the scan
+- izp_mat3_2021_3.md · 0 p · typed from the scan
+- izp_mat3_2021_4.md · 0 p · typed from the scan
+- izp_mat3_2022_1.md · 0 p · typed from the scan
+- izp_mat3_2022_2.md · 0 p · typed from the scan
+- izp_mat3_2022_3.md · 0 p · typed from the scan
+- izp_mat3_2022_4.md · 0 p · typed from the scan
+- izp_mat3_2023_1.md · 0 p · typed from the scan
+- izp_mat3_2023_2.md · 0 p · typed from the scan
+- izp_mat3_2023_3.md · 0 p · typed from the scan
+- izp_mat3_2023_4.md · 0 p · typed from the scan
+- izp_mat3_2024_1.md · 0 p · typed from the scan
+- izp_mat3_2024_2.md · 0 p · typed from the scan
+- izp_mat3_2024_3.md · 0 p · typed from the scan
+- izp_mat3_2025_1.md · 0 p · typed from the scan
+- izp_mat3_2025_2.md · 0 p · typed from the scan
+- izp_mat3_2025_3.md · 0 p · typed from the scan
+- izp_mat3_2025_4.md · 0 p · typed from the scan
+- izp_mat3_2026_1.md · 0 p · typed from the scan
+- izp_mat3_2026_2.md · 0 p · typed from the scan
+- izp_mat3_2026_3.md · 0 p · typed from the scan
+- izp_mat3_2026_4.md · 0 p · typed from the scan
 
 ## 3 Naloge in izpiti/Kolokvij 1
 
-- kol_mat3_2015_1.md · 3 p
-- kol_mat3_2016_1.md · 4 p
-- kol_mat3_2017_1.md · 3 p
-- kol_mat3_2018_1.md · 4 p
-- kol_mat3_2019_1.md · 4 p
-- kol_mat3_2021_1.md · 4 p
-- kol_mat3_2022_1.md · 4 p
-- kol_mat3_2023_1.md · 4 p
-- kol_mat3_2024_1.md · 4 p
-- kol_mat3_2025_1.md · 4 p
-- kol_mat3_2026_1.md · 4 p
+- kol_mat3_2015_1.md · 0 p · typed from the scan
+- kol_mat3_2016_1.md · 0 p · typed from the scan
+- kol_mat3_2017_1.md · 0 p · typed from the scan
+- kol_mat3_2018_1.md · 0 p · typed from the scan
+- kol_mat3_2019_1.md · 0 p · typed from the scan
+- kol_mat3_2021_1.md · 0 p · typed from the scan
+- kol_mat3_2022_1.md · 0 p · typed from the scan
+- kol_mat3_2023_1.md · 0 p · typed from the scan
+- kol_mat3_2024_1.md · 0 p · typed from the scan
+- kol_mat3_2025_1.md · 0 p · typed from the scan
+- kol_mat3_2026_1.md · 0 p · typed from the scan
 
 ## 3 Naloge in izpiti/Kolokvij 2
 
-- kol_mat3_2015_2.md · 3 p
-- kol_mat3_2016_2.md · 3 p
-- kol_mat3_2017_2.md · 3 p
-- kol_mat3_2018_2.md · 4 p
-- kol_mat3_2019_2.md · 3 p
-- kol_mat3_2020.md · 3 p
-- kol_mat3_2021_2.md · 4 p
-- kol_mat3_2022_2.md · 4 p
-- kol_mat3_2023_2.md · 4 p
-- kol_mat3_2024_2.md · 4 p
-- kol_mat3_2025_2.md · 5 p
+- kol_mat3_2015_2.md · 0 p · typed from the scan
+- kol_mat3_2016_2.md · 0 p · typed from the scan
+- kol_mat3_2017_2.md · 0 p · typed from the scan
+- kol_mat3_2018_2.md · 0 p · typed from the scan
+- kol_mat3_2019_2.md · 0 p · typed from the scan
+- kol_mat3_2020.md · 0 p · typed from the scan
+- kol_mat3_2021_2.md · 0 p · typed from the scan
+- kol_mat3_2022_2.md · 0 p · typed from the scan
+- kol_mat3_2023_2.md · 0 p · typed from the scan
+- kol_mat3_2024_2.md · 0 p · typed from the scan
+- kol_mat3_2025_2.md · 0 p · typed from the scan
