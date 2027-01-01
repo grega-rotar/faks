@@ -1,14 +1,82 @@
+<div align="center">
+
 # faks
 
-Faculty notes, labs and assignments. One folder per subject.
+**Notes, labs, assignments and past exams. One folder per subject.**
+
+[Exam plan](#exam-plan-winter-2027) · [Study plan](#study-plan) · [Checklist](#checklist) · [Subjects](#subjects) · [Matematika III by topic](#matematika-iii-by-topic) · [All exam dates](#all-winter-exam-dates)
+
+</div>
+
+---
+
+## Exam plan, winter 2027
+
+| Date | Exam | Time and room | Backup |
+|---|---|---|---|
+| **Mon 18 Jan** | [Matematika III](<Matematika III>), written | 8:00, P1 P2 P4 | 28 Jan, 9:00 |
+| **Wed 20 Jan** | [Komunikacijski sistemi](<Komunikacijski sistemi>) | see STUDIS | 29 Jan |
+| **Wed 27 Jan** | [Osnove elektrotehnike II](<Osnove elektrotehnike II>) | 10:00, P6 P11 | none until 14 June |
+| **Tue 2 Feb** | [Digitalne strukture](<Digitalne strukture>) | see STUDIS | 9 Feb |
+| **Thu 11 Feb** | [Meritve](<Meritve>) | see STUDIS | none until 11 June |
+
+> [!IMPORTANT]
+> Osnove elektrotehnike II has only one winter date, so the plan is built around it. Meritve is also offered on 26 January, but that is the day before.
+
+## Study plan
+
+Start with past papers or solved problems. Go back to the lectures only for what you can't solve.
+
+| Days | Main focus | Also |
+|---|---|---|
+| 1–3 Jan | **Matematika III:** curves, surfaces, integrals with a parameter | 1 h KS + 1 h OE II a day |
+| 4–6 Jan | **Matematika III:** double and triple integrals | 1 h KS + 1 h OE II a day |
+| 7–10 Jan | **Matematika III:** vector fields, line and surface integrals | 1 h KS + 1 h OE II a day |
+| 11–13 Jan | **Matematika III:** complex analysis | 1 h KS + 1 h OE II a day, Mathematica labs |
+| 14–17 Jan | **Matematika III:** full past exams, newest first | 1 h KS a day, DS exam prep on 15 Jan |
+| 18–19 Jan | **Komunikacijski sistemi** (from the afternoon of the 18th) | |
+| 21–26 Jan | **Osnove elektrotehnike II:** past exams | |
+| 28 Jan–1 Feb | **Digitalne strukture:** Zbirka | |
+| 3–10 Feb | **Meritve:** Zbirka | |
+
+## Checklist
+
+**Sign up in STUDIS**
+
+- [ ] Check the sign-up and cancellation deadlines
+- [ ] Matematika III, written exam, 18 Jan
+- [ ] Matematika III, theory exam (separate sign-up, on the date assigned to the written exam)
+- [ ] Komunikacijski sistemi, 20 Jan
+- [ ] Osnove elektrotehnike II, 27 Jan
+- [ ] Digitalne strukture, 2 Feb
+- [ ] Meritve, 11 Feb
+
+**Needed before the exams**
+
+- [ ] Matematika III: lab test passed (usually in the last week of the semester)
+- [ ] Matematika III: 9 attendances at exercises and repetitorij
+- [ ] Komunikacijski sistemi: at least 80% of the labs done
+- [ ] Meritve: all labs done
+
+**What to bring**
+
+| Exam | Allowed |
+|---|---|
+| Matematika III | pen, photo ID, one A4 formula sheet, maths handbook; **no calculator** |
+| Osnove elektrotehnike II | pen, photo ID, calculator, unmodified formula sheet from eFE |
 
 ## Subjects
 
-- [Matematika III](<Matematika III>)
-- [Digitalne strukture](<Digitalne strukture>)
-- [Komunikacijski sistemi](<Komunikacijski sistemi>)
-- [Meritve](<Meritve>)
-- [Osnove elektrotehnike II](<Osnove elektrotehnike II>)
+| Subject | Where to practise | More |
+|---|---|---|
+| [**Matematika III**](<Matematika III>) | [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [Rules](<Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
+| [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<Komunikacijski sistemi/1 Predavanja>) |
+| [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
+| [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
+| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [Grading rules](<Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
+
+<details>
+<summary><b>How the folders are organised</b></summary>
 
 Every subject uses the same folders (a folder is left out when there is nothing for it):
 
@@ -20,22 +88,7 @@ Every subject uses the same folders (a folder is left out when there is nothing 
 | `3 Naloge in izpiti` | problems to practise, past exams |
 | `4 Literatura` | textbooks, formulas |
 
-## Exams, winter 2027
-
-From [IzpitniRokiStudenta.ics](IzpitniRokiStudenta.ics), downloaded 1 January 2027. It also has the summer and autumn dates. Check STUDIS for changes.
-
-| Date | Subject | Time and room |
-|---|---|---|
-| Mon 11 Jan | **Matematika III, kolokvij** | 18:00, P1 P2 P3 P4 P15 |
-| Mon 18 Jan | Matematika III | 8:00, P1 P2 P4 |
-| Wed 20 Jan | Komunikacijski sistemi | |
-| Tue 26 Jan | Meritve | |
-| Wed 27 Jan | Osnove elektrotehnike II | 10:00, P6 P11 |
-| Thu 28 Jan | Matematika III | 9:00, P1 P3 P4 |
-| Fri 29 Jan | Komunikacijski sistemi | |
-| Tue 2 Feb | Digitalne strukture | |
-| Tue 9 Feb | Digitalne strukture | |
-| Thu 11 Feb | Meritve | |
+</details>
 
 ## Matematika III by topic
 
@@ -54,9 +107,24 @@ For each topic: read the lecture, work through the exercises, then do past paper
 - Avditorne Sklop 09 is marked "NI ŠE CELOTA" (not complete yet).
 - Laboratorijske vaje are `.nb` files and open in Mathematica.
 
-## Where to practise in the other subjects
+## All winter exam dates
 
-- **Digitalne strukture:** [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>)
-- **Komunikacijski sistemi:** [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>)
-- **Meritve:** [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>)
-- **Osnove elektrotehnike II:** past papers (UN): [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>); [homework, solved problems, oral exam questions](<Osnove elektrotehnike II/3 Naloge in izpiti>), [formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>)
+<details>
+<summary><b>Show every date</b></summary>
+
+From [IzpitniRokiStudenta.ics](IzpitniRokiStudenta.ics), downloaded 1 January 2027. It also has the summer and autumn dates. Check STUDIS for changes.
+
+| Date | Subject | Time and room |
+|---|---|---|
+| Mon 11 Jan | **Matematika III, kolokvij** | 18:00, P1 P2 P3 P4 P15 |
+| Mon 18 Jan | Matematika III | 8:00, P1 P2 P4 |
+| Wed 20 Jan | Komunikacijski sistemi | |
+| Tue 26 Jan | Meritve | |
+| Wed 27 Jan | Osnove elektrotehnike II | 10:00, P6 P11 |
+| Thu 28 Jan | Matematika III | 9:00, P1 P3 P4 |
+| Fri 29 Jan | Komunikacijski sistemi | |
+| Tue 2 Feb | Digitalne strukture | |
+| Tue 9 Feb | Digitalne strukture | |
+| Thu 11 Feb | Meritve | |
+
+</details>
