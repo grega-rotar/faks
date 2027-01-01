@@ -5,6 +5,7 @@
 """Cut the past exams into question and solution images and write data.js.
 
 Run from anywhere:  uv run app/build.py
+After a change in the plans only:  uv run app/build.py --plan
 
 The topics, the order of the problems and the daily plan are read from
 Matematika III/PLAN.md and STUDY.md, so edit those and run this again.
@@ -243,7 +244,23 @@ def read_days(known):
 
 # ---------- main ----------
 
+def write(data):
+    (APP / "data.js").write_text("window.DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
+def plans_only():
+    """Keep the cut questions, read the topics and the daily plan again."""
+    data = json.loads((APP / "data.js").read_text().removeprefix("window.DATA = ").rstrip(";\n"))
+    steps = read_steps(data["questions"])
+    data["days"], topics = read_days(data["questions"])
+    data["topics"] = steps + topics
+    write(data)
+    print(f"{len(data['days'])} blocks, {len(data['topics'])} topics")
+
+
 def main():
+    if "--plan" in sys.argv:
+        return plans_only()
     shutil.rmtree(IMG, ignore_errors=True)
     jobs, papers, questions = [], [], {}
 
@@ -281,7 +298,7 @@ def main():
     steps = read_steps(questions)
     days, topics = read_days(questions)
     data = {"questions": questions, "papers": papers, "topics": steps + topics, "days": days, "older": others}
-    (APP / "data.js").write_text("window.DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    write(data)
     size = sum(f.stat().st_size for f in IMG.rglob("*.webp"))
     print(f"{len(papers)} papers, {len(questions)} questions, {len(steps + topics)} topics, {size / 1e6:.1f} MB")
 

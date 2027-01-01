@@ -4,7 +4,7 @@ Written exam: **Mon 18 Jan 2027, 8:00** (P1, P2, P4). Second try: 28 Jan, 9:00.
 
 This comes from going through all 42 past exams, all 22 kolokviji, the lectures, Cafuta's sheets and the rules page. The timetable for all subjects is in [STUDY.md](../STUDY.md#day-by-day). This page is the math part in detail.
 
-[Do today](#do-today) · [What the exam asks](#what-the-exam-asks) · [What depends on what](#what-depends-on-what) · [Timetable](#timetable) · [How to study one topic](#how-to-study-one-topic) · [The 17 steps](#the-17-steps) · [Mock exams](#mock-exams) · [A4 sheet](#a4-sheet) · [Theory exam](#theory-exam)
+[**Start here if you know nothing**](#start-here-if-you-know-nothing) · [Do today](#do-today) · [What the exam asks](#what-the-exam-asks) · [What depends on what](#what-depends-on-what) · [Timetable](#timetable) · [How to study one topic](#how-to-study-one-topic) · [The 17 steps](#the-17-steps) · [Mock exams](#mock-exams) · [A4 sheet](#a4-sheet) · [Theory exam](#theory-exam)
 
 **Short names used below**
 
@@ -17,6 +17,54 @@ This comes from going through all 42 past exams, all 22 kolokviji, the lectures,
 | `Sklop 07` | sheet in [Avditorne](<../originals/Matematika III/2 Vaje/Avditorne (as. Cafuta)>) |
 
 Kolokviji are labelled by the year the course started: `K2 2025` was written in January 2026.
+
+## Start here if you know nothing
+
+You don't have to know anything before you begin. Every step below has a lesson that starts from zero, with worked examples and small exercises:
+
+| File | Steps | What it teaches |
+|---|---|---|
+| [LESSONS-1](LESSONS-1.md) | 0–5 | fractions, derivatives, integrals, vectors, then curves, surfaces, parameter, double and triple integrals |
+| [LESSONS-3](LESSONS-3.md) | 12–16 | complex numbers from nothing, then complex integrals, residues, mappings |
+| [LESSONS-2](LESSONS-2.md) | 6–11 | vector fields, line and surface integrals, Green, Gauss, Stokes |
+
+**Do the files in this order: 1 (steps 0–3), 3, rest of 1, 2.** Complex analysis was worth 30 points on average since 2024 and hardly needs anything from the other steps. Green, Gauss and Stokes need six other steps first. So you collect the quicker points first.
+
+### The first evening, minute by minute
+
+| Time | Do this |
+|---|---|
+| 18:00–18:10 | Phone in another room. Take paper, a pen and a notebook for mistakes. Open [LESSONS-1](LESSONS-1.md). |
+| 18:10–18:30 | Lesson 0.1, fractions and roots. Write along, don't just read. |
+| 18:30–19:10 | Lesson 0.2, derivatives. Do all three small exercises. |
+| 19:10–19:20 | Break, stand up. |
+| 19:20–19:40 | Lesson 0.3, partial derivatives. It is 0.2 with the other letters frozen. |
+| 19:40–20:20 | Lesson 0.4, integrals. |
+| 20:20–20:30 | Write down what you got wrong and one line on how to do it right. Done for today. |
+
+If one lesson takes twice as long, that's fine. Carry on tomorrow where you stopped.
+
+### The smallest set that can pass
+
+| Learn this | Average points in an exam | Steps |
+|---|---|---|
+| Complex analysis | 25 (30 since 2024) | 12–16 |
+| Curves and surfaces | 17 | 1, 2 |
+| Integral with a parameter | 10 | 3 |
+| One of Green, Gauss, Stokes | part of 20 | 4, 7, 8 (Green), then 5, 6, 9, 10 (Gauss) |
+
+The first three rows are a bit over 50 points on average, if you got all of them. Nobody gets all of them, so you need some of the last row too. The rules page gives 50% as the average needed with kolokviji. It doesn't give the number for the written exam, so check it, but plan for at least 50.
+
+**In every problem list, the first three problems are the core.** Do only those on the first pass. The others are for spare time.
+
+### Two checkpoints
+
+| When | Test | If it fails |
+|---|---|---|
+| **Fri 8 Jan**, evening | one question each from steps 1, 2, 3, 13 and 14, no notes | repeat those steps on Saturday morning and shorten step 5 |
+| **Sat 16 Jan**, after the first mock | 40 points or more | under 25, think about 28 January (see below) |
+
+**The second date is 28 January, one day after OE II.** Use it as a safety net, not as the plan. If you move there, check the cancellation deadline in STUDIS first: if you don't cancel in time and don't come, you get a negative grade.
 
 ## Do today
 
@@ -77,7 +125,7 @@ flowchart TD
     S9 --> S11[11 Stokes]
     S8 --> S11
     S6 --> S11
-    S7 --> S13[13 Complex integrals]
+    S1 --> S13[13 Complex integrals]
     S12 --> S13
     S13 --> S14[14 Laurent, residues]
     S14 --> S15[15 Real integrals with residues]
@@ -90,11 +138,11 @@ If you get stuck, go **back along the arrow**, not forward:
 | Stokes | the normal of a surface (2) or the rotor (6) |
 | Gauss | the limits of a triple integral (5) |
 | Green | polar coordinates (4) |
-| Complex integral of z̄ | parametrising a curve (1, 7) |
+| Complex integral of z̄ | parametrising a curve (1) |
 | Residues | partial fractions, or solving sin z = a (0, 12) |
 | Any charge, mass or area | √(x²) = \|x\| and trig integrals (0) |
 
-Steps 3 and 16 stand almost alone. Use them on days when you're tired.
+Steps 3 and 16 stand almost alone. Steps 12–16 need only step 1, that is why they come before 4–11 in the timetable.
 
 ## Timetable
 
@@ -102,24 +150,26 @@ Same blocks as in STUDY.md. Start every block by redoing the problems in the las
 
 | Day | Block | Steps | First 15 minutes: redo |
 |---|---|---|---|
-| **Fri 1 Jan** | 18:00–20:30 | 0 Warm-up, start 1 Curves | |
-| **Sat 2 Jan** | 9:00–12:00 | 1 Curves, 2 Surfaces, Mathematica Sklop 01 | warm-up questions you missed |
-| | 14:00–17:00 | 3 Integral with a parameter | one tangent plane |
-| **Sun 3 Jan** | 9:00–12:00 | 4 Double integral | one from step 3 |
-| | 14:00–17:00 | 4 Polar coordinates, start 5 Triple | one change of order |
-| **Mon 4 Jan** | 18:30–21:00 | 5 Triple integral, Mathematica Sklop 02 | one from step 1 |
-| **Tue 5 Jan** | 18:30–21:00 | 6 grad, div, rot, potential | one from step 5 |
-| **Wed 6 Jan** | 18:30–21:00 | 7 Line integrals | one from step 2 |
-| **Thu 7 Jan** | 18:30–21:00 | 8 Green, 9 Surface integrals of a scalar | one from step 7 |
-| **Fri 8 Jan** | 18:30–21:00 | 9 Flux by definition, 10 Gauss on closed surfaces | one from step 3 |
-| **Sat 9 Jan** | 9:00–12:00 | 10 Gauss with a lid, 11 Stokes, Mathematica Sklop 03 | one Gauss |
-| | 14:00–17:00 | 12 Complex functions and equations | one Green |
-| **Sun 10 Jan** | 9:00–12:00 | 13 Complex integrals | sin z = a |
-| | 14:00–17:00 | 14 Laurent series and residues | one Stokes |
-| **Mon 11 Jan** | 18:30–21:00 | 15 Real integrals with residues, 16 Mappings | one Laurent series |
-| **Tue 12 Jan** | 18:30–21:00 | Mathematica Sklop 04, then mixed complex questions | one from 15, one from 16 |
+| **Fri 1 Jan** | 18:00–20:30 | 0 Warm-up, lessons 0.1–0.4 | |
+| **Sat 2 Jan** | 9:00–12:00 | 0, lessons 0.5–0.7, then 1 Curves | two derivatives, two integrals |
+| | 14:00–17:00 | 1 Curves, 2 Surfaces, Mathematica Sklop 01 | one arc length |
+| **Sun 3 Jan** | 9:00–12:00 | 3 Integral with a parameter | one tangent plane |
+| | 14:00–17:00 | Complex numbers, 12 Complex functions | one from step 3 |
+| **Mon 4 Jan** | 18:30–21:00 | 12 Equations, 13 Complex integrals | divide two complex numbers |
+| **Tue 5 Jan** | 18:30–21:00 | 13 Complex integrals, 14 Laurent series | sin z = a |
+| **Wed 6 Jan** | 18:30–21:00 | 14 Residues | one Laurent series |
+| **Thu 7 Jan** | 18:30–21:00 | 15 Real integrals with residues | one residue |
+| **Fri 8 Jan** | 18:30–21:00 | 16 Mappings, first checkpoint | one from step 2 |
+| **Sat 9 Jan** | 9:00–12:00 | 0, lessons 0.8–0.9, then 4 Double integral | everything wrong at the checkpoint |
+| | 14:00–17:00 | 4 Polar coordinates, 5 Triple integral | one change of order |
+| **Sun 10 Jan** | 9:00–12:00 | 5 Triple integral, 6 grad, div, rot, potential | one polar integral |
+| | 14:00–17:00 | 7 Line integrals, Mathematica Sklop 02 and 03 | one rotor |
+| **Mon 11 Jan** | 18:30–21:00 | 8 Green | one line integral |
+| **Tue 12 Jan** | 18:30–21:00 | 9 Surface integrals | one residue integral |
 | **Wed 13 Jan** | 18:30–21:00 | Lab test practice, first version of the A4 sheet | everything wrong in the error log |
-| **14–17 Jan** | see STUDY.md | [Mock exams](#mock-exams) | |
+| **Thu 14 Jan** | 18:30–21:00 | 10 Gauss | one surface integral |
+| **Fri 15 Jan** | 18:30–21:00 | 11 Stokes | one Gauss |
+| **16–17 Jan** | see STUDY.md | [Mock exams](#mock-exams) | |
 
 **If your lab test is earlier than 13 January,** do that day's lab practice two days before the test and move the rest back.
 
@@ -128,9 +178,10 @@ Same blocks as in STUDY.md. Start every block by redoing the problems in the las
 1. uniform convergence proofs (P05), exam questions say you may assume it
 2. centre of mass and moments (P09, P11)
 3. differential equations in step 3
-4. the hardest problem in each step
+4. everything after the third problem in a list
+5. step 11 Stokes, then Gauss with a lid
 
-Never cut steps 10–15.
+Never cut steps 1, 2, 3 and 12–16.
 
 ## How to study one topic
 
@@ -147,7 +198,7 @@ A problem counts as done when you solved it alone. If you looked, do it again to
 
 ### Step 0: Warm-up
 
-Things from Matematika I and II that everything else uses. Do all 12 on paper, without help, in about 40 minutes.
+Things from Matematika I and II that everything else uses. **If you forgot them, do lessons 0.1–0.9 in [LESSONS-1](LESSONS-1.md) first** and come back to these questions as a test. Questions 9–12 belong to complex analysis, do them after the first part of [LESSONS-3](LESSONS-3.md).
 
 | | Question | You need it in |
 |---|---|---|
@@ -200,6 +251,8 @@ Also be able to **sketch these from memory**, because every later topic needs th
 
 ### Step 1: Curves
 
+**From zero:** [lesson for step 1](LESSONS-1.md#step-1-curves)
+
 **Needs:** 0 · **Learn:** P01, P02, start of P03, Sklop 01, R1
 
 **Formulas**
@@ -226,6 +279,8 @@ You need this again in steps 7 and 11, so practise it until it is automatic.
 ---
 
 ### Step 2: Surfaces
+
+**From zero:** [lesson for step 2](LESSONS-1.md#step-2-surfaces)
 
 **Needs:** 1, cross product · **Learn:** P03, Sklop 02, R1
 
@@ -258,6 +313,8 @@ You need this again in steps 7 and 11, so practise it until it is automatic.
 
 ### Step 3: Integral with a parameter
 
+**From zero:** [lesson for step 3](LESSONS-1.md#step-3-integral-with-a-parameter)
+
 **Needs:** 0, product and chain rule · **Learn:** P04, Sklop 03, R2. Only skim P05.
 
 **One formula**
@@ -283,6 +340,8 @@ F'(y)=\int_{a(y)}^{b(y)}\frac{\partial f}{\partial y}(x,y)\,dx+f(b(y),y)\,b'(y)-
 ---
 
 ### Step 4: Double integral
+
+**From zero:** [lesson for step 4](LESSONS-1.md#step-4-double-integral)
 
 **Needs:** 0, sketching · **Learn:** P06, P07, P08 (the 2026 version has more pictures), skim P09, Sklop 04, R2, R3
 
@@ -313,6 +372,8 @@ F'(y)=\int_{a(y)}^{b(y)}\frac{\partial f}{\partial y}(x,y)\,dx+f(b(y),y)\,b'(y)-
 
 ### Step 5: Triple integral
 
+**From zero:** [lesson for step 5](LESSONS-1.md#step-5-triple-integral)
+
 **Needs:** 4 · **Learn:** P10 (start with the 2026 version), P11 first half, Sklop 05, R3
 
 | Coordinates | Formulas | Factor | Use for |
@@ -339,6 +400,8 @@ F'(y)=\int_{a(y)}^{b(y)}\frac{\partial f}{\partial y}(x,y)\,dx+f(b(y),y)\,b'(y)-
 ---
 
 ### Step 6: Gradient, divergence, rotor, potential
+
+**From zero:** [lesson for step 6](LESSONS-2.md#step-6-gradient-divergence-rotor-potential)
 
 **Needs:** partial derivatives · **Learn:** P11 second half, P12, P13 (2026 version), Sklop 06
 
@@ -369,6 +432,8 @@ For V = (P, Q, R):
 
 ### Step 7: Line integrals
 
+**From zero:** [lesson for step 7](LESSONS-2.md#step-7-line-integrals)
+
 **Needs:** 1, 6 · **Learn:** P13 end (2025 version), P14, P16, Sklop 07
 
 | | 1st kind | 2nd kind |
@@ -397,6 +462,8 @@ Polar curve r = r(φ): x = r(φ)cos φ, y = r(φ)sin φ, and ds = √(r² + r′
 
 ### Step 8: Green
 
+**From zero:** [lesson for step 8](LESSONS-2.md#step-8-green)
+
 **Needs:** 4, 7 · **Learn:** P15, last pages of Sklop 07
 
 ```math
@@ -421,6 +488,8 @@ both homework tasks in Sklop 07 → `2025_2 no. 4` → `K2 2017 no. 2` → `2021
 ---
 
 ### Step 9: Surface integrals
+
+**From zero:** [lesson for step 9](LESSONS-2.md#step-9-surface-integrals)
 
 **Needs:** 2, 4 · **Learn:** P17, Sklop 08
 
@@ -456,6 +525,8 @@ E = rᵤ·rᵤ, F = rᵤ·rᵥ, G = rᵥ·rᵥ. The bracket (V, rᵤ, rᵥ) is a
 
 ### Step 10: Gauss
 
+**From zero:** [lesson for step 10](LESSONS-2.md#step-10-gauss)
+
 **Needs:** 5, 6, 9 · **Learn:** P18, Sklop 09 second half. The sheet isn't finished, so the exam solutions are your textbook here.
 
 ```math
@@ -484,6 +555,8 @@ S must be **closed** and point **outwards**.
 ---
 
 ### Step 11: Stokes
+
+**From zero:** [lesson for step 11](LESSONS-2.md#step-11-stokes)
 
 **Needs:** 1, 6, 9 (and it feels like Green in space) · **Learn:** P18, P19 first half, Sklop 09 first half
 
@@ -521,6 +594,8 @@ Sklop 09 a), d) → `2017_4 no. 4` → `2022_4 no. 5` → `2025_4 no. 5` → `K2
 
 ### Step 12: Complex functions and equations
 
+**From zero:** [lesson for step 12](LESSONS-3.md#step-12-complex-functions-and-equations)
+
 **Needs:** complex numbers, partial derivatives · **Learn:** P19 second half, P20, P21 (the 2026 version is clearer). There are no avditorne sheets for steps 12–16 in the repo.
 
 **Cauchy-Riemann** for f = u + iv: $`u_x=v_y,\quad u_y=-v_x`$
@@ -553,7 +628,9 @@ Sklop 09 a), d) → `2017_4 no. 4` → `2022_4 no. 5` → `2025_4 no. 5` → `K2
 
 ### Step 13: Complex integrals
 
-**Needs:** 7, 12 · **Learn:** P22, P23 first half
+**From zero:** [lesson for step 13](LESSONS-3.md#step-13-complex-integrals)
+
+**Needs:** 1, 12 · **Learn:** P22, P23 first half
 
 **Decide first:**
 
@@ -582,6 +659,8 @@ Sklop 09 a), d) → `2017_4 no. 4` → `2022_4 no. 5` → `2025_4 no. 5` → `K2
 ---
 
 ### Step 14: Laurent series and residues
+
+**From zero:** [lesson for step 14](LESSONS-3.md#step-14-laurent-series-and-residues)
 
 **Needs:** 13, partial fractions, geometric series · **Learn:** P24, P25, start of P26
 
@@ -619,6 +698,8 @@ For a ring such as 1 < |z| < 2: partial fractions first, then decide for **each*
 
 ### Step 15: Real integrals with residues
 
+**From zero:** [lesson for step 15](LESSONS-3.md#step-15-real-integrals-with-residues)
+
 **Needs:** 14 · **Learn:** P26
 
 **Type 1:** $`\int_0^{2\pi}R(\cos x,\sin x)\,dx`$
@@ -652,6 +733,8 @@ Only these three exist, so here are four more:
 
 ### Step 16: Mappings
 
+**From zero:** [lesson for step 16](LESSONS-3.md#step-16-mappings)
+
 **Needs:** complex numbers only · **Learn:** P27, end of P26
 
 w = (az + b)/(cz + d) maps circles and lines to circles and lines.
@@ -679,11 +762,13 @@ These five papers are left out of the lists above, so they're new to you. Some o
 
 | When | Paper | Why this one |
 |---|---|---|
-| Thu 14 Jan | `2023_3` | typical paper, a good first try |
-| Fri 15 Jan | `2022_3` | swapping the order and a parameter integral |
-| Sat 16 Jan, morning | `2022_2` | Green and a long curve question |
-| Sat 16 Jan, afternoon | `2024_3` | Stokes two ways, complex equation |
-| Sun 17 Jan, morning | `2026_2` | different style: six questions and a proof |
+| Sat 16 Jan, morning | `2023_3` | typical paper, a good first try |
+| Sun 17 Jan, morning | `2024_3` | Stokes two ways, complex equation |
+| Spare, or before 28 Jan | `2022_3` | swapping the order and a parameter integral |
+| Spare, or before 28 Jan | `2022_2` | Green and a long curve question |
+| Spare, or before 28 Jan | `2026_2` | different style: six questions and a proof |
+
+Two papers, each corrected slowly, teach you more than five in a hurry. Spend the afternoon after each mock on the questions you lost.
 
 **Rules:** only pen, A4 sheet and handbook. No phone, no calculator. I couldn't find the length of the exam in the files, so ask and then set a timer.
 
@@ -705,7 +790,7 @@ These five papers are left out of the lists above, so they're new to you. Some o
 
 ## A4 sheet
 
-You may bring one. Write it **by hand on 13 January** and fix it after every mock. Put on it what you forgot, not what you already know.
+You may bring one. Write it **by hand on 13 January**, add Gauss and Stokes on the 14th and 15th, and fix it after every mock. Put on it what you forgot, not what you already know.
 
 - [ ] F′(y) with all three terms
 - [ ] polar, cylindrical and spherical coordinates with their factors

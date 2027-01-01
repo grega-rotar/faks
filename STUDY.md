@@ -2,7 +2,41 @@
 
 The dates are in the [README](README.md#exam-plan-winter-2027). This page is the detail: what each exam asks, how to study, how to picture it, and what to do each day.
 
-[What the exams ask](#what-the-exams-ask) · [The study loop](#the-study-loop) · [Picture it](#picture-it) · [Day by day](#day-by-day)
+[**I know nothing, where do I start?**](#i-know-nothing-where-do-i-start) · [What the exams ask](#what-the-exams-ask) · [The study loop](#the-study-loop) · [Picture it](#picture-it) · [Day by day](#day-by-day)
+
+## I know nothing, where do I start?
+
+Start tonight with Matematika III, lesson 0.1. It begins with fractions. You don't need to prepare anything first.
+
+**Each subject has two kinds of files.** The *plan* says what to do and when. The *lessons* explain it from zero, with every step written out.
+
+| Subject | Plan | Lessons from zero | First block |
+|---|---|---|---|
+| Matematika III | [PLAN](<Matematika III/PLAN.md#start-here-if-you-know-nothing>) | [1](<Matematika III/LESSONS-1.md>), then [3](<Matematika III/LESSONS-3.md>), then [2](<Matematika III/LESSONS-2.md>) | **Fri 1 Jan, 18:00** |
+| Komunikacijski sistemi | [PLAN](<Komunikacijski sistemi/PLAN.md>) | [LESSONS](<Komunikacijski sistemi/LESSONS.md>) | Sat 2 Jan, 18:00 |
+| Osnove elektrotehnike II | [PLAN](<Osnove elektrotehnike II/PLAN.md>) | [1](<Osnove elektrotehnike II/LESSONS-1.md>), [2](<Osnove elektrotehnike II/LESSONS-2.md>) | Sat 2 Jan, 19:00 |
+| Digitalne strukture | [PLAN](<Digitalne strukture/PLAN.md>) | [LESSONS](<Digitalne strukture/LESSONS.md>) | Thu 28 Jan, 9:00 |
+| Meritve | [STUDY](Meritve/STUDY.md) | [LESSONS](Meritve/LESSONS.md) | Wed 3 Feb, 9:00 |
+
+**Every day is the same four moves:**
+
+1. Open [Day by day](#day-by-day) and find today's row. Do only that row.
+2. Read the lesson with a pen. Copy the worked example with the solution covered, one line at a time.
+3. Do the core problems: the first three in the list.
+4. Write every mistake in the error log. Tomorrow starts with those.
+
+### Five exams from zero is a lot
+
+It is possible, but not if you treat them all the same. Decide on these dates, not on a bad evening:
+
+| When | Look at | Decide |
+|---|---|---|
+| **Fri 8 Jan** | the math checkpoint | Under 2 of 5 right: move the KS and OE II evenings to math until the 10th. |
+| **Sat 16 Jan** | your first math mock | Under 25 points: 28 January is the second date, but it is the day after OE II. |
+| **Sun 17 Jan** | how many KS lessons you did | Fewer than 8: write KS on 29 January instead. That takes the 28th away from Digitalne strukture. |
+| **Mon 1 Feb** | your DS mock | Not ready: the second date is 9 February, but it cuts into Meritve. |
+
+OE II has only one winter date, 27 January, so **protect 21–26 January** whatever happens. Before you move anything, check the sign-up and cancellation deadlines in STUDIS. If you don't cancel in time and don't come, you get a negative grade in Matematika III, and probably elsewhere too.
 
 ## What the exams ask
 
@@ -20,7 +54,7 @@ Five questions. This is how often each topic came up in the 19 exams named 2022�
 
 Line and surface integrals plus complex analysis are more than half of a typical exam, so they get the most days. Double integrals still matter, because Green, Gauss and Stokes all end in one.
 
-**[Matematika III/PLAN.md](<Matematika III/PLAN.md>)** has the full math guide: what depends on what, a method and an ordered problem list for each step, mock exams and the theory exam.
+**[Matematika III/PLAN.md](<Matematika III/PLAN.md>)** has the full math guide: what depends on what, a method and an ordered problem list for each step, mock exams and the theory exam. All past questions sorted by topic are in [QUESTIONS.md](<Matematika III/text/QUESTIONS.md>).
 
 ### Osnove elektrotehnike II
 
@@ -38,15 +72,15 @@ Five short questions. In the 8 exams from January 2025 to September 2026:
 
 There are no past exams for these in the repo. If older students have some, add them.
 
+- **Komunikacijski sistemi:** written exam, 50% to pass, and the sprotni testi add a bonus. Binary and IP calculation, dB and dBm, and short theory from the lectures. Follow the [KS plan](<Komunikacijski sistemi/PLAN.md>).
+- **Digitalne strukture:** the Zbirka, in learning order, and the exam prep on 15 January. Follow the [DS plan](<Digitalne strukture/PLAN.md>).
 - **Meritve:** the Zbirka has 140 solved exam problems. This is the best source you have. Follow the [Meritve guide](Meritve/STUDY.md).
-- **Digitalne strukture:** the Zbirka, chapter by chapter, and the exam prep on 15 January.
-- **Komunikacijski sistemi:** IP calculation, dB and dBm, and the lectures. Repeat what you missed in the sprotni testi.
 
 ## The study loop
 
 For every topic, in this order:
 
-1. **Look (20 min).** Skim the lecture. Write down only the formulas and when they apply.
+1. **Look (30 min).** Read the lesson with a pen. If the topic is completely new, don't start with the lecture, it is written for people who already know the words. Use it afterwards for the formulas.
 2. **Picture (10 min).** Draw it by hand, then check it with a tool from [Picture it](#picture-it).
 3. **Follow (30 min).** Cover the solution of a solved problem. Do one step, uncover, compare.
 4. **Solve (most of the time).** Exam questions without notes. If you're stuck for 15 minutes, read one line of the solution and carry on.
@@ -55,7 +89,7 @@ For every topic, in this order:
 
 You know a topic when you can solve a new exam question without notes and explain why you chose that method.
 
-**If you fall behind:** skip reading, never skip exam questions. In Matematika III, follow the cut list in [PLAN.md](<Matematika III/PLAN.md#timetable>). Keep Gauss, Stokes, residues and mappings.
+**If you fall behind:** skip reading, never skip exam questions. In Matematika III, follow the cut list in [PLAN.md](<Matematika III/PLAN.md#timetable>). Keep curves, surfaces, the parameter integral and complex analysis.
 
 **Ask Claude in this repo**, for example:
 - "Give me one Stokes question like the ones in the exams. Don't show the solution until I answer."
@@ -159,42 +193,42 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 
 | Day | Time | Subject | Topic | What to do |
 |---|---|---|---|---|
-| **Fri 1 Jan** | 18:00–20:30 | Mat III | Warm-up, curves | Steps 0 and 1. Do the 12 warm-up questions first, they show what to repeat from Mat I and II. Then P01–P02, Sklop 01. |
-| **Sat 2 Jan** | 09:00–12:00 | Mat III | Curves, surfaces, tangent plane | Steps 1 and 2. P02–P03, Sklop 01 and 02, R1. Last 30 min: Mathematica Sklop 01. |
-|  | 14:00–17:00 | Mat III | Integrals with a parameter | Step 3. P04, Sklop 03, R2. Only skim P05. |
-|  | 18:00–19:30 | KS + OE II | KS: P1 basics. OE II: Vaja 01 | 45 min each. KS: lecture P1. OE II: Vaja 01 (force on a charge, field of a conductor). |
-| **Sun 3 Jan** | 09:00–12:00 | Mat III | Double integral | Step 4. P06–P07, Sklop 04, R2. Sketch the region every time, then swap the order. |
-|  | 14:00–17:00 | Mat III | Polar coordinates, start of triple integrals | Steps 4 and 5. P08, P10, Sklop 04 and 05, R3. |
-|  | 18:00–19:30 | KS + OE II | KS: P2 networks. OE II: Vaja 02 | 45 min each. KS: lecture P2. OE II: Vaja 02 (magnetic forces). |
-| **Mon 4 Jan** | 18:30–21:00 | Mat III | Triple integral | Step 5. P10–P11, Sklop 05, R3. Last 30 min: Mathematica Sklop 02. |
-|  | 21:15–22:00 | KS | P3a buses | Lecture P3a, labs Vaja 3 and Vaja 4. |
-| **Tue 5 Jan** | 18:30–21:00 | Mat III | Gradient, divergence, rotor, potential | Step 6. P11–P13, Sklop 06. |
-|  | 21:15–22:00 | OE II | Vaja 03: magnetic flux | Avditorne Vaja 03. |
-| **Wed 6 Jan** | 18:30–21:00 | Mat III | Line integrals, path independence | Step 7. P14, P16, Sklop 07. |
-|  | 21:15–22:00 | KS | P3b Ethernet | Lecture P3b. |
-| **Thu 7 Jan** | 18:30–21:00 | Mat III | Green, surface integrals of a scalar | Steps 8 and 9. P15, P17, end of Sklop 07, Sklop 08. |
-|  | 21:15–22:00 | OE II | Vaja 04: flux and torque | Avditorne Vaja 04. |
-| **Fri 8 Jan** | 18:30–21:00 | Mat III | Flux, Gauss on closed surfaces | Steps 9 and 10. P17–P18, Sklop 08 and 09. |
-|  | 21:15–22:00 | KS | P4 IP networks | Lecture P4, Vaja 5 (IP settings and calculation). |
-| **Sat 9 Jan** | 09:00–12:00 | Mat III | Gauss with a lid, Stokes | Steps 10 and 11. P18–P19, Sklop 09. Last 30 min: Mathematica Sklop 03. |
-|  | 14:00–17:00 | Mat III | Complex functions, equations | Step 12. P19–P21. |
-|  | 18:00–19:30 | KS + OE II | KS: IP subnet problems. OE II: Vaja 05 | 45 min each. KS: Vadnica – Naloge IP računanje. OE II: Vaja 05 (boundary conditions). |
-| **Sun 10 Jan** | 09:00–12:00 | Mat III | Complex integrals | Step 13. P22–P23. |
-|  | 14:00–17:00 | Mat III | Laurent series and residues | Step 14. P24–P25. |
-|  | 18:00–19:30 | KS + OE II | KS: P5 transport. OE II: Vaja 06 | 45 min each. KS: lecture P5. OE II: Vaja 06 (magnetic circuits). |
-| **Mon 11 Jan** | 18:30–21:00 | Mat III | Real integrals with residues, mappings | Steps 15 and 16. P26–P27. |
-|  | 21:15–22:00 | KS | P6a wireless, dB and dBm | Lecture P6a, Vaja 8 – Primeri nalog dB in dBm. |
-| **Tue 12 Jan** | 18:30–21:00 | Mat III | Mathematica Sklop 04, mixed complex questions | First the lab, then the problems from steps 12–16 you got wrong. |
-|  | 21:15–22:00 | OE II | Vaja 07: inductance | Avditorne Vaja 07. |
-| **Wed 13 Jan** | 18:30–21:00 | Mat III | Lab test practice, A4 formula sheet | Redo the labs without looking. If your lab test is earlier, do this two days before it. Write the first version of your A4 sheet. |
-|  | 21:15–22:00 | KS | P6b Wi-Fi | Lecture P6b, Vaja 7. |
-| **Thu 14 Jan** | 18:30–21:00 | Mat III | Full exam 2023_3, then correct it | Only the A4 sheet and handbook, no calculator. Write every mistake in the error log. |
-|  | 21:15–22:00 | KS | P7 mobile | Lecture P7, Vaja 8. |
-| **Fri 15 Jan** | 18:30–21:00 | Mat III | Full exam 2022_3, then correct it | Only the A4 sheet and handbook, no calculator. DS exam prep is also today (P1, see the DS timetable for the hour). |
-| **Sat 16 Jan** | 09:00–12:00 | Mat III | Full exam 2022_2, then correct it | Same rules as the real exam. |
-|  | 14:00–17:00 | Mat III | Full exam 2024_3, then correct it | Then redo everything in the error log that is still wrong. |
-|  | 18:00–19:30 | KS | P8a applications, P8b DNS | Lectures P8a and P8b, Vaja 9. |
-| **Sun 17 Jan** | 09:00–12:00 | Mat III | Full exam 2026_2, then correct it | Last full exam. Finish the A4 sheet. |
+| **Fri 1 Jan** | 18:00–20:30 | Mat III | Fractions, derivatives, integrals | Step 0, lessons 0.1–0.4. Minute by minute in [PLAN.md](<Matematika III/PLAN.md#the-first-evening-minute-by-minute>). |
+| **Sat 2 Jan** | 09:00–12:00 | Mat III | Sine, vectors, circles, then curves | Lessons 0.5–0.7, then start step 1. Sklop 01. |
+|  | 14:00–17:00 | Mat III | Curves, surfaces, tangent plane | Steps 1 and 2, first three problems each. Sklop 02. Last 30 min: Mathematica Sklop 01. |
+|  | 18:00–19:45 | KS + OE II | KS: From a voice to bits. OE II: Units, charge, current, voltage, Ohm | KS 60 min with the first hour from the [KS plan](<Komunikacijski sistemi/PLAN.md>), OE II 45 min. [KS lesson L1](<Komunikacijski sistemi/LESSONS.md>) (P1). [OE II lesson F1](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Sun 3 Jan** | 09:00–12:00 | Mat III | Integral with a parameter | Step 3. Sklop 03. |
+|  | 14:00–17:00 | Mat III | Complex numbers and functions | First part of LESSONS-3, then step 12. P19–P21. |
+|  | 18:00–19:30 | KS + OE II | KS: Networks, layers, binary. OE II: Series, parallel, Kirchhoff, divider | 45 min each. [KS lesson L2](<Komunikacijski sistemi/LESSONS.md>) (P2). [OE II lesson F2](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Mon 4 Jan** | 18:30–21:00 | Mat III | Complex equations, complex integrals | Steps 12 and 13. P21–P22. |
+|  | 21:15–22:00 | KS | Buses and the RS-232 frame | [KS lesson L3](<Komunikacijski sistemi/LESSONS.md>) (P3a, Vaja 4). |
+| **Tue 5 Jan** | 18:30–21:00 | Mat III | Complex integrals, Laurent series | Steps 13 and 14. P22–P24. |
+|  | 21:15–22:00 | OE II | Capacitor and coil | [OE II lesson F3](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Wed 6 Jan** | 18:30–21:00 | Mat III | Residues | Step 14. P25. |
+|  | 21:15–22:00 | KS | Ethernet and the switch | [KS lesson L4](<Komunikacijski sistemi/LESSONS.md>) (P3b). |
+| **Thu 7 Jan** | 18:30–21:00 | Mat III | Real integrals with residues | Step 15. P26. |
+|  | 21:15–22:00 | OE II | Magnetic field of a wire | [OE II lesson F4](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Fri 8 Jan** | 18:30–21:00 | Mat III | Mappings, first checkpoint | Step 16. P27. Then one question each from curves, surfaces, parameter, complex integral and residues, without notes. |
+|  | 21:15–22:00 | KS | IP addresses and easy masks | [KS lesson L5](<Komunikacijski sistemi/LESSONS.md>) (P4). |
+| **Sat 9 Jan** | 09:00–12:00 | Mat III | Polar coordinates, double integral | Lessons 0.8–0.9, then step 4. Sklop 04. |
+|  | 14:00–17:00 | Mat III | Double integral in polar form, triple integral | Steps 4 and 5. Sklop 04 and 05. |
+|  | 18:00–19:30 | KS + OE II | KS: Subnets with any mask. OE II: Magnetic flux | 45 min each. [KS lesson L6](<Komunikacijski sistemi/LESSONS.md>) (Vadnica, Vaja 5). [OE II lesson F5](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Sun 10 Jan** | 09:00–12:00 | Mat III | Triple integral, gradient, divergence, rotor | Steps 5 and 6. Sklop 05 and 06. |
+|  | 14:00–17:00 | Mat III | Line integrals | Step 7. Sklop 07. Last 30 min: Mathematica Sklop 02 and 03. |
+|  | 18:00–19:30 | KS + OE II | KS: Ports, TCP, UDP, NAT. OE II: Force on a wire, torque on a loop | 45 min each. [KS lesson L7](<Komunikacijski sistemi/LESSONS.md>) (P5). [OE II lesson F6](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Mon 11 Jan** | 18:30–21:00 | Mat III | Green | Step 8. P15, end of Sklop 07. |
+|  | 21:15–22:00 | KS | dB and dBm without a calculator | [KS lesson L8](<Komunikacijski sistemi/LESSONS.md>) (P6a, Vaja 8). |
+| **Tue 12 Jan** | 18:30–21:00 | Mat III | Surface integrals | Step 9. P17, Sklop 08. |
+|  | 21:15–22:00 | OE II | Complex numbers for AC | [OE II lesson F7](<Osnove elektrotehnike II/LESSONS-1.md>). |
+| **Wed 13 Jan** | 18:30–21:00 | Mat III | Lab test practice, A4 formula sheet | Redo the four Mathematica labs without looking. If your lab test is earlier, do this two days before it. Write the first version of your A4 sheet. |
+|  | 21:15–22:00 | KS | Wi-Fi | [KS lesson L9](<Komunikacijski sistemi/LESSONS.md>) (P6b). |
+| **Thu 14 Jan** | 18:30–21:00 | Mat III | Gauss | Step 10. P18, Sklop 09. |
+|  | 21:15–22:00 | KS | Mobile networks and 5G | [KS lesson L10](<Komunikacijski sistemi/LESSONS.md>) (P7). |
+| **Fri 15 Jan** | 18:30–21:00 | Mat III | Stokes | Step 11. P18–P19, Sklop 09. DS exam prep is also today (P1, see the DS timetable for the hour). |
+| **Sat 16 Jan** | 09:00–12:00 | Mat III | Full exam 2023_3, then correct it | Only the A4 sheet and handbook, no calculator. Write every mistake in the error log. |
+|  | 14:00–17:00 | Mat III | Repair | The two steps where you lost the most points: lesson again, then three problems each. |
+|  | 18:00–19:30 | KS | Applications and DNS, then practice | [KS lesson L11](<Komunikacijski sistemi/LESSONS.md>) (P8a, P8b). |
+| **Sun 17 Jan** | 09:00–12:00 | Mat III | Full exam 2024_3, then correct it | Same rules as the real exam. Finish the A4 sheet. |
 |  | 14:00–17:00 | Mat III | Error log and theory | Redo old mistakes. Explain each theorem out loud: what it says, when it applies. Stop by 17:00 and sleep. |
 
 </details>
@@ -206,9 +240,9 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 
 | Day | Time | Subject | Topic | What to do |
 |---|---|---|---|---|
-| **Mon 18 Jan** | 14:00–17:00 | KS | P9a web, P9b IoT, P10a cloud, P8d wired access | Four lectures, plus Vaja 10 and 11. Rest first, the Mat III exam is this morning. |
-| **Tue 19 Jan** | 09:00–12:00 | KS | IP and dB problems | Both problem sheets again from the start, without notes. |
-|  | 14:00–17:00 | KS | Go through P1 to P10 | One page of notes per lecture, then explain it without looking. Repeat what you missed in the sprotni testi. |
+| **Mon 18 Jan** | 14:00–17:00 | KS | Web, IoT, cloud, wired access | [KS lesson L12](<Komunikacijski sistemi/LESSONS.md>) (P9a, P9b, P10a, P8d). Rest first, the Mat III exam is this morning. |
+| **Tue 19 Jan** | 09:00–12:00 | KS | Mock exam, IP and dB problems | Hour by hour in the [KS plan](<Komunikacijski sistemi/PLAN.md>). |
+|  | 14:00–17:00 | KS | Theory questions, slides marked "Pomni" | Hour by hour in the [KS plan](<Komunikacijski sistemi/PLAN.md>). Stop by 17:00 and sleep. |
 
 </details>
 
@@ -219,18 +253,19 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 
 | Day | Time | Subject | Topic | What to do |
 |---|---|---|---|---|
-| **Thu 21 Jan** | 09:00–12:00 | OE II | Field and flux of conductors | Vaja 01 and 03, videos on Biot-Savart and magnetni pretok. |
-|  | 14:00–17:00 | OE II | Field and flux: exam questions | 2025_01_23 no. 1–2, 2025_06_16 no. 1, 2025_06_27 no. 1, 2025_09_03 no. 1–2, 2026_02_09 no. 2, 2026_06_12 no. 1–2. |
-| **Fri 22 Jan** | 09:00–12:00 | OE II | Force, torque, work, magnetisation | Vaja 02, 04 and 05. |
-|  | 14:00–17:00 | OE II | Force and work: exam questions | 2026_06_29 no. 1–2, 2026_09_03 no. 1–2, 2025_06_27 no. 3, 2026_02_09 no. 3. |
-| **Sat 23 Jan** | 09:00–12:00 | OE II | Magnetic circuits with an air gap | Vaja 06. 2025_01_23 no. 3, 2025_06_16 no. 2, 2026_06_12 no. 3, 2026_06_29 no. 3, 2026_09_03 no. 3. |
-|  | 14:00–17:00 | OE II | Induction, inductance, energy | Vaja 07. 2025_06_16 no. 3, 2025_06_27 no. 2, 2025_09_03 no. 3–4. |
-| **Sun 24 Jan** | 09:00–12:00 | OE II | AC circuits: phasors, impedance, power | Vaja 09. Draw a phasor diagram every time. 2025_09_03 no. 5, 2025_06_27 no. 5, 2026_02_09 no. 1 and 5. |
-|  | 14:00–17:00 | OE II | Resonance, coupled coils, transformer, three-phase | Vaja 10. 2025_06_16 no. 5, 2025_01_23 no. 4, 2026_06_12 no. 4, 2026_09_03 no. 4. |
-| **Mon 25 Jan** | 09:00–12:00 | OE II | Transients (the switch question) | Vaja 08. 2025_01_23 no. 5, 2025_06_16 no. 4, 2025_06_27 no. 4, 2026_02_09 no. 4, 2026_06_12 no. 5, 2026_06_29 no. 5, 2026_09_03 no. 5. |
-|  | 14:00–17:00 | OE II | Full exam 2024_06_17, then correct it | Only the eFE formula sheet and calculator. |
+| **Thu 21 Jan** | 09:00–12:00 | OE II | Transients | [Lesson B8](<Osnove elektrotehnike II/LESSONS-2.md>). 2025_06_16 no. 4, 2025_06_27 no. 4, 2025_01_23 no. 5, 2026_06_29 no. 5, 2026_06_12 no. 5, 2026_02_09 no. 4, 2026_09_03 no. 5 |
+|  | 14:00–17:00 | OE II | AC circuits | [Lesson B5](<Osnove elektrotehnike II/LESSONS-2.md>). K2 2026 no. 2, then 2025_09_03 no. 5, 2026_02_09 no. 1, 2026_06_29 no. 4, 2026_02_09 no. 5 |
+| **Fri 22 Jan** | 09:00–12:00 | OE II | Resonance, coupled coils | [Lesson B6](<Osnove elektrotehnike II/LESSONS-2.md>). 2025_06_16 no. 5, 2025_06_27 no. 5, 2025_01_23 no. 4, 2026_06_12 no. 4 |
+|  | 14:00–17:00 | OE II | Magnetic circuits | [Lesson B3](<Osnove elektrotehnike II/LESSONS-1.md>). 2026_06_12 no. 3, 2025_01_23 no. 3, 2026_06_29 no. 3, 2025_06_16 no. 2, 2026_09_03 no. 3 |
+| **Sat 23 Jan** | 09:00–12:00 | OE II | Field and flux | [Lesson B1](<Osnove elektrotehnike II/LESSONS-1.md>). 2025_01_23 no. 1, 2025_09_03 no. 1, 2025_06_27 no. 1, 2026_02_09 no. 2, 2025_06_16 no. 1 |
+|  | 14:00–17:00 | OE II | Force, work, magnetisation | [Lesson B2](<Osnove elektrotehnike II/LESSONS-1.md>). 2026_06_29 no. 1, 2026_09_03 no. 2, 2026_06_29 no. 2, 2025_06_27 no. 3, 2026_09_03 no. 1, 2026_02_09 no. 3 |
+| **Sun 24 Jan** | 09:00–12:00 | OE II | Induction, inductance, energy | [Lesson B4](<Osnove elektrotehnike II/LESSONS-1.md>). 2025_06_27 no. 2, 2025_09_03 no. 4, 2025_06_16 no. 3, 2025_09_03 no. 3 |
+|  | 14:00–15:20 | OE II | Three-phase | [Lesson B7](<Osnove elektrotehnike II/LESSONS-2.md>). 2026_09_03 no. 4, 2022-06-16 no. 5, 2023-01-27 no. 5 |
+|  | 15:30–17:00 | OE II | Field and flux, the harder half | [Lesson B1](<Osnove elektrotehnike II/LESSONS-1.md>). 2026_06_12 no. 1, 2026_06_12 no. 2, 2025_01_23 no. 2, 2025_09_03 no. 2 |
+| **Mon 25 Jan** | 09:00–12:00 | OE II | Full exam 2024_06_17, then correct it | Only the eFE formula sheet and calculator. |
+|  | 14:00–17:00 | OE II | Repair | The two weakest topics: lesson again, then three questions each from the lists in the [OE II plan](<Osnove elektrotehnike II/PLAN.md>). |
 | **Tue 26 Jan** | 09:00–12:00 | OE II | Full exam 2024_06_28, then correct it | Only the eFE formula sheet and calculator. |
-|  | 14:00–17:00 | OE II | Full exam 2024_09_03, error log | Print the unmodified formula sheet from eFE. Stop by 17:00 and sleep. |
+|  | 14:00–17:00 | OE II | Full exam 2024_09_03, then correct it | Only the eFE formula sheet and calculator. Error log, pack your bag. Stop by 17:00 and sleep. |
 
 </details>
 
@@ -241,16 +276,16 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 
 | Day | Time | Subject | Topic | What to do |
 |---|---|---|---|---|
-| **Thu 28 Jan** | 09:00–12:00 | DS | Boolean algebra, logic gates | Zbirka 1.1–1.2, AV1. |
-|  | 14:00–17:00 | DS | Minimisation | AV2, Zbirka 1.3. |
-| **Fri 29 Jan** | 09:00–12:00 | DS | Encoders, MUX, adders, comparators | Zbirka 2.2–2.5, AV3–AV4. |
-|  | 14:00–17:00 | DS | Programmable logic, extra problems | Zbirka 2.6–2.7. |
-| **Sat 30 Jan** | 09:00–12:00 | DS | Hazards | Zbirka chapter 3, AV5. |
-|  | 14:00–17:00 | DS | Flip-flops, counters | Zbirka 4.2 and the start of 4.3, AV7–AV8. |
-| **Sun 31 Jan** | 09:00–12:00 | DS | Sequential synthesis, Moore and Mealy | Zbirka 4.3: state diagram, table, minimisation, circuit. |
-|  | 14:00–17:00 | DS | Sequential circuits: extra problems | Zbirka 4.4. |
-| **Mon 1 Feb** | 09:00–12:00 | DS | VHDL | Zbirka chapter 5, AV6. |
-|  | 14:00–17:00 | DS | Mixed problems and your 15 Jan notes | One problem from each chapter without notes, then the exam prep notes. Stop by 17:00. |
+| **Thu 28 Jan** | 09:00–12:00 | DS | Number systems, Boolean algebra | Lesson L1, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+|  | 14:00–17:00 | DS | Gates, truth tables, full forms | Lesson L2, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+| **Fri 29 Jan** | 09:00–12:00 | DS | Karnaugh maps, minimal forms | Lesson L3, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+|  | 14:00–17:00 | DS | Multiplexer, decoder, adder, comparator | Lesson L4, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+| **Sat 30 Jan** | 09:00–12:00 | DS | Programmable logic, hazards | Lesson L5, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+|  | 14:00–17:00 | DS | Latches and flip-flops | Lesson L6, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+| **Sun 31 Jan** | 09:00–12:00 | DS | Counters, circuit from a state diagram | Lesson L7, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+|  | 14:00–17:00 | DS | State machines: Moore, Mealy, fewer states | Lesson L8, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+| **Mon 1 Feb** | 09:00–12:00 | DS | VHDL, then mock exam 1 | Lesson L9, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). |
+|  | 14:00–17:00 | DS | Reading a circuit backwards, then mock exam 2 | Lesson L10, then its problems from the [DS plan](<Digitalne strukture/PLAN.md>). Stop by 17:00 and sleep. |
 
 </details>
 
