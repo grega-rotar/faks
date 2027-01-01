@@ -85,7 +85,7 @@ function lines(fresh) {
   const s = t.steps[at], li = document.createElement("li"); li.className = `now${fresh ? " come" : ""}`;
   li.innerHTML = `<i class="mark">${at + 1}</i><div><p class="lead">${s.say}</p>${s.pick ? `<div class="options">${s.pick.map((o, i) => `<button class="opt" type="button" data-i="${i}">${o.a}</button>`).join("")}</div>` : `<div class="live"></div>`}${peek(at)}${slowly(s)}</div>`;
   ol.append(li); draw(ol); shrinkTo(ol);
-  dock(s, li); W.look = null; if (!at && !fresh) ahead(li);
+  dock(s, li); W.look = W.ready = null; if (!at && !fresh) ahead(li);
   if (fresh) requestAnimationFrame(() => into(li));
 }
 /* until the first question and its slow explanation are on the screen there is no answer row, only a button that leads to it.
@@ -93,7 +93,7 @@ function lines(fresh) {
 function ahead(li) {
   const box = $(".dock"), tall = box.offsetHeight, go = document.createElement("button");
   go.className = "btn main wide begin"; go.type = "button"; go.innerHTML = `${L("Začni", "Start")}${icon("right")}`; box.classList.add("ahead"); box.append(go);
-  const ready = () => { W.look = null; go.remove(); box.classList.remove("ahead"); if (matchMedia("(pointer: fine)").matches) $("input", box)?.focus({ preventScroll: true }); };
+  const ready = W.ready = () => { W.look = W.ready = null; go.remove(); box.classList.remove("ahead"); if (matchMedia("(pointer: fine)").matches) $("input", box)?.focus({ preventScroll: true }); };
   W.look = () => { if (AI.placed && ($(".full summary", li) || $(".live", li) || $(".lead", li)).getBoundingClientRect().bottom < innerHeight - tall) ready(); };
   go.onclick = () => { ready(); into(li); };
 }
@@ -108,7 +108,7 @@ function dock(s, li) {
   box.innerHTML = `<div class="note" role="status"></div>${typed ? `<form autocomplete="off"><div class="keys">${row.filter((k) => KEYS[k]).map((k) => `<button type="button" data-k="${k}">${KEYS[k][0]}</button>`).join("")}</div>
       <div class="in"><input inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${L("Tvoj odgovor", "Your answer")}" placeholder="${vector ? `(${["a", "b", "c", "d", "e"].slice(0, goal.answer.split(",").length).join(", ")})` : L("Napiši, kaj manjka", "Write what is missing")}"><button class="btn main">${L("Preveri", "Check")}</button></div></form>` : s.pick ? "" : `<button class="btn main wide" data-go>${L("Naprej", "Continue")}</button>`}
     <div class="helps">${W.final ? `<button type="button" data-h="steps">${L("Raje po korakih", "Step by step instead")}</button>` : `${s.hint || s.pick ? `<button type="button" data-h="hint">${L("Namig", "Hint")}</button>` : ""}${s.answer !== undefined || s.pick ? `<button type="button" data-h="show">${L("Pokaži korak", "Show the step")}</button>` : ""}${W.t.final && !W.v.length ? `<button type="button" data-h="final">${L("Vem rezultat", "I know the result")}</button>` : ""}`}<button type="button" data-h="ask" class="ai" ${AI.on ? "" : "hidden"}>${icon("spark")}${L("Vprašaj", "Ask")}</button></div>`;
-  const note = (kind, text) => { const n = $(".note", box); n.className = `note ${kind}`; n.innerHTML = text; draw(n); requestAnimationFrame(() => into(li)); };
+  const note = (kind, text) => { W.ready?.(); const n = $(".note", box); n.className = `note ${kind}`; n.innerHTML = text; draw(n); requestAnimationFrame(() => into(li)); };
   const live = $(".live", li), input = $("input", box);
   const next = (mine) => { if (behind()) return; W.v.push(mine); keepWork(); lines(true); };
   const preview = () => {

@@ -48,7 +48,7 @@ if (phone) {
   await press("zoomReset"); b = await figure(); test.ok("first view is back", Math.abs(b.size - a.size) < 2, [a.size, b.size]);
   await drag([b.x - 60, b.y], [12, 0], 8); test.ok("dragging turns it", (await figure()).picture !== b.picture); await press("zoomReset");
 }
-a = await show(); await press("zoomIn"); b = await figure(); test.ok("plus", b.size > a.size * 1.4, [a.size, b.size]);
+a = await show(); await press("zoomIn"); await until((size) => ROBOT.figure().size > size * 1.4, 3000, a.size); b = await figure(); test.ok("plus", b.size > a.size * 1.4, [a.size, b.size]);
 await press("zoomOut"); await press("zoomOut"); b = await figure(); test.ok("minus goes below the start", b.size < a.size * 0.8, [a.size, b.size]); await press("zoomReset");
 
 // full screen
