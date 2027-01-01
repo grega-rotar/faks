@@ -2,7 +2,45 @@
 
 Exam: **Thu 11 February 2027**. Main study block: **3–10 February**.
 
-[Zbirka](<../originals/Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) · [Map](#the-map) · [Daily plan](#daily-plan) · [The rules](#the-7-rules-behind-almost-everything) · [Stages](#the-stages) · [Mock exams](#mock-exams) · [Theory](#theory-questions) · [Mistakes in the materials](#mistakes-in-the-materials)
+**[Start here if you know nothing](#start-here-if-you-know-nothing)** · [Lessons from zero](LESSONS.md) · [Zbirka](<../originals/Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) · [Map](#the-map) · [Daily plan](#daily-plan) · [The rules](#the-7-rules-behind-almost-everything) · [Stages](#the-stages) · [Mock exams](#mock-exams) · [Theory](#theory-questions) · [Mistakes in the materials](#mistakes-in-the-materials)
+
+## Start here if you know nothing
+
+**What the subject is.** Every measurement is a little wrong, because the instrument is not perfect, it disturbs the circuit, and repeated readings are never exactly the same. In Meritve you learn to calculate *how* wrong, correct what you can, and write the result as a value with an uncertainty. The maths is mostly percent, square roots and small resistor circuits, and the same few steps come back in almost every problem.
+
+Each stage below has a lesson in [LESSONS.md](LESSONS.md) that explains it from zero. Order for every stage: **lesson → the *Learn* problems here → the *Test* problem without notes.**
+
+### Your first 3 hours
+
+Do this once in January if you find a free slot, so the last lectures (6 and 13 January) make more sense. If you don't, it is the morning of Wed 3 February.
+
+| Time | Do this |
+|---|---|
+| 0:00–0:10 | Take paper, a pen and your calculator. Open [LESSONS.md](LESSONS.md) and the [Zbirka](<../originals/Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>). Write "Error log" on one sheet and "Formulas" on another. |
+| 0:10–0:50 | [Lesson 0](LESSONS.md#stage-0-maths-and-circuits), parts A–D and J: percent, ppm, prefixes, roots, calculator. Type every example yourself. |
+| 0:50–1:00 | Break. |
+| 1:00–1:35 | Lesson 0, parts F–H: Ohm's law, series and parallel, dividers. Skip E and I for now. |
+| 1:35–1:55 | Both examples of lesson 0 on paper, then *Your turn* 1 and 2. |
+| 1:55–2:05 | Break. |
+| 2:05–2:30 | [Lesson 1](LESSONS.md#stage-1-one-instrument-type-b): words, the idea, the first example. Write $u=M/\sqrt3$ and $u=Q/(2\sqrt3)$ on the formula sheet. |
+| 2:30–2:45 | Problem 9 (Zbirka p10) with the solution covered. Uncover one line at a time. |
+| 2:45–2:55 | *Your turn* in lesson 1. |
+| 2:55–3:00 | Write down what went wrong in the error log. Next time: the rest of stage 1, then stage 2. |
+
+After these 3 hours you have solved one real exam problem.
+
+### What is enough to pass
+
+You need 50% on the written exam. 11 February is the second of the two winter dates in the course rules (the first is 26 January), so there is no other try this winter. I don't know how many problems there are or which topics come, so this order is a judgement from how many of the 140 problems each stage covers and how much depends on it.
+
+| Priority | Stages | Why |
+|---|---|---|
+| **Minimum, do these first** | 0, 1, 2, 3, 4, 7, plus types 6a–6b (stage 7 needs them) | Stages 1–4 and 7 cover 63 of the 140 problems, and the rest builds on them |
+| **Next, for a safe pass** | 10, 5, 12 | 41 more problems, and the steps repeat a lot |
+| **If there is time** | 11, 8, rest of 6, 13 | 11 is short: 5 problems |
+| **Drop first** | 9, and types 4e, 6d, 10f, 12d | Few problems, or a lot of new work for one type |
+
+Don't drop the 20 minutes of theory in the evening. Below 80% on the written exam you also have an oral.
 
 ## What the analysis shows
 
@@ -43,13 +81,15 @@ If time runs out, protect stages **1 → 2 → 3 → 4 → 7**. The rest depends
 
 ## Before February
 
-- [ ] **At the lecture on 6 or 13 January** (lectures end on the 13th), ask: how many problems and how much time, what you may bring, whether the written exam includes theory from lecture 5, and the two open questions marked **ASK** in [Mistakes in the materials](#mistakes-in-the-materials).
+- [ ] **At the lecture on 6 or 13 January** (lectures end on the 13th), ask: how many problems and how much time, what you may bring, whether the written exam includes theory from lecture 5, and the open questions marked **ASK** in [Mistakes in the materials](#mistakes-in-the-materials).
 - [ ] Finish all labs. Each lab is also exam practice:
 
 | Lab | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Topic | connecting | response time | Fourier, scope | voltage methods | resistance methods | Wheatstone | calibration | statistics | energy meter | nonlinearity, clamps |
 | Stage | 4 | 10 | 12 | 7 | 4, 7 | 9 | 5 | 2, 6 | 5 | 8 |
+
+The rules say there are **11** labs, L01 p4 lists only these 10 ("10+1"). Ask which one is the 11th if you don't know. The slides marked "VAJA 11" are about repeatability and reproducibility (L04 p44–45) and current clamps (L10 p24).
 
 - Stage 0 comes almost free: you practise partial derivatives in Matematika III and RC circuits in OE II during January.
 
@@ -113,6 +153,8 @@ If time runs out, protect stages **1 → 2 → 3 → 4 → 7**. The rest depends
 
 ### Stage 0: maths and circuits
 
+**New to this?** [Lesson 0, from zero](LESSONS.md#stage-0-maths-and-circuits)
+
 Do this test without notes. Fix only what you get wrong.
 
 | # | Question | If you can't |
@@ -140,6 +182,8 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 1: one instrument, type B
 
+**New to this?** [Lesson 1, from zero](LESSONS.md#stage-1-one-instrument-type-b)
+
 **Needs:** stage 0. **Read:** L04 p25–41, L08 p3–18.
 
 **The idea:** the maker promises the error is never larger than M. You don't know where inside ±M it is, so you assume every value is equally likely (rectangular), and that gives $M/\sqrt3$.
@@ -161,7 +205,9 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 2: repeated readings, type A + B
 
-**Needs:** stage 1. **Read:** L03 p5–16, L04 p7–21, p44–45, p54–55.
+**New to this?** [Lesson 2, from zero](LESSONS.md#stage-2-repeated-readings-type-a--b)
+
+**Needs:** stage 1. **Read:** L03 p5–16, L04 p7–21, p44–45. Skip L04 p54–55 for now: it is problem 29, which is saved for mock 2.
 
 **The idea:** averaging makes random scatter smaller by $\sqrt n$. It does nothing to the instrument's own error, so you need both parts.
 
@@ -180,6 +226,8 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 3: indirect measurement
 
+**New to this?** [Lesson 3, from zero](LESSONS.md#stage-3-indirect-measurement)
+
 **Needs:** stage 2, partial derivatives. **Read:** L04 p14–18, p56–73, and [the 2-page summary](<../originals/Meritve/4 Literatura/Najbolj enostaven način izračunavanja negotovosti (2025).pdf>).
 
 **The idea:** the sensitivity c says how much the result moves when one input moves a little.
@@ -194,7 +242,7 @@ Do this test without notes. Fix only what you get wrong.
 |---|---|---|---|
 | 3a Only × and ÷ | 6 | – | – |
 | 3b Partial derivatives | 22, 25 | 135 | – |
-| 3c Correct the circuit, then u | 12 | 13 | 14 |
+| 3c Correct the circuit, then u (13 is simpler: a fixed number × one measurement) | 12 | 13 | 14 |
 | 3d Correlated inputs (same instrument) | 17 | 27 | – |
 
 **Extra:** L04 p52–53 is problem 25 with four inputs. In problem 6, use w(R) = 0,01% as in L04 p48 (see [mistakes](#mistakes-in-the-materials)).
@@ -204,6 +252,8 @@ Do this test without notes. Fix only what you get wrong.
 **Pass if** you can do 135 without looking anything up.
 
 ### Stage 4: connecting instruments
+
+**New to this?** [Lesson 4, from zero](LESSONS.md#stage-4-connecting-instruments)
 
 **Needs:** stage 3, dividers. **Read:** L06 p10–17, p24–27, L10 p8–10.
 
@@ -237,6 +287,8 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 5: calibration and testing
 
+**New to this?** [Lesson 5, from zero](LESSONS.md#stage-5-calibration-and-testing)
+
 **Needs:** stage 2. **Read:** L03 p34–47, L02 p40, L05 p121–124.
 
 **The idea:** calibration finds E and its uncertainty. Testing decides pass or fail.
@@ -259,6 +311,8 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 6: noise, averaging, ENOD
 
+**New to this?** [Lesson 6, from zero](LESSONS.md#stage-6-noise-averaging-enod)
+
 **Needs:** stage 2. **Read:** L08 p9–13, L03 p14–16.
 
 **The idea:** noise decides how many digits are really useful, no matter how many the display shows.
@@ -278,6 +332,8 @@ Do this test without notes. Fix only what you get wrong.
 **Pass if** you can say how many readings give 1,5 more digits (1000) and why.
 
 ### Stage 7: measurement methods
+
+**New to this?** [Lesson 7, from zero](LESSONS.md#stage-7-measurement-methods)
 
 **Needs:** stages 4 and 6. **Read:** L06 p2–9, p18–19, L10 p65–68.
 
@@ -310,6 +366,8 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 8: static properties
 
+**New to this?** [Lesson 8, from zero](LESSONS.md#stage-8-static-properties)
+
 **Needs:** stage 1, derivatives. **Read:** L08 p29–40.
 
 **Recipe**
@@ -330,13 +388,16 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 9: bridges
 
+**New to this?** [Lesson 9, from zero](LESSONS.md#stage-9-bridges)
+
 **Needs:** stages 7 and 8. **Read:** L10 p34, p45–56, p63, p69–70.
 
 **The idea:** at balance the bridge shows 0, so you can see very small changes of R.
 
 **Remember**
 - Balance: $R_1R_4=R_2R_3$
-- Output with voltage supply: (for small ΔR): quarter $\frac{U_0}{4}\frac{\Delta R}{R}$, half and two-quarter $\frac{U_0}{2}\frac{\Delta R}{R}$, full $U_0\frac{\Delta R}{R}$
+- Output with voltage supply, for small ΔR: quarter $\frac{U_0}{4}\frac{\Delta R}{R}$, half and two-quarter $\frac{U_0}{2}\frac{\Delta R}{R}$, full $U_0\frac{\Delta R}{R}$
+- Problem 140 has a **current** supply: $U_5=I_0\dfrac{R_1R_4-R_2R_3}{R_1+R_2+R_3+R_4}$
 
 | Type | Learn | Test | Spare |
 |---|---|---|---|
@@ -347,6 +408,8 @@ Do this test without notes. Fix only what you get wrong.
 **Pass if** you can derive $U_5$ as the difference of two voltage dividers.
 
 ### Stage 10: dynamics, 1st order
+
+**New to this?** [Lesson 10, from zero](LESSONS.md#stage-10-dynamics-1st-order)
 
 **Needs:** stages 0 and 4. **Read:** L08 p42–66.
 
@@ -381,6 +444,8 @@ Several in a row: $1/f_{ms}^2=\sum1/f_{mi}^2$ and $T_{rs}^2=\sum T_{ri}^2$.
 
 ### Stage 11: operating conditions
 
+**New to this?** [Lesson 11, from zero](LESSONS.md#stage-11-operating-conditions)
+
 **Needs:** stage 1, and stage 10 for type c. **Read:** L08 p21–27.
 
 **The idea:** outside the reference range the instrument may be worse. M gets bigger by $M_0$, and you add the two **directly**: $u=(M+M_0)/\sqrt3$.
@@ -394,6 +459,8 @@ Several in a row: $1/f_{ms}^2=\sum1/f_{mi}^2$ and $T_{rs}^2=\sum T_{ri}^2$.
 **Traps:** count degrees from the **edge** of the reference range. For 23 ± 5 °C used at 40 °C, that is 12 °C. If a correction table is given, correct the reading and use only $M_0$.
 
 ### Stage 12: AC signals
+
+**New to this?** [Lesson 12, from zero](LESSONS.md#stage-12-ac-signals)
 
 **Needs:** integrals. **Read:** L09 p4–18, p22–23, p30–33, p37–39.
 
@@ -419,6 +486,8 @@ Different components add as squares: $U=\sqrt{U_0^2+U_1^2+\dots}$. From dBV: $U=
 **Traps:** "DC" means two things. In the Zbirka (100, 101) the DC input shows the RMS of the whole signal. In L09 p7–10 the DC setting shows only the mean, and the whole signal is called DCAC. Derive the AC formula once by integration. The solutions show that working, so be ready to write it.
 
 ### Stage 13: SI, theory and lecture-only calculations
+
+**New to this?** [Lesson 13, from zero](LESSONS.md#stage-13-si-theory-and-lecture-only-calculations)
 
 **Read:** L02 p24–36, p40, p49–64.
 
@@ -446,6 +515,8 @@ Only problems you haven't used as *Learn* or *Test*. No notes, no solutions. Giv
 | **1**, stages 1–7 | Sun 7 Feb | 18, 57, 41, 112, 128 |
 | **2**, everything | Wed 10 Feb | 29, 33, 131, 84, 87, 100, 3 |
 
+**For problem 84 you need this signal** (the drawing is missing from the question): 1 V from 0 to 3 ms, 0 V from 3 to 5 ms, period 5 ms.
+
 These are the ones marked ¹ and ² in the tables, so leave them alone until then. Afterwards, sort every mistake into one of four: wrong method, wrong formula, wrong unit, calculator. Then fix the largest group.
 
 ## Theory questions
@@ -469,14 +540,28 @@ I recalculated the suspicious solutions. If your answer differs here, yours may 
 | Where | What is wrong |
 |---|---|
 | **Problem 6** | The printed 0,10009 doesn't follow from w(R) = 1%. That gives w = 0,0100 and u = 0,90 mA. L04 p48 has the same problem with **0,01%**: u = 0,056 mA, and then the **second** method is better. |
+| **Problem 10** | The sensitivities have the unit µs/V, not "s µV⁻¹". The result is right. |
+| **Problem 23** | u(R_x) is 13,6 mΩ, not 13,44 mΩ. The rounded 14 mΩ is the same. |
 | **Problem 26** | $e_2$ should be **+**1,6·10⁻³ (as in 130). The result is the same. |
-| **Problem 33** | The text says 18,59 cm in two places. It is 18,59 **m**. |
-| **Problem 71** | 0,1 A/5 is 0,02 A, not 0,025 A. The rounded result is the same. |
-| **Problem 86** | Uses a jump of 18 V, but the input goes from 6 V to 18 V. With the real jump of 12 V (the way 99 does it) you get 6,20 ms, not 6,52 ms. |
+| **Problem 33** | The solution writes cm in two places (18,59 cm and 18,6 cm). It is **m**. The final result is right. |
+| **Problem 41** | The text gives 0,750023 V, the solution uses 0,75023 V. With the number from the text the result is 0,754085 V, not 0,754292 V. Its final u is 1,3 µV, later rounded up to 2 µV. |
+| **Problems 43, 50, 54** | The printed wiring error also contains the wattmeter's own error. In 50 the wiring alone gives +0,004%, not 0,17%. |
+| **Problem 53** | $e_2$ is −6,1·10⁻⁵ without rounding $U_0$, not −5,23·10⁻⁵. Still below the limit 6,53·10⁻⁵, so the answer is the same. |
+| **Problem 56** | e is −9,1·10⁻⁴ without early rounding, not −8,8·10⁻⁴. Same answer. |
+| **Problem 60** | The labels don't match: "case a" in the solution is question b. |
+| **Problem 68** | The column "e_l/%" holds plain fractions: 0,241 means 24,1%. |
+| **Problem 71** | 0,1 A/5 is 0,02 A, not 0,025 A (the solution took a quarter of a division, the text says a fifth). The rounded result is the same. |
+| **Problem 78** | R(50 °C) is 3,38338 kΩ, not 3,33834 kΩ. The rest uses the right value. |
+| **Problem 79** | The error is $R_t-R_0-St$, printed with +St. The results are right. |
+| **Problem 84** | The drawing is missing from the question. The signal is given under [Mock exams](#mock-exams). |
+| **Problem 86** **ASK** | Uses a jump of 18 V, but the input goes from 6 V to 18 V. With the real jump of 12 V (the way 99 does it) you get 6,20 ms, not 6,52 ms. |
 | **Problems 108, 112** **ASK** | Divide the measured value by s. By the definition in 104 you divide the **range** U_D, which gives 44,0·10³ in both. |
 | **Problem 110** **ASK** | Uses √(90/10) = 3. By the logic of 104 it is √90, which gives ENOD 5,66, not 5,16. |
+| **Problem 124** | The calculation gives 1,155 V. It is an upper limit, so 1,15 V is safe, not 1,16 V. |
 | **Problem 129** | The text says 0,1% and swaps the two resistors. The calculation correctly uses 0,2%. |
 | **Problem 136** | The text says 10 MHz. The calculation is for 500 kHz. |
+| **Problem 140** | 0,081 is the limit for a positive ΔR/R. For a negative one it is 0,078. |
+| **L04 p66** | 2,0447 W rounds to 2,04 W, not 2,05 W. |
 | **L06 p12** | The numerator should be only $R_{CD}$: $I_A=I_{CD}R_{CD}/(R_A+R_{CD})$ |
 | **L06 p15** | The error is negative: $e=-R_x/(R_x+R_V)$ |
 | **L07 p30** | 5/√2 is 3,536 V, not 5,536 V. The relative error is 4,1%, not 2,6%. |
