@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>B1: field and flux of conductors, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html" aria-current=page>B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije1-8.html"><h2 id="b1-field-and-flux-of-conductors">B1: field and flux of conductors</h2>
+<p><strong>In one sentence:</strong> every strange wire on the exam is built from a few pieces whose field is on the formula sheet, and you add the pieces.</p>
+<h3 id="words-7">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>straight piece of wire</td>
+<td><strong>tokovna daljica</strong></td>
+<td>has a beginning and an end</td>
+</tr>
+<tr>
+<td>half-infinite wire</td>
+<td><strong>poltrak</strong></td>
+<td>starts at a point, goes to infinity</td>
+</tr>
+<tr>
+<td>arc</td>
+<td><strong>lok</strong></td>
+<td>a part of a circle</td>
+</tr>
+<tr>
+<td>bundle of wires</td>
+<td><strong>snop vodnikov</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>strip conductor</td>
+<td><strong>tračni vodnik</strong></td>
+<td>flat and wide</td>
+</tr>
+<tr>
+<td>surface current density</td>
+<td><strong>tokovna obloga</strong> <span class="tex">K=I/\text{width}</span>, A/m</td>
+<td>current per metre of width</td>
+</tr>
+<tr>
+<td>solid round wire</td>
+<td><strong>vodnik krožnega preseka</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>tube</td>
+<td><strong>cevast vodnik</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>distance between axes</td>
+<td><strong>medosna razdalja</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-7">The idea</h3>
+<p>The building blocks (<span class="tex">\rho</span> or <span class="tex">r</span> = distance from the wire, <span class="tex">a</span> = radius):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>long straight wire</td>
+<td><span class="tex">B=\dfrac{\mu_0I}{2\pi\rho}</span></td>
+</tr>
+<tr>
+<td>half-line, at the height of its end</td>
+<td>half of that: <span class="tex">\dfrac{\mu_0I}{4\pi\rho}</span></td>
+</tr>
+<tr>
+<td>straight piece</td>
+<td><span class="tex">\dfrac{\mu_0I}{4\pi\rho}(\cos\alpha_1-\cos\alpha_2)</span></td>
+</tr>
+<tr>
+<td>straight wire, point on its own line</td>
+<td>0</td>
+</tr>
+<tr>
+<td>full circle, in its centre</td>
+<td><span class="tex">\dfrac{\mu_0I}{2a}</span></td>
+</tr>
+<tr>
+<td>half / quarter circle, in its centre</td>
+<td>half / quarter of that</td>
+</tr>
+<tr>
+<td>full circle, on its axis at height <span class="tex">z</span></td>
+<td><span class="tex">\dfrac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}}</span></td>
+</tr>
+<tr>
+<td>inside a solid round wire of radius <span class="tex">a</span></td>
+<td><span class="tex">\dfrac{\mu_0I\rho}{2\pi a^2}</span>, grows from 0 in the middle</td>
+</tr>
+<tr>
+<td>infinite flat sheet with <span class="tex">K</span></td>
+<td><span class="tex">\dfrac{\mu_0K}{2}</span> on each side, in opposite directions</td>
+</tr>
+</tbody>
+</table></div>
+<p>And for the flux over length <span class="tex">l</span>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Flux</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>outside the wire, from distance <span class="tex">r_1</span> to <span class="tex">r_2</span></td>
+<td><span class="tex">\dfrac{\mu_0Il}{2\pi}\ln\dfrac{r_2}{r_1}</span></td>
+</tr>
+<tr>
+<td>inside a solid wire, from the axis to the surface</td>
+<td><span class="tex">\dfrac{\mu_0Il}{4\pi}</span>, whatever the radius</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The angles of a straight piece.</strong> Follow the current. <span class="tex">\alpha_1</span> is at the start of the piece, <span class="tex">\alpha_2</span> at its end. Each is the angle between the direction of the current and the line from there to your point (drawn on the formula sheet under &quot;Tokovna daljica&quot;). Infinite wire: <span class="tex">\alpha_1=0</span>, <span class="tex">\alpha_2=180^\circ</span>, the bracket is <span class="tex">1-(-1)=2</span>. Half-line that starts at the height of the point: <span class="tex">\alpha_1=90^\circ</span>, <span class="tex">\alpha_2=180^\circ</span>, the bracket is <span class="tex">0-(-1)=1</span>, so half.</p>
+<p><strong>The flux formula only needs distances.</strong> <span class="tex">r_1</span> and <span class="tex">r_2</span> are the distances from the wire to the two edges. The wire doesn't have to lie in the plane of the rectangle.</p>
+<p><strong>Recipe:</strong> cut the wire into pieces → field or flux of each → direction of each with the right hand → add with signs.</p>
+<h3 id="do-it-with-me-7">Do it with me</h3>
+<p><strong>Easy:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf">2025_01_23 no. 1</a>. A circle of radius <span class="tex">r=50\ \mathrm{cm}</span> with <span class="tex">i=12\ \mathrm A</span>. Find <span class="tex">B</span> at a point on the axis that is &quot;od <strong>oboda</strong> ovoja oddaljena <span class="tex">d=130\ \mathrm{cm}</span>&quot;.</p>
+<ol>
+<li><strong>Obod</strong> is the rim. So <span class="tex">d</span> is not the height above the centre. It's the slanted distance from the wire to the point.</li>
+<li>Look at the formula: <span class="tex">(a^2+z^2)^{3/2}</span>. By Pythagoras <span class="tex">a^2+z^2=d^2</span>, and <span class="tex">(d^2)^{3/2}=d^3</span>. The formula gets easier:</li>
+</ol>
+<div class="tex">B=\frac{\mu_0\,i\,r^2}{2d^3}=\frac{4\pi\cdot10^{-7}\cdot12\cdot0.5^2}{2\cdot1.3^3}=\frac{3.77\cdot10^{-6}}{4.394}=8.58\cdot10^{-7}\ \mathrm T=0.86\ \mu\mathrm T</div>
+<p><strong>Exam level 1:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf">2026_02_09 no. 2</a></p>
+<p><img src="../../app/img/oe/2026_02_09/2q.webp" alt="Exam 2026_02_09, question 2" /></p>
+<p>The field at T is <span class="tex">4.14\ \mu\mathrm T</span> out of the page, <span class="tex">r=20\ \mathrm{cm}</span>. Find <span class="tex">I</span>.</p>
+<ol>
+<li>Three pieces: a horizontal half-line, a half circle, a vertical half-line.</li>
+<li>Horizontal half-line: T lies on its own line, so it gives 0.</li>
+<li>Half circle, T in the centre: half of <span class="tex">\frac{\mu_0I}{2r}</span>, so <span class="tex">\frac{\mu_0I}{4r}</span>.</li>
+<li>Vertical half-line: it starts at the height of T, at distance <span class="tex">r</span>: half of <span class="tex">\frac{\mu_0I}{2\pi r}</span>, so <span class="tex">\frac{\mu_0I}{4\pi r}</span>.</li>
+<li>Directions: the current goes around T anticlockwise, and both pieces give a field out of the page. They add:</li>
+</ol>
+<div class="tex">B=\frac{\mu_0I}{4r}+\frac{\mu_0I}{4\pi r}=\frac{\mu_0I}{4r}\Big(1+\frac1\pi\Big)</div>
+<ol start="6">
+<li>I want <span class="tex">I</span>. Put the bracket on one fraction, <span class="tex">1+\frac1\pi=\frac{\pi+1}{\pi}</span>, and turn the equation around:</li>
+</ol>
+<div class="tex">I=\frac{4\pi r\,B}{\mu_0(\pi+1)}=\frac{4\pi\cdot0.2\cdot4.14\cdot10^{-6}}{4\pi\cdot10^{-7}\cdot4.142}=\frac{0.2\cdot4.14\cdot10^{-6}}{4.142\cdot10^{-7}}=2.0\ \mathrm A</div>
+<p><strong>Exam level 2:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27 no. 1</a></p>
+<p><img src="../../app/img/oe/2025_06_27/1q.webp" alt="Exam 2025_06_27, question 1" /></p>
+<p>Flux through a rectangle of length <span class="tex">l=70\ \mathrm m</span> &quot;med <strong>osema</strong> vodnikov&quot;, between the <em>axes</em>. Radius of the wires <span class="tex">r=2\ \mathrm{cm}</span>, distance between axes <span class="tex">d=8\ \mathrm{cm}</span>, <span class="tex">I=200\ \mathrm A</span>.</p>
+<ol>
+<li>
+<p>Take the left wire. From its axis to its surface we are <strong>inside</strong>: <span class="tex">\Phi_\mathrm{in}=\frac{\mu_0Il}{4\pi}=10^{-7}\cdot200\cdot70=1.4\ \mathrm{mWb}</span>.</p>
+<p>Where this comes from: strips again, <span class="tex">\int_0^r\frac{\mu_0I\rho}{2\pi r^2}\,l\,d\rho=\frac{\mu_0Il}{2\pi r^2}\cdot\frac{r^2}{2}</span>.</p>
+</li>
+<li>
+<p>From its surface (2 cm) to the other axis (8 cm) we are <strong>outside</strong> it: <span class="tex">\Phi_\mathrm{out}=2\cdot10^{-7}\cdot200\cdot70\cdot\ln\frac82=2.8\cdot10^{-3}\cdot1.386=3.88\ \mathrm{mWb}</span>.</p>
+</li>
+<li>
+<p>One wire: <span class="tex">1.4+3.88=5.28\ \mathrm{mWb}</span>.</p>
+</li>
+<li>
+<p>The other wire has the opposite current and gives the same flux in the same direction: <span class="tex">2\cdot5.28=10.6\ \mathrm{mWb}</span>.</p>
+</li>
+</ol>
+<p>Official answer: 10.6 mWb. The difference from F5: there the edges were the outer points, here they are the axes, so the inside counts.</p>
+<h3 id="your-turn-7">Your turn</h3>
+<ol>
+<li>
+<p><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf">2026_06_12 no. 2</a>: an infinite sheet at <span class="tex">z=0</span> with <span class="tex">K_y=200\ \mathrm{A/m}</span>, air on both sides. Find <span class="tex">\mathbf B</span> at <span class="tex">T(-3,-3,-5)\ \mathrm{cm}</span>.</p>
+</li>
+<li>
+<p><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf">2025_06_16 no. 1</a>: the trapezoid below a wire, <span class="tex">a=4\ \mathrm{dm}</span>, <span class="tex">b=5\ \mathrm{dm}</span>, <span class="tex">c=9\ \mathrm{dm}</span>, <span class="tex">i=12\ \mathrm A</span>. Hint: the strip at distance <span class="tex">r</span> has length <span class="tex">\frac{c\,r}{a+b}</span>.</p>
+<p><img src="../../app/img/oe/2025_06_16/1q.webp" alt="Exam 2025_06_16, question 1" /></p>
+</li>
+<li>
+<p><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf">2025_01_23 no. 2</a>: seven wires touching each other, 10 A each, <span class="tex">l=300\ \mathrm m</span>. Find the flux from the axis B to the axis B'. Hint: look for pairs of wires that are mirror images around the middle of B-B'.</p>
+<p><img src="../../app/img/oe/2025_01_23/2q.webp" alt="Exam 2025_01_23, question 2" /></p>
+</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Size: <span class="tex">\mu_0K/2=4\pi\cdot10^{-7}\cdot200/2=126\ \mu\mathrm T</span>, and the numbers <span class="tex">-3,-3,-5</span> only tell you that you are below the sheet (<span class="tex">z</span> is negative). Direction: current along <span class="tex">+y</span>. Put the thumb along <span class="tex">+y</span>: below the sheet the fingers point to <span class="tex">-x</span>. So <span class="tex">\mathbf B=(-126,0,0)\ \mu\mathrm T</span>.</li>
+<li>Field of the strip times its area: <span class="tex">\frac{\mu_0i}{2\pi r}\cdot\frac{c\,r}{a+b}\,dr</span>. The <span class="tex">r</span> cancels! So you integrate a constant from <span class="tex">a</span> to <span class="tex">a+b</span>: <span class="tex">\Phi=\frac{\mu_0i\,c\,b}{2\pi(a+b)}=2\cdot10^{-7}\cdot12\cdot\frac{0.9\cdot0.5}{0.9}=1.2\ \mu\mathrm{Wb}</span>.</li>
+<li>Call the radius of one wire <span class="tex">r</span>. The two wires whose axes are B and B' cancel each other. The upper right and lower right wires are equally far from B and B', so <span class="tex">\ln1=0</span>. Three are left. The far left wire is at distances <span class="tex">2r</span> and <span class="tex">4r</span> from B and B': <span class="tex">\ln2</span>. The upper left and lower left wires are at <span class="tex">2r</span> and <span class="tex">2\sqrt3\,r</span>: <span class="tex">\ln\sqrt3</span> each, together <span class="tex">\ln3</span>. Sum <span class="tex">\ln3+\ln2=\ln6</span>. <span class="tex">\Phi=2\cdot10^{-7}\cdot10\cdot300\cdot\ln6=1.075\ \mathrm{mWb}</span>.</li>
+</ol>
+</details>
+<h3 id="stuck-7">Stuck?</h3>
+<ul>
+<li><strong>Obod, os, središče.</strong> Rim, axis, centre. Draw the distance from the text into your picture before you use it.</li>
+<li><strong>Forgot the half.</strong> Half-line = half of a line. Half circle = half of a circle.</li>
+<li><strong>Flux formula used inside the wire.</strong> <span class="tex">\ln(r_2/r_1)</span> only works outside. It would even give infinity for <span class="tex">r_1=0</span>.</li>
+<li><strong>Signs.</strong> Two opposite currents: the fields add <em>between</em> the wires and subtract outside.</li>
+</ul>
+<p><strong>Done when:</strong> you solve the curved wire and the two-wire flux without looking, in 10 minutes each.</p>
+<h3 id="next">Next</h3>
+<p>Videos: <a href="https://www.youtube.com/watch?v=hGO54zBQMkY">Magnetno polje tokovne daljice</a>, <a href="https://www.youtube.com/watch?v=msL4Ri7uGaU">krožne tokovne zanke</a>, <a href="https://www.youtube.com/watch?v=Loq2AuhPYJg">ploščatega (tračnega) vodnika</a>, <a href="https://www.youtube.com/watch?v=zbrOATrmWXc">v/ob tokovodniku krožnega preseka</a>, <a href="https://www.youtube.com/watch?v=TlCItaUUV6E">Magnetni pretoki pri dvovodu</a>. Notes: <a href="../../originals/Osnove%20elektrotehnike%20II/1%20Predavanja/Zapiski%20OE%20II.pdf#page%3D6">Zapiski p6</a> to p9, p11 to p12, p15 to p20. Careful, on p7 the boxed formula for the long straight wire has lost a 2: <span class="tex">\mu_0I/(2\pi r)</span> is right.</p>
+<p><strong>Warm-up from the tutorials</strong> (each one is complete without a picture). Two of them need the <strong>cross product</strong> (<strong>vektorski produkt</strong>) in numbers: <span class="tex">\mathbf a\times\mathbf b=(a_yb_z-a_zb_y,\ a_zb_x-a_xb_z,\ a_xb_y-a_yb_x)</span>.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2001%20-%20OE%202-%20AS.pdf#page%3D2">Vaja 01 p2</a>, force on a moving charge, <span class="tex">\mathbf F=Q(\mathbf E+\mathbf w\times\mathbf B)</span>. The unit of E on the slide should be V/m</td>
+<td><span class="tex">7\ \mu\mathrm N</span> in direction <span class="tex">+z</span></td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2001%20-%20OE%202-%20AS.pdf#page%3D11">Vaja 01 p11</a>, field of a very short piece of wire (&quot;Biot-Savartov zakon&quot; on the sheet, <span class="tex">\mathbf R</span> = the arrow from the wire to T)</td>
+<td><span class="tex">3.2\ \mathrm{nT}</span> in direction <span class="tex">-z</span></td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2001%20-%20OE%202-%20AS.pdf#page%3D12">Vaja 01 p12</a>, coil, point at its left edge (&quot;Dolga tuljava&quot; on the sheet, <span class="tex">\alpha_1=90^\circ</span>, <span class="tex">\cos\alpha_2=-4/\sqrt{17}</span>)</td>
+<td>30.5 mT</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2003%20-%20OE%202-%20AS.pdf#page%3D3">Vaja 03 p3</a>, flux inside a solid wire, 1 km</td>
+<td>1 mWb</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2003%20-%20OE%202-%20AS.pdf#page%3D4">Vaja 03 p4</a>, solid wire</td>
+<td><span class="tex">I=2.51\ \mathrm A</span>, <span class="tex">\oint\mathbf B\cdot d\mathbf l=3.16\ \mu\mathrm{T\,m}</span></td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2003%20-%20OE%202-%20AS.pdf#page%3D5">Vaja 03 p5</a>, tube, 3 cm from the <em>surface</em></td>
+<td><span class="tex">I=300\ \mathrm A</span>, <span class="tex">J=3.18\cdot10^5\ \mathrm{A/m^2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>All exam questions of this topic, 2025 to 2026:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>The trick</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf">2025_01_23 no. 1</a></td>
+<td><span class="tex">d</span> is measured from the rim</td>
+<td>0.86 µT</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf">2025_01_23 no. 2</a></td>
+<td>cancel the mirror pairs</td>
+<td>1.075 mWb</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf">2025_06_16 no. 1</a></td>
+<td>strip length depends on <span class="tex">r</span></td>
+<td>1.2 µWb</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27 no. 1</a></td>
+<td>inside part plus outside part</td>
+<td>10.6 mWb</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 1</a></td>
+<td>the inside cancels</td>
+<td>64.4 µWb/m</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 2</a></td>
+<td>strip, formula sheet &quot;Tračni vodnik&quot;, angles in radians</td>
+<td><span class="tex">(33.2,\ 24.1)\ \mu\mathrm T</span></td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf">2026_02_09 no. 2</a></td>
+<td>three pieces</td>
+<td>2 A</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf">2026_06_12 no. 1</a></td>
+<td>only count (F4)</td>
+<td>32 A</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf">2026_06_12 no. 2</a></td>
+<td>sheet, distance doesn't matter</td>
+<td><span class="tex">-126\ \mu\mathrm T</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to do the strip, <a class="q" href="../../app/index.html#one/oe:2025_09_03:2">2025_09_03 no. 2</a>.</strong> The strip has width <span class="tex">a=20\ \mathrm{cm}</span> and 30 A out of the page, T is 10 cm straight below its right edge.</p>
+<ol>
+<li><span class="tex">K=I/a=30/0.2=150\ \mathrm{A/m}</span>, so <span class="tex">\frac{\mu_0K}{2\pi}=2\cdot10^{-7}\cdot150=30\ \mu\mathrm T</span>.</li>
+<li>Angles from the strip to T, at the left and at the right edge. T is below, so both are minus: <span class="tex">\alpha_1=-\arctan\frac{10}{20}=-0.464</span> and <span class="tex">\alpha_2=-\frac\pi2=-1.571</span>, in radians. Difference <span class="tex">\alpha_1-\alpha_2=1.107</span>.</li>
+<li>Distances from the edges to T: <span class="tex">r_1=\sqrt{20^2+10^2}=22.4\ \mathrm{cm}</span>, <span class="tex">r_2=10\ \mathrm{cm}</span>, <span class="tex">\ln\frac{22.4}{10}=0.805</span>.</li>
+<li><span class="tex">B_x=30\cdot1.107=33.2\ \mu\mathrm T</span>, <span class="tex">B_y=30\cdot0.805=24.1\ \mu\mathrm T</span>.</li>
+</ol>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije1-7.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije1-9.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

@@ -26,12 +26,14 @@ Read only the part you need: `grep -n '^## '` a guide first, then that range of 
 - `originals/<Subject>/`: the untouched files (`0 Info`, `1 Predavanja`, `2 Vaje`, `3 Naloge in izpiti`, `4 Literatura`). New files go here.
 - `<Subject>/`: guides, and `text/` with the copies.
 - `app/`: the practice app. `app/data.js` and `app/img/` are generated.
+- `index.html`, `html/`: **what the user reads.** Generated from the guides, never edit them by hand (only `html/assets/` is hand-written). `Matematika III/PLAN.html` is hand-made.
 - `tools/`: scripts.
 
 ## After a change
 
 | You changed | Run |
 |---|---|
+| any guide (`STUDY.md`, `PLAN.md`, `LESSONS*.md`) | `uv run tools/pages.py` (makes `index.html` and `html/`, 4 s) |
 | added a file to `originals/` | `uv run tools/text.py` (only new files are converted) |
 | typed out an exam or scan | `python3 tools/questions.py` |
 | `STUDY.md` or a math step in `PLAN.md` | `uv run app/build.py --plan` (only reads the plans again, a second) |

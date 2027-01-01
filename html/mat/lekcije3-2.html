@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 12: Complex functions and equations, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html" aria-current=page>Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije3-2.html"><h2 id="step-12-complex-functions-and-equations">Step 12: Complex functions and equations</h2>
+<p>In <a href="../../Matematika%20III/PLAN.html#k12">the plan</a> this step has two problem lists, so there are two lessons here: 12a analytic functions and 12b equations.</p>
+<h3 id="12a-analytic-functions">12a. Analytic functions</h3>
+<p><strong>In one sentence:</strong> some functions of z have a proper derivative and some don't, and a test with four partial derivatives tells you which. Everything in steps 13 to 16 needs the good ones.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>differentiable</td>
+<td><strong>odvedljiva</strong></td>
+<td>has a derivative at that point</td>
+</tr>
+<tr>
+<td>analytic</td>
+<td><strong>analitična</strong></td>
+<td>differentiable at the point <strong>and everywhere close around it</strong></td>
+</tr>
+<tr>
+<td>continuous</td>
+<td><strong>zvezna</strong></td>
+<td>no jumps</td>
+</tr>
+<tr>
+<td>harmonic</td>
+<td><strong>harmonična</strong></td>
+<td><span class="tex">u_{xx}+u_{yy}=0</span></td>
+</tr>
+<tr>
+<td>justify</td>
+<td><strong>utemeljite</strong></td>
+<td>write the reason, the answer alone isn't enough</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> A complex function takes one number z = x + iy and gives one number back. Split the result into its two parts:</p>
+<div class="tex">f(z) = u(x,y) + i\,v(x,y)</div>
+<p>u is the real part, v is what stands next to i. Example: <span class="tex">z^2=(x+iy)^2 = x^2+2ixy-y^2</span>, so <span class="tex">u=x^2-y^2</span> and <span class="tex">v=2xy</span>.</p>
+<p>On a line you can come to a point from two sides, and the derivative must be the same from both. In the plane you can come from <strong>every direction</strong>. That's a much harder demand. If you compare coming along x with coming along y, you get two conditions, the <strong>Cauchy-Riemannovi enačbi</strong>:</p>
+<div class="tex">u_x = v_y \qquad\text{and}\qquad u_y = -v_x</div>
+<p>With u and v that are smooth (like polynomials), f is differentiable exactly at the points where <strong>both</strong> hold.</p>
+<pre><code>both hold everywhere            -&gt; analytic everywhere
+both hold only at a point/line  -&gt; differentiable there, analytic NOWHERE
+                                   (no space around the points)
+never both at the same point     -&gt; differentiable nowhere
+</code></pre>
+<p><strong>Do it with me 1: very easy.</strong> Are <span class="tex">f=z^2</span> and <span class="tex">g=\bar z</span> analytic?</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>u</th>
+<th>v</th>
+<th><span class="tex">u_x = v_y</span>?</th>
+<th><span class="tex">u_y = -v_x</span>?</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">z^2</span></td>
+<td>x² − y²</td>
+<td>2xy</td>
+<td>2x = 2x, yes</td>
+<td>−2y = −2y, yes</td>
+<td>analytic everywhere</td>
+</tr>
+<tr>
+<td><span class="tex">\bar z</span></td>
+<td>x</td>
+<td>−y</td>
+<td>1 = −1, never</td>
+<td>0 = 0, yes</td>
+<td>differentiable nowhere</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Do it with me 2: exam level.</strong> This is <a class="q" href="../../app/index.html#one/mat:2024_2:2">2024_2 no. 2</a>, page 1, 15 points: what can you say about continuity, differentiability and being analytic for</p>
+<div class="tex">f(z) = 9x^2+11x+y^2 - i(11y+4xy)</div>
+<ol>
+<li><strong>Read off u and v.</strong> <span class="tex">u=9x^2+11x+y^2</span>. v is everything next to i, <strong>with the minus</strong>: <span class="tex">v=-11y-4xy</span>.</li>
+<li><strong>Continuity.</strong> u and v are polynomials (only powers of x and y, multiplied and added), those are continuous everywhere. So f is continuous everywhere.</li>
+<li><strong>Four derivatives.</strong>
+<ul>
+<li><span class="tex">u_x = 18x+11</span> (y is frozen)</li>
+<li><span class="tex">u_y = 2y</span> (x is frozen)</li>
+<li><span class="tex">v_x = -4y</span></li>
+<li><span class="tex">v_y = -11-4x</span></li>
+</ul>
+</li>
+<li><strong>First equation</strong> <span class="tex">u_x=v_y</span>: <span class="tex">18x+11=-11-4x</span>, so <span class="tex">22x=-22</span> and <span class="tex">x=-1</span>.</li>
+<li><strong>Second equation</strong> <span class="tex">u_y=-v_x</span>: <span class="tex">2y=4y</span>, so <span class="tex">y=0</span>.</li>
+<li><strong>Conclusion in words.</strong> Both hold only at the one point z = −1. So f is <strong>differentiable only at z = −1</strong>. There is no small disc around −1 where it holds, so f is <strong>analytic nowhere</strong>.</li>
+</ol>
+<p>Write step 6 as a sentence. That's the &quot;utemeljite&quot; part.</p>
+<p><strong>One more tool: find f when you know u.</strong> Here <span class="tex">u=x^2-y^2+2x</span>.</p>
+<ol>
+<li><strong>Is u harmonic?</strong> <span class="tex">u_{xx}=2</span>, <span class="tex">u_{yy}=-2</span>, the sum is 0. Good, so f exists. If the sum isn't 0, stop: u can't be the real part of an analytic function.</li>
+<li><strong>Use</strong> <span class="tex">v_y=u_x=2x+2</span>. Integrate by y, x is frozen: <span class="tex">v=2xy+2y+C(x)</span>. The &quot;constant&quot; may still contain x.</li>
+<li><strong>Use</strong> <span class="tex">v_x=-u_y=2y</span>. From step 2, <span class="tex">v_x=2y+C&#x27;(x)</span>. So <span class="tex">C&#x27;(x)=0</span> and C is a real number. Take C = 0.</li>
+<li><strong>Write it with z:</strong> put y = 0 and x = z in <span class="tex">u+iv</span>. Then u becomes <span class="tex">z^2+2z</span> and v becomes 0, so <span class="tex">f=z^2+2z</span>. The general answer is <span class="tex">f=z^2+2z+iC</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>Is <span class="tex">f = 2xy + i(y^2-x^2)</span> analytic?</li>
+<li>Can <span class="tex">u=x^2+y^2</span> be the real part of an analytic function?</li>
+<li><span class="tex">u=x^3-3xy^2</span>. Find v and then f(z).</li>
+</ol>
+<details><summary>Answers</summary>
+<ol>
+<li><span class="tex">u_x=2y=v_y</span>. <span class="tex">u_y=2x</span> and <span class="tex">-v_x=-(-2x)=2x</span>. Both always hold, so it's analytic everywhere. (Put y = 0, x = z: it is <span class="tex">-iz^2</span>.)</li>
+<li><span class="tex">u_{xx}+u_{yy}=2+2=4\ne0</span>. No.</li>
+<li><span class="tex">v_y=u_x=3x^2-3y^2</span>, so <span class="tex">v=3x^2y-y^3+C(x)</span>. <span class="tex">v_x=6xy+C&#x27;</span> must be <span class="tex">-u_y=6xy</span>, so <span class="tex">C&#x27;=0</span>. <span class="tex">f=z^3</span> (plus an imaginary constant iC).</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>You lost the minus in v. In <span class="tex">-i(11y+4xy)</span> the minus belongs to both terms.</li>
+<li>You wrote <span class="tex">u_y=v_x</span>. The second equation has a minus.</li>
+<li>You said &quot;analytic at z = −1&quot;. One point is never enough for analytic.</li>
+</ul>
+<h3 id="12b-equations-with-sin-z-and-cos-z">12b. Equations with sin z and cos z</h3>
+<p><strong>In one sentence:</strong> with complex numbers <span class="tex">\sin z</span> can be 8i or 100, and you find z by turning the equation into a quadratic one.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>solve the equation</td>
+<td><strong>rešite enačbo</strong></td>
+<td>find <strong>all</strong> z</td>
+</tr>
+<tr>
+<td>substitution</td>
+<td><strong>substitucija, nova spremenljivka</strong></td>
+<td>a short letter for a long piece</td>
+</tr>
+<tr>
+<td>logarithm</td>
+<td><strong>logaritem</strong></td>
+<td>the power of e that gives the number. In these exams <code>log</code> means the one with base e, the same as ln</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Both functions are built from <span class="tex">e^{iz}</span> (P21 (2026) p22):</p>
+<div class="tex">\sin z = \frac{e^{iz}-e^{-iz}}{2i},\qquad \cos z = \frac{e^{iz}+e^{-iz}}{2}</div>
+<p>Call <span class="tex">w=e^{iz}</span>. Then <span class="tex">e^{-iz}=\frac1w</span>, and the equation has only w in it.</p>
+<p>At the end you have <span class="tex">e^{iz}=w</span> with a known w. Write w as size times direction, <span class="tex">w=|w|e^{i\arg w}</span>. The size is also a power of e, <span class="tex">|w|=e^{\log|w|}</span>, and exponents add. So the exponent must be</p>
+<div class="tex">iz = \log|w| + i(\arg w+2k\pi),\quad k\in\mathbb Z</div>
+<p>The <span class="tex">2k\pi</span> is there because the angle isn't unique. Divide by i (remember <span class="tex">\frac1i=-i</span>):</p>
+<div class="tex">z = \arg w + 2k\pi - i\log|w|</div>
+<p><strong>Do it with me 1: very easy.</strong> Solve <span class="tex">e^{iz}=-3</span>.</p>
+<ol>
+<li>w = −3. Size 3, angle π (it points left).</li>
+<li><span class="tex">iz=\log3+i(\pi+2k\pi)</span>.</li>
+<li>Divide by i: <span class="tex">z=\pi+2k\pi-i\log3</span>, k ∈ ℤ.</li>
+</ol>
+<p><strong>Do it with me 2: exam level.</strong> This is <a class="q" href="../../app/index.html#one/mat:K2_2025:2">K2 2025 no. 2</a>, page 1, 15 points: solve <span class="tex">4\sin z+3i=0</span>.</p>
+<ol>
+<li><strong>Put in the formula:</strong> <span class="tex">4\cdot\dfrac{w-\frac1w}{2i}+3i=0</span>.</li>
+<li><strong>Clean the constant:</strong> <span class="tex">\dfrac4{2i}=\dfrac2i</span>. So <span class="tex">\dfrac2i\left(w-\dfrac1w\right)=-3i</span>.</li>
+<li><strong>Multiply by i:</strong> the right side is <span class="tex">-3i\cdot i=+3</span>. So <span class="tex">2\left(w-\dfrac1w\right)=3</span>.</li>
+<li><strong>Multiply by w:</strong> <span class="tex">2w^2-2=3w</span>, so <span class="tex">2w^2-3w-2=0</span>.</li>
+<li><strong>Solve:</strong> <span class="tex">w=\dfrac{3\pm\sqrt{9+16}}{4}=\dfrac{3\pm5}{4}</span>, so <span class="tex">w_1=-\dfrac12</span> and <span class="tex">w_2=2</span>.</li>
+<li><strong>First w.</strong> <span class="tex">w_1=-\frac12</span>: size ½, angle π. And <span class="tex">\log\frac12=-\log2</span>, because <span class="tex">e^{-\log2}=\frac1{e^{\log2}}=\frac12</span>. So</li>
+</ol>
+<div class="tex">z_1 = \pi+2k\pi-i\log\tfrac12 = \pi+2k\pi+i\log2</div>
+<ol start="7">
+<li><strong>Second w.</strong> <span class="tex">w_2=2</span>: size 2, angle 0. So</li>
+</ol>
+<div class="tex">z_2 = 2k\pi-i\log2</div>
+<ol start="8">
+<li><strong>Write both answers, both with k ∈ ℤ.</strong></li>
+</ol>
+<p><strong>Check one</strong> (30 seconds): at <span class="tex">z=-i\log2</span> we have <span class="tex">e^{iz}=e^{\log2}=2</span> and <span class="tex">e^{-iz}=\frac12</span>. So <span class="tex">\sin z=\dfrac{2-\frac12}{2i}=\dfrac{3}{4i}=-\dfrac34i</span>, and <span class="tex">4\sin z+3i=-3i+3i=0</span>.</p>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>Solve <span class="tex">e^{iz}=5</span>.</li>
+<li>Solve <span class="tex">e^{iz}=-2i</span>.</li>
+<li>Solve <span class="tex">\cos z=-\dfrac53</span>.</li>
+</ol>
+<details><summary>Answers</summary>
+<ol>
+<li>Size 5, angle 0: <span class="tex">z=2k\pi-i\log5</span>.</li>
+<li>Size 2, angle −π/2: <span class="tex">z=-\dfrac\pi2+2k\pi-i\log2</span>.</li>
+<li><span class="tex">w+\dfrac1w=-\dfrac{10}3</span>, so <span class="tex">3w^2+10w+3=0</span>. Under the root 100 − 36 = 64. <span class="tex">w=\dfrac{-10\pm8}{6}</span>, so −1/3 and −3. Both have the angle π. <span class="tex">z=\pi+2k\pi+i\log3</span> and <span class="tex">z=\pi+2k\pi-i\log3</span>.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><span class="tex">\log</span> of a negative number: use its size in the log, and put the minus into the angle as π.</li>
+<li><span class="tex">\log\frac ab=-\log\frac ba</span>. With it your answer may look different from the solution and still be the same.</li>
+<li><span class="tex">-3i\cdot i</span> is +3, not −3.</li>
+<li>You forgot <span class="tex">2k\pi</span>, or wrote it only for one of the two solutions.</li>
+</ul>
+<p><strong>Done when:</strong> you solve <span class="tex">\sin z=\frac{8i}{15}</span> in under 10 minutes, with both solutions and <span class="tex">2k\pi</span>.</p>
+<p><strong>Next</strong></p>
+<ol>
+<li>Look through P20 p7–9 and p12–14 (analytic, Cauchy-Riemann), P21 (2020) p3 (harmonic), P21 (2026) p4–12 and p22–30 (e^z, sin, cos, log).</li>
+<li>Core, analytic: <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2018_2.pdf"><code>2018_2 no. 1</code></a> (p1, 10 points), <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2024_2.pdf"><code>2024_2 no. 2</code></a> (p1, 15 points) (again, without looking), <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%202/kol_mat3_2019_2.pdf"><code>K2 2019 no. 2</code></a> (p1, 15 points).</li>
+<li>Core, equations: <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%202/kol_mat3_2025_2.pdf"><code>K2 2025 no. 2</code></a> (p1, 15 points) (again, without looking), <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2026_1.pdf"><code>2026_1 no. 5</code></a> (p3, 30 points) only part a), <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2017_2.pdf"><code>2017_2 no. 5</code></a> (p4).</li>
+<li>The rest of <a href="../../Matematika%20III/PLAN.html#k12">both lists</a> is for spare time.</li>
+</ol>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije3-1.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije3-3.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

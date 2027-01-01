@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 7: Line integrals, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html" aria-current=page>Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije2-3.html"><h2 id="step-7-line-integrals">Step 7: Line integrals</h2>
+<h3 id="in-one-sentence-1">In one sentence</h3>
+<p>You walk along a curve and add something up at every small step: either how heavy the curve is (1st kind) or how much the field pushes you (2nd kind).</p>
+<h3 id="words-1">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>line integral of the 1st kind</td>
+<td>krivuljni integral 1. vrste</td>
+<td>adding up along a curve, direction doesn't matter</td>
+</tr>
+<tr>
+<td>line integral of the 2nd kind</td>
+<td>krivuljni integral 2. vrste</td>
+<td>adding up the push along a curve, direction matters</td>
+</tr>
+<tr>
+<td>line density ρ (&quot;ro&quot;)</td>
+<td>dolžinska gostota</td>
+<td>how much mass or charge per metre, in kg/m or C/m (As/m)</td>
+</tr>
+<tr>
+<td>charge Q</td>
+<td>naboj, količina naboja</td>
+<td>in C = As</td>
+</tr>
+<tr>
+<td>work</td>
+<td>delo</td>
+<td>force along a path, in J</td>
+</tr>
+<tr>
+<td>segment</td>
+<td>daljica</td>
+<td>straight piece from A to B</td>
+</tr>
+<tr>
+<td>closed curve</td>
+<td>sklenjena / zaključena krivulja</td>
+<td>it ends where it began</td>
+</tr>
+<tr>
+<td>independent of the path</td>
+<td>neodvisen od poti</td>
+<td>only start and end matter</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-1">The idea</h3>
+<p><strong>1st kind: a string of beads.</strong> Cut the curve into tiny pieces. Each piece has the length ds (in m). Its charge is density · length = ρ ds. Add them all.</p>
+<p>A tiny step moves you by dx, dy and dz. Its length comes from Pythagoras:</p>
+<pre><code class="language-text">            /|
+       ds  / |  dy          ds = √(dx² + dy² + dz²)
+          /  |
+         /___|
+          dx
+</code></pre>
+<p>With a parametrisation <span class="tex">\vec r(t)=(x(t),y(t),z(t))</span> a dot means &quot;derivative by t&quot;, so <span class="tex">dx=\dot x\,dt</span> and</p>
+<div class="tex">Q=\int_C\rho\,ds=\int_{t_1}^{t_2}\rho\,\sqrt{\dot x^2+\dot y^2+\dot z^2}\;dt\qquad (t_1&lt;t_2)</div>
+<p>A piece of string has no negative length. That's why t always goes from the smaller to the larger number here.</p>
+<p><strong>2nd kind: walking in the wind.</strong> The wind is <span class="tex">\vec V</span>, your tiny step is <span class="tex">d\vec r=(dx,dy,dz)</span>. Wind from behind helps (+), wind from the front works against you (−), wind from the side does nothing. This is exactly what the dot product measures:</p>
+<div class="tex">\int_C\vec V\cdot d\vec r=\int_C P\,dx+Q\,dy+R\,dz=\int_{t_{start}}^{t_{end}}(P\dot x+Q\dot y+R\dot z)\,dt</div>
+<p>Turn around and every + becomes −. So here t goes from the <strong>start</strong> to the <strong>end</strong>, even if that is from 1 down to −1.</p>
+<p><strong>Shortcut with the potential.</strong> If V = grad u, the integral is only the difference of heights: <span class="tex">u(\text{end})-u(\text{start})</span>. Like hiking: how much higher you got doesn't depend on the trail. If the path is closed, you end where you began and the result is 0.</p>
+<h3 id="do-it-with-me-1">Do it with me</h3>
+<p><strong>Easy, both kinds on the same road.</strong> C is the segment from A(0, 0, 0) to B(3, 4, 0).</p>
+<ol>
+<li>Segment from A to B: start + t · (end − start), t from 0 to 1. So x = 3t, y = 4t, z = 0.</li>
+<li>Derivatives: <span class="tex">\dot x=3</span>, <span class="tex">\dot y=4</span>, <span class="tex">\dot z=0</span>.</li>
+<li><strong>1st kind,</strong> density ρ = x. Length factor: √(9 + 16 + 0) = 5. Density on the curve: ρ = 3t.</li>
+</ol>
+<div class="tex">\int_0^1 3t\cdot5\,dt=15\cdot\frac{t^2}{2}\Big|_0^1=\frac{15}{2}</div>
+<ol start="4">
+<li><strong>2nd kind,</strong> field <span class="tex">\vec V=(y,x,0)</span>. On the curve V = (4t, 3t, 0).</li>
+</ol>
+<div class="tex">\int_0^1(4t\cdot3+3t\cdot4+0)\,dt=\int_0^1 24t\,dt=12t^2\Big|_0^1=12</div>
+<ol start="5">
+<li>Check with a potential: u = xy gives grad u = (y, x, 0) = V. So the result must be u(B) − u(A) = 3·4 − 0 = 12. Same.</li>
+<li>From B back to A: the 1st kind stays 15/2, the 2nd kind becomes −12.</li>
+</ol>
+<p><strong>Exam level, 1st kind:</strong> <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%202/kol_mat3_2024_2.pdf">K2 2024 no. 2</a>, 15 points.</p>
+<p><em>Find the charge Q on the curve <span class="tex">\vec r(t)=(-t^3,2t^3,3t^3)</span> from A(−8, 16, 24) to B(−1, 2, 3), if the line density is ρ = |y|.</em></p>
+<ol>
+<li>&quot;Charge&quot; and &quot;density&quot; mean 1st kind.</li>
+<li>Find t for A: −t³ = −8, so t³ = 8 and t = 2. Check the other two: 2·8 = 16 and 3·8 = 24, good. For B: −t³ = −1, so t = 1. Check: 2 and 3, good.</li>
+<li>Derivatives: <span class="tex">\dot{\vec r}=(-3t^2,6t^2,9t^2)</span>.</li>
+<li>Length factor:</li>
+</ol>
+<div class="tex">\sqrt{9t^4+36t^4+81t^4}=\sqrt{126\,t^4}=\sqrt{9\cdot14}\;t^2=3\sqrt{14}\,t^2</div>
+<ol start="5">
+<li>Density: |y| = |2t³| = 2t³, because t is between 1 and 2 and so positive.</li>
+<li>Integrate from the smaller t to the larger one, 1 to 2:</li>
+</ol>
+<div class="tex">Q=\int_1^2 2t^3\cdot3\sqrt{14}\,t^2\,dt=6\sqrt{14}\int_1^2t^5\,dt=6\sqrt{14}\cdot\frac{t^6}{6}\Big|_1^2=\sqrt{14}\,(64-1)=63\sqrt{14}</div>
+<p>If you go from 2 to 1 because &quot;A comes first&quot;, you get a negative charge. That is the trap of this question.</p>
+<p><strong>Exam level, 2nd kind:</strong> <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%202/kol_mat3_2021_2.pdf">K2 2021 no. 3</a>, 10 points.</p>
+<p><em>Compute <span class="tex">\int_C(z+4x^2,\;x+y,\;z-xy)\cdot d\vec r</span> along <span class="tex">\vec r(t)=(t,t^2,t^3)</span> from A(1, 1, 1) to B(−1, 1, −1).</em></p>
+<ol>
+<li>Is there a potential? One component is enough to see it: <span class="tex">Q_x-P_y=1-0=1</span>, not 0. No potential, so we parametrise.</li>
+<li>x = t, so A is t = 1 and B is t = −1. Here we keep the order: <strong>from 1 to −1</strong>.</li>
+<li><span class="tex">\dot{\vec r}=(1,2t,3t^2)</span>.</li>
+<li>The field on the curve: P = t³ + 4t², Q = t + t², R = t³ − t·t² = 0.</li>
+<li>Dot product: (t³ + 4t²)·1 + (t + t²)·2t + 0 = t³ + 4t² + 2t² + 2t³ = 3t³ + 6t².</li>
+<li>Integrate:</li>
+</ol>
+<div class="tex">\int_1^{-1}(3t^3+6t^2)\,dt=\Big(\frac{3t^4}{4}+2t^3\Big)\Big|_1^{-1}=\Big(\frac34-2\Big)-\Big(\frac34+2\Big)=-4</div>
+<h3 id="your-turn-1">Your turn</h3>
+<ol>
+<li>Mass of the upper half of the unit circle, r(t) = (cos t, sin t), 0 ≤ t ≤ π, with density ρ = y.</li>
+<li><span class="tex">\int_C -y\,dx+x\,dy</span> once around the unit circle, counterclockwise.</li>
+<li><span class="tex">\int_C 2xy\,dx+(x^2+z)\,dy+y\,dz</span> from A(1, 0, 2) to B(2, 3, 1).</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>Length factor √(sin²t + cos²t) = 1. <span class="tex">\int_0^\pi\sin t\,dt=-\cos t\,\big|_0^\pi=1+1=</span> <strong>2</strong>.</li>
+<li>dx = −sin t dt, dy = cos t dt. Under the integral you get (−sin t)(−sin t) + cos t · cos t = 1, from 0 to 2π: <strong>2π</strong>. This is the whirl field B, it pushes you all the way round.</li>
+<li>This is the field from step 6 with u = x²y + yz. u(B) = 4·3 + 3·1 = 15, u(A) = 0. Result <strong>15</strong>. No curve needed.</li>
+</ol>
+</details>
+<h3 id="stuck-1">Stuck?</h3>
+<ul>
+<li><strong>You mixed up the limits.</strong> 1st kind: small t to large t. 2nd kind: start to end.</li>
+<li><strong><span class="tex">\sqrt{t^2}</span> is |t|, not t.</strong> If t is negative somewhere, split the integral or change the sign there.</li>
+<li><strong>The terms are in a strange order.</strong> In &quot;… dz + … dx + … dy&quot; the function before dx is P, before dy is Q, before dz is R.</li>
+<li><strong>You left x, y or z in the integral.</strong> Once you have put the curve in, there may be only t.</li>
+</ul>
+<h3 id="done-when-1">Done when</h3>
+<p>You read <a class="q" href="../../app/index.html#one/mat:K2_2022:3">K2 2022 no. 3</a> and know before you write anything that you will not need the curve. Then you get 2.</p>
+<h3 id="next-1">Next</h3>
+<ul>
+<li>Read <a href="../../originals/Matematika%20III/1%20Predavanja/P13%20-%20Rotor%2C%20Laplaceova%20ena%C4%8Dba%2C%20krivuljni%20integral%201.%20vrste%20%282025%29.pdf">P13 2025</a> p19–25, <a href="../../originals/Matematika%20III/1%20Predavanja/P14%20-%20Krivuljni%20integral%201.%20in%202.%20vrste%20%282022%29.pdf">P14</a> p4–10, <a href="../../originals/Matematika%20III/1%20Predavanja/P16%20-%20Neodvisnost%20krivuljnega%20integrala%20od%20poti%20%282020%29.pdf">P16</a> p3–9 (path independence).</li>
+<li>Solved examples: <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2007%20-%20Krivuljni%20integrali%20-%202026.pdf">Sklop 07</a> p1–3 (1st kind) and p5–7 (2nd kind).</li>
+<li>Core problems, 1st kind: <a class="q" href="../../app/index.html#one/mat:2023_4:2">2023_4 no. 2</a>, <a class="q" href="../../app/index.html#one/mat:K2_2024:2">K2 2024 no. 2</a> on a blank page, <a class="q" href="../../app/index.html#one/mat:2022_4:2">2022_4 no. 2</a>.</li>
+<li>Core problems, 2nd kind: <a class="q" href="../../app/index.html#one/mat:K2_2021:3">K2 2021 no. 3</a> on a blank page, <a class="q" href="../../app/index.html#one/mat:2023_2:1">2023_2 no. 1</a>, <a class="q" href="../../app/index.html#one/mat:K2_2022:3">K2 2022 no. 3</a>.</li>
+<li>The rest of the <a href="../../Matematika%20III/PLAN.html#k7">step 7 lists</a> is for spare time.</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije2-2.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije2-4.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

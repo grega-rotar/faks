@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>F7 (12 Jan): complex numbers for AC, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html" aria-current=page>F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije1-7.html"><h2 id="f7-12-jan-complex-numbers-for-ac">F7 (12 Jan): complex numbers for AC</h2>
+<p><strong>In one sentence:</strong> alternating voltages and currents have a size and a shift in time, and a complex number is one number that carries both, so AC circuits become Ohm's law again.</p>
+<h3 id="words-6">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>complex number</td>
+<td><strong>kompleksno število</strong></td>
+<td><span class="tex">z=x+\mathrm jy</span>, a point in a plane</td>
+</tr>
+<tr>
+<td>real / imaginary part</td>
+<td><strong>realni / imaginarni del</strong></td>
+<td><span class="tex">x</span> and <span class="tex">y</span></td>
+</tr>
+<tr>
+<td>absolute value, size</td>
+<td><strong>absolutna vrednost</strong> <span class="tex">\lvert z\rvert</span></td>
+<td>distance from zero</td>
+</tr>
+<tr>
+<td>angle</td>
+<td><strong>kot, argument, fazni kot</strong></td>
+<td>direction from zero</td>
+</tr>
+<tr>
+<td>conjugate</td>
+<td><strong>konjugirana vrednost</strong> <span class="tex">z^*</span></td>
+<td>the same number with the sign of <span class="tex">\mathrm j</span> changed</td>
+</tr>
+<tr>
+<td>amplitude</td>
+<td><strong>amplituda</strong> <span class="tex">U_m</span></td>
+<td>the highest value of the wave</td>
+</tr>
+<tr>
+<td>phasor</td>
+<td><strong>kazalec, kompleksor</strong></td>
+<td>the complex number that stands for a wave</td>
+</tr>
+<tr>
+<td>impedance</td>
+<td><strong>impedanca</strong> <span class="tex">Z</span>, Ω</td>
+<td>the &quot;complex resistance&quot;</td>
+</tr>
+<tr>
+<td>admittance</td>
+<td><strong>admitanca</strong> <span class="tex">Y=1/Z</span>, siemens S</td>
+<td>how easily current flows</td>
+</tr>
+<tr>
+<td>angular frequency</td>
+<td><strong>krožna (kotna) frekvenca</strong> <span class="tex">\omega=2\pi f</span>, rad/s</td>
+<td>how fast the wave turns</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-6">The idea</h3>
+<p><span class="tex">\mathrm j</span> is a number with <span class="tex">\mathrm j^2=-1</span>. (Mathematicians write <span class="tex">i</span>, but here <span class="tex">i</span> is current.) Draw <span class="tex">x+\mathrm jy</span> as an arrow: <span class="tex">x</span> to the right, <span class="tex">y</span> up.</p>
+<pre><code class="language-text">   Im
+    ^
+  4 |- - - - * 3 + j4
+    |      / |
+    |   5 /  |            size  = sqrt(3^2 + 4^2) = 5
+    |    /   |            angle = arctan(4/3) = 53.13 deg
+    |   /    |
+    |  / 53  |
+    +--------+-----&gt; Re
+             3
+</code></pre>
+<p>Two ways to write the same arrow:</p>
+<div class="tex">z=x+\mathrm jy=\lvert z\rvert\,e^{\mathrm j\alpha}\qquad \lvert z\rvert=\sqrt{x^2+y^2}\qquad \alpha=\arctan\frac yx\ \ (x&gt;0)</div>
+<p>and back: <span class="tex">x=\lvert z\rvert\cos\alpha</span>, <span class="tex">y=\lvert z\rvert\sin\alpha</span>. So <span class="tex">e^{\mathrm j\alpha}</span> is short for <span class="tex">\cos\alpha+\mathrm j\sin\alpha</span>: an arrow of length 1 at the angle <span class="tex">\alpha</span>. Some books and calculators write <span class="tex">\lvert z\rvert\angle\alpha</span>, for example <span class="tex">5\angle53.13^\circ</span>. It means the same.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>I want to</th>
+<th>Use</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add, subtract</td>
+<td><span class="tex">x+\mathrm jy</span></td>
+<td>real with real, imaginary with imaginary</td>
+</tr>
+<tr>
+<td>multiply</td>
+<td>size and angle</td>
+<td>multiply sizes, <strong>add</strong> angles</td>
+</tr>
+<tr>
+<td>divide</td>
+<td>size and angle</td>
+<td>divide sizes, <strong>subtract</strong> angles</td>
+</tr>
+<tr>
+<td>get rid of j below the line</td>
+<td>conjugate</td>
+<td><span class="tex">\dfrac{1}{x+\mathrm jy}=\dfrac{x-\mathrm jy}{x^2+y^2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From a wave to an arrow.</strong> <span class="tex">u(t)=U_m\cos(\omega t+\varphi)</span> becomes <span class="tex">U=U_m\,e^{\mathrm j\varphi}</span>. Only the size and the shift, the <span class="tex">\omega t</span> waits outside. The formula sheet uses <strong>cos</strong>. If the exam gives sin, change it first: <span class="tex">\sin x=\cos(x-90^\circ)</span>.</p>
+<p><strong>The three parts:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th><span class="tex">Z</span></th>
+<th><span class="tex">Y=1/Z</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resistor</td>
+<td><span class="tex">R</span></td>
+<td><span class="tex">1/R</span></td>
+</tr>
+<tr>
+<td>coil</td>
+<td><span class="tex">\mathrm j\omega L</span></td>
+<td><span class="tex">\dfrac{1}{\mathrm j\omega L}=-\dfrac{\mathrm j}{\omega L}</span></td>
+</tr>
+<tr>
+<td>capacitor</td>
+<td><span class="tex">\dfrac{1}{\mathrm j\omega C}=-\dfrac{\mathrm j}{\omega C}</span></td>
+<td><span class="tex">\mathrm j\omega C</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Series: add <span class="tex">Z</span>. Parallel: add <span class="tex">Y</span>. And Ohm's law: <span class="tex">U=ZI</span>, <span class="tex">I=YU</span>.</p>
+<p><strong>On your calculator.</strong> Find out tonight, not on 26 January. Most scientific calculators have <code>Pol(x,y)</code>, which gives size and angle, and <code>Rec(size,angle)</code>, which goes back. Some have a complex mode (often <code>CMPLX</code>) where you can type <code>3+4i</code> directly. I don't know your model, so look for these words in its manual. Test it with <span class="tex">3+4\mathrm j</span>: you must get 5 and 53.13°.</p>
+<h3 id="do-it-with-me-6">Do it with me</h3>
+<p><strong>Easy.</strong> <span class="tex">z_1=3+4\mathrm j</span>, <span class="tex">z_2=1-2\mathrm j</span>. Find the size and angle of <span class="tex">z_1</span>, then <span class="tex">z_1+z_2</span>, <span class="tex">z_1z_2</span> and <span class="tex">z_1/z_2</span>.</p>
+<ol>
+<li>Size <span class="tex">\sqrt{9+16}=5</span>, angle <span class="tex">\arctan(4/3)=53.13^\circ</span>.</li>
+<li>Sum: <span class="tex">(3+1)+\mathrm j(4-2)=4+2\mathrm j</span>.</li>
+<li>Product, every term with every term: <span class="tex">3\cdot1+3\cdot(-2\mathrm j)+4\mathrm j\cdot1+4\mathrm j\cdot(-2\mathrm j)=3-6\mathrm j+4\mathrm j-8\mathrm j^2</span>. Since <span class="tex">\mathrm j^2=-1</span>, the last part is <span class="tex">+8</span>. Result: <span class="tex">11-2\mathrm j</span>.</li>
+<li>Quotient: multiply top and bottom by the conjugate <span class="tex">1+2\mathrm j</span>:</li>
+</ol>
+<div class="tex">\frac{3+4\mathrm j}{1-2\mathrm j}=\frac{(3+4\mathrm j)(1+2\mathrm j)}{1^2+2^2}=\frac{3+6\mathrm j+4\mathrm j-8}{5}=\frac{-5+10\mathrm j}{5}=-1+2\mathrm j</div>
+<p><strong>Exam level:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf">2026_06_29 no. 4</a></p>
+<p><img src="../../app/img/oe/2026_06_29/4q.webp" alt="Exam 2026_06_29, question 4" /></p>
+<p><span class="tex">R=25\ \mathrm{k\Omega}</span> and <span class="tex">C=100\ \mathrm{nF}</span> in parallel, source current <span class="tex">i_g=5\sin(\omega t+\pi/4)\ \mathrm{mA}</span>, <span class="tex">\omega=300\ \mathrm{rad/s}</span>. How much energy is in the capacitor at <span class="tex">t_0=2\ \mathrm{ms}</span>?</p>
+<p>Energy needs the voltage at that moment: <span class="tex">W=\tfrac12Cu^2</span>. So the plan is: current arrow → voltage arrow → voltage at 2 ms → energy.</p>
+<ol>
+<li>The angle <span class="tex">\pi/4</span> is in radians. <span class="tex">\pi</span> radians are 180°, so <span class="tex">\pi/4=45^\circ</span>. Sin to cos: <span class="tex">\sin(\omega t+45^\circ)=\cos(\omega t+45^\circ-90^\circ)=\cos(\omega t-45^\circ)</span>. So <span class="tex">I_g=5\,e^{-\mathrm j45^\circ}\ \mathrm{mA}</span>.</li>
+<li>Parallel, so I add admittances: <span class="tex">\frac1R=\frac1{25000}=40\ \mu\mathrm S</span> and <span class="tex">\omega C=300\cdot10^{-7}=30\ \mu\mathrm S</span>. Together <span class="tex">Y=(40+30\mathrm j)\ \mu\mathrm S</span>.</li>
+<li>Size and angle of <span class="tex">Y</span>: <span class="tex">\sqrt{40^2+30^2}=50\ \mu\mathrm S</span>, <span class="tex">\arctan(30/40)=36.87^\circ</span>.</li>
+<li>Ohm: <span class="tex">U=I_g/Y</span>. Divide sizes: <span class="tex">\frac{5\cdot10^{-3}}{50\cdot10^{-6}}=100\ \mathrm V</span>. Subtract angles: <span class="tex">-45^\circ-36.87^\circ=-81.87^\circ</span>.</li>
+<li>Back to a wave: <span class="tex">u(t)=100\cos(300t-81.87^\circ)\ \mathrm V</span>.</li>
+<li>At 2 ms: <span class="tex">300\cdot0.002=0.6</span>. <strong>This is in radians.</strong> In degrees: <span class="tex">0.6\cdot\frac{180}{\pi}=34.38^\circ</span>.</li>
+<li><span class="tex">u(t_0)=100\cos(34.38^\circ-81.87^\circ)=100\cos(-47.49^\circ)=67.6\ \mathrm V</span>.</li>
+<li><span class="tex">W=\tfrac12\cdot100\cdot10^{-9}\cdot67.6^2=2.28\cdot10^{-4}\ \mathrm J=228\ \mu\mathrm J</span>.</li>
+</ol>
+<p>Official answer: about 228 µJ.</p>
+<h3 id="your-turn-6">Your turn</h3>
+<ol>
+<li>Size and angle of <span class="tex">-3+4\mathrm j</span>. Careful with the angle.</li>
+<li>Write <span class="tex">\frac1{3+4\mathrm j}</span> as <span class="tex">x+\mathrm jy</span>, and <span class="tex">10\,e^{\mathrm j30^\circ}</span> as <span class="tex">x+\mathrm jy</span>.</li>
+<li>Exam: <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf">2026_09_03 no. 4</a>. Each of the three loads <span class="tex">Z_1=100\ \Omega</span>, <span class="tex">Z_2=30+20\mathrm j\ \Omega</span>, <span class="tex">Z_3=-500\mathrm j\ \Omega</span> gets 230 V (effective value, explained in B4. Here you only put it in the formula). The complex power of each one is <span class="tex">S=U^2/Z^*</span>. The <strong>delovna moč</strong> <span class="tex">P</span> is the real part. Find the total <span class="tex">P</span>.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Size 5. The arrow points up and left, so the angle is <span class="tex">126.87^\circ</span>. The calculator says <span class="tex">\arctan(4/(-3))=-53.13^\circ</span>. When the real part is negative, add 180°.</li>
+<li><span class="tex">\frac{3-4\mathrm j}{25}=0.12-0.16\mathrm j</span>. <span class="tex">\;10\cos30^\circ+\mathrm j10\sin30^\circ=8.66+5\mathrm j</span>.</li>
+<li><span class="tex">S_1=230^2/100=529</span>. <span class="tex">S_2=\frac{52900}{30-20\mathrm j}=\frac{52900(30+20\mathrm j)}{1300}=1221+814\mathrm j</span>. <span class="tex">S_3</span> has no real part, a capacitor uses no power. <span class="tex">P=529+1221=1750\ \mathrm W</span>.</li>
+</ol>
+</details>
+<h3 id="stuck-6">Stuck?</h3>
+<ul>
+<li><strong>Degrees and radians mixed.</strong> <span class="tex">\omega t</span> comes out in radians. Turn everything into one of the two before you add.</li>
+<li><strong>Angle for a negative real part.</strong> Add 180°. Always make a small sketch: which quarter is the arrow in?</li>
+<li><strong><span class="tex">\frac1{\mathrm j}</span>.</strong> It is <span class="tex">-\mathrm j</span>, because <span class="tex">\frac1{\mathrm j}\cdot\frac{\mathrm j}{\mathrm j}=\frac{\mathrm j}{-1}</span>.</li>
+<li><strong>Adding sizes.</strong> <span class="tex">\lvert3\rvert+\lvert4\mathrm j\rvert=7</span>, but <span class="tex">\lvert3+4\mathrm j\rvert=5</span>. Add the arrows, not the lengths.</li>
+</ul>
+<p><strong>Done when:</strong> your calculator gives <span class="tex">5\angle53.13^\circ</span> for <span class="tex">3+4\mathrm j</span> and back, and you get 228 µJ alone.</p>
+<p><strong>Next:</strong> videos <a href="https://www.youtube.com/watch?v=mZkxMe4wvpM">Kompleksor / kazalec razlaga</a> and <a href="https://www.youtube.com/watch?v=pNafBVWWUsU">Harmonična funkcija in njen kazalec</a>, then <a href="../../originals/Osnove%20elektrotehnike%20II/1%20Predavanja/Zapiski%20OE%20II.pdf#page%3D87">Zapiski p87</a> to p92.</p>
+<hr />
+<h1 id="part-b-exam-topics-magnetics">Part B: exam topics, magnetics</h1>
+<p>Now it's 21 January. Each part B lesson goes with a 3-hour block: about one hour for the lesson, the rest for the exam questions listed at the end. Write on paper, with the formula sheet, as on the exam.</p>
+<p><strong>What every magnetics question looks like:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Lesson</th>
+<th>First thing you write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wires, points, distances</td>
+<td>B1</td>
+<td>the field of each piece, with its direction</td>
+</tr>
+<tr>
+<td>a loop near a wire, &quot;delo&quot;, &quot;navor&quot;, &quot;sila&quot;</td>
+<td>B2</td>
+<td>flux before and after, or <span class="tex">M=NIAB\sin\alpha</span></td>
+</tr>
+<tr>
+<td>&quot;magnetizacija&quot;</td>
+<td>B2</td>
+<td><span class="tex">B=\mu_0(H+M)</span></td>
+</tr>
+<tr>
+<td>an iron core with a winding</td>
+<td>B3</td>
+<td><span class="tex">NI=\sum Hl</span></td>
+</tr>
+<tr>
+<td>something rotates, moves or changes with time</td>
+<td>B4</td>
+<td><span class="tex">u=-N\,d\Phi/dt</span></td>
+</tr>
+<tr>
+<td>&quot;induktivnost&quot;, &quot;energija&quot;</td>
+<td>B4</td>
+<td><span class="tex">L=N\Phi/I</span>, <span class="tex">W=\tfrac12LI^2</span></td>
+</tr>
+</tbody>
+</table></div>
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije1-6.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije1-8.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

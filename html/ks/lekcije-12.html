@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L12 (18 Jan): web, IoT, cloud, wired access, Komunikacijski sistemi</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Komunikacijski sistemi</summary><ol><li><a href="../../html/ks/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ks/lekcije.html" href="../../html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
+<li><a data-page="html/ks/lekcije-1.html" href="../../html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
+<li><a data-page="html/ks/lekcije-2.html" href="../../html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
+<li><a data-page="html/ks/lekcije-3.html" href="../../html/ks/lekcije-3.html">L3 (4 Jan): buses and the RS-232 frame</a></li>
+<li><a data-page="html/ks/lekcije-4.html" href="../../html/ks/lekcije-4.html">L4 (6 Jan): Ethernet and the switch</a></li>
+<li><a data-page="html/ks/lekcije-5.html" href="../../html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
+<li><a data-page="html/ks/lekcije-6.html" href="../../html/ks/lekcije-6.html">L6 (9 Jan): subnets with any mask</a></li>
+<li><a data-page="html/ks/lekcije-7.html" href="../../html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
+<li><a data-page="html/ks/lekcije-8.html" href="../../html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
+<li><a data-page="html/ks/lekcije-9.html" href="../../html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
+<li><a data-page="html/ks/lekcije-10.html" href="../../html/ks/lekcije-10.html">L10 (14 Jan): mobile networks and 5G</a></li>
+<li><a data-page="html/ks/lekcije-11.html" href="../../html/ks/lekcije-11.html">L11 (16 Jan): applications and DNS</a></li>
+<li><a data-page="html/ks/lekcije-12.html" href="../../html/ks/lekcije-12.html" aria-current=page>L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details></aside><main class="text" data-page="html/ks/lekcije-12.html"><h2 id="l12-18-jan-web-iot-cloud-wired-access">L12 (18 Jan): web, IoT, cloud, wired access</h2>
+<p><strong>In one sentence:</strong> four short lectures on what runs on top of the network: web pages, small smart devices, rented computers, and the cable that brings the internet to your house.</p>
+<p>You have 3 hours after the Matematika exam, so eat and rest first. Four parts of 40 minutes with 5-minute breaks. If you are tired, do parts A and C properly and only skim B and D. This is mostly theory, with very few calculations.</p>
+<h3 id="words-11">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resource</td>
+<td><strong>vir</strong></td>
+<td>anything with a URL: page, picture, data</td>
+</tr>
+<tr>
+<td>status code</td>
+<td><strong>statusna koda</strong></td>
+<td>the number in the answer: 200, 404</td>
+</tr>
+<tr>
+<td>dynamic page</td>
+<td><strong>dinamična stran</strong></td>
+<td>made fresh for each request</td>
+</tr>
+<tr>
+<td>sensor, actuator</td>
+<td><strong>tipalo (senzor), aktuator</strong></td>
+<td>measures, does something</td>
+</tr>
+<tr>
+<td>publish, subscribe</td>
+<td><strong>objavljanje, naročanje</strong></td>
+<td>send to a topic, listen to a topic</td>
+</tr>
+<tr>
+<td>virtual machine</td>
+<td><strong>virtualni strežnik (VM)</strong></td>
+<td>a whole computer pretended by software</td>
+</tr>
+<tr>
+<td>container</td>
+<td><strong>kontejner</strong></td>
+<td>one packed application, shares the system</td>
+</tr>
+<tr>
+<td>copper pair</td>
+<td><strong>bakrena parica</strong></td>
+<td>the old phone line</td>
+</tr>
+<tr>
+<td>splitter</td>
+<td><strong>optični delilnik</strong></td>
+<td>splits light to many homes without power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="part-a-web-p9a">Part A: web (P9a)</h3>
+<p><strong>URL:</strong> how, where, what.</p>
+<pre><code class="language-text">http://  vaje.ltfe.org  :80    /echo.php   ?ime=Jaka&amp;faks=fe
+protokol domensko ime   vrata  pot in vir  parametri
+</code></pre>
+<p><strong>HTTP</strong> is ask and answer over TCP. It is <strong>stateless</strong>: it forgets you after each answer, so the programmer must take care of things like logins.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>GET</strong></th>
+<th><strong>POST</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For</td>
+<td>getting something</td>
+<td>sending something (forms, uploads)</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>in the URL, everybody sees them</td>
+<td>in the body</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>none</td>
+<td>yes, with Content-Length</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2xx</td>
+<td>success</td>
+<td>200 OK</td>
+</tr>
+<tr>
+<td>3xx</td>
+<td>go somewhere else</td>
+<td>301 Moved Permanently</td>
+</tr>
+<tr>
+<td>4xx</td>
+<td><strong>your</strong> mistake (client)</td>
+<td>403 Forbidden, 404 Not Found</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td><strong>server's</strong> mistake</td>
+<td>500</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>HTTPS</strong> is the same HTTP with <strong>TLS</strong> (the layer that encrypts) between HTTP and TCP, on port 443. It is not a separate protocol (P9a p18).</p>
+<p><strong>Three languages in the browser:</strong> HTML is the structure, CSS the looks, JavaScript the behaviour. <strong>HTML ≠ HTTP</strong>: one is a document, the other carries it.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Server-side</strong></th>
+<th><strong>Client-side</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where the code runs</td>
+<td>on the server</td>
+<td>in the browser</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>PHP, Python, Java</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>Can the user see the code?</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Reaction</td>
+<td>needs a trip to the server</td>
+<td>immediate</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>web server</strong> gives pages to browsers. An <strong>API server</strong> gives data to programs, often as JSON (a simple text format for data).</p>
+<h3 id="part-b-internet-of-things-p9b">Part B: Internet of things (P9b)</h3>
+<p>Sensors are small, cheap, live on a battery for years, and send only a few bytes. So ordinary technology is too heavy. They need other radios and other protocols.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Radio</th>
+<th>Range</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bluetooth, ZigBee</td>
+<td>about 10 m</td>
+<td>personal network (PAN)</td>
+</tr>
+<tr>
+<td><strong>LoRaWAN</strong></td>
+<td>2 to 15 km</td>
+<td>free ISM band (nobody needs a licence), 1 % duty cycle (you may send 1 % of the time)</td>
+</tr>
+<tr>
+<td><strong>NB-IoT, LTE-M</strong></td>
+<td>mobile network</td>
+<td>the operator's licensed frequencies (not stated on the slide), an addition to 4G, 200 kHz channel for NB-IoT</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>MQTT</strong></th>
+<th><strong>CoAP</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td><strong>objavljanje in naročanje</strong>, through a <strong>broker</strong> (a server in the middle)</td>
+<td>request and response, like a small HTTP</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>TCP (not stated on the slide)</td>
+<td>UDP</td>
+</tr>
+<tr>
+<td>Good when</td>
+<td>many listeners want the same data</td>
+<td>very weak devices</td>
+</tr>
+</tbody>
+</table></div>
+<p>MQTT QoS: <strong>0</strong> at most once, no confirmation. <strong>1</strong> at least once, so it can come twice. <strong>2</strong> exactly once.</p>
+<h3 id="part-c-cloud-p10a">Part C: cloud (P10a)</h3>
+<p>&quot;There is no cloud, it's just someone else's computer&quot;, says the mug on P10a p3. The question is <strong>who takes care of what</strong>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>You rent</th>
+<th>You take care of</th>
+<th>Provider takes care of</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IaaS</strong></td>
+<td>operating system, runtime (what the app needs to run, for example PHP), app, data</td>
+<td>hardware, virtualisation</td>
+<td>AWS EC2</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong></td>
+<td>app and data</td>
+<td>everything below</td>
+<td>Google App Engine, ThingSpeak</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong></td>
+<td>only your use of it</td>
+<td>everything</td>
+<td>Google Docs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Going from IaaS to SaaS you have less work and less control.</p>
+<p><strong>VM or container?</strong> A VM has its own whole operating system and runs on a <strong>hypervisor</strong>, the program that shares one real computer among VMs: heavy, but you can do anything. A container shares the system of the host and holds one app: light and quick, less control.</p>
+<p><strong>Where is it?</strong> <strong>Private</strong> cloud (only yours), <strong>public</strong> (shared with others), <strong>hybrid</strong> (both).</p>
+<p><strong>CDN</strong> keeps copies of content near the users. It is faster, takes load off the main server and helps against DDoS attacks (flooding a server with requests until it stops).</p>
+<h3 id="part-d-wired-access-p8d">Part D: wired access (P8d)</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Medium</th>
+<th>Shared?</th>
+<th>Speed on the slide</th>
+<th>Reach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VDSL2</strong></td>
+<td>copper pair</td>
+<td>own pair</td>
+<td>up to about 100 to 300 Mbit/s</td>
+<td>1.5 km</td>
+</tr>
+<tr>
+<td><strong>DOCSIS</strong></td>
+<td>coaxial cable</td>
+<td>shared</td>
+<td>3.1: up to about 5 to 10 Gbit/s</td>
+<td>1 to 3 km with amplifiers</td>
+</tr>
+<tr>
+<td><strong>GPON</strong></td>
+<td>one fibre for many</td>
+<td>shared</td>
+<td>2.488 down, 1.244 Gbit/s up</td>
+<td>up to 40 km</td>
+</tr>
+<tr>
+<td><strong>FTTH P2P</strong></td>
+<td>own fibre</td>
+<td>own</td>
+<td>0.1, 1 or 10 Gbit/s</td>
+<td>depends on the module</td>
+</tr>
+</tbody>
+</table></div>
+<p>Copper gets slower with distance and suffers from neighbours in the same cable (<strong>presluh</strong>). In GPON one fibre goes from the <strong>OLT</strong> (operator) to a passive splitter and from there to up to 64 homes (<strong>ONT</strong>). Down: everybody gets everything, encrypted. Up: homes take turns in time (<strong>TDMA</strong>).</p>
+<h3 id="do-it-with-me-a-very-easy-one-11">Do it with me: a very easy one</h3>
+<p>Take apart <code>https://vaje.ltfe.org/echo.php?ime=Ana&amp;letnik=2</code>.</p>
+<ol>
+<li><strong>https</strong>: HTTP with TLS, port 443 (not written, because it is the default).</li>
+<li><strong>vaje.ltfe.org</strong>: the domain name. DNS turns it into an IP address.</li>
+<li><strong>/echo.php</strong>: path and resource. The ending .php tells you it is made on the server.</li>
+<li>After <strong>?</strong> come parameters, separated by <strong>&amp;</strong>: ime = Ana, letnik = 2.</li>
+<li>The parameters are in the URL, so the method is <strong>GET</strong>.</li>
+</ol>
+<h3 id="do-it-with-me-exam-level-11">Do it with me: exam level</h3>
+<p><strong>A. Read an HTTP answer</strong> (modelled on P9a p13).</p>
+<pre><code class="language-text">HTTP/1.1 404 Not Found
+Server: Apache/2.4.54
+Content-Type: text/html; charset=UTF-8
+Content-Length: 438
+
+&lt;html&gt; ...
+</code></pre>
+<ol>
+<li>It is an <strong>answer</strong>, because the first line has a status code. A request would begin with a method, for example <code>GET</code>.</li>
+<li>404 is 4xx: the client asked for something that doesn't exist. The server itself works.</li>
+<li>Lines 2 to 4 are the header. The empty line ends it. Then comes the body.</li>
+<li>The body is HTML and has 438 bytes, so you still see a page (&quot;not found&quot;).</li>
+</ol>
+<p><strong>B. Light in a GPON network</strong> (P8d p21). The laser sends 3 dBm. The path: 20 km of fibre with 0.3 dB per km, one weld (<strong>zvar</strong>) 0.1 dB, three connectors 0.2 dB each, a splitter with 9.9 dB. The receiver needs at least −32 dBm. Is it enough?</p>
+<ol>
+<li>Fibre: $20 \cdot 0.3 = 6$ dB.</li>
+<li>Weld and connectors: $0.1 + 3 \cdot 0.2 = 0.7$ dB.</li>
+<li>Everything: $6 + 0.7 + 9.9 = 16.6$ dB.</li>
+<li>Received: $3 - 16.6 = -13.6$ dBm. Losses are subtracted. dBm − dB = dBm.</li>
+<li>$-13.6$ is bigger than $-32$, so yes. Reserve: $-13.6 - (-32) = 18.4$ dB.</li>
+<li>How much does a 1:32 splitter lose? $32 = 2^5$, so $5 \cdot 3 = 15$ dB (exact: 15.05). Each halving costs 3 dB.</li>
+</ol>
+<p><strong>C. NB-IoT</strong> (P9b p28). 250 kbit/s are shared by 100 devices: $250 / 100 = 2.5$ kbit/s for each. In bytes: $2500 / 8 = 312.5$ B/s. Enough for a thermometer, useless for video.</p>
+<h3 id="your-turn-11">Your turn</h3>
+<ol>
+<li>GET or POST: (a) searching on Google, (b) sending a password, (c) uploading a photo. What do 301 and 503 tell you, just from the first digit?</li>
+<li>A company wants to run its own unusual program and choose its own operating system, but not buy servers. IaaS, PaaS or SaaS? And for company mail without any administration?</li>
+<li>A 1:4 splitter, 10 km of fibre at 0.3 dB/km, two connectors at 0.2 dB, and the laser sends 3 dBm. What power arrives?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>(a) GET, the words are in the URL. (b) POST, so that it isn't in the URL (and always with HTTPS). (c) POST. 301: go to another address. 503: a problem on the server.</li>
+<li>IaaS, because they need control over the operating system. SaaS.</li>
+<li>1:4 is two halvings: 6 dB. Fibre 3 dB. Connectors 0.4 dB. Together 9.4 dB. $3 - 9.4 = -6.4$ dBm.</li>
+</ol>
+</details>
+<h3 id="stuck-11">Stuck?</h3>
+<ul>
+<li><strong>&quot;POST is secret.&quot;</strong> It is only not in the URL. Without HTTPS anyone on the path can read it.</li>
+<li><strong>Broker and server.</strong> In MQTT devices don't talk to each other. Everything goes through the broker.</li>
+<li><strong>G.fast, MSAN, BNG, OMCI</strong> and other short names on P8d: for a pass you need copper or fibre, own or shared, OLT, ONT and splitter.</li>
+<li><strong>ThingSpeak</strong> limits: P9b p40 says 15 s, the lab says 30 s. Write where your number comes from.</li>
+</ul>
+<h3 id="done-when-11">Done when</h3>
+<p>You can take apart a URL, explain 200, 301, 404 and 500, draw IaaS, PaaS and SaaS as a table of who does what, and explain MQTT with the three words publisher, broker, subscriber.</p>
+<h3 id="next-11">Next</h3>
+<p><a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/17%20P9a%20-%20Osnove%20spleta%20in%20spletne%20aplikacije.pdf">P9a</a> p4, p6, p7, p12, p15, p20 to p22, p28, p29, p33 (marked Pomni) and p13, p14, p18. <a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/19%20P10a%20-%20Ra%C4%8Dunalni%C5%A1tvo%20v%20oblaku.pdf">P10a</a> p3, p6, p12, p14, p16, p17, p22 to p25, p33. <a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/18%20P9b%20-%20IoT.pdf">P9b</a> p4, p22, p25, p26, p28, p41, plus p35 and p36. <a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/16%20P8d%20-%20Vabljeno%20predvanje%20Tomislav%20Golu%C5%BEa%20-%20O%C5%BEi%C4%8Dene%20%C5%A1irokopasovne%20tehnologije.pdf">P8d</a> p10, p13, p21, p26. Then the mock exam in <a href="../../html/ks/nacrt.html#mock-exam">the plan</a>, on Tuesday morning.</p>
+<footer class="foot"><a class="btn" href="../../html/ks/lekcije-11.html">Nazaj</a><button class="btn main" id="done">Končano</button></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

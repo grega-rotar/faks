@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Which theorem: Green, Gauss or Stokes?, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html" aria-current=page>Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije2-4.html"><h2 id="which-theorem-green-gauss-or-stokes">Which theorem: Green, Gauss or Stokes?</h2>
+<p>Exam questions often say only &quot;<strong>s pomočjo ustreznega integralskega izreka</strong>&quot;, &quot;with the right integral theorem&quot;. So choosing it is part of the task. All three say the same thing:</p>
+<blockquote>
+<p>What happens along the <strong>edge</strong> = everything that happens <strong>inside</strong>, added up.</p>
+</blockquote>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Theorem</th>
+<th>The edge</th>
+<th>The inside</th>
+<th>What you add up inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Green</strong></td>
+<td>closed curve in the xy plane</td>
+<td>the flat region in it</td>
+<td><span class="tex">Q_x-P_y</span> (the spin)</td>
+</tr>
+<tr>
+<td><strong>Stokes</strong></td>
+<td>closed curve in space</td>
+<td>a surface stretched over it</td>
+<td>rot V (the spin) through that surface</td>
+</tr>
+<tr>
+<td><strong>Gauss</strong></td>
+<td>closed surface, a skin</td>
+<td>the body in it</td>
+<td>div V (the taps)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-to-choose">How to choose</h3>
+<p>Look at the end of the integral, not at the field.</p>
+<pre class="mermaid">flowchart TD
+    A{&quot;Is it along a curve&lt;br/&gt;or through a surface?&quot;}
+    A --&gt;|&quot;curve: dr, or dx dy dz&quot;| B{&quot;Is rot V = 0?&quot;}
+    A --&gt;|&quot;surface: dS, flux, pretok&quot;| G{&quot;Is the surface closed,&lt;br/&gt;the skin of a body?&quot;}
+    B --&gt;|yes| B1[&quot;Potential:&lt;br/&gt;u at end minus u at start&lt;br/&gt;(closed curve: 0)&quot;]
+    B --&gt;|no| C{&quot;Is the curve closed?&quot;}
+    C --&gt;|no| C1[&quot;Parametrise, step 7&lt;br/&gt;or in the plane: close it, then Green&quot;]
+    C --&gt;|&quot;yes, in the xy plane&quot;| D[&quot;GREEN, step 8&quot;]
+    C --&gt;|&quot;yes, in space&quot;| E[&quot;STOKES, step 11&quot;]
+    G --&gt;|yes| H[&quot;GAUSS, step 10&quot;]
+    G --&gt;|&quot;no, and the field is easy&quot;| I[&quot;Parametrise, step 9&quot;]
+    G --&gt;|&quot;no, and the field is ugly&lt;br/&gt;or the question wants a theorem&quot;| J[&quot;Put a lid on it,&lt;br/&gt;then GAUSS&quot;]
+</pre>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Words in the question</th>
+<th>Think of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dx and dy only, closed path, triangle, circle, &quot;pozitivno orientirana&quot;</td>
+<td>Green</td>
+</tr>
+<tr>
+<td>&quot;presek med ploskvama&quot; (intersection of two surfaces) and ∫ V · dr</td>
+<td>Stokes</td>
+</tr>
+<tr>
+<td>&quot;pretok&quot; and &quot;rob telesa&quot;, &quot;površina telesa&quot;, &quot;zunanja stran&quot;</td>
+<td>Gauss</td>
+</tr>
+<tr>
+<td>&quot;pretok skozi tisti del ploskve, kjer je z ≤ …&quot;</td>
+<td>Gauss with a lid</td>
+</tr>
+</tbody>
+</table></div>
+<p>A second clue: an awful field, full of e^(sin x) and arctan, usually means a theorem. The awful parts are built so that they vanish when you differentiate. One exception: on a segment an awful part can also vanish because dx, dy or dz is 0 there, as in <a class="q" href="../../app/index.html#one/mat:2023_2:1">2023_2 no. 1</a>. Then you only parametrise.</p>
+<h3 id="how-to-get-the-direction-right">How to get the direction right</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Theorem</th>
+<th>Right direction</th>
+<th>How to see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green</td>
+<td>the region is on your <strong>left</strong></td>
+<td>walk along the arrows on your drawing and hold out your left hand</td>
+</tr>
+<tr>
+<td>Gauss</td>
+<td><strong>out</strong> of the body</td>
+<td>like the spikes of a hedgehog. On the bottom, &quot;out&quot; is down</td>
+</tr>
+<tr>
+<td>Stokes</td>
+<td><strong>right hand</strong></td>
+<td>fingers curl along the curve, the thumb is the normal</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Stokes the question says from where you look at the curve. You need one rule only:</p>
+<blockquote>
+<p>You see the curve go <strong>counterclockwise</strong> → the normal points <strong>at your eye</strong>.</p>
+<p>You see it go <strong>clockwise</strong> → the normal points <strong>away from you</strong>.</p>
+</blockquote>
+<p>So &quot;v smeri urinega kazalca, gledano iz izhodišča&quot; (clockwise, seen from the origin) means: you stand in the origin, the normal points away from you, away from the origin.</p>
+<p><strong>Which vector points away from the origin?</strong> Write the plane as ax + by + cz = d with <strong>d &gt; 0</strong>. Then (a, b, c) points away from the origin. For x + y + z = 2 it is (1, 1, 1).</p>
+<p><strong>Wrong direction is not a disaster.</strong> The size of the result is the same, only the sign flips. So calculate first, then check the direction, then fix the sign. Write one sentence about it in the exam, for example &quot;krivulja je negativno orientirana, zato −&quot;. Careful with Gauss and a lid: there the lid is only one part of a sum, so a wrong direction of the lid changes the whole number, not only the sign.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije2-3.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije2-5.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

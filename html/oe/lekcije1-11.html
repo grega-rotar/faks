@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>B4: induction, inductance, energy, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html" aria-current=page>B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije1-11.html"><h2 id="b4-induction-inductance-energy">B4: induction, inductance, energy</h2>
+<p><strong>In one sentence:</strong> when the flux through a loop changes, a voltage appears in it, and that is how generators, transformers and coils work.</p>
+<h3 id="words-10">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>induced voltage</td>
+<td><strong>inducirana napetost</strong> <span class="tex">u_i</span></td>
+<td>the voltage made by changing flux</td>
+</tr>
+<tr>
+<td>flux linkage</td>
+<td><strong>magnetni sklep</strong> <span class="tex">\psi=N\Phi</span> (psi), Wb</td>
+<td>flux counted once for every turn</td>
+</tr>
+<tr>
+<td>self-inductance</td>
+<td><strong>lastna induktivnost</strong> <span class="tex">L</span>, henry H</td>
+<td>flux linkage per ampere</td>
+</tr>
+<tr>
+<td>mutual inductance</td>
+<td><strong>medsebojna induktivnost</strong> <span class="tex">M</span>, H</td>
+<td>how much of one coil's flux goes through the other</td>
+</tr>
+<tr>
+<td>to rotate</td>
+<td><strong>vrteti se</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>frequency</td>
+<td><strong>frekvenca</strong> <span class="tex">f</span>, Hz</td>
+<td>turns or waves per second</td>
+</tr>
+<tr>
+<td>effective value</td>
+<td><strong>efektivna vrednost</strong> <span class="tex">U_\mathrm{ef}</span></td>
+<td>the constant voltage that would heat the same</td>
+</tr>
+<tr>
+<td>heat released</td>
+<td><strong>sproščena toplota</strong></td>
+<td><span class="tex">Pt</span></td>
+</tr>
+<tr>
+<td>self-induction is negligible</td>
+<td><strong>samoindukcija je zanemarljiva</strong></td>
+<td>forget the coil's own <span class="tex">L</span></td>
+</tr>
+<tr>
+<td>magnetic energy</td>
+<td><strong>magnetna energija</strong> <span class="tex">W_m</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-10">The idea</h3>
+<p><strong>Faraday's law:</strong></p>
+<div class="tex">u_i=-N\,\frac{d\Phi}{dt}</div>
+<p><span class="tex">\frac{d\Phi}{dt}</span> is how fast the flux changes, in Wb/s, which is the same as volts. The minus (<strong>Lenzovo pravilo</strong>) says that the loop fights the change. When the question asks for a size, heat or energy, you can forget the minus.</p>
+<p>The flux <span class="tex">\Phi=BA\cos\alpha</span> can change in three ways: <span class="tex">B</span> changes, the area changes, or the loop turns.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>Voltage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a bar of length <span class="tex">l</span> moves with speed <span class="tex">w</span> across the field</td>
+<td><span class="tex">u=B\,l\,w</span></td>
+</tr>
+<tr>
+<td>a coil turns with <span class="tex">\omega</span> in a constant field</td>
+<td>amplitude <span class="tex">U_m=N\,\omega\,B\,A</span></td>
+</tr>
+<tr>
+<td>a still loop, the field goes like <span class="tex">\cos\omega t</span></td>
+<td>amplitude <span class="tex">U_m=N\,\omega\,B_m\,A</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Where the <span class="tex">\omega</span> comes from: the derivative of <span class="tex">\cos(\omega t)</span> is <span class="tex">-\omega\sin(\omega t)</span>. And <span class="tex">\omega=2\pi f</span>.</p>
+<p><strong>Effective value.</strong> For a sine wave <span class="tex">U_\mathrm{ef}=U_m/\sqrt2</span>. So the average power on a resistor is <span class="tex">P=\frac{U_\mathrm{ef}^2}{R}=\frac{U_m^2}{2R}</span>.</p>
+<p><strong>Inductance</strong> is flux linkage per ampere. For a core you get it from B3:</p>
+<div class="tex">L=\frac{N\Phi}{I}=\frac{N^2}{R_m}</div>
+<p><strong>Energy.</strong> In the whole coil, or per cubic metre of the field:</p>
+<div class="tex">W_m=\tfrac12LI^2\qquad w_m=\frac{B^2}{2\mu_0\mu_r}\ \ \text{(J/m}^3\text{), times the volume}</div>
+<h3 id="do-it-with-me-10">Do it with me</h3>
+<p><strong>Easy 1</strong> (<a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2006%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D6">Vaja 06 p6</a>). A bar of 10 cm moves at 10 m/s across a field of 200 mT: <span class="tex">u=Blw=0.2\cdot0.1\cdot10=0.2\ \mathrm V</span>.</p>
+<p><strong>Easy 2.</strong> A coil with 50 turns. The flux grows evenly from 0 to 3 mWb in 10 ms: <span class="tex">\lvert u\rvert=N\frac{\Delta\Phi}{\Delta t}=50\cdot\frac{0.003}{0.01}=15\ \mathrm V</span>.</p>
+<p><strong>Exam level 1, a generator:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf">2025_06_16 no. 3</a></p>
+<p><img src="../../app/img/oe/2025_06_16/3q.webp" alt="Exam 2025_06_16, question 3" /></p>
+<p>A coil <span class="tex">A=3\cdot10^{-4}\ \mathrm{m^2}</span> with <span class="tex">N=400</span> turns rotates in <span class="tex">B=400\ \mathrm{mT}</span> with <span class="tex">f=50\ \mathrm{Hz}</span>. How much heat is released in 1 s on <span class="tex">R=10\ \Omega</span>?</p>
+<ol>
+<li>The flux through one turn: <span class="tex">\Phi=BA\cos(\omega t)</span>, with <span class="tex">\omega=2\pi f=2\pi\cdot50=314.2\ \mathrm{rad/s}</span>.</li>
+<li>Voltage: <span class="tex">u=-N\frac{d\Phi}{dt}=N\omega BA\sin(\omega t)</span>. The amplitude is what stands in front of the sine:</li>
+</ol>
+<div class="tex">U_m=N\omega BA=400\cdot314.2\cdot0.4\cdot3\cdot10^{-4}=15.1\ \mathrm V</div>
+<ol start="3">
+<li>Average power: <span class="tex">P=\frac{U_m^2}{2R}=\frac{15.08^2}{20}=11.4\ \mathrm W</span>. (I keep more digits, 15.08, for the square.)</li>
+<li>Heat in 1 s: <span class="tex">Q=Pt=11.4\cdot1=11.4\ \mathrm J</span>.</li>
+</ol>
+<p>Official answer: 11.4 J. Averaging is allowed because 1 s holds 50 whole turns.</p>
+<p><strong>Exam level 2, inductance:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27 no. 2</a></p>
+<p><img src="../../app/img/oe/2025_06_27/2q.webp" alt="Exam 2025_06_27, question 2" /></p>
+<p>Two pieces of iron with <strong>zanemarljiva magnetna upornost</strong> (negligible magnetic resistance), <span class="tex">S=3\cdot10^{-4}\ \mathrm{m^2}</span>, <strong>two</strong> gaps of <span class="tex">\delta=2.3\ \mathrm{mm}</span>, <span class="tex">N=250</span>, <span class="tex">I=4\ \mathrm A</span>. Find <span class="tex">L</span> and the energy.</p>
+<ol>
+<li>The iron doesn't count, so only the gaps are left. The flux crosses one, then the other: in series.</li>
+</ol>
+<div class="tex">R_m=\frac{2\delta}{\mu_0S}=\frac{2\cdot0.0023}{4\pi\cdot10^{-7}\cdot3\cdot10^{-4}}=1.220\cdot10^{7}\ \mathrm{A/Wb}</div>
+<ol start="2">
+<li><span class="tex">L=\frac{N^2}{R_m}=\frac{62\,500}{1.220\cdot10^{7}}=5.12\cdot10^{-3}\ \mathrm H=5.12\ \mathrm{mH}</span>.</li>
+<li><span class="tex">W_m=\tfrac12LI^2=\tfrac12\cdot5.12\cdot10^{-3}\cdot4^2=0.0410\ \mathrm J=41.0\ \mathrm{mJ}</span>.</li>
+</ol>
+<p>The official solution has the same formula and the same <span class="tex">L</span>, but prints 40.10 mJ. I recalculated it and get 40.98 mJ, so the printed number looks like a mistake.</p>
+<h3 id="your-turn-10">Your turn</h3>
+<ol>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2006%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D10">Vaja 06 p10</a>: 3 turns on a core, each with 0.1 Ω, flux <span class="tex">\Phi=(0.8t+0.1)\ \mathrm{Wb}</span>, load <span class="tex">R=1.2\ \Omega</span>. How much energy does the load get in 3 s?</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 3</a>: a loop of 20 cm × 30 cm is connected to a 25 µF capacitor. The field through it is a harmonic wave with amplitude 25 mT and 1.5 kHz. Find the <strong>povprečna</strong> (average) energy in the capacitor.</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 4</a>: a core with <span class="tex">l_s=60\ \mathrm{cm}</span>, <span class="tex">\mu_r=900</span>, <span class="tex">S=15\ \mathrm{cm^2}</span>, <span class="tex">\delta=2\ \mathrm{mm}</span>, <span class="tex">I=4\ \mathrm A</span>, <span class="tex">N=600</span>. Find the energy in the iron and in the gap.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">\lvert u\rvert=3\cdot0.8=2.4\ \mathrm V</span>, constant. The winding's own resistance <span class="tex">0.3\ \Omega</span> is in series: <span class="tex">I=2.4/1.5=1.6\ \mathrm A</span>. <span class="tex">W=RI^2t=1.2\cdot1.6^2\cdot3=9.22\ \mathrm J</span>.</li>
+<li><span class="tex">U_m=\omega B_mS=2\pi\cdot1500\cdot0.025\cdot0.06=14.1\ \mathrm V</span>. The energy is <span class="tex">\tfrac12Cu^2</span>, and the average of <span class="tex">\sin^2</span> is <span class="tex">\tfrac12</span>: <span class="tex">W=\tfrac14CU_m^2=\tfrac14\cdot25\cdot10^{-6}\cdot14.14^2=1.25\ \mathrm{mJ}</span>.</li>
+<li>As in B3, with top and bottom divided by <span class="tex">\mu_r</span>: <span class="tex">B=\frac{\mu_0NI}{l_s/\mu_r+\delta}=1.13\ \mathrm T</span>. Gap: <span class="tex">\frac{B^2}{2\mu_0}S\delta=1.53\ \mathrm J</span>. Iron: <span class="tex">\frac{B^2}{2\mu_0\mu_r}Sl_s=0.509\ \mathrm J</span>. The tiny gap holds three times more energy than all the iron.</li>
+</ol>
+</details>
+<h3 id="stuck-10">Stuck?</h3>
+<ul>
+<li><strong>Forgot the <span class="tex">2\pi</span>.</strong> <span class="tex">\omega=2\pi f</span>. With <span class="tex">f</span> alone you get a voltage 6.28 times too small.</li>
+<li><strong>Amplitude or effective value.</strong> Heat: <span class="tex">U_m^2/(2R)</span> or <span class="tex">U_\mathrm{ef}^2/R</span>. Never <span class="tex">U_m^2/R</span> for a wave.</li>
+<li><strong>Counted one gap when there are two.</strong> Follow the flux around with your finger and count the cuts.</li>
+<li><strong>Flux per turn and flux linkage.</strong> <span class="tex">\Phi</span> goes through one turn, <span class="tex">\psi=N\Phi</span> through all. That is why <span class="tex">L</span> has <span class="tex">N^2</span>.</li>
+</ul>
+<p><strong>Done when:</strong> you can write <span class="tex">U_m=N\omega BA</span> from the flux yourself, and you get 11.4 J and 5.12 mH alone.</p>
+<h3 id="next-3">Next</h3>
+<p>Videos: <a href="https://www.youtube.com/watch?v=9DR4Ovqf55Y">Faradayeva indukcija</a>, <a href="https://www.youtube.com/watch?v=nuSfOPpITdk">Magnetni sklep</a>, <a href="https://www.youtube.com/watch?v=jMojZfwMFwM">Indukcijski koeficienti lastne in medsebojne induktivnosti</a>, <a href="https://www.youtube.com/watch?v=fVPhAOw68Os">Magnetna energija</a>, <a href="https://www.youtube.com/watch?v=BaxfFqC2LkQ">Energija na bremenu, ki je priključeno na navitje</a> (it looks like exercise 1, I checked only the title). Notes: <a href="../../originals/Osnove%20elektrotehnike%20II/1%20Predavanja/Zapiski%20OE%20II.pdf#page%3D46">Zapiski p46</a> to p48, p53, p55 to p58, p63, p69. To see it move: <a href="https://phet.colorado.edu/en/simulations/faradays-law">PhET Faraday's law</a>.</p>
+<p><strong>Warm-up from the tutorials:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2006%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D7">Vaja 06 p7</a>, bar moving in any direction, <span class="tex">\mathbf E=\mathbf w\times\mathbf B</span></td>
+<td><span class="tex">(-0.4,\ 0.3,\ -0.1)\ \mathrm{V/m}</span>, voltage 0.05 V</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2006%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D12">Vaja 06 p12</a>, two-wire line, 100 m</td>
+<td>flux between the surfaces 35.9 mWb. <span class="tex">L=250\ \mu\mathrm H</span> with the formula sheet, which also counts the inside of the wires.</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2006%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D13">Vaja 06 p13</a>, long coil, <span class="tex">L\approx\mu_0N^2\pi r^2/l</span></td>
+<td>79 µH</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2007%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D5">Vaja 07 p5</a>, ring coil with a rectangular cross-section</td>
+<td><span class="tex">L=575\ \mu\mathrm H</span>, voltage amplitude 57.5 mV</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2007%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D9">Vaja 07 p9</a>, biggest stored energy</td>
+<td>4 mJ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>All exam questions of this topic, 2025 to 2026:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>The trick</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf">2025_06_16 no. 3</a></td>
+<td><span class="tex">U_m=N\omega BA</span>, then <span class="tex">U_m^2/(2R)</span></td>
+<td>11.4 J</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27 no. 2</a></td>
+<td>two gaps, iron doesn't count</td>
+<td>5.12 mH, 41.0 mJ</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 3</a></td>
+<td>average of <span class="tex">\sin^2</span> is one half</td>
+<td>1.25 mJ</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 4</a></td>
+<td>core first, then energy density times volume</td>
+<td>0.509 J and 1.53 J</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mutual inductance <span class="tex">M</span> comes back with the transformer and coupled coils in <a href="../../html/oe/lekcije2.html">the lessons, part 2</a>.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije1-10.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije1-12.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

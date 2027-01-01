@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 0: Warm-up, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html" aria-current=page>Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije1-1.html"><h2 id="step-0-warm-up">Step 0: Warm-up</h2>
+<p>This is school maths and Matematika I and II, in nine short lessons. It is the most important part of the file, because every later problem ends in one of these skills.</p>
+<p>The order follows the <a href="../../Matematika%20III/PLAN.html">timetable</a>: 0.1–0.4 first, then 0.5–0.7 before the curves. 0.8 and 0.9 can wait until step 4, but look at the table in 0.9 before step 2.</p>
+<p><strong>Not here:</strong> complex numbers, partial fractions and series. They are in <a href="../../html/mat/lekcije3.html">the lessons, part 3</a>, because only complex analysis needs them.</p>
+<h3 id="01-fractions-and-roots">0.1 Fractions and roots</h3>
+<p><strong>In one sentence:</strong> a fraction is a division you haven't carried out, a root is the number you have to square, and without a calculator you leave both as they are and only tidy them.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fraction</td>
+<td><strong>ulomek</strong></td>
+<td><span class="tex">\frac{a}{b}</span> means a divided by b</td>
+</tr>
+<tr>
+<td>numerator, denominator</td>
+<td><strong>števec</strong>, <strong>imenovalec</strong></td>
+<td>top, bottom</td>
+</tr>
+<tr>
+<td>common denominator</td>
+<td><strong>skupni imenovalec</strong></td>
+<td>the same bottom for both fractions</td>
+</tr>
+<tr>
+<td>power</td>
+<td><strong>potenca</strong></td>
+<td><span class="tex">a^3=a\cdot a\cdot a</span></td>
+</tr>
+<tr>
+<td>square root</td>
+<td><strong>koren</strong></td>
+<td><span class="tex">\sqrt{9}=3</span>, because <span class="tex">3^2=9</span></td>
+</tr>
+<tr>
+<td>absolute value</td>
+<td><strong>absolutna vrednost</strong></td>
+<td>the size without the sign, <span class="tex">\vert -3\vert=3</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> You may multiply the top and the bottom by the same number. Cutting a cake in 12 pieces and taking 8 is the same as cutting it in 3 and taking 2: <span class="tex">\frac23=\frac{8}{12}</span>. Everything else comes from this.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add, subtract</td>
+<td>same bottom first, then add the tops</td>
+<td><span class="tex">\frac12+\frac13=\frac36+\frac26=\frac56</span></td>
+</tr>
+<tr>
+<td>multiply</td>
+<td>top times top, bottom times bottom</td>
+<td><span class="tex">\frac23\cdot\frac45=\frac{8}{15}</span></td>
+</tr>
+<tr>
+<td>divide (the sign : means &quot;divided by&quot;)</td>
+<td>flip the second one and multiply</td>
+<td><span class="tex">\frac23:\frac45=\frac23\cdot\frac54=\frac{10}{12}=\frac56</span></td>
+</tr>
+<tr>
+<td>multiply powers</td>
+<td>add the exponents</td>
+<td><span class="tex">x^2\cdot x^3=x^5</span></td>
+</tr>
+<tr>
+<td>power zero</td>
+<td>always 1 (x not 0)</td>
+<td><span class="tex">x^0=1</span></td>
+</tr>
+<tr>
+<td>negative power</td>
+<td>one over</td>
+<td><span class="tex">x^{-2}=\frac{1}{x^2}</span></td>
+</tr>
+<tr>
+<td>root as a power</td>
+<td>one half</td>
+<td><span class="tex">\sqrt x=x^{1/2}</span></td>
+</tr>
+<tr>
+<td>root of a product</td>
+<td>split it</td>
+<td><span class="tex">\sqrt{12}=\sqrt4\cdot\sqrt3=2\sqrt3</span></td>
+</tr>
+<tr>
+<td>root in the bottom</td>
+<td>multiply top and bottom by it</td>
+<td><span class="tex">\frac{1}{\sqrt2}=\frac{\sqrt2}{2}</span></td>
+</tr>
+<tr>
+<td>root of a square</td>
+<td>absolute value</td>
+<td><span class="tex">\sqrt{x^2}=\vert x\vert</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row matters most in this subject. For x = −3 the root is <span class="tex">\sqrt{(-3)^2}=\sqrt9=3</span>, not −3. With letters: <span class="tex">\vert x\vert=x</span> when x is positive or 0, and <span class="tex">\vert x\vert=-x</span> when x is negative, because −(−3) = 3.</p>
+<p><strong>Do it with me, easy.</strong> Calculate <span class="tex">\left(\frac23-\frac14\right):\frac56</span>.</p>
+<ol>
+<li>The common bottom of 3 and 4 is 12: <span class="tex">\frac23=\frac{8}{12}</span> and <span class="tex">\frac14=\frac{3}{12}</span>.</li>
+<li>Subtract the tops: <span class="tex">\frac{8}{12}-\frac{3}{12}=\frac{5}{12}</span>.</li>
+<li>Divide by <span class="tex">\frac56</span>, so multiply by <span class="tex">\frac65</span>: <span class="tex">\frac{5}{12}\cdot\frac65=\frac{30}{60}=\frac12</span>.</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> This double fraction is from the solution of <a class="q" href="../../app/index.html#one/mat:K1_2017:3">K1 2017 no. 3</a>:</p>
+<div class="tex">\frac{\;\frac{\pi}{2x^2}\;}{\frac{\pi}{2x}}</div>
+<ol>
+<li>The long line means &quot;divided by&quot;. Flip the bottom fraction and multiply: <span class="tex">\frac{\pi}{2x^2}\cdot\frac{2x}{\pi}</span>.</li>
+<li>π and 2 are in the top and in the bottom as factors, so they cancel: <span class="tex">\frac{x}{x^2}</span>.</li>
+<li>One x cancels: <span class="tex">\frac1x</span>.</li>
+</ol>
+<p>You will need this step often in step 3.</p>
+<p><strong>Your turn</strong></p>
+<ol>
+<li><span class="tex">\frac34+\frac56</span></li>
+<li><span class="tex">\sqrt{50}-\sqrt8</span></li>
+<li><span class="tex">\frac{\pi}{4y^2}:\frac{\pi}{4y}</span>, and then <span class="tex">\sqrt{(x-3)^2}</span> for x = 1</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>Common bottom 12: <span class="tex">\frac{9}{12}+\frac{10}{12}=\frac{19}{12}</span></li>
+<li><span class="tex">5\sqrt2-2\sqrt2=3\sqrt2</span>, because 50 = 25 · 2 and 8 = 4 · 2</li>
+<li><span class="tex">\frac{\pi}{4y^2}\cdot\frac{4y}{\pi}=\frac1y</span>. The root is <span class="tex">\sqrt{(-2)^2}=2</span>, so |x − 3| and not x − 3.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><span class="tex">\frac{a+b}{a}</span> is not b. You may cancel only a factor of the <strong>whole</strong> top: <span class="tex">\frac{a+b}{a}=1+\frac ba</span>.</li>
+<li><span class="tex">\sqrt{a^2+b^2}</span> is not a + b. Test it with 3 and 4: the root of 25 is 5, not 7.</li>
+<li><span class="tex">(a+b)^2=a^2+2ab+b^2</span>. The middle part is easy to forget.</li>
+<li>A minus in front of a bracket changes every sign inside: <span class="tex">-(a-b)=-a+b</span>.</li>
+</ul>
+<p><strong>Done when:</strong> you get all three right without looking at the table.</p>
+<p><strong>Next:</strong> lesson 0.2.</p>
+<h3 id="02-derivatives">0.2 Derivatives</h3>
+<p><strong>In one sentence:</strong> the derivative says how fast something changes, like the speedometer says how fast your position changes.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td><strong>funkcija</strong></td>
+<td>a machine: put in x, get out f(x)</td>
+</tr>
+<tr>
+<td>derivative</td>
+<td><strong>odvod</strong></td>
+<td>rate of change, written f′(x), or <span class="tex">\dot x</span> (x with a dot) when the variable is time t</td>
+</tr>
+<tr>
+<td>slope</td>
+<td><strong>naklon</strong></td>
+<td>how steep the graph is</td>
+</tr>
+<tr>
+<td>chain rule</td>
+<td><strong>verižno pravilo</strong></td>
+<td>the rule for a function inside a function</td>
+</tr>
+<tr>
+<td>natural logarithm</td>
+<td><strong>naravni logaritem</strong></td>
+<td>ln x, the power you put on e to get x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Zoom in on a graph until it looks straight. The derivative is the slope of that straight piece: how much f goes up when x goes 1 to the right.</p>
+<p>About the two special functions:</p>
+<ul>
+<li><strong>e</strong> is a number, about 2.718. The function <span class="tex">e^x</span> is its own derivative.</li>
+<li><strong>ln x</strong> undoes it: <span class="tex">\ln(e^x)=x</span> and <span class="tex">e^{\ln x}=x</span>. So ln 1 = 0 and ln e = 1. Also <span class="tex">\ln(ab)=\ln a+\ln b</span> and <span class="tex">\ln(a^n)=n\ln a</span>.</li>
+<li><strong>In your exams <code>log x</code> means ln x.</strong> It is not the logarithm with base 10.</li>
+</ul>
+<p>Learn this table by heart (a and n are fixed numbers, a &gt; 0). Lesson 0.5 explains what sin, cos and arctan are. Here you only need their derivatives.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Derivative</th>
+<th></th>
+<th>Function</th>
+<th>Derivative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a number</td>
+<td>0</td>
+<td></td>
+<td><span class="tex">e^x</span></td>
+<td><span class="tex">e^x</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^n</span></td>
+<td><span class="tex">n\,x^{n-1}</span></td>
+<td></td>
+<td><span class="tex">\ln x</span></td>
+<td><span class="tex">\frac1x</span></td>
+</tr>
+<tr>
+<td><span class="tex">\sqrt x</span></td>
+<td><span class="tex">\frac{1}{2\sqrt x}</span></td>
+<td></td>
+<td><span class="tex">a^x</span></td>
+<td><span class="tex">a^x\ln a</span></td>
+</tr>
+<tr>
+<td><span class="tex">\frac1x</span></td>
+<td><span class="tex">-\frac{1}{x^2}</span></td>
+<td></td>
+<td><span class="tex">\sin x</span></td>
+<td><span class="tex">\cos x</span></td>
+</tr>
+<tr>
+<td><span class="tex">\arctan x</span></td>
+<td><span class="tex">\frac{1}{1+x^2}</span></td>
+<td></td>
+<td><span class="tex">\cos x</span></td>
+<td><span class="tex">-\sin x</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Four rules to build everything else (f and g are functions, c is a number):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Formula</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sum, factor</td>
+<td><span class="tex">(f+g)&#x27;=f&#x27;+g&#x27;</span>, <span class="tex">(c f)&#x27;=c f&#x27;</span></td>
+<td>piece by piece, numbers in front stay</td>
+</tr>
+<tr>
+<td>product</td>
+<td><span class="tex">(f g)&#x27;=f&#x27;g+f g&#x27;</span></td>
+<td>first′ · second + first · second′</td>
+</tr>
+<tr>
+<td>quotient</td>
+<td><span class="tex">\left(\frac fg\right)&#x27;=\frac{f&#x27;g-fg&#x27;}{g^2}</span></td>
+<td>the top starts with the derivative of the top</td>
+</tr>
+<tr>
+<td>chain</td>
+<td><span class="tex">f(g(x))&#x27;=f&#x27;(g(x))\cdot g&#x27;(x)</span></td>
+<td>outside derivative, inside unchanged, <strong>times</strong> the derivative of the inside</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Do it with me, easy.</strong> One example per rule. The quotient comes in the exam example.</p>
+<ul>
+<li><strong>Power and sum:</strong> <span class="tex">3x^2+5x-7</span>. The parts give 3 · 2x, 5 and 0. Answer: 6x + 5.</li>
+<li><strong>Chain:</strong> sin(3x). Outside is sin, so cos, and the inside stays: cos(3x). The derivative of the inside 3x is 3. Answer: 3cos(3x).</li>
+<li><strong>Product:</strong> <span class="tex">x^2e^x</span>. First′ is 2x, second′ is <span class="tex">e^x</span>. Answer: <span class="tex">2x\,e^x+x^2e^x</span>.</li>
+</ul>
+<p><strong>Do it with me, exam level.</strong> In <a class="q" href="../../app/index.html#one/mat:2018_3:1">2018_3 no. 1</a> you need the derivative of three functions at t = 0: <span class="tex">2^t\sin t</span>, <span class="tex">e^t</span> and <span class="tex">\frac{t}{t+1}</span>.</p>
+<ol>
+<li><span class="tex">2^t\sin t</span> is a product. The derivative of <span class="tex">2^t</span> is <span class="tex">2^t\ln2</span> (table, a = 2), the derivative of sin t is cos t. So we get <span class="tex">2^t\ln2\cdot\sin t+2^t\cos t</span>.
+At t = 0: <span class="tex">2^0=1</span>, sin 0 = 0, cos 0 = 1. The value is 1 · ln 2 · 0 + 1 · 1 = <strong>1</strong>.</li>
+<li><span class="tex">e^t</span> stays <span class="tex">e^t</span>. At t = 0 it is <span class="tex">e^0</span> = <strong>1</strong>.</li>
+<li><span class="tex">\frac{t}{t+1}</span> is a quotient. Top′ = 1, bottom′ = 1, so <span class="tex">\frac{1\cdot(t+1)-t\cdot1}{(t+1)^2}=\frac{1}{(t+1)^2}</span>. At t = 0 it is <strong>1</strong>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li><span class="tex">4x^3-\frac2x</span></li>
+<li><span class="tex">e^{x^2}</span></li>
+<li>ln(cos t) (you need it in <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2001%20-%20Krivulje%20-%202026.pdf">Sklop 01</a> p3)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li><span class="tex">12x^2+\frac{2}{x^2}</span>, because <span class="tex">-2\cdot\left(-\frac{1}{x^2}\right)</span> is plus</li>
+<li><span class="tex">e^{x^2}\cdot2x</span>. Outside e stays, inside x² gives 2x.</li>
+<li><span class="tex">\frac{1}{\cos t}\cdot(-\sin t)=-\frac{\sin t}{\cos t}</span></li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>You forgot the derivative of the inside. Every time you see a bracket, ask &quot;what is inside, and what is its derivative?&quot;</li>
+<li>The minus belongs to cos: (cos x)′ = −sin x, and (sin x)′ = +cos x.</li>
+<li>(fg)′ is not f′g′.</li>
+<li>ln 2 and <span class="tex">e^2</span> are numbers. On their own their derivative is 0.</li>
+</ul>
+<p><strong>Done when:</strong> you can write the table on an empty sheet and differentiate <span class="tex">x^2\sin x</span> in one minute. (Answer: 2x sin x + x² cos x.)</p>
+<p><strong>Next:</strong> lesson 0.3.</p>
+<h3 id="03-partial-derivatives">0.3 Partial derivatives</h3>
+<p><strong>In one sentence:</strong> when a function has more letters, you differentiate by one of them and treat all the others as if they were numbers.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>variable</td>
+<td><strong>spremenljivka</strong></td>
+<td>a letter that can change</td>
+</tr>
+<tr>
+<td>constant</td>
+<td><strong>konstanta</strong></td>
+<td>something that stays fixed</td>
+</tr>
+<tr>
+<td>partial derivative</td>
+<td><strong>parcialni odvod</strong></td>
+<td>rate of change when only one letter moves</td>
+</tr>
+<tr>
+<td>gradient</td>
+<td><strong>gradient</strong></td>
+<td>the three partial derivatives together as a vector</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> You stand on a hill. The height f(x, y) depends on how far east (x) and how far north (y) you are. <span class="tex">f_x</span> is the slope when you walk east and don't change y. <span class="tex">f_y</span> is the slope when you walk north and don't change x.</p>
+<p>Two ways to write the same thing: <span class="tex">f_x=\frac{\partial f}{\partial x}</span>. The round ∂ only says &quot;the other letters are frozen&quot;.</p>
+<p>The gradient is <span class="tex">\nabla f=(f_x,f_y,f_z)</span>. The sign ∇ is read &quot;nabla&quot;. You need it in step 2.</p>
+<p><strong>Do it with me, easy.</strong> f(x, y) = x²y³.</p>
+<ol>
+<li><span class="tex">f_x</span>: y³ is now a number like 5. The derivative of 5x² is 5 · 2x. So <span class="tex">f_x=2xy^3</span>.</li>
+<li><span class="tex">f_y</span>: x² is now the number. The derivative of y³ is 3y². So <span class="tex">f_y=3x^2y^2</span>.</li>
+</ol>
+<p>One with three letters: f = xy² + cos(xz).</p>
+<ul>
+<li><span class="tex">f_x=y^2-\sin(xz)\cdot z</span>. The inside xz differentiated by x gives z.</li>
+<li><span class="tex">f_y=2xy</span>. There is no y in cos(xz), so that part gives 0.</li>
+<li><span class="tex">f_z=-\sin(xz)\cdot x</span>. The part xy² has no z, so it gives 0.</li>
+</ul>
+<p><strong>Do it with me, exam level.</strong> <a class="q" href="../../app/index.html#one/mat:K1_2023:1">K1 2023 no. 1</a> has the surface <span class="tex">\vec r(u,v)=\left(uv,\frac uv,\frac{1}{u^2}\right)</span>. The arrow only says that three numbers belong together, and u and v are two letters that can change. You need the derivative of each of the three coordinates by u (written <span class="tex">\vec r_u</span>) and then by v (written <span class="tex">\vec r_v</span>).</p>
+<p>By u (v is a number):</p>
+<ul>
+<li><span class="tex">uv\to v</span></li>
+<li><span class="tex">\frac uv=\frac1v\cdot u\to\frac1v</span></li>
+<li><span class="tex">\frac{1}{u^2}=u^{-2}\to-2u^{-3}=-\frac{2}{u^3}</span></li>
+</ul>
+<p>By v (u is a number):</p>
+<ul>
+<li><span class="tex">uv\to u</span></li>
+<li><span class="tex">\frac uv=u\cdot v^{-1}\to-u\,v^{-2}=-\frac{u}{v^2}</span></li>
+<li><span class="tex">\frac{1}{u^2}</span> has no v, so 0</li>
+</ul>
+<p>Result: <span class="tex">\vec r_u=\left(v,\frac1v,-\frac{2}{u^3}\right)</span> and <span class="tex">\vec r_v=\left(u,-\frac{u}{v^2},0\right)</span>.</p>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>Both partial derivatives of 3x²y − y³</li>
+<li>The derivative of <span class="tex">\frac{\ln(1+xy)}{x}</span> by y (from <a class="q" href="../../app/index.html#one/mat:2025_1:1">2025_1 no. 1</a>)</li>
+<li>All three of <span class="tex">e^{xy}+z^2x</span></li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>By x: 6xy. By y: 3x² − 3y².</li>
+<li><span class="tex">\frac1x</span> is a number in front. The inside 1 + xy differentiated by y gives x. So <span class="tex">\frac1x\cdot\frac{1}{1+xy}\cdot x=\frac{1}{1+xy}</span>. The x cancels.</li>
+<li>By x: <span class="tex">y\,e^{xy}+z^2</span>. By y: <span class="tex">x\,e^{xy}</span>. By z: 2xz.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>A term without your letter gives 0. A <strong>factor</strong> without your letter stays.</li>
+<li>Write above the line which letter is moving, and put a small box around it.</li>
+<li>By the chain rule you multiply by the derivative of the inside <strong>by the same letter</strong>.</li>
+</ul>
+<p><strong>Done when:</strong> you get warm-up questions 1 and 7 in <a href="../../Matematika%20III/PLAN.html#k0">the plan</a> right.</p>
+<p><strong>Next:</strong> lesson 0.4.</p>
+<h3 id="04-integrals">0.4 Integrals</h3>
+<p><strong>In one sentence:</strong> an integral adds up infinitely many tiny pieces, and you calculate it by going backwards through the derivative table.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>indefinite integral</td>
+<td><strong>nedoločeni integral</strong></td>
+<td>a function whose derivative is the given one</td>
+</tr>
+<tr>
+<td>definite integral</td>
+<td><strong>določeni integral</strong></td>
+<td>a number, the total from a to b</td>
+</tr>
+<tr>
+<td>limits</td>
+<td><strong>meje</strong></td>
+<td>the numbers a (lower) and b (upper)</td>
+</tr>
+<tr>
+<td>substitution</td>
+<td><strong>substitucija</strong>, <strong>uvedba nove spremenljivke</strong></td>
+<td>a new letter for the ugly part</td>
+</tr>
+<tr>
+<td>by parts</td>
+<td><strong>per partes</strong></td>
+<td>the way to integrate some products</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> <span class="tex">\int_a^b f(x)\,dx</span> is the area under the graph of f between a and b. Cut it into thin strips. One strip has height f(x) and width dx, so its area is f(x) dx. The long S means &quot;sum&quot;. Where the graph is under the x axis, the strips count as minus.</p>
+<pre><code class="language-text"> f(x)
+  |        ___
+  |     __/|||\__
+  |  __/|||||||||\        each strip: height f(x), width dx
+  | /|||||||||||||
+  +--+------------+--- x
+     a            b
+</code></pre>
+<p>To calculate it, find F with F′ = f. Then</p>
+<div class="tex">\int_a^b f(x)\,dx=F(x)\Big|_a^b=F(b)-F(a)</div>
+<p>The tall line with the two numbers means &quot;put in the upper one, then subtract the one with the lower&quot;.</p>
+<p>Table (a is a fixed number, not 0):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>f(x)</th>
+<th>F(x)</th>
+<th></th>
+<th>f(x)</th>
+<th>F(x)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">x^n</span>, n ≠ −1</td>
+<td><span class="tex">\frac{x^{n+1}}{n+1}</span></td>
+<td></td>
+<td><span class="tex">\sin(ax)</span></td>
+<td><span class="tex">-\frac{\cos(ax)}{a}</span></td>
+</tr>
+<tr>
+<td><span class="tex">\frac1x</span></td>
+<td><span class="tex">\ln\vert x\vert</span></td>
+<td></td>
+<td><span class="tex">\cos(ax)</span></td>
+<td><span class="tex">\frac{\sin(ax)}{a}</span></td>
+</tr>
+<tr>
+<td><span class="tex">e^{ax}</span></td>
+<td><span class="tex">\frac{e^{ax}}{a}</span></td>
+<td></td>
+<td><span class="tex">\frac{1}{1+x^2}</span></td>
+<td><span class="tex">\arctan x</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Always check by differentiating your F. This costs ten seconds and saves points.</p>
+<p><strong>Do it with me, easy.</strong> <span class="tex">\int_0^2(3x^2+1)\,dx</span>.</p>
+<ol>
+<li>Backwards: 3x² comes from x³, and 1 comes from x. So F(x) = x³ + x.</li>
+<li>F(2) = 8 + 2 = 10 and F(0) = 0.</li>
+<li>The answer is 10 − 0 = <strong>10</strong>.</li>
+</ol>
+<p><strong>Substitution.</strong> Use it when one part is the derivative of another part, maybe up to a number. Example: <span class="tex">\int_0^2\frac{r}{1+r^2}\,dr</span>.</p>
+<ol>
+<li>Name the inside: <span class="tex">u=1+r^2</span>.</li>
+<li>Differentiate: the derivative of <span class="tex">1+r^2</span> is 2r, and you write this as <span class="tex">du=2r\,dr</span> (du = derivative · dr). So <span class="tex">r\,dr=\frac{du}{2}</span>.</li>
+<li>Change the limits: r = 0 gives u = 1, and r = 2 gives u = 5.</li>
+<li>Rewrite, without any r left: <span class="tex">\int_1^5\frac1u\cdot\frac{du}{2}=\frac12\ln u\,\Big|_1^5=\frac12\ln5-\frac12\ln1=\frac12\ln5</span>.</li>
+</ol>
+<p>You will meet this type again and again in polar integrals (lesson 0.8).</p>
+<p><strong>By parts.</strong> Use it for a product such as x · eˣ or x · sin x:</p>
+<div class="tex">\int u\,dv=u\,v-\int v\,du</div>
+<p>Take as u the factor that gets simpler when you differentiate it (usually x), and differentiate it to get du. Everything else is dv, and you <strong>integrate</strong> it to get v.</p>
+<p><strong>Do it with me, exam level.</strong> From <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2004%20-%20Dvojni%20integral%20-%202026.pdf">Sklop 04</a> p6, the last step of a double integral: <span class="tex">\int_0^1 y\,e^{-y}\,dy</span>.</p>
+<ol>
+<li>u = y, so du = dy. The rest is <span class="tex">dv=e^{-y}dy</span>, so <span class="tex">v=-e^{-y}</span> (table with a = −1).</li>
+<li>Put it in the formula: <span class="tex">-y\,e^{-y}\Big|_0^1-\int_0^1(-e^{-y})\,dy=-y\,e^{-y}\Big|_0^1+\int_0^1e^{-y}\,dy</span>.</li>
+<li>First part: at 1 it is <span class="tex">-e^{-1}</span>, at 0 it is 0. Together <span class="tex">-\frac1e</span>.</li>
+<li>Second part: <span class="tex">-e^{-y}\Big|_0^1=-\frac1e-(-1)=1-\frac1e</span>, because <span class="tex">e^0=1</span>.</li>
+<li>Sum: <span class="tex">-\frac1e+1-\frac1e=1-\frac2e</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li><span class="tex">\int_1^3\left(2x-\frac{1}{x^2}\right)dx</span></li>
+<li><span class="tex">\int_0^{\pi/2}\sin^2t\,\cos t\,dt</span> (sin(π/2) = 1, sin 0 = 0)</li>
+<li><span class="tex">\int_0^1x\,e^{2x}\,dx</span></li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li><span class="tex">F=x^2+\frac1x</span>, so <span class="tex">\left(9+\frac13\right)-(1+1)=\frac{22}{3}</span></li>
+<li>u = sin t, du = cos t dt, limits 0 to 1: <span class="tex">\int_0^1u^2\,du=\frac13</span></li>
+<li>u = x and <span class="tex">v=\frac{e^{2x}}{2}</span>: <span class="tex">\frac{e^2}{2}-\int_0^1\frac{e^{2x}}{2}dx=\frac{e^2}{2}-\frac{e^2-1}{4}=\frac{e^2+1}{4}</span></li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>F(0) is not always 0: <span class="tex">e^0=1</span> and cos 0 = 1. Write the lower limit every time.</li>
+<li>After a substitution the limits must be changed too.</li>
+<li>The integral of a product is not the product of the integrals.</li>
+<li>When you subtract F(a), put it in a bracket, because a may bring its own minus.</li>
+</ul>
+<p><strong>Done when:</strong> you get warm-up question 2 right, and you can explain by differentiating why your F is correct.</p>
+<p><strong>Next:</strong> lesson 0.5. Find the integral table in your handbook and put a bookmark there.</p>
+<h3 id="05-sine-and-cosine">0.5 Sine and cosine</h3>
+<p><strong>In one sentence:</strong> cos and sin are the x and y coordinate of a point that walks around a circle with radius 1, and you need them for every circle in this subject.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>angle</td>
+<td><strong>kot</strong></td>
+<td>written φ (&quot;fi&quot;), here always in radians</td>
+</tr>
+<tr>
+<td>radian</td>
+<td><strong>radian</strong></td>
+<td>the length you walk on the circle with radius 1, half a turn is π</td>
+</tr>
+<tr>
+<td>trigonometric functions</td>
+<td><strong>kotne funkcije</strong></td>
+<td>sin, cos and <span class="tex">\tan\varphi=\frac{\sin\varphi}{\cos\varphi}</span> (the sheets write <strong>tg</strong>)</td>
+</tr>
+<tr>
+<td>arctangent</td>
+<td><strong>arkus tangens</strong></td>
+<td>undoes tan: arctan 1 = π/4, because tan(π/4) = 1 (the sheets write <strong>arctg</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Start at (1, 0) and walk anticlockwise around the circle with radius 1. After the angle φ you are at the point <strong>(cos φ, sin φ)</strong>. A negative angle means you walk clockwise. A full turn is 2π (360°), so π = 180° and <span class="tex">\frac\pi4</span> = 45°.</p>
+<pre><code class="language-text">            (0,1)  φ = π/2
+              |
+   cos -      |      cos +
+   sin +      |      sin +
+(-1,0) -------+------- (1,0)  φ = 0
+φ = π         |
+   cos -      |      cos +
+   sin -      |      sin -
+              |
+            (0,-1) φ = 3π/2
+</code></pre>
+<p>The values to know by heart:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>φ</th>
+<th>0</th>
+<th>π/6</th>
+<th>π/4</th>
+<th>π/3</th>
+<th>π/2</th>
+<th>π</th>
+<th>3π/2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sin φ</td>
+<td>0</td>
+<td>1/2</td>
+<td>√2/2</td>
+<td>√3/2</td>
+<td>1</td>
+<td>0</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>cos φ</td>
+<td>1</td>
+<td>√3/2</td>
+<td>√2/2</td>
+<td>1/2</td>
+<td>0</td>
+<td>−1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>For other angles, draw the circle, find the same distance to the x axis in the first quarter, and take the sign from the picture.</p>
+<p>Formulas for the A4 sheet:</p>
+<div class="tex">\sin^2\varphi+\cos^2\varphi=1,\qquad \sin2\varphi=2\sin\varphi\cos\varphi</div>
+<div class="tex">\sin^2\varphi=\frac{1-\cos2\varphi}{2},\qquad \cos^2\varphi=\frac{1+\cos2\varphi}{2}</div>
+<p>The last two turn a square into something from the integral table. That is how you integrate sin² and cos².</p>
+<p><strong>Do it with me, easy.</strong></p>
+<ul>
+<li>sin(5π/6): the point is <span class="tex">\frac\pi6</span> before half a turn, on the left and above the axis. Height as for <span class="tex">\frac\pi6</span>, sign plus: <strong>1/2</strong>.</li>
+<li><span class="tex">\int_0^{\pi}\cos^2\varphi\,d\varphi=\int_0^\pi\frac{1+\cos2\varphi}{2}\,d\varphi=\left(\frac\varphi2+\frac{\sin2\varphi}{4}\right)\Big|_0^\pi</span>. At π: <span class="tex">\frac\pi2+0</span>, because sin 2π = 0. At 0: 0. The answer is <span class="tex">\frac\pi2</span>.</li>
+</ul>
+<p>A shortcut to check yourself: on 0 to π/2, 0 to π or 0 to 2π the average of sin² and of cos² is one half. So the integral is half the length of the interval.</p>
+<p><strong>Do it with me, exam level.</strong> The end of <a class="q" href="../../app/index.html#one/mat:K1_2021:5">K1 2021 no. 5</a>: <span class="tex">8\int_0^\pi\sin^2\varphi\,d\varphi-4\int_0^\pi\sin^4\varphi\,d\varphi</span>.</p>
+<ol>
+<li>First integral: half of π, so <span class="tex">8\cdot\frac\pi2=4\pi</span>.</li>
+<li><span class="tex">\sin^4\varphi=(\sin^2\varphi)^2=\left(\frac{1-\cos2\varphi}{2}\right)^2=\frac{1-2\cos2\varphi+\cos^22\varphi}{4}</span>.</li>
+<li>Use the formula again for the new square: <span class="tex">\cos^22\varphi=\frac{1+\cos4\varphi}{2}</span>.</li>
+<li>Integrate the three parts from 0 to π. The 1 gives π. The part −2cos 2φ gives <span class="tex">-\sin2\varphi\Big|_0^\pi=0</span>. The part cos² 2φ gives <span class="tex">\frac\pi2</span>, because the integral of cos 4φ is 0 too.</li>
+<li>So <span class="tex">\int_0^\pi\sin^4\varphi\,d\varphi=\frac14\left(\pi+\frac\pi2\right)=\frac{3\pi}{8}</span>.</li>
+<li>Together: <span class="tex">4\pi-4\cdot\frac{3\pi}{8}=4\pi-\frac{3\pi}{2}=\frac{5\pi}{2}</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>cos(2π/3), sin(−π/4), cos π</li>
+<li><span class="tex">\int_0^{\pi/2}\sin^2\varphi\,d\varphi</span></li>
+<li><span class="tex">\int_0^{\pi/2}\cos^3\varphi\,d\varphi</span>. Hint: write cos³φ = (1 − sin²φ) cos φ and take t = sin φ.</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>−1/2, −√2/2, −1</li>
+<li><span class="tex">\left(\frac\varphi2-\frac{\sin2\varphi}{4}\right)\Big|_0^{\pi/2}=\frac\pi4</span></li>
+<li>dt = cos φ dφ, limits 0 to 1: <span class="tex">\int_0^1(1-t^2)\,dt=1-\frac13=\frac23</span></li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>sin²φ means (sin φ)². It is not sin(φ²).</li>
+<li><strong>Even power:</strong> half-angle formulas. <strong>Odd power:</strong> split off one factor and substitute.</li>
+<li><span class="tex">\sqrt{\cos^2t}=\vert\cos t\vert</span>. Check the sign on your interval before you drop the lines.</li>
+<li>Derivatives and integrals of sin and cos only work in radians. Never write 45 in an integral.</li>
+</ul>
+<p><strong>Done when:</strong> you can fill in the value table from memory, and warm-up questions 3 and 8 are right.</p>
+<p><strong>Next:</strong> lesson 0.6.</p>
+<h3 id="06-vectors">0.6 Vectors</h3>
+<p><strong>In one sentence:</strong> a vector is an arrow, and with two products you can test if arrows are perpendicular and find an arrow that is perpendicular to two others.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vector</td>
+<td><strong>vektor</strong></td>
+<td>an arrow in space, three numbers <span class="tex">\vec a=(a_1,a_2,a_3)</span></td>
+</tr>
+<tr>
+<td>length</td>
+<td><strong>dolžina</strong></td>
+<td>written <span class="tex">\vert\vec a\vert</span></td>
+</tr>
+<tr>
+<td>dot product</td>
+<td><strong>skalarni produkt</strong></td>
+<td>gives a number</td>
+</tr>
+<tr>
+<td>cross product</td>
+<td><strong>vektorski produkt</strong></td>
+<td>gives a vector</td>
+</tr>
+<tr>
+<td>perpendicular, parallel</td>
+<td><strong>pravokoten</strong>, <strong>vzporeden</strong></td>
+<td>at 90°, along the same direction (also exactly opposite)</td>
+</tr>
+<tr>
+<td>plane, line</td>
+<td><strong>ravnina</strong>, <strong>premica</strong></td>
+<td>endless flat sheet, endless straight line</td>
+</tr>
+<tr>
+<td>normal</td>
+<td><strong>normala</strong></td>
+<td>an arrow that stands at 90° on a plane</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong></p>
+<ul>
+<li><strong>Arrow from A to B:</strong> end minus start, <span class="tex">\vec{AB}=B-A</span>.</li>
+<li><strong>Length:</strong> Pythagoras in space, <span class="tex">\vert\vec a\vert=\sqrt{a_1^2+a_2^2+a_3^2}</span>.</li>
+<li><strong>Dot product:</strong> <span class="tex">\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3</span>. It is <strong>0 exactly when the arrows are perpendicular</strong> (for arrows that are not zero). The angle α between them: <span class="tex">\cos\alpha=\frac{\vec a\cdot\vec b}{\vert\vec a\vert\,\vert\vec b\vert}</span>.</li>
+<li><strong>Parallel:</strong> one is a number times the other, <span class="tex">\vec a=k\,\vec b</span>. The number k may be negative.</li>
+<li><strong>Cross product:</strong> <span class="tex">\vec a\times\vec b</span> is perpendicular to both. Its length is the area of the parallelogram between them.</li>
+</ul>
+<p><strong>The fixed recipe for the cross product.</strong> Write each vector twice. Cross out the first and the last column. Then make three small crosses, from left to right: down-right product <strong>minus</strong> down-left product.</p>
+<pre><code class="language-text"> a1 | a2  a3  a1  a2 | a3
+ b1 | b2  b3  b1  b2 | b3
+        X   X   X
+       1st 2nd 3rd coordinate
+
+ 1st = a2*b3 - a3*b2
+ 2nd = a3*b1 - a1*b3
+ 3rd = a1*b2 - a2*b1
+</code></pre>
+<p>With this layout you never have to think about the minus in the middle. Afterwards <strong>check</strong>: the dot product of the result with <span class="tex">\vec a</span> and with <span class="tex">\vec b</span> must be 0.</p>
+<ul>
+<li><strong>Plane:</strong> if <span class="tex">\vec n=(a,b,c)</span> is a normal, the plane is ax + by + cz = d. You get d by putting in one point of the plane.</li>
+<li><strong>Line:</strong> point + number · direction, <span class="tex">\vec r=\vec r_0+t\,\vec e</span>. Here <span class="tex">\vec r_0</span> is a point on the line, <span class="tex">\vec e</span> is its direction and t is any number.</li>
+</ul>
+<p><strong>Do it with me, easy.</strong> <span class="tex">\vec a=(1,2,2)</span>, <span class="tex">\vec b=(2,0,1)</span>.</p>
+<ol>
+<li>Length of a: <span class="tex">\sqrt{1+4+4}=\sqrt9=3</span>.</li>
+<li>Dot product: 1 · 2 + 2 · 0 + 2 · 1 = 4. Not 0, so they are not perpendicular.</li>
+<li>Cross product. The two rows without the outer columns are 2 2 1 2 and 0 1 2 0.
+<ul>
+<li>1st: 2 · 1 − 2 · 0 = 2</li>
+<li>2nd: 2 · 2 − 1 · 1 = 3</li>
+<li>3rd: 1 · 0 − 2 · 2 = −4</li>
+</ul>
+</li>
+<li>Result (2, 3, −4). Check with a: 2 + 6 − 8 = 0. Check with b: 4 + 0 − 4 = 0. Good.</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> From <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2002%20-%20Ploskve%20-%202026.pdf">Sklop 02</a> p6: the plane through T(5, 3, −8) that contains the directions (4, 1, −4) and (−2, −1, 8).</p>
+<ol>
+<li>The normal must be perpendicular to both directions, so take the cross product. The middle columns are 1 −4 4 1 and −1 8 −2 −1.
+<ul>
+<li>1st: 1 · 8 − (−4) · (−1) = 8 − 4 = 4</li>
+<li>2nd: (−4) · (−2) − 4 · 8 = 8 − 32 = −24</li>
+<li>3rd: 4 · (−1) − 1 · (−2) = −4 + 2 = −2</li>
+</ul>
+</li>
+<li>(4, −24, −2) = 2 · (2, −12, −1). Only the direction matters, so use <span class="tex">\vec n=(2,-12,-1)</span>.</li>
+<li>Plane: 2x − 12y − z = d.</li>
+<li>Put in T: 2 · 5 − 12 · 3 − (−8) = 10 − 36 + 8 = −18.</li>
+<li>The plane is <strong>2x − 12y − z = −18</strong>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>The length of (2, −3, 6)</li>
+<li>Are (1, 2, −1) and (3, −1, 1) perpendicular?</li>
+<li>(1, 1, 0) × (0, 2, 1), and the plane with this normal through T(1, 0, 2)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li><span class="tex">\sqrt{4+9+36}=\sqrt{49}=7</span></li>
+<li>Yes: 3 − 2 − 1 = 0</li>
+<li>(1 · 1 − 0 · 2, 0 · 0 − 1 · 1, 1 · 2 − 1 · 0) = (1, −1, 2). Plane: x − y + 2z = d, and with T: d = 1 − 0 + 4 = 5.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>The dot product is one number, the cross product is three numbers.</li>
+<li>The order matters: <span class="tex">\vec b\times\vec a=-\vec a\times\vec b</span>. For a plane this changes nothing, for a flux in step 9 it does.</li>
+<li>Put negative numbers in brackets before you multiply.</li>
+<li>You may divide a normal by a common factor. You may not do that with a point.</li>
+</ul>
+<p><strong>Done when:</strong> you get warm-up questions 5 and 6 right, including the check.</p>
+<p><strong>Next:</strong> lesson 0.7.</p>
+<h3 id="07-circles-and-completing-the-square">0.7 Circles and completing the square</h3>
+<p><strong>In one sentence:</strong> the exam hides circles in equations like x² + y² = 6x, and this lesson shows how to read the centre and the radius from them.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>circle (the line)</td>
+<td><strong>krožnica</strong></td>
+<td>all points at distance R from the centre</td>
+</tr>
+<tr>
+<td>disc (filled)</td>
+<td><strong>krog</strong></td>
+<td>the line and everything inside</td>
+</tr>
+<tr>
+<td>centre, radius</td>
+<td><strong>središče</strong>, <strong>polmer</strong></td>
+<td>S(p, q), R</td>
+</tr>
+<tr>
+<td>completing the square</td>
+<td><strong>dopolnitev do popolnega kvadrata</strong></td>
+<td>turning x² − 6x into (x − 3)² − 9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> The distance from (x, y) to the centre (p, q) is R. By Pythagoras:</p>
+<div class="tex">(x-p)^2+(y-q)^2=R^2</div>
+<p>With &quot;=&quot; it is the circle line, with &quot;≤&quot; the disc, with &quot;≥&quot; everything outside.</p>
+<p><strong>Completing the square:</strong> take <strong>half</strong> of the number next to x, square it, subtract it.</p>
+<div class="tex">x^2-6x=(x-3)^2-9</div>
+<p>Check: (x − 3)² = x² − 6x + 9. The 9 is too much, so it is subtracted.</p>
+<p><strong>A point that walks around the circle</strong> (the parametrisation of a circle):</p>
+<div class="tex">x=p+R\cos t,\qquad y=q+R\sin t,\qquad 0\le t\le2\pi</div>
+<p>This is the circle with radius 1 from 0.5, made R times bigger and moved to the centre.</p>
+<p><strong>Do it with me, easy.</strong> x² + y² = 6x.</p>
+<ol>
+<li>Everything with x to one side: x² − 6x + y² = 0.</li>
+<li>Complete the square: (x − 3)² − 9 + y² = 0.</li>
+<li>Move the number: (x − 3)² + y² = 9.</li>
+<li>Centre (3, 0), radius √9 = 3. The circle goes through the origin (0, 0).</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> From <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2004%20-%20Dvojni%20integral%20-%202026.pdf">Sklop 04</a> p9: what is x² + y² ≤ x + y?</p>
+<ol>
+<li>Sort by letter: x² − x + y² − y ≤ 0.</li>
+<li>Half of 1 is ½, squared ¼: <span class="tex">\left(x-\frac12\right)^2-\frac14+\left(y-\frac12\right)^2-\frac14\le0</span>.</li>
+<li>Numbers to the right: <span class="tex">\left(x-\frac12\right)^2+\left(y-\frac12\right)^2\le\frac12</span>.</li>
+<li>Disc with centre (½, ½) and radius <span class="tex">\sqrt{\frac12}=\frac{1}{\sqrt2}=\frac{\sqrt2}{2}</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>x² + y² − 2y ≤ 0 (from <a class="q" href="../../app/index.html#one/mat:K1_2021:5">K1 2021 no. 5</a>)</li>
+<li>x² + y² + 4x − 6y + 4 = 0</li>
+<li>x² + y² = 2y + 1, and write the parametrisation (Sklop 01 p1–p2)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>x² + (y − 1)² ≤ 1: disc, centre (0, 1), radius 1</li>
+<li>(x + 2)² − 4 + (y − 3)² − 9 + 4 = 0, so (x + 2)² + (y − 3)² = 9: centre (−2, 3), radius 3</li>
+<li>x² + (y − 1)² = 2: centre (0, 1), radius √2. x = √2 cos t, y = 1 + √2 sin t.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>On the right is R², not R. For (x − 3)² + y² = 9 the radius is 3.</li>
+<li>The signs turn around: (x + 2)² means the centre is at x = −2.</li>
+<li>If x² has a number in front, divide the whole equation by it first. x² and y² need the same number, otherwise it is an ellipse.</li>
+</ul>
+<p><strong>Done when:</strong> you can tell in 20 seconds where x² + y² = 8y is. (Centre (0, 4), radius 4.)</p>
+<p><strong>Next:</strong> step 1 if you follow the timetable. Otherwise lesson 0.8.</p>
+<h3 id="08-polar-coordinates">0.8 Polar coordinates</h3>
+<p><strong>In one sentence:</strong> instead of &quot;so far right and so far up&quot; you say &quot;in this direction and so far&quot;, like a radar, and then circles become easy.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>polar coordinates</td>
+<td><strong>polarne koordinate</strong></td>
+<td>the pair (r, φ)</td>
+</tr>
+<tr>
+<td>origin</td>
+<td><strong>izhodišče</strong></td>
+<td>the point (0, 0)</td>
+</tr>
+<tr>
+<td>Jacobian</td>
+<td><strong>Jacobijeva determinanta</strong></td>
+<td>the factor that corrects the size of the tiles, here it is r</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> r is the distance from the origin (never negative). φ is the angle from the positive x axis, anticlockwise.</p>
+<pre><code class="language-text">  y |        * (x,y)
+    |      / |
+    |   r /  |
+    |    /   | r sin φ
+    |   / φ  |
+    +--------+------ x
+      r cos φ
+</code></pre>
+<div class="tex">x=r\cos\varphi,\qquad y=r\sin\varphi,\qquad x^2+y^2=r^2</div>
+<p><strong>Why dx dy becomes r dr dφ.</strong> A small tile between two radii and two angles has one side dr. The other side is a piece of a circle with radius r, and its length is r dφ. So the area is <strong>r dr dφ</strong>. Far from the origin the tiles are bigger, and the factor r takes care of that.</p>
+<p><strong>To turn a region into limits for r and φ:</strong> replace x² + y² by r², x by r cos φ, y by r sin φ, and divide by r. Get φ from the picture.</p>
+<p><strong>Do it with me, easy.</strong></p>
+<ul>
+<li><strong>The point (−1, 1).</strong> <span class="tex">r=\sqrt{1+1}=\sqrt2</span>. It is up on the left, exactly between the axes: φ = 3π/4. Draw the point first, because arctan(y/x) alone would give −π/4, which is wrong.</li>
+<li><strong>The circle x² + y² = 9.</strong> r² = 9, so r = 3. One short equation, and φ goes from 0 to 2π.</li>
+</ul>
+<p><strong>Do it with me, exam level.</strong> The region of <a class="q" href="../../app/index.html#one/mat:2016_2:2">2016_2 no. 2</a>: x² + y² ≤ x.</p>
+<ol>
+<li>Replace: r² ≤ r cos φ.</li>
+<li>Divide by r: <strong>r ≤ cos φ</strong>.</li>
+<li>r can't be negative, so cos φ must be ≥ 0. That is the right side: −π/2 ≤ φ ≤ π/2.</li>
+<li>Picture as a check: <span class="tex">\left(x-\frac12\right)^2+y^2\le\frac14</span>. The disc is right of the y axis and touches it at the origin, so you see it in directions from straight down to straight up. It fits.</li>
+</ol>
+<p>The limits are <span class="tex">-\frac\pi2\le\varphi\le\frac\pi2</span> and <span class="tex">0\le r\le\cos\varphi</span>.</p>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>Polar coordinates of (1, √3) and of (−2, 0)</li>
+<li>x² + y² = 6y in polar coordinates, with the range of φ</li>
+<li>Limits for x² + y² ≤ 2, y ≥ x, y ≥ −x (Sklop 04 p3)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>r = 2, φ = π/3. And r = 2, φ = π.</li>
+<li>r = 6 sin φ. sin φ ≥ 0 holds for 0 ≤ φ ≤ π. The disc is above the x axis.</li>
+<li>Between the line y = x (φ = π/4) and the line y = −x on the left (φ = 3π/4), above both: π/4 ≤ φ ≤ 3π/4, 0 ≤ r ≤ √2.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>Forgetting the factor r in the integral is the classic mistake in steps 4, 5 and 8.</li>
+<li>For a moved circle the upper limit of r depends on φ. It is not the radius.</li>
+<li>A condition such as y ≥ 0 cuts the range of φ, not of r.</li>
+</ul>
+<p><strong>Done when:</strong> warm-up question 4 is right, both the circle and the limits.</p>
+<p><strong>Next:</strong> lesson 0.9.</p>
+<h3 id="09-seven-surfaces-to-sketch">0.9 Seven surfaces to sketch</h3>
+<p><strong>In one sentence:</strong> if you can sketch these seven shapes, you can read the limits of many exam integrals from your own drawing.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>surface</td>
+<td><strong>ploskev</strong></td>
+<td>a skin in space, given by one equation</td>
+</tr>
+<tr>
+<td>sphere, ball</td>
+<td><strong>sfera</strong>, <strong>krogla</strong></td>
+<td>the skin, the filled body</td>
+</tr>
+<tr>
+<td>cylinder</td>
+<td><strong>valj</strong> (the skin: <strong>plašč valja</strong>)</td>
+<td>a pipe</td>
+</tr>
+<tr>
+<td>paraboloid</td>
+<td><strong>paraboloid</strong></td>
+<td>a bowl</td>
+</tr>
+<tr>
+<td>cone</td>
+<td><strong>stožec</strong></td>
+<td>an ice cream cone</td>
+</tr>
+<tr>
+<td>projection</td>
+<td><strong>projekcija</strong></td>
+<td>the shadow on the xy plane when light comes from above</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Three questions find the shape:</p>
+<ol>
+<li><strong>Is a letter missing?</strong> Then the surface runs straight along that axis. x² + y² = 4 says nothing about z, so the circle goes up and down forever: a pipe.</li>
+<li><strong>Do x and y appear only as x² + y²?</strong> Then the shape is round around the z axis. Write r² for x² + y², draw the curve in a flat picture with r to the right and z up, and spin it around the z axis.</li>
+<li><strong>Is everything only to the first power?</strong> Then it is a plane. Find the three points on the axes.</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Equation</th>
+<th>With r</th>
+<th>Shape</th>
+<th>What to mark in the sketch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x² + y² + z² = R²</td>
+<td>r² + z² = R²</td>
+<td>sphere</td>
+<td>radius R</td>
+</tr>
+<tr>
+<td>x² + y² = R²</td>
+<td>r = R</td>
+<td>cylinder around the z axis</td>
+<td>radius R, no top and no bottom</td>
+</tr>
+<tr>
+<td>x² + y² = 2ax</td>
+<td>r = 2a cos φ</td>
+<td>cylinder moved by a along x</td>
+<td>touches the z axis, reaches x = 2a</td>
+</tr>
+<tr>
+<td>z = x² + y²</td>
+<td>z = r²</td>
+<td>paraboloid, opens up</td>
+<td>lowest point (0, 0, 0)</td>
+</tr>
+<tr>
+<td>z = 4 − x² − y²</td>
+<td>z = 4 − r²</td>
+<td>paraboloid, opens down</td>
+<td>top (0, 0, 4), hits the floor z = 0 at r = 2</td>
+</tr>
+<tr>
+<td>z = √(x² + y²)</td>
+<td>z = r</td>
+<td>cone</td>
+<td>tip at the origin, 45° wall</td>
+</tr>
+<tr>
+<td>x + y + z = a</td>
+<td></td>
+<td>plane</td>
+<td>(a, 0, 0), (0, a, 0), (0, 0, a)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-text"> z | z = r^2       z | z = 4 - r^2     z | z = r
+   |      /        4 |--__               |     /
+   |     /           |    \              |    /
+   |   _/            |     \             |  /
+   |__/              |      \            |/
+   +------- r        +-------2-- r       +------- r
+   bowl              hill                cone
+</code></pre>
+<p><strong>Do it with me, easy.</strong> Sketch z = √(x² + y²).</p>
+<ol>
+<li>x and y appear only as x² + y², so write r: z = √(r²) = r (r is never negative).</li>
+<li>In the (r, z) picture this is the line from the origin at 45°.</li>
+<li>Spin it around the z axis: a cone, tip at the origin, open at the top. The cut at height z = 3 is a circle with radius 3.</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> <a class="q" href="../../app/index.html#one/mat:2018_3:2">2018_3 no. 2</a>: find the shape of <span class="tex">\vec r(u,v)=\left(u\cos v,\;u\sin v,\;\sqrt{4-u^2}\right)</span>.</p>
+<p>Every pair of numbers (u, v) gives one point (x, y, z) of the surface.</p>
+<ol>
+<li>Get rid of u and v. x² + y² = u²cos²v + u²sin²v = u², because cos² + sin² = 1.</li>
+<li>Put this into z: <span class="tex">z=\sqrt{4-x^2-y^2}</span>.</li>
+<li>Square: z² = 4 − x² − y², so x² + y² + z² = 4. A sphere with radius 2.</li>
+<li>The root is never negative, so z ≥ 0. It is only the <strong>upper half</strong> of the sphere.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>What is x² + z² = 9?</li>
+<li>Describe the body √(x² + y²) ≤ z ≤ 4 (from <a class="q" href="../../app/index.html#one/mat:K2_2020:1">K2 2020 no. 1</a>)</li>
+<li>Describe the body x² + y² − 2y ≤ 0, x² + y² + z ≤ 4, z ≥ 0 (from <a class="q" href="../../app/index.html#one/mat:K1_2021:5">K1 2021 no. 5</a>)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>y is missing: a cylinder with radius 3 around the <strong>y</strong> axis.</li>
+<li>&quot;z ≥&quot; means above. Above the cone and under the plane z = 4: a full cone with the tip at the origin. Its flat top at height 4 is a disc with radius 4.</li>
+<li>Inside the pipe x² + (y − 1)² = 1, under the hill z = 4 − x² − y², above the floor z = 0.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>z = x² + y² is a bowl, z² = x² + y² is a double cone. Look for the square at z.</li>
+<li>z ≥ f(x, y) means above the surface, z ≤ f(x, y) under it.</li>
+<li>You don't need a nice 3D drawing. The (r, z) picture and the shadow on the floor are enough.</li>
+</ul>
+<p><strong>Done when:</strong> you cover the right side of the table and sketch all seven.</p>
+<p><strong>Next:</strong> the warm-up test below.</p>
+<h3 id="test-yourself-the-warm-up-questions">Test yourself: the warm-up questions</h3>
+<p>Do the <a href="../../Matematika%20III/PLAN.html#k0">12 warm-up questions in PLAN.md</a> without notes. If one goes wrong, go back to this lesson:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 7</td>
+<td><a href="#03-partial-derivatives">0.3</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#04-integrals">0.4</a></td>
+</tr>
+<tr>
+<td>3, 8</td>
+<td><a href="#05-sine-and-cosine">0.5</a>, and the last row of the table in <a href="#01-fractions-and-roots">0.1</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#07-circles-and-completing-the-square">0.7</a> and <a href="#08-polar-coordinates">0.8</a></td>
+</tr>
+<tr>
+<td>5, 6</td>
+<td><a href="#06-vectors">0.6</a></td>
+</tr>
+<tr>
+<td><strong>9, 10, 11, 12</strong></td>
+<td><strong>Wait.</strong> They are complex numbers, partial fractions and series. <a href="../../html/mat/lekcije3.html">the lessons, part 3</a> teaches them first.</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can start step 1 when questions 1, 2, 3, 5, 6, 7 and 8 are right.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije1.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije1-2.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

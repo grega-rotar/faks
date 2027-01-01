@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 2: Surfaces, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html" aria-current=page>Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije1-3.html"><h2 id="step-2-surfaces">Step 2: Surfaces</h2>
+<p><a href="../../Matematika%20III/PLAN.html#k2">Step 2 in PLAN</a></p>
+<p><strong>In one sentence:</strong> you put a flat board against a curved surface so that it touches in one point, and you write the equation of the board.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>surface</td>
+<td><strong>ploskev</strong></td>
+<td>a skin in space</td>
+</tr>
+<tr>
+<td>tangent plane</td>
+<td><strong>tangentna ravnina</strong></td>
+<td>the board that touches the surface in a point</td>
+</tr>
+<tr>
+<td>normal</td>
+<td><strong>normala</strong></td>
+<td>the arrow that stands at 90° on the surface</td>
+</tr>
+<tr>
+<td>normal line</td>
+<td><strong>normalna premica</strong></td>
+<td>the straight line along the normal</td>
+</tr>
+<tr>
+<td>coordinate curves</td>
+<td><strong>koordinatne krivulje</strong></td>
+<td>the lines of the net on the surface, one parameter is fixed</td>
+</tr>
+<tr>
+<td>angle</td>
+<td><strong>kot</strong></td>
+<td>between two directions</td>
+</tr>
+<tr>
+<td>parallel</td>
+<td><strong>vzporeden</strong></td>
+<td>same direction, never meets</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> A plane is known when you have one point and one normal (lesson 0.6). The point is given. So the whole problem is: <strong>find the normal</strong>. How depends on how the surface is written.</p>
+<pre class="mermaid">flowchart TD
+    Q[How is the surface given?] --&gt; A[&quot;with u and v: r(u,v)&quot;]
+    Q --&gt; B[&quot;one equation in x, y, z&quot;]
+    A --&gt; A1[&quot;find u and v for the point&quot;]
+    A1 --&gt; A2[&quot;n = r_u x r_v, cross product&quot;]
+    B --&gt; B1[&quot;move everything to one side: F(x,y,z) = 0&quot;]
+    B1 --&gt; B2[&quot;n = (F_x, F_y, F_z), gradient&quot;]
+    A2 --&gt; C[&quot;ax + by + cz = d, put the point in to get d&quot;]
+    B2 --&gt; C
+</pre>
+<ul>
+<li><strong>Two parameters u and v</strong> are like street numbers on the surface. If only u changes, you walk along one street and <span class="tex">\vec r_u</span> is your direction. If only v changes, you walk along the other street, direction <span class="tex">\vec r_v</span>. Both directions lie in the board, so their cross product stands on it.</li>
+<li><strong>One equation F = 0:</strong> F doesn't change when you walk on the surface. The gradient ∇F points in the direction where F changes fastest, and that is straight away from the surface.</li>
+<li>For z = f(x, y) take F = f(x, y) − z. The normal is <span class="tex">(f_x,f_y,-1)</span>.</li>
+</ul>
+<p><strong>Do it with me, easy.</strong> Tangent plane to the sphere x² + y² + z² = 9 in T(1, 2, 2).</p>
+<ol>
+<li>T is on the surface: 1 + 4 + 4 = 9. Good.</li>
+<li>One equation, so use the gradient. F = x² + y² + z² − 9, ∇F = (2x, 2y, 2z).</li>
+<li>In T: (2, 4, 4). Divide by 2: <span class="tex">\vec n=(1,2,2)</span>.</li>
+<li>Plane: x + 2y + 2z = d. Put in T: 1 + 4 + 4 = 9.</li>
+<li>Answer: <strong>x + 2y + 2z = 9</strong>. It makes sense: the normal of a sphere goes along the radius.</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> <a class="q" href="../../app/index.html#one/mat:2026_1:2">2026_1 no. 2</a>, 15 points: the tangent plane to <span class="tex">\vec r(u,v)=\left(u\,e^v,\;u^2,\;2uv\right)</span> in T(2, 4, 0).</p>
+<ol>
+<li><strong>Find u and v.</strong> Three equations: <span class="tex">u\,e^v=2</span>, u² = 4, 2uv = 0.
+From the second: u = 2 or u = −2. So u is not 0, and the third gives v = 0.
+Now the first: <span class="tex">u\,e^0=u\cdot1=2</span>. So <strong>u = 2, v = 0</strong>, and u = −2 falls out, because it would give x = −2.</li>
+<li><strong>Derivative by u</strong> (v is a number): <span class="tex">\vec r_u=(e^v,2u,2v)</span>. At (2, 0): (1, 4, 0).</li>
+<li><strong>Derivative by v</strong> (u is a number): <span class="tex">\vec r_v=(u\,e^v,0,2u)</span>. At (2, 0): (2, 0, 4).</li>
+<li><strong>Cross product</strong> (1, 4, 0) × (2, 0, 4):
+<ul>
+<li>1st: 4 · 4 − 0 · 0 = 16</li>
+<li>2nd: 0 · 2 − 1 · 4 = −4</li>
+<li>3rd: 1 · 0 − 4 · 2 = −8</li>
+</ul>
+</li>
+<li><strong>Check:</strong> (16, −4, −8) · (1, 4, 0) = 16 − 16 = 0, and with (2, 0, 4): 32 − 32 = 0. Good.</li>
+<li><strong>Make it smaller:</strong> divide by 4, <span class="tex">\vec n=(4,-1,-2)</span>.</li>
+<li><strong>Plane:</strong> 4x − y − 2z = d. Put in T: 8 − 4 − 0 = 4. Answer: <strong>4x − y − 2z = 4</strong>.</li>
+</ol>
+<p><strong>If the plane must be parallel to a given plane.</strong> Now you know the normal and look for the point. Example: where on z = x² + y² is the tangent plane parallel to 4x + 2y − z = 0?</p>
+<ol>
+<li>Normal of the surface: (2x, 2y, −1). Normal of the given plane: (4, 2, −1).</li>
+<li>Parallel means one is k times the other: 2x = 4k, 2y = 2k, −1 = −k. So k = 1, x = 2, y = 1.</li>
+<li>The point is on the surface: z = 4 + 1 = 5.</li>
+<li>d = 4 · 2 + 2 · 1 − 5 = 5. The plane is 4x + 2y − z = 5.</li>
+</ol>
+<p><strong>Angles.</strong> Take the two directions and use <span class="tex">\cos\alpha=\frac{\vec a\cdot\vec b}{\vert\vec a\vert\vert\vec b\vert}</span>. For two coordinate curves the directions are <span class="tex">\vec r_u</span> and <span class="tex">\vec r_v</span>. Then read the value table in 0.5 backwards to get α. For a curve and a surface the directions are <span class="tex">\dot{\vec r}</span> and <span class="tex">\vec n</span>. You get the angle α between the curve and the <strong>normal</strong>, so the answer is 90° − α. If the dot product is negative, drop its minus first, otherwise α is bigger than 90° and your answer is negative (this happens in <a class="q" href="../../app/index.html#one/mat:K1_2026:4">K1 2026 no. 4</a>).</p>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>Tangent plane to z = x² + y² in T(1, 2, 5)</li>
+<li>Tangent plane to <span class="tex">\vec r(u,v)=(u+v,\;uv,\;u-v)</span> in T(3, 2, 1)</li>
+<li>Tangent planes to x² + 2y² + 3z² = 21 parallel to x + 4y + 6z = 0 (Sklop 02 p8)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>Normal (2x, 2y, −1) = (2, 4, −1). d = 2 + 8 − 5 = 5. Plane: 2x + 4y − z = 5.</li>
+<li>u + v = 3 and u − v = 1 give u = 2, v = 1, and uv = 2 fits. <span class="tex">\vec r_u=(1,v,1)=(1,1,1)</span>, <span class="tex">\vec r_v=(1,u,-1)=(1,2,-1)</span>. The cross product is (−3, 2, 1). Plane: −3x + 2y + z = −9 + 4 + 1 = −4, or 3x − 2y − z = 4.</li>
+<li>(2x, 4y, 6z) = k(1, 4, 6), so x = k/2, y = k, z = k. In the surface: k²/4 + 2k² + 3k² = 21, so 21k²/4 = 21 and k = ±2. Points (1, 2, 2) and (−1, −2, −2). Planes: x + 4y + 6z = 21 and x + 4y + 6z = −21.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><strong>You put in the point too early.</strong> Differentiate first with letters, then put in numbers.</li>
+<li><strong>You used x, y, z instead of u, v.</strong> T(2, 4, 0) is not &quot;u = 2, v = 4&quot;.</li>
+<li><strong>Parallel does not mean equal.</strong> Don't forget k. Without it your point usually doesn't lie on the surface.</li>
+<li><strong>A square gives two solutions.</strong> u² = 4 has ±2, and with k there are often two planes.</li>
+</ul>
+<p><strong>Done when:</strong> you look at the surfaces in the PLAN list and say within 10 seconds &quot;cross product&quot; or &quot;gradient&quot;.</p>
+<p><strong>Next</strong></p>
+<ul>
+<li>Read: P03 p6, p11, p14 and p15. Then <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2002%20-%20Ploskve%20-%202026.pdf">Sklop 02</a> p4–p8.</li>
+<li>Core: <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2026_1.pdf"><code>2026_1 no. 2</code></a> again, without notes → <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%201/kol_mat3_2023_1.pdf"><code>K1 2023 no. 1</code></a>, its partial derivatives are in 0.3, and two pairs (u, v) fit but give the same plane → <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2026_4.pdf"><code>2026_4 no. 1</code></a>, the parallel type.</li>
+<li>Spare time: the rest of the <a href="../../Matematika%20III/PLAN.html#k2">list in PLAN</a>.</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije1-2.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije1-4.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

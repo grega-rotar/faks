@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>B6: resonance, coupled coils, transformer, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html" aria-current=page>B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije2-3.html"><h2 id="b6-resonance-coupled-coils-transformer">B6: resonance, coupled coils, transformer</h2>
+<h3 id="in-one-sentence-2">In one sentence</h3>
+<p>Resonance is the frequency where a coil and a capacitor cancel each other, and coupled coils are two coils that feel each other's magnetic field, which is how a phone charger turns 230 V into a small voltage.</p>
+<h3 id="words-2">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resonance</td>
+<td><strong>resonanca</strong></td>
+<td>coil and capacitor cancel, the circuit looks like a resistor</td>
+</tr>
+<tr>
+<td>purely resistive</td>
+<td><strong>povsem ohmski značaj</strong>, <strong>realni značaj</strong></td>
+<td>imaginary part is zero, <span class="tex">\varphi=0</span></td>
+</tr>
+<tr>
+<td>magnetic flux</td>
+<td><strong>magnetni pretok</strong></td>
+<td>how much magnetic field goes through a coil (lesson F5)</td>
+</tr>
+<tr>
+<td>winding, turn</td>
+<td><strong>navitje</strong>, <strong>ovoj</strong></td>
+<td>the whole wound wire, one loop of it; <span class="tex">N</span> is the number of turns</td>
+</tr>
+<tr>
+<td>coupled coils</td>
+<td><strong>sklopljeni tuljavi</strong></td>
+<td>part of the field of one goes through the other</td>
+</tr>
+<tr>
+<td>mutual inductance</td>
+<td><strong>medsebojna induktivnost</strong>, <span class="tex">M</span></td>
+<td>how strongly they feel each other, in henry (H)</td>
+</tr>
+<tr>
+<td>coupling factor</td>
+<td><strong>faktor sklopa</strong>, <span class="tex">k</span></td>
+<td>from 0 (nothing) to 1 (perfect)</td>
+</tr>
+<tr>
+<td>dot</td>
+<td><strong>pika</strong></td>
+<td>a mark that shows how the coil is wound</td>
+</tr>
+<tr>
+<td>support / oppose</td>
+<td><strong>podpirata</strong> / <strong>nasprotujeta</strong></td>
+<td>the two fluxes add / subtract</td>
+</tr>
+<tr>
+<td>transformer</td>
+<td><strong>transformator</strong></td>
+<td>two windings on one iron core</td>
+</tr>
+<tr>
+<td>primary / secondary</td>
+<td><strong>primar</strong> / <strong>sekundar</strong></td>
+<td>side with the source / side with the load</td>
+</tr>
+<tr>
+<td>turns ratio</td>
+<td><strong>prestava</strong>, <span class="tex">n=N_1/N_2</span></td>
+<td>how many times more turns the primary has</td>
+</tr>
+<tr>
+<td>Thévenin impedance</td>
+<td><strong>Theveninova nadomestna impedanca</strong></td>
+<td>what you see between two terminals when the sources are off</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-2">The idea</h3>
+<p><strong>Resonance.</strong> Think of a swing. Push it in its own rhythm and a small push gives a big movement. In a circuit the energy swings between coil and capacitor. The coil has <span class="tex">+j</span>, the capacitor has <span class="tex">-j</span>. At one frequency they are the same size and cancel.</p>
+<ul>
+<li>in series: <span class="tex">\underline Z=R+j\left(\omega L-\dfrac{1}{\omega C}\right)</span></li>
+<li>in parallel: <span class="tex">\underline Y=\dfrac1R+j\left(\omega C-\dfrac{1}{\omega L}\right)</span></li>
+</ul>
+<p>In both the bracket is zero when <span class="tex">\omega L=1/(\omega C)</span>, so <span class="tex">\omega^2=1/(LC)</span> and</p>
+<div class="tex">\omega_0=\frac{1}{\sqrt{LC}},\qquad f_0=\frac{\omega_0}{2\pi}</div>
+<p><strong>This formula is only for the plain series or plain parallel circuit.</strong> For any other circuit use the definition:</p>
+<blockquote>
+<p>resonance, <span class="tex">\varphi=0</span>, &quot;ohmski značaj&quot; and &quot;Q = 0&quot; all mean the same: <strong>the imaginary part is zero</strong>, of <span class="tex">\underline Z</span> or of <span class="tex">\underline Y</span>, whichever is easier.</p>
+</blockquote>
+<p><strong>Coupled coils.</strong> A coil gets a voltage from its own changing current and also from the other coil's changing current:</p>
+<div class="tex">\underline U_1=j\omega L_1\underline I_1\pm j\omega M\underline I_2,\qquad \underline U_2=\pm j\omega M\underline I_1+j\omega L_2\underline I_2</div>
+<p>with <span class="tex">M=k\sqrt{L_1L_2}</span>. Here each current enters its coil at the end where you put the plus of its voltage.</p>
+<p><strong>The dot rule</strong> for the sign:</p>
+<ul>
+<li>both currents go <strong>into</strong> the dotted end, or both <strong>out of</strong> it: <strong>plus</strong></li>
+<li>one goes in and the other comes out: <strong>minus</strong></li>
+</ul>
+<p>Two coils in series: <span class="tex">L=L_1+L_2\pm2M</span>, plus when they support each other.</p>
+<p><strong>Ideal transformer.</strong> All flux goes through both windings. Each turn gets the same voltage, so more turns means more voltage. Power in equals power out, so more voltage means less current:</p>
+<div class="tex">\frac{U_1}{U_2}=n,\qquad \frac{I_2}{I_1}=n,\qquad \underline Z_{in}=n^2\,\underline Z_b</div>
+<p>(Sizes only. Signs depend on the dots and arrows.)</p>
+<h3 id="do-it-with-me-easy-resonance">Do it with me, easy: resonance</h3>
+<p><strong>Exam <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf">2025_06_16</a>, question 5.</strong> This easy one was a whole exam question.</p>
+<p><img src="../../app/img/oe/2025_06_16/5q.webp" alt="Exam 2025_06_16, question 5" /></p>
+<p>In English: R, L and C in parallel. At which frequency is the circuit in resonance? R = 20 Ω, L = 0.1 H, C = 50 µF.</p>
+<ol>
+<li><em>Parallel, so write</em> <span class="tex">\underline Y</span> <em>and set the imaginary part to zero:</em> <span class="tex">\omega C-\dfrac{1}{\omega L}=0</span>.</li>
+<li><em>Multiply by</em> <span class="tex">\omega L</span> and you get <span class="tex">\omega^2LC=1</span>.</li>
+<li><em>Numbers.</em> <span class="tex">LC=0.1\cdot50\cdot10^{-6}=5\cdot10^{-6}</span>.</li>
+<li><span class="tex">\omega=1/\sqrt{5\cdot10^{-6}}=447.2</span> rad/s.</li>
+<li><em>The question asks for frequency, in Hz.</em> <span class="tex">f=447.2/(2\pi)=71.2</span> Hz.</li>
+</ol>
+<p>R and the 230 V are not needed. Exams give extra data on purpose.</p>
+<h3 id="do-it-with-me-easy-transformer">Do it with me, easy: transformer</h3>
+<p><strong><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2010%20-%20OE%202-%20AS.pdf">Vaja 10</a> p5.</strong> An ideal transformer is on 240 V RMS. On the secondary, at 12 V RMS, there is a 150 W bulb. Find the voltage ratio, the current ratio, the secondary current and the wire cross-section of the primary if the allowed current density is J = 2.55 A/mm².</p>
+<ol>
+<li><em>Voltage ratio.</em> <span class="tex">n=240/12=20</span>.</li>
+<li><em>Secondary current.</em> A bulb is a resistor, so <span class="tex">I_2=P/U_2=150/12=12.5</span> A. (RMS values, no ½.)</li>
+<li><em>Primary current.</em> 20 times smaller: <span class="tex">I_1=12.5/20=0.625</span> A. Check with power: 240 · 0.625 = 150 W.</li>
+<li><em>Current ratio.</em> <span class="tex">I_1/I_2=1/20</span>.</li>
+<li><em>Cross-section.</em> Density is current per area, so area <span class="tex">=I_1/J=0.625/2.55=0.245</span> mm².</li>
+</ol>
+<h3 id="do-it-with-me-exam-level-make-φ-zero">Do it with me, exam level: make φ zero</h3>
+<p><strong>Exam <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27</a>, question 5.</strong></p>
+<p><img src="../../app/img/oe/2025_06_27/5q.webp" alt="Exam 2025_06_27, question 5" /></p>
+<p>In English: f = 50 Hz. Find L so that the angle between <span class="tex">u_g</span> and <span class="tex">i</span> is zero. R₁ = 2 Ω, C = 200 µF, R₂ = 5 Ω.</p>
+<ol>
+<li><em>Read the picture.</em> R₁ and C are in parallel. That pair is in series with L and R₂.</li>
+<li><em>What does φ = 0 mean?</em> The imaginary part of the whole <span class="tex">\underline Z</span> is zero.</li>
+<li><em>Angular frequency.</em> <span class="tex">\omega=2\pi\cdot50=314.16</span> rad/s.</li>
+<li><em>The parallel pair.</em> <span class="tex">\underline Y_1=\dfrac1{R_1}+j\omega C</span>. One over this, with top and bottom multiplied by R₁:</li>
+</ol>
+<div class="tex">\underline Z_1=\frac{R_1}{1+j\omega CR_1}</div>
+<ol start="5">
+<li><em>Number.</em> <span class="tex">\omega CR_1=314.16\cdot200\cdot10^{-6}\cdot2=0.12566</span>.</li>
+<li><em>Get j out of the bottom.</em> Multiply top and bottom by the conjugate <span class="tex">1-j0.12566</span>. The bottom becomes <span class="tex">1+0.12566^2=1.01579</span>:</li>
+</ol>
+<div class="tex">\underline Z_1=\frac{2(1-j0.12566)}{1.01579}=1.969-j0.2474\ \Omega</div>
+<ol start="7">
+<li><em>Whole circuit.</em> <span class="tex">\underline Z=(1.969+5)+j(\omega L-0.2474)\ \Omega</span>.</li>
+<li><em>Imaginary part zero.</em> <span class="tex">\omega L=0.2474\ \Omega</span>.</li>
+<li><span class="tex">L=0.2474/314.16=7.876\cdot10^{-4}</span> H = <strong>788 µH</strong> (official: 787.6 µH).</li>
+</ol>
+<p>R₂ has no effect. With the formula <span class="tex">1/\sqrt{LC}</span> you would get 50.7 mH, which is wrong, because this is not a plain series circuit.</p>
+<h3 id="do-it-with-me-exam-level-coupled-coils">Do it with me, exam level: coupled coils</h3>
+<p><strong>Exam <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf">2025_01_23</a>, question 4.</strong></p>
+<p><img src="../../app/img/oe/2025_01_23/4q.webp" alt="Exam 2025_01_23, question 4" /></p>
+<p>In English: <span class="tex">u_1=200\cos(\omega t)</span> V is on coil L₁ = 20 mH. Find <span class="tex">u_2</span> at <span class="tex">t_1=13</span> ms. L₂ = 17 mH, M = 9 mH, R₂ = 15 Ω, <span class="tex">\omega=1000</span> rad/s.</p>
+<ol>
+<li><em>Look at the right side.</em> The terminals are open. Nothing is connected, so <span class="tex">\underline I_2=0</span>. Then R₂ has no voltage, and L₂'s own term is zero too.</li>
+<li><em>Left side.</em> <span class="tex">\underline U_1=j\omega L_1\underline I_1</span>, so <span class="tex">\underline I_1=\dfrac{\underline U_1}{j\omega L_1}</span>.</li>
+<li><em>Right side, size.</em> <span class="tex">\lvert\underline U_2\rvert=\omega M\lvert\underline I_1\rvert</span>. Put in <span class="tex">\underline I_1</span>, and <span class="tex">j\omega</span> cancels:</li>
+</ol>
+<div class="tex">\lvert\underline U_2\rvert=\frac{M}{L_1}\lvert\underline U_1\rvert=\frac{9}{20}\cdot200=90\ \text{V}</div>
+<ol start="4">
+<li><em>Time.</em> <span class="tex">M/L_1</span> is a plain real number, so the angle stays 0 and <span class="tex">u_2(t)=90\cos(\omega t)</span> V. <span class="tex">\omega t_1=1000\cdot0.013=13</span> <strong>radians</strong>. <span class="tex">\cos(13)=0.9074</span> with the calculator in RAD. So <span class="tex">90\cdot0.9074=81.7</span> V.</li>
+</ol>
+<p>Official answer: <strong>81.7 V</strong>. In degree mode you would get 87.7 V. That is the trap here.</p>
+<p><em>About the sign.</em> The official solution writes both equations with <span class="tex">+M</span>. In the drawing the dots are at opposite ends: top on L₁, bottom on L₂. In open circuit the dotted ends have the same polarity. The top of L₁ is plus, so the bottom of L₂ is plus, and the arrow <span class="tex">u_2</span> goes from top to bottom. By the dot rule I get −81.7 V. I can't explain the official plus from the drawing, so <strong>ask the assistant about it</strong>. In the exam, write one sentence on how you used the dots.</p>
+<h3 id="do-it-with-me-the-hard-one">Do it with me, the hard one</h3>
+<p><strong>Exam <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf">2026_06_12</a>, question 4.</strong> Leave it for the second round if B6 is already a lot.</p>
+<p><img src="../../app/img/oe/2026_06_12/4q.webp" alt="Exam 2026_06_12, question 4" /></p>
+<p>In English: find the Thévenin impedance between A and B. 50 Hz, R = 12 Ω, L₁ = 50 mH, L₂ = 70 mH, k = 0.8.</p>
+<ol>
+<li><em>Numbers first.</em> <span class="tex">M=0.8\sqrt{50\cdot70}=47.33</span> mH, <span class="tex">\omega=314.16</span> rad/s. So <span class="tex">\omega L_1=15.71</span>, <span class="tex">\omega L_2=21.99</span>, <span class="tex">\omega M=14.87</span>, all in Ω.</li>
+<li><em>Switch the source off.</em> The voltage source becomes a wire. The two coils are coupled, so you can't add them in series and parallel. Instead put your own voltage <span class="tex">\underline U_2</span> on A-B, and the answer is <span class="tex">\underline U_2/\underline I_2</span>.</li>
+<li><em>Choose currents.</em> <span class="tex">\underline I_1</span> goes through L₁ to the right and down through R. <span class="tex">\underline I_2</span> comes in at A, goes through L₂ to the left and down through R. So R carries <span class="tex">\underline I_1+\underline I_2</span>.</li>
+<li><em>Dots.</em> Both dots are on the right ends. <span class="tex">\underline I_1</span> leaves L₁ at its dot. <span class="tex">\underline I_2</span> enters L₂ at its dot. One in, one out: <strong>minus</strong> M.</li>
+<li><em>Left loop (Kirchhoff).</em> L₁ voltage plus R voltage is zero:</li>
+</ol>
+<div class="tex">j\omega L_1\underline I_1-j\omega M\underline I_2+R(\underline I_1+\underline I_2)=0\ \Rightarrow\ \underline I_1(R+j\omega L_1)+\underline I_2(R-j\omega M)=0</div>
+<ol start="6">
+<li><em>Right loop.</em> The same way:</li>
+</ol>
+<div class="tex">\underline I_1(R-j\omega M)+\underline I_2(R+j\omega L_2)=\underline U_2</div>
+<ol start="7">
+<li><em>From the left loop:</em> <span class="tex">\underline I_1=-\dfrac{R-j\omega M}{R+j\omega L_1}\,\underline I_2</span>. Put it in the right loop and divide by <span class="tex">\underline I_2</span>:</li>
+</ol>
+<div class="tex">\underline Z_{Th}=(R+j\omega L_2)-\frac{(R-j\omega M)^2}{R+j\omega L_1}</div>
+<ol start="8">
+<li><em>Top of the fraction.</em> <span class="tex">(12-j14.87)^2=144-221.08-j356.85=-77.08-j356.85</span>.</li>
+<li><em>Divide by</em> <span class="tex">12+j15.71</span>. Multiply top and bottom by the conjugate <span class="tex">12-j15.71</span>. The bottom becomes <span class="tex">12^2+15.71^2=390.7</span>:</li>
+</ol>
+<div class="tex">\frac{(-77.08-j356.85)(12-j15.71)}{390.7}=\frac{-6530-j3071}{390.7}=-16.71-j7.86</div>
+<ol start="10">
+<li><em>Subtract it</em> (minus times minus is plus): <span class="tex">\underline Z_{Th}=12+j21.99+16.71+j7.86=</span> <strong>(28.7 + j29.9) Ω</strong>. Official answer: the same.</li>
+</ol>
+<h3 id="your-turn-2">Your turn</h3>
+<ol>
+<li>R = 10 Ω, L = 50 mH and C = 20 µF are in series on a source with amplitude 20 V. At which frequency is the resonance, and what is the current amplitude there?</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2010%20-%20OE%202-%20AS.pdf">Vaja 10</a> p2. A coil with <span class="tex">X_{L1}=10\ \Omega</span> has current <span class="tex">\underline I_1=10</span> A. It is coupled, k = 0.8, with a coil <span class="tex">X_{L2}=90\ \Omega</span> that has current <span class="tex">\underline I_2=(2+j5)</span> A. The fluxes support each other. Find both coil voltages.</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Kolokvij%202/Kolokvij_2_OE2_UNI_2026_06_04.pdf">K2 2026_06_04</a> question 1. On a core with A = 2 cm², length 0.1 m, <span class="tex">\mu_r=1000</span> are two windings, N₁ = 100 and N₂ = 300. The first carries a harmonic current, amplitude 2 A, 50 Hz. The second feeds R = 1 Ω. Find the average power on R. You need <span class="tex">L_2=\mu_r\mu_0AN_2^2/l</span> and <span class="tex">M=\mu_r\mu_0AN_1N_2/l</span>. Here A is the cross-section of the iron, <span class="tex">l</span> the length of the path in it, <span class="tex">\mu_r</span> says how many times better than air the iron leads the field, and <span class="tex">\mu_0=4\pi\cdot10^{-7}</span> H/m.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">\omega_0=1/\sqrt{0.05\cdot20\cdot10^{-6}}=1000</span> rad/s, f = 159.2 Hz. L and C cancel, so only R is left: I = 20/10 = 2 A.</li>
+<li><span class="tex">\omega M=k\sqrt{X_{L1}X_{L2}}=0.8\sqrt{900}=24\ \Omega</span>. Support means plus. <span class="tex">\underline U_1=j10\cdot10+j24(2+j5)=j100+j48-120=(-120+j148)</span> V. <span class="tex">\underline U_2=j24\cdot10+j90(2+j5)=j240+j180-450=(-450+j420)</span> V. (Remember <span class="tex">j\cdot j=-1</span>.)</li>
+<li>M = 75.4 mH and L₂ = 226 mH, so <span class="tex">\omega M=23.7\ \Omega</span> and <span class="tex">\omega L_2=71.1\ \Omega</span>. Right loop: <span class="tex">j\omega M\underline I_1+(R+j\omega L_2)\underline I_2=0</span>. Size: <span class="tex">\lvert\underline I_2\rvert=\dfrac{23.7\cdot2}{\sqrt{1^2+71.1^2}}=0.667</span> A. <span class="tex">P=\tfrac12\cdot1\cdot0.667^2=</span> <strong>0.22 W</strong>. Here the sign of M doesn't matter, because only the size of the current counts.</li>
+</ol>
+</details>
+<h3 id="stuck-2">Stuck?</h3>
+<ul>
+<li><strong>Using</strong> <span class="tex">1/\sqrt{LC}</span> <strong>everywhere.</strong> Only for plain series or plain parallel. Otherwise Im = 0.</li>
+<li><strong>Answering with ω when they ask for f.</strong> Divide by 2π.</li>
+<li><strong>Coupled coils combined like normal impedances.</strong> Never. Write loop equations.</li>
+<li><strong>Dots ignored.</strong> Draw both current arrows first, then ask: in or out of the dot?</li>
+</ul>
+<h3 id="done-when-2">Done when</h3>
+<p>You solve 2025_06_27 question 5 without looking, and you can say for any picture with two dots if M has plus or minus.</p>
+<h3 id="next-2">Next</h3>
+<ul>
+<li>Resonance: book p174 (series) and p175 (parallel, from the middle of the page). The handwritten notes stop before resonance.</li>
+<li>Coupled coils: notes p61 (dots) and p62 (k), then p91 to p92, a full example with numbers. Mind one slip: the drawing on p91 labels the capacitor <span class="tex">j\omega C</span>, the calculation on p92 correctly uses <span class="tex">1/(j\omega C)</span>.</li>
+<li>Transformer: book p167, the numbered list.</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Kolokvij%202/Kolokvij_2_OE2_UNI_2024_06_06.pdf">K2 2024_06_06</a> question 3: coupled coils and maximum power together. Hard, solution on p3.</li>
+<li>Videos: <a href="https://www.youtube.com/watch?v=L-iqjEhOrH8">Impedanca vezja s sklopljenima tuljavama</a>, <a href="https://www.youtube.com/watch?v=7mJmHd7zzsY">Idealni transformator</a>.</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije2-2.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije2-4.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

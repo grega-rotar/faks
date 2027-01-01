@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 8: Green, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html" aria-current=page>Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije2-5.html"><h2 id="step-8-green">Step 8: Green</h2>
+<h3 id="in-one-sentence-2">In one sentence</h3>
+<p>Instead of walking around a flat region and adding up the push, you add up the spin inside it, and the double integral is usually much easier.</p>
+<h3 id="words-2">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green's formula</td>
+<td>Greenova formula</td>
+<td>edge integral = double integral inside</td>
+</tr>
+<tr>
+<td>closed curve</td>
+<td>sklenjena / zaključena krivulja</td>
+<td>it ends where it began</td>
+</tr>
+<tr>
+<td>positively oriented</td>
+<td>pozitivno orientirana</td>
+<td>region on your left, counterclockwise</td>
+</tr>
+<tr>
+<td>negatively oriented</td>
+<td>negativno orientirana</td>
+<td>clockwise, put a minus</td>
+</tr>
+<tr>
+<td>edge of the region</td>
+<td>rob območja</td>
+<td>the curve C around the region D</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sign ∮ is an ordinary line integral. The little circle only reminds you that the curve is closed.</p>
+<h3 id="the-idea-2">The idea</h3>
+<p>Cut the region into small squares. In each square a small whirl turns counterclockwise. On a side between two squares the neighbours push in opposite directions, so the two cancel. Only the outside edge is left.</p>
+<pre><code class="language-text">      ←   ←                  ←  ←
+    ↓  ↑↓  ↑               ↓      ↑
+      →   →        =       ↓      ↑
+      ←   ←                  →  →
+    ↓  ↑↓  ↑
+      →   →              the inside is gone
+</code></pre>
+<p>How strong one small whirl is: that is the third component of rot, <span class="tex">Q_x-P_y</span>. So</p>
+<div class="tex">\oint_C P\,dx+Q\,dy=\iint_D\,(Q_x-P_y)\,dx\,dy</div>
+<p>P stands before dx, Q before dy. Q is differentiated by x and P by y, so <strong>crosswise</strong>.</p>
+<h3 id="do-it-with-me-2">Do it with me</h3>
+<p><strong>Easy.</strong> <span class="tex">\oint_C -y\,dx+x\,dy</span> around the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 1, counterclockwise.</p>
+<ol>
+<li>P = −y, Q = x. So <span class="tex">Q_x=1</span>, <span class="tex">P_y=-1</span> and <span class="tex">Q_x-P_y=1-(-1)=2</span>.</li>
+<li>Counterclockwise, so no extra minus.</li>
+<li><span class="tex">\iint_D2\,dx\,dy</span> = 2 · area = 2 · (2·1) = <strong>4</strong>.</li>
+</ol>
+<p>Let's see that the theorem tells the truth and walk around all four sides:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Side</th>
+<th>On this side</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bottom, (0,0) → (2,0)</td>
+<td>y = 0, dy = 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>right, (2,0) → (2,1)</td>
+<td>x = 2, dx = 0, <span class="tex">\int_0^1 2\,dy</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>top, (2,1) → (0,1)</td>
+<td>y = 1, dy = 0, <span class="tex">\int_2^0(-1)\,dx</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td>left, (0,1) → (0,0)</td>
+<td>x = 0, dx = 0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Together 4, the same.</p>
+<p><strong>Exam level:</strong> <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2025_2.pdf">2025_2 no. 4</a>, 25 points.</p>
+<p><em>With the right integral theorem compute <span class="tex">\int_C(y^2+e^x)\,dx+(xy+x^2-\sin(3y))\,dy</span>, where C goes along segments T₁(2, 1) → T₂(3, 1) → T₃(3, 5) → T₄(2, 4) → T₁.</em></p>
+<ol>
+<li>Draw it with arrows.</li>
+</ol>
+<pre><code class="language-text">   y
+   5                T3
+                 /   |
+   4     T4   ←      ↑
+         |           |
+         ↓           |
+   1     T1 ---→--- T2
+         2           3    x
+</code></pre>
+<ol start="2">
+<li>Closed, in the plane: Green. Right, up, back, down is counterclockwise, the region is on the left. No minus.</li>
+<li>P = y² + eˣ, so <span class="tex">P_y=2y</span>. The ugly eˣ has no y and is gone.</li>
+<li>Q = xy + x² − sin 3y, so <span class="tex">Q_x=y+2x</span>. The ugly sin 3y has no x and is gone.</li>
+<li><span class="tex">Q_x-P_y=y+2x-2y=2x-y</span>.</li>
+<li>Limits from the drawing. x goes from 2 to 3. y starts at 1 and ends on the line T₄T₃. The slope is (5 − 4)/(3 − 2) = 1, and at x = 2 we have y = 4, so the line is y = x + 2.</li>
+<li>Inner integral over y (x is a plain number here):</li>
+</ol>
+<div class="tex">\int_1^{x+2}(2x-y)\,dy=\Big(2xy-\frac{y^2}{2}\Big)\Big|_1^{x+2}=2x(x+2)-\frac{(x+2)^2}{2}-2x+\frac12</div>
+<ol start="8">
+<li>Multiply out: 2x² + 4x − (x² + 4x + 4)/2 − 2x + 1/2 = 2x² + 4x − x²/2 − 2x − 2 − 2x + 1/2. The x terms cancel (4 − 2 − 2 = 0) and <span class="tex">\frac32x^2-\frac32</span> is left.</li>
+<li>Outer integral:</li>
+</ol>
+<div class="tex">\int_2^3\Big(\frac32x^2-\frac32\Big)dx=\Big(\frac{x^3}{2}-\frac{3x}{2}\Big)\Big|_2^3=\Big(\frac{27}{2}-\frac92\Big)-\Big(\frac82-\frac62\Big)=9-1=8</div>
+<h3 id="your-turn-2">Your turn</h3>
+<ol>
+<li><span class="tex">\oint_C3y\,dx+5x\,dy</span> around the circle x² + y² = 4, first counterclockwise, then clockwise.</li>
+<li><span class="tex">\oint_C(x-y^3)\,dx+(x^3+e^{y^2})\,dy</span> around x² + y² = 1, counterclockwise.</li>
+<li>C is <strong>only</strong> the upper half circle x² + y² = 1 from (1, 0) to (−1, 0). Compute <span class="tex">\int_C(x^2-y)\,dx+\sin(y^2)\,dy</span>. Hint: close it.</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li><span class="tex">Q_x-P_y=5-3=2</span>, the area is 4π. Counterclockwise <strong>8π</strong>, clockwise <strong>−8π</strong>.</li>
+<li><span class="tex">Q_x-P_y=3x^2-(-3y^2)=3(x^2+y^2)=3r^2</span>. In polar coordinates <span class="tex">\int_0^{2\pi}d\varphi\int_0^13r^2\cdot r\,dr=2\pi\cdot\frac34=</span> <strong>3π/2</strong>. The factor r comes from dx dy = r dr dφ.</li>
+<li>Close it with the segment from (−1, 0) to (1, 0). Then the region is on the left. <span class="tex">Q_x-P_y=0-(-1)=1</span>, so the whole closed path gives the area π/2. On the segment y = 0 and dy = 0: <span class="tex">\int_{-1}^1x^2dx=\frac23</span>. Half circle = whole − segment = <strong>π/2 − 2/3</strong>.</li>
+</ol>
+</details>
+<h3 id="stuck-2">Stuck?</h3>
+<ul>
+<li><strong>You didn't check the direction.</strong> Draw arrows on the curve before you calculate.</li>
+<li><strong>You took <span class="tex">P_x</span> and <span class="tex">Q_y</span>.</strong> That is the divergence. Green goes crosswise.</li>
+<li><strong>Something ugly is still there</strong> after <span class="tex">Q_x-P_y</span>. Nearly always a wrong derivative.</li>
+<li><strong>You used Green on an open curve.</strong> Close it first, and subtract the piece you added.</li>
+</ul>
+<h3 id="done-when-2">Done when</h3>
+<p>You can do <a class="q" href="../../app/index.html#one/mat:2025_2:4">2025_2 no. 4</a> on a blank page, and for any closed curve you say &quot;left&quot; or &quot;right, so minus&quot; before you write the formula.</p>
+<h3 id="next-2">Next</h3>
+<ul>
+<li>Read <a href="../../originals/Matematika%20III/1%20Predavanja/P15%20-%20Greenova%20formula%20%282022%29.pdf">P15</a> p3–4 and p6–7 (area with Green).</li>
+<li>Solved example with a clockwise curve: <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2007%20-%20Krivuljni%20integrali%20-%202026.pdf">Sklop 07</a> p8–9.</li>
+<li>Core problems: homework a) and homework b) on Sklop 07 p9 (answers πR⁴/2 and 3a²/2, and b is clockwise), then <a class="q" href="../../app/index.html#one/mat:2025_2:4">2025_2 no. 4</a>.</li>
+<li>First one for spare time: <a class="q" href="../../app/index.html#one/mat:K2_2017:2">K2 2017 no. 2</a>, because it is clockwise. Then the rest of the <a href="../../Matematika%20III/PLAN.html#k8">step 8 list</a>.</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije2-4.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije2-6.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

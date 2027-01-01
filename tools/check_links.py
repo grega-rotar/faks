@@ -18,7 +18,7 @@ def anchors(path):
 
 
 bad = 0
-files = [p for p in [*ROOT.glob("*.md"), *ROOT.glob("*/*.md"), *ROOT.glob("*/*.html")] if p.parent.name != "originals"]
+files = [p for p in [*ROOT.glob("*.md"), *ROOT.glob("*/*.md"), *ROOT.glob("*/*.html"), *ROOT.glob("html/*/*.html"), ROOT / "index.html"] if p.parent.name != "originals"]
 for f in files:
     text = f.read_text()
     found = re.findall(r'href="([^"]+)"', text) if f.suffix == ".html" else \

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L4 (6 Jan): Ethernet and the switch, Komunikacijski sistemi</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Komunikacijski sistemi</summary><ol><li><a href="../../html/ks/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ks/lekcije.html" href="../../html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
+<li><a data-page="html/ks/lekcije-1.html" href="../../html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
+<li><a data-page="html/ks/lekcije-2.html" href="../../html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
+<li><a data-page="html/ks/lekcije-3.html" href="../../html/ks/lekcije-3.html">L3 (4 Jan): buses and the RS-232 frame</a></li>
+<li><a data-page="html/ks/lekcije-4.html" href="../../html/ks/lekcije-4.html" aria-current=page>L4 (6 Jan): Ethernet and the switch</a></li>
+<li><a data-page="html/ks/lekcije-5.html" href="../../html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
+<li><a data-page="html/ks/lekcije-6.html" href="../../html/ks/lekcije-6.html">L6 (9 Jan): subnets with any mask</a></li>
+<li><a data-page="html/ks/lekcije-7.html" href="../../html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
+<li><a data-page="html/ks/lekcije-8.html" href="../../html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
+<li><a data-page="html/ks/lekcije-9.html" href="../../html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
+<li><a data-page="html/ks/lekcije-10.html" href="../../html/ks/lekcije-10.html">L10 (14 Jan): mobile networks and 5G</a></li>
+<li><a data-page="html/ks/lekcije-11.html" href="../../html/ks/lekcije-11.html">L11 (16 Jan): applications and DNS</a></li>
+<li><a data-page="html/ks/lekcije-12.html" href="../../html/ks/lekcije-12.html">L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details></aside><main class="text" data-page="html/ks/lekcije-4.html"><h2 id="l4-6-jan-ethernet-and-the-switch">L4 (6 Jan): Ethernet and the switch</h2>
+<p><strong>In one sentence:</strong> Ethernet is how devices in one building send frames to each other, and the switch is the box that learns who is plugged in where.</p>
+<h3 id="words-3">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>local area network</td>
+<td><strong>lokalno omrežje (LAN)</strong></td>
+<td>a network in one home or building</td>
+</tr>
+<tr>
+<td>frame</td>
+<td><strong>okvir</strong></td>
+<td>the PDU of Ethernet</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td><strong>naslov MAC</strong></td>
+<td>48-bit address of a network card, written in hex</td>
+</tr>
+<tr>
+<td>switch</td>
+<td><strong>stikalo</strong></td>
+<td>forwards frames by MAC address, layer 2</td>
+</tr>
+<tr>
+<td>hub</td>
+<td><strong>vozel</strong></td>
+<td>old box, copies everything to everybody, layer 1</td>
+</tr>
+<tr>
+<td>router</td>
+<td><strong>usmerjevalnik</strong></td>
+<td>connects different networks, layer 3</td>
+</tr>
+<tr>
+<td>broadcast domain</td>
+<td><strong>broadcast domena</strong></td>
+<td>everyone who hears a &quot;message to all&quot;</td>
+</tr>
+<tr>
+<td>collision domain</td>
+<td><strong>kolizijska domena</strong></td>
+<td>everyone whose frames could crash into each other</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-3">The idea</h3>
+<p><strong>MAC address.</strong> 48 bits = 6 bytes, for example <code>3C:86:9A:12:34:56</code>. Each pair is one byte in hex (digits 0 to 9, then A to F for 10 to 15). The first 3 bytes say who made the card (<strong>OUI</strong>), the last 3 are given by the maker. <code>FF:FF:FF:FF:FF:FF</code> means &quot;to everybody&quot; (<strong>broadcast</strong>).</p>
+<p><strong>The switch has one table and three rules</strong> (P3b p23; that it learns from the source address is in the <a href="../../originals/Komunikacijski%20sistemi/4%20Literatura/Uvod%20v%20komunikacijske%20sisteme%20%28u%C4%8Dbenik%29.pdf">textbook</a> p80). A <strong>port</strong> (<strong>vrata</strong>) here is a socket on the switch where you plug in a cable. The port in L7 is something else.</p>
+<ol>
+<li><strong>Learn:</strong> look at the <strong>source</strong> MAC of each frame and write down the port it came in on. The entry is deleted after 300 s without traffic.</li>
+<li><strong>Known destination:</strong> send the frame only out of that one port.</li>
+<li><strong>Unknown destination, broadcast or multicast</strong> (a message to a group): send it out of all the other active ports.</li>
+</ol>
+<p><strong>The frame</strong> (P3b p11), sizes in bytes:</p>
+<pre><code class="language-text">| Preamble | SFD | Destination MAC | Source MAC | Type | Data        | FCS |
+|    7     |  1  |        6        |     6      |  2   | 46 to 1500  |  4  |
+</code></pre>
+<ul>
+<li>The preamble and SFD wake up the receiver and are not counted in the frame size.</li>
+<li><strong>Type</strong> says what is inside: 0800 (hex) is IPv4, 0806 is ARP.</li>
+<li><strong>FCS</strong> is a check number (CRC). If it doesn't match, the frame is broken and thrown away.</li>
+<li>Header and tail: $6 + 6 + 2 + 4 = 18$ bytes. Largest frame: $1500 + 18 = 1518$ bytes. Smallest: $46 + 18 = 64$ bytes. If you have less data, <strong>PAD</strong> bytes fill it up.</li>
+</ul>
+<p><strong>Who stops what?</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Layer</th>
+<th>Splits collision domains?</th>
+<th>Splits broadcast domains?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>repeater, hub</td>
+<td>L1</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>bridge, switch</td>
+<td>L2</td>
+<td>yes</td>
+<td>no (only with <strong>VLAN</strong>)</td>
+</tr>
+<tr>
+<td>router</td>
+<td>L3</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three extras, one line each: <strong>VLAN</strong> makes separate virtual LANs on the same switches. <strong>STP</strong> blocks loops, so that you can have spare cables. <strong>PoE</strong> sends power over the network cable.</p>
+<h3 id="do-it-with-me-a-very-easy-one-3">Do it with me: a very easy one</h3>
+<p>Three PCs on a switch: A on port E1, B on E2, C on E3. The table is empty.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>The switch learns</th>
+<th>Where does the frame go?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A to B</td>
+<td>A is on E1</td>
+<td>B is unknown: out of E2 and E3</td>
+</tr>
+<tr>
+<td>B to A</td>
+<td>B is on E2</td>
+<td>A is known: only E1</td>
+</tr>
+<tr>
+<td>A to B</td>
+<td>nothing new</td>
+<td>B is known now: only E2</td>
+</tr>
+<tr>
+<td>C to FF:FF:FF:FF:FF:FF</td>
+<td>C is on E3</td>
+<td>broadcast: E1 and E2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="do-it-with-me-exam-level-3">Do it with me: exam level</h3>
+<p><strong>A. Time and efficiency of a frame.</strong> A full frame (1500 B of data) is sent at 100 Mbit/s. How long does it take, and what part of it is data?</p>
+<ol>
+<li>Frame size: $1500 + 18 = 1518$ B.</li>
+<li>In bits: $1518 \cdot 8 = 12,144$ bits.</li>
+<li>Time: $12,144 / 100,000,000 = 0.00012144$ s $= 121.44$ µs.</li>
+<li>Efficiency: $1500 / 1518 = 0.988 = 98.8,%$.</li>
+<li>If you also count the preamble and SFD (8 B): $1500 / 1526 = 98.3,%$. Write which one you used.</li>
+</ol>
+<p><strong>B. Count the domains</strong> (drawing from P3b p25). A router has two switches, one on each side. Each switch has 3 PCs.</p>
+<ol>
+<li>Broadcast domains: only the router stops broadcast. One on each side, so <strong>2</strong>.</li>
+<li>Collision domains: every port of a switch is its own. Switch 1 has 3 PCs and 1 link to the router, that is 4. Switch 2 the same. Together <strong>8</strong>.</li>
+<li>If a hub replaced switch 1, that side would be just 1 collision domain, because a hub copies everything. Then the total is $1 + 4 = 5$. The number of broadcast domains stays 2.</li>
+</ol>
+<h3 id="your-turn-3">Your turn</h3>
+<ol>
+<li>How many bits is a MAC address, and what do the first three bytes say? Which layer is a router?</li>
+<li>You want to send 20 B of data in one Ethernet frame. How big is the frame (without preamble)?</li>
+<li>You have 10 000 B of data. How many frames do you need, and how many bytes go out in total (without preambles)?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>48 bits. The maker of the card (OUI). Layer 3 (it also works on L1 and L2).</li>
+<li>The data field must have at least 46 B, so 26 B of PAD are added. $46 + 18 = 64$ B.</li>
+<li>$10,000 / 1500 = 6.67$, so 7 frames (6 full ones and one with 1000 B). Extra: $7 \cdot 18 = 126$ B. Total $10,126$ B.</li>
+</ol>
+</details>
+<h3 id="stuck-3">Stuck?</h3>
+<ul>
+<li><strong>The switch learns from the source address, not from the destination.</strong> It forwards by the destination.</li>
+<li><strong>A switch doesn't stop broadcast.</strong> Only a router or a VLAN does.</li>
+<li><strong>The MAC address is not your IP address.</strong> MAC is for the local network, IP for the whole world. L5 explains why you need both.</li>
+<li>P3b p12 says the last bit of the first byte is 0 for unicast (one device) and 1 for broadcast. More exactly, 1 means &quot;for a group&quot;, multicast or broadcast. The example on the slide, 01:00:5E, is multicast.</li>
+</ul>
+<h3 id="done-when-3">Done when</h3>
+<p>You can draw the frame with all sizes from memory and play the switch for five frames without a mistake.</p>
+<h3 id="next-3">Next</h3>
+<p><a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/06%20P3b%20-%20Ethernet.pdf">P3b</a> p3, p8, p10, p21 to p25 (marked Pomni), plus p11, p12 and p26.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ks/lekcije-3.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ks/lekcije-5.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

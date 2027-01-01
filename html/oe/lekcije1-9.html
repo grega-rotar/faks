@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>B2: force, torque, work, magnetisation, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html" aria-current=page>B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije1-9.html"><h2 id="b2-force-torque-work-magnetisation">B2: force, torque, work, magnetisation</h2>
+<p><strong>In one sentence:</strong> the work of the magnetic force on a loop is its current times the change of flux, and magnetisation tells you how strongly a material has become a magnet.</p>
+<h3 id="words-8">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>work</td>
+<td><strong>delo</strong> <span class="tex">A</span>, joule J</td>
+<td>careful: here <span class="tex">A</span> is work, not area</td>
+</tr>
+<tr>
+<td>work of the magnetic force</td>
+<td><strong>delo magnetne sile</strong> <span class="tex">A_m</span></td>
+<td></td>
+</tr>
+<tr>
+<td>work of the outside force</td>
+<td><strong>delo zunanje sile</strong> <span class="tex">A_z</span></td>
+<td>your hand, <span class="tex">A_z=-A_m</span></td>
+</tr>
+<tr>
+<td>start / end position</td>
+<td><strong>začetna / končna lega</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>to turn, to rotate</td>
+<td><strong>zasukati, zasuk</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>stable position</td>
+<td><strong>stabilna (ravnovesna) lega</strong></td>
+<td>where the flux is biggest</td>
+</tr>
+<tr>
+<td>magnetisation</td>
+<td><strong>magnetizacija, magnetenje</strong> <span class="tex">\mathbf M</span>, A/m</td>
+<td>how many small magnets per m³ line up</td>
+</tr>
+<tr>
+<td>magnetic dipole moment</td>
+<td><strong>magnetni dipolski moment</strong> <span class="tex">m</span>, A m²</td>
+<td><span class="tex">NIA</span> of a loop, or the strength of a magnet</td>
+</tr>
+<tr>
+<td>susceptibility</td>
+<td><strong>susceptibilnost</strong> <span class="tex">\chi_m=\mu_r-1</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two letters mean two things: <span class="tex">M</span> is torque or magnetisation, <span class="tex">A</span> is work or area. Look at the unit: N m or A/m, J or m².</p>
+<h3 id="the-idea-8">The idea</h3>
+<p><strong>Work.</strong> You don't need the force and the path. Only the flux at the start and at the end:</p>
+<div class="tex">A_m=I\,(\Phi_\mathrm{end}-\Phi_\mathrm{start})</div>
+<p><span class="tex">I</span> is the current <strong>in the loop</strong>, <span class="tex">\Phi</span> is the flux of the <strong>other</strong> field through it.</p>
+<p><strong>The sign of the flux.</strong> Put your right hand on the loop: fingers along the loop current, the thumb shows the plus direction. If the other field goes through the loop along the thumb, <span class="tex">\Phi</span> is plus. If against, minus.</p>
+<ul>
+<li><span class="tex">A_m&gt;0</span>: the field does the work itself.</li>
+<li><span class="tex">A_m&lt;0</span>: you must push. Your work is <span class="tex">A_z=-A_m</span>.</li>
+</ul>
+<p><strong>Three positions you meet all the time:</strong> far away from the wire, <span class="tex">\Phi=0</span>. Turned by 90°, <span class="tex">\Phi=0</span>. Stable position, <span class="tex">\Phi</span> is biggest and plus.</p>
+<p><strong>Magnetisation.</strong> Iron is full of tiny magnets. <span class="tex">M</span> is the dipole moment per volume:</p>
+<div class="tex">M=\frac{m}{V}\qquad \mathbf B=\mu_0(\mathbf H+\mathbf M)\qquad \mathbf M=\chi_m\mathbf H=(\mu_r-1)\mathbf H</div>
+<p>In air and copper <span class="tex">\mu_r=1</span>, so <span class="tex">M=0</span>.</p>
+<h3 id="do-it-with-me-8">Do it with me</h3>
+<p><strong>Easy</strong> (<a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2003%20-%20OE%202-%20AS.pdf#page%3D14">Vaja 03 p14</a>). A loop with 2 A. The flux through it is 10 µWb at the start and 60 µWb after we turn it. Find the work.</p>
+<ol>
+<li><span class="tex">A_m=I(\Phi_\mathrm{end}-\Phi_\mathrm{start})=2\cdot(60-10)\cdot10^{-6}=100\ \mu\mathrm J</span>.</li>
+<li>Plus: the flux grew, the field helped. The hand did <span class="tex">-100\ \mu\mathrm J</span>, it was holding back.</li>
+</ol>
+<p><strong>Exam level:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf">2026_06_29 no. 2</a></p>
+<p><img src="../../app/img/oe/2026_06_29/2q.webp" alt="Exam 2026_06_29, question 2" /></p>
+<p>Loop current 7 A, wire current 70 A, they repel. &quot;Koliko dela bi opravila magnetna sila, ki bi zanko odrinila daleč stran?&quot; <span class="tex">a=22\ \mathrm{cm}</span>, <span class="tex">b=60\ \mathrm{cm}</span>, <span class="tex">c=16\ \mathrm{cm}</span>.</p>
+<ol>
+<li>End: far away, <span class="tex">\Phi_\mathrm{end}=0</span>.</li>
+<li>Start, size of the flux: near edge 22 cm, far edge <span class="tex">22+16=38\ \mathrm{cm}</span>, length 60 cm:</li>
+</ol>
+<div class="tex">\lvert\Phi_\mathrm{start}\rvert=2\cdot10^{-7}\cdot70\cdot0.6\cdot\ln\frac{38}{22}=8.4\cdot10^{-6}\cdot0.5465=4.59\ \mu\mathrm{Wb}</div>
+<ol start="3">
+<li>Sign. In the top side the loop current goes right, so the loop current runs clockwise: thumb into the page, that is plus. The wire current goes right: above the wire its field comes out of the page. That is against the thumb, so <span class="tex">\Phi_\mathrm{start}=-4.59\ \mu\mathrm{Wb}</span>.</li>
+<li>Work:</li>
+</ol>
+<div class="tex">A_m=7\cdot\big(0-(-4.59\cdot10^{-6})\big)=32.1\cdot10^{-6}\ \mathrm J=32.1\ \mu\mathrm J</div>
+<ol start="5">
+<li>Does it make sense? They repel, so the magnetic force itself pushes the loop away: plus. Yes.</li>
+</ol>
+<p>Official answer: 32.1 µJ.</p>
+<h3 id="your-turn-8">Your turn</h3>
+<ol>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf">2026_09_03 no. 1</a>: a bar magnet with dipole moment <span class="tex">50\ \mathrm{mA\,m^2}</span>, <span class="tex">a=5\ \mathrm{cm}</span>, <span class="tex">b=c=0.5\ \mathrm{cm}</span>. Find the magnetisation.</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf">2026_02_09 no. 3</a>: a coaxial cable. The core (radius 3 mm) and the shield (from 7 mm) have <span class="tex">\mu_r=70</span>, there is air between them, the current is 6 A. Find <span class="tex">M</span> at 5 mm from the axis. Then, for practice, at 2 mm.</li>
+<li><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27 no. 3</a>: a wire with 1.5 A, a loop 50 mm wide and 2.2 m long, 10 mm from the wire, loop current 30 A. How much work does the outside force do to turn it by 90° from the stable position?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">V=0.05\cdot0.005\cdot0.005=1.25\cdot10^{-6}\ \mathrm{m^3}</span>. <span class="tex">M=0.05/(1.25\cdot10^{-6})=40\,000\ \mathrm{A/m}=40\ \mathrm{kA/m}</span>.</li>
+<li>At 5 mm you are in the air between the core and the shield, so <span class="tex">M=0</span>. That was the whole question, all other numbers are there to confuse you. At 2 mm you are inside the core: <span class="tex">H=\frac{I\rho}{2\pi a^2}=\frac{6\cdot0.002}{2\pi\cdot0.003^2}=212\ \mathrm{A/m}</span> and <span class="tex">M=(70-1)\cdot212=14.6\ \mathrm{kA/m}</span>.</li>
+<li>Stable position means plus: <span class="tex">\Phi_\mathrm{start}=2\cdot10^{-7}\cdot1.5\cdot2.2\cdot\ln\frac{60}{10}=1.18\ \mu\mathrm{Wb}</span>. After 90° it is 0. <span class="tex">A_m=30\cdot(0-1.18)=-35.5\ \mu\mathrm J</span>, so the outside force does <span class="tex">A_z=+35.5\ \mu\mathrm J</span>.</li>
+</ol>
+</details>
+<h3 id="stuck-8">Stuck?</h3>
+<ul>
+<li><strong>Wrong current.</strong> In the work formula the loop current is outside the bracket, the wire current is inside the flux.</li>
+<li><strong>Whose work?</strong> &quot;Magnetna sila&quot; → <span class="tex">A_m</span>. &quot;Zunanja sila&quot; → <span class="tex">A_z=-A_m</span>. Underline it in the question.</li>
+<li><strong>Calculating before looking.</strong> First ask in which material the point is. In air <span class="tex">M=0</span>.</li>
+</ul>
+<p><strong>Done when:</strong> you can say the sign of the work before you calculate: does the field want this movement or not?</p>
+<h3 id="next-1">Next</h3>
+<p>Videos: <a href="https://www.youtube.com/watch?v=AQlCNBtio5c">Delo magnetnih sil za premik toge tokovne zanke</a>, <a href="https://www.youtube.com/watch?v=v6Smo2AK71U">Pravokotna tokovna zanka ob ravnem tokovodniku</a>, <a href="https://www.youtube.com/watch?v=rvb0t6VS_Rg">Vektor magnetizacije</a>, <a href="https://www.youtube.com/watch?v=KAnCqCdENao">Vektor magnetne poljske jakosti</a>, <a href="https://www.youtube.com/watch?v=dAKodBhOTRA">Magnetni dipolski moment</a>. Notes: <a href="../../originals/Osnove%20elektrotehnike%20II/1%20Predavanja/Zapiski%20OE%20II.pdf#page%3D24">Zapiski p24</a> to p30.</p>
+<p><strong>Warm-up from the tutorials:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2001%20-%20OE%202-%20AS.pdf#page%3D3">Vaja 01 p3</a>, proton in a field of 2 T, enters at 90° to the edge (charge <span class="tex">e</span> from the formula sheet)</td>
+<td><span class="tex">r=1\ \mathrm{mm}</span>, half a circle, so it leaves <span class="tex">2r=2\ \mathrm{mm}</span> from where it came in</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2002%20-%20OE%202-%20AS.pdf#page%3D2">Vaja 02 p2</a>, force between two wires, 1 A, 1 m</td>
+<td><span class="tex">0.2\ \mu\mathrm N</span> on each metre, they repel</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2003%20-%20OE%202-%20AS.pdf#page%3D15">Vaja 03 p15</a>, loop near a wire, move and turn (side <span class="tex">a</span> along the wire)</td>
+<td>sizes 7.13 nJ and 18.3 nJ. The sign depends on the current directions, and the slide doesn't give them.</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2004%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D10">Vaja 04 p10</a>, bar magnet</td>
+<td><span class="tex">m=0.0208\ \mathrm{A\,m^2}</span>, <span class="tex">I=265\ \mathrm A</span></td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2004%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D12">Vaja 04 p12</a>, ring core</td>
+<td><span class="tex">H=1500\ \mathrm{A/m}</span>, <span class="tex">M=969\ \mathrm{kA/m}</span>, <span class="tex">\mu_r=647</span>, <span class="tex">\chi_m=646</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>All exam questions of this topic, 2025 to 2026:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>The trick</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf">2025_06_27 no. 3</a></td>
+<td>the outside force, minus sign</td>
+<td>35.5 µJ</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf">2026_02_09 no. 3</a></td>
+<td>the point is in air</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf">2026_06_29 no. 1</a></td>
+<td><span class="tex">r=mw/(QB)</span> (F1)</td>
+<td>4 mm</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf">2026_06_29 no. 2</a></td>
+<td>sign of the flux</td>
+<td>32.1 µJ</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf">2026_09_03 no. 1</a></td>
+<td><span class="tex">M=m/V</span></td>
+<td>40 kA/m</td>
+</tr>
+<tr>
+<td><a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf">2026_09_03 no. 2</a></td>
+<td>angle to the axis (F6)</td>
+<td>39.6 mN m</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If you have time: the border between two materials</strong> (<strong>mejna pogoja</strong>). It was on the <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Kolokvij%201/Kolokvij_1_OE2_UNI_2025_04_22.pdf">1. kolokvij in 2025</a> and <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Kolokvij%201/Kolokvij_1_OE2_UNI_2026_04_21.pdf">in 2026</a> (no. 4 both times), but not as its own question on the eight exams. Two rules: the part of <span class="tex">\mathbf B</span> that goes <em>through</em> the border stays the same, and the part of <span class="tex">\mathbf H</span> <em>along</em> the border stays the same (if there is no current sheet). Both kolokvij questions do have a sheet, then <span class="tex">\mathbf H</span> along the border jumps by <span class="tex">K</span>: use &quot;Mejni pogoji&quot; on the formula sheet. Without a sheet, try <a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2005%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D2">Vaja 05 p2</a>: <span class="tex">\mathbf B=(189,\ 754,\ 189)\ \mu\mathrm T</span>, and <a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2005%20-%20OE%202-%20AS%20-%20UNI.pdf#page%3D3">Vaja 05 p3</a>: <span class="tex">\mathbf B_2=(500,\ 400,\ 300)\ \mathrm{mT}</span>.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije1-8.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije1-10.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

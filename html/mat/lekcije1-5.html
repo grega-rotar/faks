@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 4: Double integral, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html" aria-current=page>Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije1-5.html"><h2 id="step-4-double-integral">Step 4: Double integral</h2>
+<p><a href="../../Matematika%20III/PLAN.html#k4">Step 4 in PLAN</a></p>
+<p><strong>In one sentence:</strong> you add up something that is spread over a flat region, for example the height of a roof (volume), or the grams on each tile (mass).</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>double integral</td>
+<td><strong>dvojni integral</strong></td>
+<td><span class="tex">\iint_Df\,dx\,dy</span>, the sum over a region</td>
+</tr>
+<tr>
+<td>region</td>
+<td><strong>območje</strong></td>
+<td>the flat area D you add over</td>
+</tr>
+<tr>
+<td>iterated integral</td>
+<td><strong>dvakratni integral</strong></td>
+<td>two normal integrals, one inside the other</td>
+</tr>
+<tr>
+<td>order of integration</td>
+<td><strong>vrstni red integriranja</strong></td>
+<td>which letter goes first</td>
+</tr>
+<tr>
+<td>area, volume</td>
+<td><strong>ploščina</strong>, <strong>prostornina</strong></td>
+<td>the size of a flat region, the size of a body</td>
+</tr>
+<tr>
+<td>density</td>
+<td><strong>gostota</strong></td>
+<td>how much there is per unit of area or volume, written ρ (&quot;ro&quot;)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Cover the region D with tiny tiles. One tile has the area dx dy.</p>
+<ul>
+<li>f = height → f dx dy is a thin column, and the sum is a <strong>volume</strong>.</li>
+<li>f = 1 → you add the tiles themselves, and the sum is the <strong>area</strong> of D.</li>
+<li>f = density → the sum is the <strong>mass</strong>.</li>
+</ul>
+<p>You can't add all tiles at once, so you go strip by strip. The inner integral adds one strip, the outer integral adds all strips.</p>
+<p><strong>How to read the limits from the picture (vertical strips):</strong></p>
+<ol>
+<li>Draw D.</li>
+<li>Shoot an arrow straight up through D. It enters at the lower curve and leaves at the upper curve. These are the limits for y, and they may contain x.</li>
+<li>The shadow of D on the x axis gives the limits for x. <strong>The outer limits are always numbers.</strong></li>
+</ol>
+<p>With horizontal strips it is the same with an arrow to the right: it enters at the left curve, leaves at the right curve, and the limits for x may contain y.</p>
+<p>In Slovenian exams <span class="tex">\int_0^2dx\int_0^xf\,dy</span> means: first the y integral (written last), then the x integral.</p>
+<p><strong>Do it with me, easy.</strong> <span class="tex">\iint_Dxy\,dx\,dy</span> where D is the triangle under the line y = x, for x from 0 to 2.</p>
+<pre><code class="language-text"> y
+ 2|        /|
+  |      / ||      vertical arrow: from y = 0 to y = x
+  |    /||||      horizontal arrow: from x = y to x = 2
+  |  /||||||
+  +----------- x
+  0         2
+</code></pre>
+<ol>
+<li>The arrow up goes from y = 0 to y = x. The shadow is 0 ≤ x ≤ 2.</li>
+<li>Inner integral, x is a number: <span class="tex">\int_0^xxy\,dy=x\cdot\frac{y^2}{2}\Big|_0^x=\frac{x^3}{2}</span>.</li>
+<li>Outer integral: <span class="tex">\int_0^2\frac{x^3}{2}\,dx=\frac{x^4}{8}\Big|_0^2=\frac{16}{8}=2</span>.</li>
+<li>The other order, as a check: <span class="tex">\int_0^2dy\int_y^2xy\,dx=\int_0^2y\cdot\frac{4-y^2}{2}\,dy=\left(y^2-\frac{y^4}{8}\right)\Big|_0^2=4-2=2</span>. The same.</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> <a class="q" href="../../app/index.html#one/mat:K1_2021:2">K1 2021 no. 2</a>, 15 points: solve by changing the order of integration</p>
+<div class="tex">\int_0^1dx\int_x^1e^{x/y}\,dy</div>
+<ol>
+<li><strong>Why change?</strong> The inner integral of <span class="tex">e^{x/y}</span> by y has no formula. By x it is easy, because then 1/y is a plain number.</li>
+<li><strong>Read the region.</strong> x goes from 0 to 1. For each x, y goes from the line y = x up to y = 1.</li>
+<li><strong>Draw it.</strong> A triangle with the corners (0, 0), (0, 1) and (1, 1), so the part <strong>above</strong> the line.</li>
+</ol>
+<pre><code class="language-text"> y
+ 1|----------/
+  |||||||||/       horizontal arrow: from x = 0 to x = y
+  |||||||/
+  |||||/
+  |||/
+  +----------- x
+  0          1
+</code></pre>
+<ol start="4">
+<li><strong>Read it sideways.</strong> An arrow to the right enters at x = 0 and leaves at the line x = y. The shadow on the y axis is 0 ≤ y ≤ 1. So</li>
+</ol>
+<div class="tex">\int_0^1dy\int_0^ye^{x/y}\,dx</div>
+<ol start="5">
+<li><strong>Inner integral.</strong> The table with <span class="tex">a=\frac1y</span> gives <span class="tex">y\,e^{x/y}\Big|_0^y=y\,e^1-y\,e^0=y\,(e-1)</span>, because dividing by <span class="tex">\frac1y</span> is the same as multiplying by y.</li>
+<li><strong>Outer integral.</strong> <span class="tex">(e-1)\int_0^1y\,dy=(e-1)\cdot\frac12=\frac{e-1}{2}</span>.</li>
+</ol>
+<p><strong>Do it with me, polar.</strong> <span class="tex">\iint_Dy\,dx\,dy</span> over x² + y² ≤ 4x, y ≥ 0. This is the upper half of the disc with centre (2, 0) and radius 2.</p>
+<ol>
+<li>There is x² + y², so go polar (lesson 0.8): r² ≤ 4r cos φ, so r ≤ 4cos φ.</li>
+<li>y ≥ 0 and cos φ ≥ 0 leave 0 ≤ φ ≤ π/2.</li>
+<li>Replace y = r sin φ and dx dy = <strong>r</strong> dr dφ:</li>
+</ol>
+<div class="tex">\int_0^{\pi/2}d\varphi\int_0^{4\cos\varphi}r\sin\varphi\cdot r\,dr</div>
+<ol start="4">
+<li>Inner: <span class="tex">\sin\varphi\cdot\frac{r^3}{3}\Big|_0^{4\cos\varphi}=\frac{64}{3}\cos^3\varphi\,\sin\varphi</span>, because 4³ = 64.</li>
+<li>Outer, with t = cos φ, dt = −sin φ dφ, limits 1 to 0: <span class="tex">\frac{64}{3}\int_0^1t^3\,dt=\frac{64}{3}\cdot\frac14=\frac{16}{3}</span>. The minus turned the limits around: <span class="tex">-\int_1^0=\int_0^1</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li><span class="tex">\iint_D(x+2y)\,dx\,dy</span> over the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 1</li>
+<li>Change the order: <span class="tex">\int_0^1dx\int_{x^2}^{x}f\,dy</span></li>
+<li><span class="tex">\iint_D\frac{dx\,dy}{1+x^2+y^2}</span> over x² + y² ≤ 1 (example in P08, 2026 version, p23)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>Inner by y: <span class="tex">\left(xy+y^2\right)\Big|_0^1=x+1</span>. Outer: <span class="tex">\left(\frac{x^2}{2}+x\right)\Big|_0^2=4</span>.</li>
+<li>The region is between the parabola y = x² and the line y = x. An arrow to the right enters at the line x = y and leaves at the parabola x = √y. So <span class="tex">\int_0^1dy\int_y^{\sqrt y}f\,dx</span>. Test with f = 1: both orders give 1/6.</li>
+<li><span class="tex">\int_0^{2\pi}d\varphi\int_0^1\frac{r}{1+r^2}\,dr=2\pi\cdot\frac12\ln2=\pi\ln2</span>, substitution u = 1 + r².</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><strong>You only swapped the two integral signs.</strong> The limits must be read again from the picture. If the outer limit contains a letter, it is wrong.</li>
+<li><strong>You forgot the r.</strong> Write &quot;dx dy = r dr dφ&quot; next to the drawing before you start.</li>
+<li><strong>You can't turn the curve around.</strong> y = ln x ⇔ x = <span class="tex">e^y</span>. y = x² ⇔ x = √y on the right and x = −√y on the left.</li>
+<li><strong>The arrow leaves through two different curves.</strong> Then split D into two parts and write a sum of two integrals.</li>
+</ul>
+<p><strong>Done when:</strong> you write the limits for x² + y² ≤ 4x, y ≥ 0 without thinking. They are in the polar example.</p>
+<p><strong>Next</strong></p>
+<ul>
+<li>Read: P07 p2–p5, P08 (2026 version) p14, p20, p23 (the |J| on p20 is r for polar coordinates). Then <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2004%20-%20Dvojni%20integral%20-%202026.pdf">Sklop 04</a> p1–p2, p4–p6 and p9.</li>
+<li>Core: <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%201/kol_mat3_2021_1.pdf"><code>K1 2021 no. 2</code></a> again, without notes → <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2019_4.pdf"><code>2019_4 no. 2</code></a>, the region goes down to −∞ → <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2018_3.pdf"><code>2018_3 no. 3</code></a>, two integrals become one. For the drawings: ln x is 0 at x = 1 and falls to −∞ near x = 0, <span class="tex">e^x</span> and <span class="tex">e^{-x}</span> both go through (0, 1). Here log is ln.</li>
+<li>These three don't use polar coordinates. Do the polar example here once more from memory, because Green, Gauss and step 5 need it.</li>
+<li>Spare time: the rest of the <a href="../../Matematika%20III/PLAN.html#k4">list in PLAN</a>.</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije1-4.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije1-6.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L7 · Counters, and building a circuit from a state diagram, Digitalne strukture</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Digitalne strukture</summary><ol><li><a href="../../html/ds/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ds/lekcije.html" href="../../html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
+<li><a data-page="html/ds/lekcije-1.html" href="../../html/ds/lekcije-1.html">L1 · Number systems and Boolean algebra</a></li>
+<li><a data-page="html/ds/lekcije-2.html" href="../../html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
+<li><a data-page="html/ds/lekcije-3.html" href="../../html/ds/lekcije-3.html">L3 · Karnaugh maps and minimal forms</a></li>
+<li><a data-page="html/ds/lekcije-4.html" href="../../html/ds/lekcije-4.html">L4 · Multiplexer, decoder, adder, comparator</a></li>
+<li><a data-page="html/ds/lekcije-5.html" href="../../html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
+<li><a data-page="html/ds/lekcije-6.html" href="../../html/ds/lekcije-6.html">L6 · Latches and flip-flops</a></li>
+<li><a data-page="html/ds/lekcije-7.html" href="../../html/ds/lekcije-7.html" aria-current=page>L7 · Counters, and building a circuit from a state diagram</a></li>
+<li><a data-page="html/ds/lekcije-8.html" href="../../html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
+<li><a data-page="html/ds/lekcije-9.html" href="../../html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
+<li><a data-page="html/ds/lekcije-10.html" href="../../html/ds/lekcije-10.html">L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details></aside><main class="text" data-page="html/ds/lekcije-7.html"><h2 id="l7--counters-and-building-a-circuit-from-a-state-diagram">L7 · Counters, and building a circuit from a state diagram</h2>
+<p><em>Sun 31 Jan, 09:00-12:00</em></p>
+<h3 id="in-one-sentence-6">In one sentence</h3>
+<p>A counter is a circuit that steps through a fixed list of numbers, one step per clock pulse, and the way you design it is the same seven-step recipe you use for every circuit with memory.</p>
+<h3 id="words-6">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sequential circuit</td>
+<td><strong>sekvenčno vezje</strong></td>
+<td>a circuit with memory: the output depends on the past too</td>
+</tr>
+<tr>
+<td>state</td>
+<td><strong>stanje</strong></td>
+<td>what the circuit remembers right now</td>
+</tr>
+<tr>
+<td>present / next state</td>
+<td><strong>sedanje / naslednje stanje</strong></td>
+<td>before and after the clock edge, written <span class="tex">Q(n)</span> and <span class="tex">Q(n+1)</span></td>
+</tr>
+<tr>
+<td>state variable</td>
+<td><strong>spremenljivka stanja</strong></td>
+<td>one remembered bit, the output <span class="tex">Q</span> of one memory cell</td>
+</tr>
+<tr>
+<td>memory cell</td>
+<td><strong>spominska celica</strong></td>
+<td>a flip-flop: D, T or JK (lesson L6)</td>
+</tr>
+<tr>
+<td>state diagram</td>
+<td><strong>diagram stanj</strong></td>
+<td>circles (states) and arrows (steps)</td>
+</tr>
+<tr>
+<td>state table</td>
+<td><strong>tabela stanj</strong></td>
+<td>the same information as the diagram, as a table</td>
+</tr>
+<tr>
+<td>coding table</td>
+<td><strong>kodirna tabela</strong></td>
+<td>which bits stand for which state</td>
+</tr>
+<tr>
+<td>excitation table</td>
+<td><strong>vzbujalna tabela</strong></td>
+<td>what you must put on the cell inputs to get the step you want</td>
+</tr>
+<tr>
+<td>counter modulo N</td>
+<td><strong>števec po modulu N</strong></td>
+<td>counts 0, 1, ..., N-1 and starts again, so it has N states</td>
+</tr>
+<tr>
+<td>count up / down</td>
+<td><strong>šteje navzgor / navzdol</strong></td>
+<td>0, 1, 2, ... or ..., 2, 1, 0</td>
+</tr>
+<tr>
+<td>synchronous counter</td>
+<td><strong>sinhronski števec</strong></td>
+<td>all cells get the same clock</td>
+</tr>
+<tr>
+<td>ripple counter</td>
+<td><strong>serijski (ripple) števec</strong></td>
+<td>the clock of each cell is the output of the cell before it</td>
+</tr>
+<tr>
+<td>register</td>
+<td><strong>register</strong></td>
+<td>a row of cells that stores a few bits</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-6">The idea</h3>
+<p><strong>What is a state?</strong> Think of the floor number in a lift. If you press &quot;up&quot;, where you end up depends on the button and on the floor you are on now. The floor is the state. The circuit keeps it in flip-flops.</p>
+<p><strong>How many flip-flops?</strong> One flip-flop remembers one bit, so <span class="tex">N</span> flip-flops can remember <span class="tex">2^N</span> different states. Take the smallest <span class="tex">N</span> with</p>
+<div class="tex">2^N \ge \text{number of states}</div>
+<p>Three or four states need 2 cells, because <span class="tex">2^2 = 4</span>. Five to eight states need 3 cells, because <span class="tex">2^3 = 8</span>.</p>
+<p><strong>What you actually design.</strong> The flip-flops are ready-made. You design only the gates in front of them, and those gates are ordinary combinational logic (K-maps from L3).</p>
+<pre class="mermaid">flowchart LR
+    X[input x] --&gt; G[&quot;gates: YOU design this&quot;]
+    G --&gt;|&quot;D, T or J K&quot;| F[&quot;flip-flops&quot;]
+    F --&gt;|&quot;state Q&quot;| G
+    F --&gt; Y[&quot;output y&quot;]
+    C[CLK] --&gt; F
+</pre>
+<p><strong>The recipe.</strong> Same order every time. Write these seven names on your sheet.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Slovenian name</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>diagram stanj</td>
+<td>draw a circle per state and the arrows between them</td>
+</tr>
+<tr>
+<td>2</td>
+<td>kodirna tabela</td>
+<td>give each state its bits, normally <span class="tex">S_0=00</span>, <span class="tex">S_1=01</span>, <span class="tex">S_2=10</span>, ...</td>
+</tr>
+<tr>
+<td>3</td>
+<td>tabela stanj</td>
+<td>for each state and each input: the next state and the output</td>
+</tr>
+<tr>
+<td>4</td>
+<td>vzbujalna tabela</td>
+<td>write everything in bits and fill in D, T or J and K</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Karnaughovi diagrami</td>
+<td>one K-map for each cell input and for each output</td>
+</tr>
+<tr>
+<td>6</td>
+<td>enačbe</td>
+<td>read the shortest equations</td>
+</tr>
+<tr>
+<td>7</td>
+<td>vezje</td>
+<td>draw the gates and the cells, all with the same CLK</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to fill step 4.</strong> Look at one bit: what is it now, <span class="tex">Q(n)</span>, and what must it become, <span class="tex">Q(n+1)</span>? Then read this table. Learn it by heart.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q(n)</span></th>
+<th><span class="tex">Q(n+1)</span></th>
+<th>D</th>
+<th>T</th>
+<th>J</th>
+<th>K</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>X</td>
+<td>stay 0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>X</td>
+<td>go up to 1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>1</td>
+<td>go down to 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>X</td>
+<td>0</td>
+<td>stay 1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>D</strong> is the next value. Copy the column <span class="tex">Q(n+1)</span>.</li>
+<li><strong>T</strong> is 1 when the bit changes.</li>
+<li><strong>J</strong> matters only when the bit is 0, <strong>K</strong> only when it is 1. The other one is X.</li>
+</ul>
+<p>X means &quot;doesn't matter, 0 or 1&quot;. In a K-map you may use an X as a 1 if it makes a group bigger.</p>
+<p><strong>Unused states.</strong> With 3 cells you have 8 codes. If you need only 6 states, two codes are never used. Their next state is X. At the end, put the unused codes into your equations and see where the circuit goes. It should find its own way back into the loop.</p>
+<h3 id="do-it-with-me-6">Do it with me</h3>
+<h4 id="easy-count-down-modulo-4-with-d-cells">Easy: count down modulo 4 with D cells</h4>
+<p>Task: 3, 2, 1, 0, 3, 2, ... one step per clock.</p>
+<p><strong>1. Diagram.</strong> Four states, no input, so one arrow out of each circle.</p>
+<pre class="mermaid">stateDiagram-v2
+    direction LR
+    S3 --&gt; S2
+    S2 --&gt; S1
+    S1 --&gt; S0
+    S0 --&gt; S3
+</pre>
+<p><strong>2. Coding.</strong> Four states, <span class="tex">2^2=4</span>, so 2 cells. <span class="tex">S_0=00</span>, <span class="tex">S_1=01</span>, <span class="tex">S_2=10</span>, <span class="tex">S_3=11</span>. <span class="tex">Q_1</span> is the left bit (worth 2), <span class="tex">Q_2</span> the right bit (worth 1).</p>
+<p><strong>3. and 4. State table and excitation table in one.</strong> Row 00 is the number 0. After 0 comes 3, which is 11. D is a copy of the next state.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_1(n)</span></th>
+<th><span class="tex">Q_2(n)</span></th>
+<th><span class="tex">Q_1(n+1)</span></th>
+<th><span class="tex">Q_2(n+1)</span></th>
+<th><span class="tex">D_1</span></th>
+<th><span class="tex">D_2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5. and 6. Equations.</strong> With two variables you can read them from the table.</p>
+<ul>
+<li><span class="tex">D_1</span> is 1 in rows 00 and 11, so when both bits are equal: <span class="tex">D_1=\overline{Q_1}\,\overline{Q_2}+Q_1Q_2 = Q_1\equiv Q_2</span>. The sign <span class="tex">\equiv</span> gives 1 when both sides are equal. That is one NXOR gate.</li>
+<li><span class="tex">D_2</span> is 1 in rows 00 and 10, so when <span class="tex">Q_2=0</span>: <span class="tex">D_2=\overline{Q_2}</span>. No gate, the cell already has this output.</li>
+</ul>
+<p><strong>7. Circuit.</strong> One NXOR gate into <span class="tex">D_1</span>, the wire <span class="tex">\overline{Q_2}</span> back into <span class="tex">D_2</span>, CLK to both cells.</p>
+<p><strong>Check.</strong> Start in 11: <span class="tex">D_1=1</span>, <span class="tex">D_2=0</span>, so next is 10. That is 3, then 2. Correct.</p>
+<h4 id="exam-level-count-up-modulo-6-with-d-then-t-then-jk">Exam level: count up modulo 6, with D, then T, then JK</h4>
+<p>My own task, modelled on <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV8%20-%20%C5%A0tevci.pdf">AV8</a> task 23 (modulo 3). Count 0, 1, 2, 3, 4, 5, 0, ... like the tens of seconds on a clock.</p>
+<p><strong>1. Diagram.</strong> Six circles in a ring: <span class="tex">S_0 \to S_1 \to S_2 \to S_3 \to S_4 \to S_5 \to S_0</span>.</p>
+<p><strong>2. Coding.</strong> <span class="tex">2^2=4</span> is too few, <span class="tex">2^3=8</span> is enough, so 3 cells. Natural binary: <span class="tex">S_0=000</span> up to <span class="tex">S_5=101</span>. Codes 110 and 111 are unused.</p>
+<p><strong>3. and 4. Excitation table.</strong> D is the next state. T is 1 where the bit changes.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_1Q_2Q_3</span> now</th>
+<th>next</th>
+<th><span class="tex">D_1</span></th>
+<th><span class="tex">D_2</span></th>
+<th><span class="tex">D_3</span></th>
+<th><span class="tex">T_1</span></th>
+<th><span class="tex">T_2</span></th>
+<th><span class="tex">T_3</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>000</td>
+<td>001</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>001</td>
+<td>010</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>010</td>
+<td>011</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>011</td>
+<td>100</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>100</td>
+<td>101</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>101</td>
+<td>000</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>110</td>
+<td>XXX</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>111</td>
+<td>XXX</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5. K-maps for D.</strong> Columns are <span class="tex">Q_1Q_2</span>, rows are <span class="tex">Q_3</span>.</p>
+<p><span class="tex">D_1</span>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_3</span> \ <span class="tex">Q_1Q_2</span></th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>0</td>
+<td>X</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The 1 in row 0, column 10 joins the X beside it. Both have <span class="tex">Q_1=1</span> and <span class="tex">Q_3=0</span>: <span class="tex">Q_1\overline{Q_3}</span>.</li>
+<li>The 1 in row 1, column 01 joins the X beside it. Both have <span class="tex">Q_2=1</span> and <span class="tex">Q_3=1</span>: <span class="tex">Q_2Q_3</span>.</li>
+</ul>
+<p><span class="tex">D_2</span>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_3</span> \ <span class="tex">Q_1Q_2</span></th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>0</td>
+<td>X</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Row 0: the 1 joins the X: <span class="tex">Q_2\overline{Q_3}</span>.</li>
+<li>Row 1, column 00: all its neighbours are 0, so it stays alone: <span class="tex">\overline{Q_1}\,\overline{Q_2}Q_3</span>.</li>
+</ul>
+<p><span class="tex">D_3</span> is 1 in the whole row <span class="tex">Q_3=0</span> (with X as 1): <span class="tex">\overline{Q_3}</span>.</p>
+<p><strong>6. Equations for D.</strong></p>
+<div class="tex">D_1=Q_2Q_3+Q_1\overline{Q_3}\qquad D_2=\overline{Q_1}\,\overline{Q_2}Q_3+Q_2\overline{Q_3}\qquad D_3=\overline{Q_3}</div>
+<p><strong>Now T.</strong> Same table, other columns.</p>
+<p><span class="tex">T_1</span>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_3</span> \ <span class="tex">Q_1Q_2</span></th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>0</td>
+<td>X</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tex">T_2</span>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_3</span> \ <span class="tex">Q_1Q_2</span></th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>0</td>
+<td>X</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>1</td>
+<td>X</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The X in row 1 is used twice in <span class="tex">T_1</span>, once with each neighbour. <span class="tex">T_3</span> is 1 everywhere.</p>
+<div class="tex">T_1=Q_2Q_3+Q_1Q_3=Q_3(Q_1+Q_2)\qquad T_2=\overline{Q_1}Q_3\qquad T_3=1</div>
+<p>Fewer gates than with D. That is why T cells are popular for counters: a bit only has to know when to flip.</p>
+<p><strong>Now JK.</strong> Same next states. For each bit ask: 0 or 1 now? At 0 fill J and put X into K, at 1 fill K and put X into J.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_1Q_2Q_3</span> now</th>
+<th>next</th>
+<th><span class="tex">J_1\,K_1</span></th>
+<th><span class="tex">J_2\,K_2</span></th>
+<th><span class="tex">J_3\,K_3</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>000</td>
+<td>001</td>
+<td>0 X</td>
+<td>0 X</td>
+<td>1 X</td>
+</tr>
+<tr>
+<td>001</td>
+<td>010</td>
+<td>0 X</td>
+<td>1 X</td>
+<td>X 1</td>
+</tr>
+<tr>
+<td>010</td>
+<td>011</td>
+<td>0 X</td>
+<td>X 0</td>
+<td>1 X</td>
+</tr>
+<tr>
+<td>011</td>
+<td>100</td>
+<td>1 X</td>
+<td>X 1</td>
+<td>X 1</td>
+</tr>
+<tr>
+<td>100</td>
+<td>101</td>
+<td>X 0</td>
+<td>0 X</td>
+<td>1 X</td>
+</tr>
+<tr>
+<td>101</td>
+<td>000</td>
+<td>X 1</td>
+<td>0 X</td>
+<td>X 1</td>
+</tr>
+<tr>
+<td>110</td>
+<td>XXX</td>
+<td>X X</td>
+<td>X X</td>
+<td>X X</td>
+</tr>
+<tr>
+<td>111</td>
+<td>XXX</td>
+<td>X X</td>
+<td>X X</td>
+<td>X X</td>
+</tr>
+</tbody>
+</table></div>
+<p>Draw one K-map for each of the six columns. In the columns <span class="tex">J_3</span> and <span class="tex">K_3</span> there are only 1 and X, so both are 1. <span class="tex">K_1</span> is 0 at 100 and 1 at 101, all the rest is X, so <span class="tex">K_1=Q_3</span>. In the same way</p>
+<div class="tex">J_1=Q_2Q_3,\quad K_1=Q_3,\quad J_2=\overline{Q_1}Q_3,\quad K_2=Q_3,\quad J_3=K_3=1</div>
+<p><strong>Check the unused states.</strong> Put them into the D equations.</p>
+<ul>
+<li>110: <span class="tex">D_1=0+1=1</span>, <span class="tex">D_2=0+1=1</span>, <span class="tex">D_3=1</span>, next is 111.</li>
+<li>111: <span class="tex">D_1=1+0=1</span>, <span class="tex">D_2=0+0=0</span>, <span class="tex">D_3=0</span>, next is 100, which is in the loop.</li>
+</ul>
+<p>So after a disturbance the counter repairs itself in at most two pulses. With the T equations 111 goes to 010, with JK to 000. Different, and both fine: your X became a different number each time.</p>
+<h4 id="two-more-things-about-counters">Two more things about counters</h4>
+<p><strong>Ripple or synchronous?</strong> Look at the clock wires. If every cell has the same CLK, the counter is <strong>synchronous</strong>. If <span class="tex">Q_0</span> goes into the clock input of the next cell, it is a <strong>ripple</strong> counter. It needs no gates, but each cell waits for the one before it, so it is slower. To find the direction, don't guess. Write the start state, apply one clock edge, ask &quot;did <span class="tex">Q_0</span> make the edge that the next cell reacts to?&quot;, and write the new state. A triangle on the clock input means the rising edge, 0 to 1. A triangle with a small circle means the falling edge, 1 to 0.</p>
+<p><strong>A counter chip with reset.</strong> You can buy a 4-bit counter that counts 0 to 15. To get modulo N, clear it early. It matters what kind of reset the chip has:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Reset</th>
+<th>When it clears</th>
+<th>Detect this number for modulo N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>asynchronous (<strong>asinhronski</strong>)</td>
+<td>at once, without waiting for the clock</td>
+<td>N</td>
+</tr>
+<tr>
+<td>synchronous (<strong>sinhronski</strong>)</td>
+<td>at the next clock edge</td>
+<td>N-1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example, modulo 6 with an asynchronous reset MR that clears on 1: the number 6 is 0110. It is the first number with both <span class="tex">Q_2=1</span> and <span class="tex">Q_1=1</span> (here <span class="tex">Q_0</span> is the lowest bit, as on the chip). So <span class="tex">MR=Q_2Q_1</span>. The counter shows 0, 1, 2, 3, 4, 5, then 6 for a few nanoseconds, then 0.</p>
+<blockquote>
+<p><strong>Error in the Zbirka, problem 4.4 (p111).</strong> The chip is the 74HC193, whose reset MR is asynchronous (the <a href="https://www.ti.com/lit/ds/symlink/sn74hc193.pdf">Texas Instruments data sheet</a> says &quot;Asynchronous Clear&quot;, &quot;independent of the count and LOAD inputs&quot;). The Zbirka resets on 1000, which is 8. Then the state 8 disappears at once and the counter shows 0 to 7, which is <strong>modulo 8, not 9</strong>. For modulo 9 you must detect 9, which is 1001: <span class="tex">MR=Q_3Q_0=\overline{\overline{Q_3}+\overline{Q_0}}</span>. That is three NOR gates, two of them used as inverters. At an exam write one sentence about why you detect 9, because the official solution detects 8.</p>
+</blockquote>
+<h3 id="your-turn-6">Your turn</h3>
+<p><strong>1.</strong> How many flip-flops do you need for a counter modulo 5, modulo 8, modulo 9 and modulo 60?</p>
+<p><strong>2.</strong> Build a synchronous circuit with D cells that goes 0, 2, 1, 0, 2, 1, ... Use the codes 00, 10, 01. Where does 11 go?</p>
+<p><strong>3.</strong> Build a counter modulo 3 with an input <span class="tex">x</span> and T cells. At <span class="tex">x=1</span> it counts up, at <span class="tex">x=0</span> it stands still. Codes 00, 01, 10. Check the unused state for both values of <span class="tex">x</span>.</p>
+<details>
+<summary>Answers</summary>
+<p><strong>1.</strong> 3, 3, 4 and 6. Powers of two: 4, 8, 16, 32, 64. Modulo 8 fits exactly in 3 cells. 60 is more than 32, so 6 cells.</p>
+<p><strong>2.</strong> Rows: 00 goes to 10, 10 goes to 01, 01 goes to 00, 11 goes to XX.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">Q_1Q_2</span></th>
+<th>next</th>
+<th><span class="tex">D_1</span></th>
+<th><span class="tex">D_2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>01</td>
+<td>00</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>01</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>XX</td>
+<td>X</td>
+<td>X</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tex">D_1=\overline{Q_1}\,\overline{Q_2}</span> and <span class="tex">D_2=Q_1</span> (the X helps). From 11 we get <span class="tex">D_1=0</span>, <span class="tex">D_2=1</span>, so 01. It returns to the loop.</p>
+<p><strong>3.</strong> The input doubles the rows: first all states for <span class="tex">x=0</span>, then all for <span class="tex">x=1</span>.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">x</span></th>
+<th><span class="tex">Q_1Q_2</span></th>
+<th>next</th>
+<th><span class="tex">T_1</span></th>
+<th><span class="tex">T_2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>00</td>
+<td>00</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>01</td>
+<td>01</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>11</td>
+<td>XX</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>1</td>
+<td>00</td>
+<td>01</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>01</td>
+<td>10</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>00</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>11</td>
+<td>XX</td>
+<td>X</td>
+<td>X</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tex">T_1=xQ_1+xQ_2</span> and <span class="tex">T_2=x\overline{Q_1}</span>. Unused state 11: at <span class="tex">x=1</span> it goes to 01, back in the loop. At <span class="tex">x=0</span> nothing flips, so it stays in 11 until <span class="tex">x</span> becomes 1.</p>
+</details>
+<h3 id="stuck-6">Stuck?</h3>
+<ul>
+<li><strong>You mixed up which bit is which.</strong> Write &quot;<span class="tex">Q_1</span> = left bit, highest&quot; above the table. In Zbirka 4.3, 4.5 and 4.6 <span class="tex">Q_1</span> is the highest bit. On chips <span class="tex">Q_0</span> is the lowest.</li>
+<li><strong>K-map columns in the order 00, 01, 10, 11.</strong> The order is 00, 01, <strong>11, 10</strong>. Your excitation table is in counting order, so the last two columns swap when you copy.</li>
+<li><strong>J and K filled wrong.</strong> Ask only &quot;is the bit 0 or 1 now?&quot;. At 0 fill J and put X into K. At 1 fill K and put X into J.</li>
+<li><strong>X in the wrong place.</strong> Only unused codes get X in the next-state columns. A used state always has a definite next state.</li>
+</ul>
+<h3 id="done-when-6">Done when</h3>
+<p>You can build a counter modulo 5 with D cells on an empty sheet in 20 minutes, and your own check (put each state into your equations) gives 000, 001, 010, 011, 100, 000.</p>
+<h3 id="next-6">Next</h3>
+<p>Look first (20 min):</p>
+<ul>
+<li><a href="../../originals/Digitalne%20strukture/1%20Predavanja/7%20Sekven%C4%8Dna%20vezja.pdf">Lecture 7</a> p42-48 (counters, ripple and synchronous), p56-58 (cell tables), p77-82 (the recipe on a full example).</li>
+<li><a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV8%20-%20%C5%A0tevci.pdf">AV8</a> p3-5 (the same counter with D, T and JK).</li>
+</ul>
+<p>Then the problems from the <a href="../../originals/Digitalne%20strukture/3%20Naloge%20in%20izpiti/Zbirka%20re%C5%A1enih%20nalog%202022.pdf">Zbirka</a> and AV8:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Problem</th>
+<th>Where</th>
+<th>Minutes</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn</td>
+<td>4.3</td>
+<td>p108-110</td>
+<td>15</td>
+<td>the recipe with every step explained</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>AV8 task 23</td>
+<td>AV8 p8-10</td>
+<td>10</td>
+<td>modulo 3, one unused state</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>4.5, circuit 1 only</td>
+<td>p112-114</td>
+<td>15</td>
+<td>an input <span class="tex">x</span> that picks the direction</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>4.6</td>
+<td>p116-119</td>
+<td>25</td>
+<td>JK cells and an output</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>AV8 task 24</td>
+<td>AV8 p13-17</td>
+<td>20</td>
+<td>the same with three states</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>D4.1</td>
+<td>p142</td>
+<td>10</td>
+<td>ripple or synchronous, which direction</td>
+</tr>
+<tr>
+<td>Spare</td>
+<td>D4.2</td>
+<td>p142</td>
+<td>20</td>
+<td>T cells, with multiplexers as the gates</td>
+</tr>
+<tr>
+<td>Spare</td>
+<td>4.5, circuit 2</td>
+<td>p114-116</td>
+<td>15</td>
+<td>a register that stores or shifts, 32 rows</td>
+</tr>
+<tr>
+<td>Spare</td>
+<td>4.4</td>
+<td>p110-112</td>
+<td>15</td>
+<td>read the error note above first</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two notes:</p>
+<ul>
+<li>In 4.5 the table on p115 has X for <span class="tex">y_1y_2</span> in the 4th and 8th row. That is a slip: a register uses all four states, so the output there is 11. The equations are right.</li>
+<li>In D4.2 you can first find plain equations and compare with these: <span class="tex">T_1=\overline{x}Q_1+xQ_2</span>, <span class="tex">T_2=x\overline{Q_1}+Q_2</span>, <span class="tex">y=Q_1</span> (codes <span class="tex">S_P=00</span>, <span class="tex">S_Q=01</span>, <span class="tex">S_R=10</span>).</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ds/lekcije-6.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ds/lekcije-8.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

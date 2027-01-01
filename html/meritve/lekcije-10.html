@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Stage 9: bridges, Meritve</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Meritve</summary><ol><li><a href="../../html/meritve/nacrt.html">Načrt</a></li>
+<li><a data-page="html/meritve/lekcije.html" href="../../html/meritve/lekcije.html">Meritve: lessons from zero</a></li>
+<li><a data-page="html/meritve/lekcije-1.html" href="../../html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
+<li><a data-page="html/meritve/lekcije-2.html" href="../../html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
+<li><a data-page="html/meritve/lekcije-3.html" href="../../html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
+<li><a data-page="html/meritve/lekcije-4.html" href="../../html/meritve/lekcije-4.html">Stage 3: indirect measurement</a></li>
+<li><a data-page="html/meritve/lekcije-5.html" href="../../html/meritve/lekcije-5.html">Stage 4: connecting instruments</a></li>
+<li><a data-page="html/meritve/lekcije-6.html" href="../../html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
+<li><a data-page="html/meritve/lekcije-7.html" href="../../html/meritve/lekcije-7.html">Stage 6: noise, averaging, ENOD</a></li>
+<li><a data-page="html/meritve/lekcije-8.html" href="../../html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
+<li><a data-page="html/meritve/lekcije-9.html" href="../../html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
+<li><a data-page="html/meritve/lekcije-10.html" href="../../html/meritve/lekcije-10.html" aria-current=page>Stage 9: bridges</a></li>
+<li><a data-page="html/meritve/lekcije-11.html" href="../../html/meritve/lekcije-11.html">Stage 10: dynamics, 1st order</a></li>
+<li><a data-page="html/meritve/lekcije-12.html" href="../../html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
+<li><a data-page="html/meritve/lekcije-13.html" href="../../html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
+<li><a data-page="html/meritve/lekcije-14.html" href="../../html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></aside><main class="text" data-page="html/meritve/lekcije-10.html"><h2 id="stage-9-bridges">Stage 9: bridges</h2>
+<p><a href="../../html/meritve/nacrt.html#stage-9-bridges">Recipe, problem table and traps</a></p>
+<p><strong>In one sentence.</strong> A bridge is four resistors connected so that the meter shows 0 when they match, and that makes very small changes of resistance visible, for example in scales and temperature sensors.</p>
+<p><strong>Words.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bridge</td>
+<td><strong>mostič</strong></td>
+<td>two voltage dividers side by side with a meter between them</td>
+</tr>
+<tr>
+<td>supply voltage</td>
+<td><strong>napajalna napetost</strong>, <span class="tex">U_0</span></td>
+<td>the source that feeds the bridge</td>
+</tr>
+<tr>
+<td>diagonal voltage</td>
+<td><strong>diagonalna napetost</strong>, <span class="tex">U_5</span></td>
+<td>the voltage between the two middle points</td>
+</tr>
+<tr>
+<td>balanced</td>
+<td><strong>uravnovešen, v ravnovesju</strong></td>
+<td><span class="tex">U_5=0</span></td>
+</tr>
+<tr>
+<td>null indicator</td>
+<td><strong>ničelni indikator</strong>, N</td>
+<td>a sensitive meter that only has to show if it is 0</td>
+</tr>
+<tr>
+<td>quarter bridge</td>
+<td><strong>četrtinski mostič</strong></td>
+<td>one of the four resistors changes</td>
+</tr>
+<tr>
+<td>half bridge</td>
+<td><strong>polovični mostič</strong></td>
+<td>two neighbours change, in opposite directions</td>
+</tr>
+<tr>
+<td>two-quarter bridge</td>
+<td><strong>dvočetrtinski mostič</strong></td>
+<td>two diagonal ones change, in the same direction</td>
+</tr>
+<tr>
+<td>full bridge</td>
+<td><strong>polni mostič</strong></td>
+<td>all four change</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> A resistor goes from 1000 Ω to 1001 Ω. On an ohmmeter that is a small change of a large number. It is easier to see if the large number is taken away. The bridge does that: it subtracts two voltages that are almost equal.</p>
+<pre><code class="language-text">        +-------------+-------------+
+        |             |             |
+        |           [ R1 ]        [ R3 ]
+      + |             |             |
+      ( U0 )        A o----( V )----o B      U5 = UB - UA
+        |             |             |
+        |           [ R2 ]        [ R4 ]
+        |             |             |
+        +-------------+-------------+
+</code></pre>
+<p>Left and right are two voltage dividers (<a href="../../html/meritve/lekcije-1.html#stage-0-maths-and-circuits">lesson 0</a>). The lower resistor gets its share of <span class="tex">U_0</span>:</p>
+<div class="tex">U_A=U_0\frac{R_2}{R_1+R_2}\qquad U_B=U_0\frac{R_4}{R_3+R_4}</div>
+<p>Subtract them. Put both fractions over one common denominator:</p>
+<div class="tex">U_5=U_0\,\frac{R_4(R_1+R_2)-R_2(R_3+R_4)}{(R_1+R_2)(R_3+R_4)}=U_0\,\frac{R_1R_4-R_2R_3}{(R_1+R_2)(R_3+R_4)}</div>
+<p>The two <span class="tex">R_2R_4</span> parts cancel. From this one formula you get everything:</p>
+<ul>
+<li><strong>Balance.</strong> <span class="tex">U_5=0</span> when the top is 0: <span class="tex">R_1R_4=R_2R_3</span>. Multiply across the diagonals. <span class="tex">U_0</span> isn't in it, so the supply doesn't have to be exact.</li>
+<li><strong>Quarter bridge.</strong> All are R, only <span class="tex">R_1</span> becomes <span class="tex">R+\Delta R</span> (<span class="tex">\Delta R</span> is the change, in Ω). The top is <span class="tex">(R+\Delta R)R-R^2=R\,\Delta R</span>. The bottom is <span class="tex">(2R+\Delta R)\,2R</span>. Divide both by R:</li>
+</ul>
+<div class="tex">U_5=U_0\frac{\Delta R}{2(2R+\Delta R)}\approx\frac{U_0}{4}\,\frac{\Delta R}{R}</div>
+<p>The right side is the simple version. It is good when <span class="tex">\Delta R</span> is small next to 2R, because then you can forget it in the bottom. If two resistors help, the output doubles, and if all four help, it is four times larger.</p>
+<p><strong>Do it with me 1: balance and a small change.</strong></p>
+<p><em>a) Balance.</em> <span class="tex">R_2=120\ \Omega</span>, <span class="tex">R_3=470\ \Omega</span>, <span class="tex">R_4=100\ \Omega</span>. What is <span class="tex">R_1</span>? From <span class="tex">R_1R_4=R_2R_3</span>: <span class="tex">R_1=120\cdot470/100=564\ \Omega</span>.</p>
+<p><em>b) Small change.</em> <span class="tex">U_0=5</span> V, three resistors 1000 Ω, and <span class="tex">R_1=1010\ \Omega</span>.</p>
+<ol>
+<li><span class="tex">U_A=5\cdot1000/2010=2{,}48756</span> V.</li>
+<li><span class="tex">U_B=5\cdot1000/2000=2{,}50000</span> V.</li>
+<li><span class="tex">U_5=2{,}50000-2{,}48756=0{,}01244</span> V = 12,44 mV.</li>
+<li>Simple formula: <span class="tex">\frac54\cdot\frac{10}{1000}=0{,}0125</span> V = 12,5 mV. Only 0,5% away, and much faster.</li>
+</ol>
+<p><strong>Do it with me 2: exam level, problem 137 (Zbirka p138).</strong> Quarter bridge with 1 kΩ resistors. The voltmeter has a resolution of 1 mV. The resistance changes in steps of 20 Ω, up to 100 Ω. What supply voltage do you need to see every step?</p>
+<ol>
+<li>What does &quot;see&quot; mean? One step of 20 Ω must move the display by at least 1 digit, so by 1 mV.</li>
+<li>Simple formula with <span class="tex">\Delta R=20\ \Omega</span>: <span class="tex">U_5=\dfrac{U_0}{4}\cdot\dfrac{20}{1000}</span>.</li>
+<li>Turn it around for <span class="tex">U_0</span>: multiply by 4, divide by 20/1000.</li>
+</ol>
+<div class="tex">U_0=4\cdot1\ \text{mV}\cdot\frac{1000}{20}=200\ \text{mV}=0{,}2\ \text{V}</div>
+<ol start="4">
+<li>Now the better answer. The real curve gets flatter for large <span class="tex">\Delta R</span>, so the hardest step is the last one, 80 Ω to 100 Ω. Use the exact formula at both ends:
+<ul>
+<li>at 100 Ω: <span class="tex">U_5/U_0=100/(2\cdot2100)=0{,}0238095</span>,</li>
+<li>at 80 Ω: <span class="tex">U_5/U_0=80/(2\cdot2080)=0{,}0192308</span>,</li>
+<li>the difference is 0,0045788.</li>
+</ul>
+</li>
+<li><span class="tex">U_0=1\ \text{mV}/0{,}0045788=218{,}4</span> mV. The printed solution gives this number in its last line.</li>
+</ol>
+<p><strong>Two smaller types.</strong></p>
+<p><em>Nonlinearity of a bridge (problem 140, Zbirka p141).</em> The bridge is fed from a <strong>current</strong> source <span class="tex">I_0</span>, so the bottom of the formula changes to the sum of all four: <span class="tex">U_5=I_0\dfrac{R_1R_4-R_2R_3}{R_1+R_2+R_3+R_4}</span>. For a quarter bridge the exact value is <span class="tex">I_0\dfrac{R\,\Delta R}{4R+\Delta R}</span> and the ideal line is <span class="tex">I_0\dfrac{\Delta R}{4}</span>. The relative error is exact value divided by line value, minus 1. <span class="tex">I_0\,\Delta R</span> cancels, then divide top and bottom by R:</p>
+<div class="tex">e=\frac{4}{4+\Delta R/R}-1</div>
+<p>The problem allows 2%. For a positive change e is negative, so set <span class="tex">e=-0{,}02</span>: <span class="tex">4+\Delta R/R=4/0{,}98=4{,}0816</span>, so <span class="tex">\Delta R/R</span> may go up to about 0,081. With a negative change the limit is a little smaller, 0,078. The printed solution gives only 0,081. The other three bridges are exactly linear with a current source.</p>
+<p><em>Bridge with two sources (problem 122, Zbirka p123).</em> <span class="tex">U_1</span> drives a current through the known <span class="tex">R_n</span>, <span class="tex">U_2</span> through the unknown <span class="tex">R_x</span>, and the voltmeter sits in the middle. At balance both currents are equal: <span class="tex">U_1/R_n=U_2/R_x</span>, so <span class="tex">R_x=R_nU_2/U_1=1\cdot2/1=2</span> kΩ. In problem 139 the drawing is the other way round (<span class="tex">R_x</span> is next to <span class="tex">U_1</span>), so there <span class="tex">R_x=R_NU_1/U_2</span>. Always write the two currents from the drawing. Don't learn the final formula by heart.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li><span class="tex">R_2=200\ \Omega</span>, <span class="tex">R_3=150\ \Omega</span>, <span class="tex">R_4=100\ \Omega</span>. Which <span class="tex">R_1</span> balances the bridge?</li>
+<li>A strain gauge (it changes resistance when stretched) has R = 350 Ω and changes by 0,7 Ω. Quarter bridge, <span class="tex">U_0=10</span> V. Find <span class="tex">U_5</span>. What would a full bridge give?</li>
+<li>Quarter bridge, <span class="tex">U_0=5</span> V, <span class="tex">\Delta R/R=0{,}05</span>. Calculate <span class="tex">U_5</span> with the simple and the exact formula. How many percent is the exact value below the simple one?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">R_1=200\cdot150/100=300\ \Omega</span>.</li>
+<li><span class="tex">\frac{10}{4}\cdot\frac{0{,}7}{350}=5</span> mV. Full bridge: four times more, 20 mV.</li>
+<li>Simple: 62,5 mV. Exact: <span class="tex">5\cdot0{,}05/(2\cdot2{,}05)=60{,}98</span> mV. That is 2,4% below.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>You multiplied the wrong pairs. <span class="tex">R_1</span> and <span class="tex">R_4</span> are on one diagonal, <span class="tex">R_2</span> and <span class="tex">R_3</span> on the other. Check the drawing in the problem, because the numbering can be different.</li>
+<li>You used the whole R instead of the change. The output depends on <span class="tex">\Delta R/R</span>.</li>
+<li>The minus sign. <span class="tex">U_5</span> changes sign if you swap the meter's wires. For size and resolution it doesn't matter.</li>
+<li>Voltage source or current source? Look at the supply before choosing the exact formula.</li>
+</ul>
+<p><strong>Done when:</strong> you can start from the drawing, write the two dividers and reach <span class="tex">U_5\approx\frac{U_0}{4}\frac{\Delta R}{R}</span> without looking.</p>
+<p><strong>Next:</strong> read <a href="../../originals/Meritve/1%20Predavanja/10%20-%20Zajem%20in%20priprava%20tokovnih%20signalov%2C%20mosti%C4%8D%2C%20kompenzator.pdf">lecture 10</a> p34, p45–56 and p63. Lecture 10 p69–70 is problem 137 again. Then 137, 67 and 122 with the solution covered, then 138, 69, 140 and 139 alone.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/meritve/lekcije-9.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/meritve/lekcije-11.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

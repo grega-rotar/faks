@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>F5 (9 Jan): magnetic flux, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html" aria-current=page>F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije1-5.html"><h2 id="f5-9-jan-magnetic-flux">F5 (9 Jan): magnetic flux</h2>
+<p><strong>In one sentence:</strong> flux tells you how much magnetic field goes through an area, like how much rain goes through a window.</p>
+<h3 id="words-4">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magnetic flux</td>
+<td><strong>magnetni pretok, fluks</strong> <span class="tex">\Phi</span> or <span class="tex">\phi</span>, weber Wb (= T m²)</td>
+<td>field times area</td>
+</tr>
+<tr>
+<td>surface, cross-section</td>
+<td><strong>ploskev, presek, prerez</strong></td>
+<td>the area the field goes through</td>
+</tr>
+<tr>
+<td>perpendicular</td>
+<td><strong>pravokotno</strong></td>
+<td>at 90°</td>
+</tr>
+<tr>
+<td>normal</td>
+<td><strong>normala</strong></td>
+<td>the line sticking straight out of the area</td>
+</tr>
+<tr>
+<td>uniform field</td>
+<td><strong>homogeno polje</strong></td>
+<td>the same everywhere</td>
+</tr>
+<tr>
+<td>strip</td>
+<td><strong>trak</strong></td>
+<td>a very thin piece of the area</td>
+</tr>
+<tr>
+<td>per metre of length</td>
+<td><strong>na dolžinski meter</strong></td>
+<td>divided by the length</td>
+</tr>
+<tr>
+<td>two-wire line</td>
+<td><strong>dvovod</strong></td>
+<td>two parallel wires, the same current there and back</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-4">The idea</h3>
+<p><strong>Case 1: the field is the same everywhere.</strong></p>
+<div class="tex">\Phi=B\,A\,\cos\alpha</div>
+<p><span class="tex">A</span> is the area in m², <span class="tex">\alpha</span> is the angle between <span class="tex">\mathbf B</span> and the <strong>normal</strong>. Field straight through: <span class="tex">\alpha=0</span>, <span class="tex">\cos0=1</span>, all of it counts. Field sliding along the surface: <span class="tex">\alpha=90^\circ</span>, flux is 0.</p>
+<p><strong>Case 2: next to a wire.</strong> The field is strong near the wire and weak far away, so you can't multiply once. Cut the rectangle into thin strips, parallel to the wire. Inside one strip the field is the same.</p>
+<pre><code class="language-text">   wire                       r = distance from the wire
+    |      +--+--+--+--+
+    |      |  |  |  |  |      one strip: width dr, length l
+  I ^      |  |  |  |  |  l   its field: B = mu0 I / (2 pi r)
+    |      |  |  |  |  |      its flux:  B * l * dr
+    |      +--+--+--+--+
+    |&lt;-a--&gt;
+    |&lt;-------b---------&gt;
+</code></pre>
+<p>Adding all strips from <span class="tex">r=a</span> to <span class="tex">r=b</span> is an integral:</p>
+<div class="tex">\Phi=\int_a^b\frac{\mu_0I}{2\pi r}\,l\,dr=\frac{\mu_0Il}{2\pi}\int_a^b\frac{dr}{r}=\frac{\mu_0Il}{2\pi}\ln\frac ba</div>
+<p>The integral of <span class="tex">1/r</span> is <span class="tex">\ln r</span>, the <strong>natural logarithm</strong>. And <span class="tex">\ln b-\ln a=\ln\frac ba</span>. On the calculator use the key <code>ln</code>, not <code>log</code>.</p>
+<p>Remember it in words: <strong><span class="tex">2\cdot10^{-7}</span> times current times length times ln (far edge over near edge)</strong>. It's on the formula sheet as &quot;Pretok skozi pravokotnik&quot;.</p>
+<p><strong>Several wires:</strong> find the flux of each and add them, with plus if they go through the area the same way and minus if not.</p>
+<h3 id="do-it-with-me-4">Do it with me</h3>
+<p><strong>Easy 1</strong> (<a href="../../originals/Osnove%20elektrotehnike%20II/2%20Vaje/Avditorne%20-%20Andra%C5%BE%20Sivec/Vaja%2002%20-%20OE%202-%20AS.pdf#page%3D8">Vaja 02 p8</a>). Uniform field 5 mT at 60° to the normal of a rectangular loop of 5 cm × 4 cm.</p>
+<ol>
+<li>Area: <span class="tex">A=0.05\cdot0.04=0.002\ \mathrm{m^2}</span>.</li>
+<li><span class="tex">\Phi=BA\cos\alpha=0.005\cdot0.002\cdot\cos60^\circ=10^{-5}\cdot0.5=5\cdot10^{-6}\ \mathrm{Wb}=5\ \mu\mathrm{Wb}</span>.</li>
+</ol>
+<p><strong>Easy 2.</strong> A wire with 10 A. A rectangle in the same plane: near edge at 2 cm, far edge at 6 cm, length 50 cm.</p>
+<ol>
+<li><span class="tex">\ln\frac{b}{a}=\ln\frac{6}{2}=\ln3=1.0986</span>. (cm cancel here, because it is a ratio.)</li>
+<li><span class="tex">\Phi=2\cdot10^{-7}\cdot10\cdot0.5\cdot1.0986=1.10\cdot10^{-6}\ \mathrm{Wb}=1.10\ \mu\mathrm{Wb}</span>.</li>
+</ol>
+<p><strong>Exam level:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf">2025_09_03 no. 1</a></p>
+<p><img src="../../app/img/oe/2025_09_03/1q.webp" alt="Exam 2025_09_03, question 1" /></p>
+<p>Two copper wires with radius <span class="tex">a=5\ \mathrm{mm}</span>, axes <span class="tex">d=20\ \mathrm{mm}</span> apart, current 100 A there and back. &quot;Kolikšen je magnetni pretok na dolžinski meter dvovoda med točkama <span class="tex">T_1</span> in <span class="tex">T_2</span>?&quot; <span class="tex">T_1</span> is the outer edge of the left wire, <span class="tex">T_2</span> the outer edge of the right wire.</p>
+<ol>
+<li>Take only the left wire, and measure from its axis. <span class="tex">T_1</span> is at distance <span class="tex">a</span> on the left, <span class="tex">T_2</span> is at distance <span class="tex">d+a</span> on the right.</li>
+<li>From <span class="tex">-a</span> to <span class="tex">+a</span> we are inside the wire. On its left half the field goes one way, on its right half the other way, equally strong. Together: zero.</li>
+<li>What is left goes from <span class="tex">a</span> to <span class="tex">d+a</span>, outside the wire, so the formula works:</li>
+</ol>
+<div class="tex">\frac{\Phi_1}{l}=\frac{\mu_0I}{2\pi}\ln\frac{d+a}{a}=2\cdot10^{-7}\cdot100\cdot\ln\frac{25}{5}=2\cdot10^{-5}\cdot1.609=3.22\cdot10^{-5}\ \mathrm{Wb/m}</div>
+<ol start="4">
+<li>The right wire has the opposite current and is a mirror picture, so between the wires its field points the <em>same</em> way. Same flux again.</li>
+<li>Together: <span class="tex">2\cdot3.22\cdot10^{-5}=6.44\cdot10^{-5}\ \mathrm{Wb/m}=64.4\ \mu\mathrm{Wb/m}</span>.</li>
+</ol>
+<p>Official answer: 64.4 µWb/m.</p>
+<h3 id="your-turn-4">Your turn</h3>
+<ol>
+<li>Field 0.2 T, area 30 cm². Find the flux when the field goes straight through, at 60° to the normal, and along the surface.</li>
+<li>A wire with 50 A, a rectangle 1 m long with edges at 1 cm and 10 cm.</li>
+<li>From <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf">2026_06_29 no. 2</a>: a wire with 70 A, a loop 60 cm long, near edge 22 cm from the wire, 16 cm wide. Find the flux through the loop. (In B2 you will turn this into the full answer.)</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">0.2\cdot30\cdot10^{-4}=0.6\ \mathrm{mWb}</span>; <span class="tex">0.3\ \mathrm{mWb}</span>; 0.</li>
+<li><span class="tex">2\cdot10^{-7}\cdot50\cdot1\cdot\ln10=23.0\ \mu\mathrm{Wb}</span>.</li>
+<li>Far edge at <span class="tex">22+16=38\ \mathrm{cm}</span>. <span class="tex">2\cdot10^{-7}\cdot70\cdot0.6\cdot\ln\frac{38}{22}=4.59\ \mu\mathrm{Wb}</span>.</li>
+</ol>
+</details>
+<h3 id="stuck-4">Stuck?</h3>
+<ul>
+<li><strong>Width in the logarithm.</strong> The ln has two <em>distances from the wire</em>, not the width. Far edge = near distance + width.</li>
+<li><strong><code>log</code> instead of <code>ln</code>.</strong> If your result is 2.3 times too small, this is why.</li>
+<li><strong>Angle to the surface instead of the normal.</strong> &quot;Pod kotom 30° na ravnino zanke&quot; means <span class="tex">\alpha=60^\circ</span> to the normal.</li>
+</ul>
+<p><strong>Done when:</strong> you can write the strip integral yourself, from <span class="tex">B=\mu_0I/(2\pi r)</span> to the ln, without looking.</p>
+<p><strong>Next:</strong> videos <a href="https://www.youtube.com/watch?v=83My-v9A3ec">Magnetni pretok</a> and <a href="https://www.youtube.com/watch?v=-XO0P1EeVQU">Magnetni pretok skozi pravokotnik ob ravnem tokovodniku</a>, then <a href="../../originals/Osnove%20elektrotehnike%20II/1%20Predavanja/Zapiski%20OE%20II.pdf#page%3D11">Zapiski p11</a>.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije1-4.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije1-6.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Stage 4: connecting instruments, Meritve</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Meritve</summary><ol><li><a href="../../html/meritve/nacrt.html">Načrt</a></li>
+<li><a data-page="html/meritve/lekcije.html" href="../../html/meritve/lekcije.html">Meritve: lessons from zero</a></li>
+<li><a data-page="html/meritve/lekcije-1.html" href="../../html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
+<li><a data-page="html/meritve/lekcije-2.html" href="../../html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
+<li><a data-page="html/meritve/lekcije-3.html" href="../../html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
+<li><a data-page="html/meritve/lekcije-4.html" href="../../html/meritve/lekcije-4.html">Stage 3: indirect measurement</a></li>
+<li><a data-page="html/meritve/lekcije-5.html" href="../../html/meritve/lekcije-5.html" aria-current=page>Stage 4: connecting instruments</a></li>
+<li><a data-page="html/meritve/lekcije-6.html" href="../../html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
+<li><a data-page="html/meritve/lekcije-7.html" href="../../html/meritve/lekcije-7.html">Stage 6: noise, averaging, ENOD</a></li>
+<li><a data-page="html/meritve/lekcije-8.html" href="../../html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
+<li><a data-page="html/meritve/lekcije-9.html" href="../../html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
+<li><a data-page="html/meritve/lekcije-10.html" href="../../html/meritve/lekcije-10.html">Stage 9: bridges</a></li>
+<li><a data-page="html/meritve/lekcije-11.html" href="../../html/meritve/lekcije-11.html">Stage 10: dynamics, 1st order</a></li>
+<li><a data-page="html/meritve/lekcije-12.html" href="../../html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
+<li><a data-page="html/meritve/lekcije-13.html" href="../../html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
+<li><a data-page="html/meritve/lekcije-14.html" href="../../html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></aside><main class="text" data-page="html/meritve/lekcije-5.html"><h2 id="stage-4-connecting-instruments">Stage 4: connecting instruments</h2>
+<p><a href="../../html/meritve/nacrt.html#stage-4-connecting-instruments">Recipe, problem table and traps</a></p>
+<p><strong>In one sentence.</strong> When you connect a meter, it becomes part of the circuit and changes the thing you wanted to measure, and this stage tells you by how much and whether you have to care.</p>
+<p><strong>Words.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>systematic error</td>
+<td><strong>sistematični pogrešek</strong></td>
+<td>an error that is the same every time, so you can calculate and correct it</td>
+</tr>
+<tr>
+<td>error from connecting</td>
+<td><strong>pogrešek zaradi vključitve</strong></td>
+<td>meter connected minus no meter</td>
+</tr>
+<tr>
+<td>error from the wiring</td>
+<td><strong>pogrešek zaradi vezave</strong></td>
+<td>power shown minus power really on the load now</td>
+</tr>
+<tr>
+<td>internal resistance</td>
+<td><strong>notranja upornost</strong></td>
+<td>resistance hidden inside a source (<span class="tex">R_0</span>) or a meter (<span class="tex">R_V</span>, <span class="tex">R_A</span>)</td>
+</tr>
+<tr>
+<td>open-circuit voltage</td>
+<td><strong>napetost praznega teka</strong></td>
+<td>voltage of a source with nothing connected</td>
+</tr>
+<tr>
+<td>short-circuit current</td>
+<td><strong>tok kratkega stika</strong></td>
+<td>current of a source with its ends joined</td>
+</tr>
+<tr>
+<td>characteristic voltage drop</td>
+<td><strong>karakteristični padec napetosti</strong></td>
+<td>voltage on an ammeter at full range, <span class="tex">U_{A0}</span></td>
+</tr>
+<tr>
+<td>load</td>
+<td><strong>breme</strong></td>
+<td>the resistor that uses the power, <span class="tex">R_b</span></td>
+</tr>
+<tr>
+<td>correction</td>
+<td><strong>korekcija</strong></td>
+<td>what you add to the reading, <span class="tex">K=-E</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> You put a cold thermometer into a small cup of tea. The tea warms the thermometer, and the tea gets a little colder. You read the temperature of the tea <em>with</em> the thermometer in it, which is not what you wanted. Electrical meters do the same.</p>
+<pre><code class="language-text"> VOLTMETER: in parallel              AMMETER: in series
+
+   +--[R0]--+                        +--[R]---[RA]--+
+   |        |                        |         A    |
+  (U0)     (V) RV                   (U0)            |
+   |        |                        |              |
+   +--------+                        +--------------+
+
+ takes a small current               adds a small resistance
+ perfect: RV infinitely large        perfect: RA = 0
+ reads too LOW                       reads too LOW
+</code></pre>
+<ul>
+<li>Voltmeter: <span class="tex">R_V</span> is typically 10 MΩ for a digital one. With <span class="tex">R_0</span> it makes a voltage divider, so <span class="tex">U_V=U_0\frac{R_V}{R_0+R_V}</span>.</li>
+<li>Ammeter: <span class="tex">R_A</span> is small, mΩ to a few Ω. You get it from <span class="tex">R_A=U_{A0}/I_D</span>, where <span class="tex">I_D</span> is the range.</li>
+</ul>
+<p>The <strong>error</strong> is <span class="tex">E=</span> reading − true value, in volts or amperes. The <strong>relative error</strong> is <span class="tex">e=E/\text{true value}</span>, without a unit.</p>
+<p><em>Do I have to care?</em> In this course the rule is: the systematic error is negligible if <span class="tex">\lvert E\rvert\le u/10</span>, where u is the standard uncertainty of the meter. Then you ignore it. Otherwise you correct the result.</p>
+<p><strong>Do it with me 1: one voltmeter, one ammeter</strong></p>
+<p><em>Voltmeter.</em> A source has <span class="tex">U_0=9{,}00</span> V and <span class="tex">R_0=10</span> kΩ. The voltmeter has <span class="tex">R_V=1</span> MΩ. What does it show?</p>
+<ol>
+<li>Without the meter no current flows, so nothing is lost on <span class="tex">R_0</span>. True value: 9,00 V.</li>
+<li>Same units: <span class="tex">R_0=10</span> kΩ, <span class="tex">R_V=1000</span> kΩ.</li>
+<li>With the meter: <span class="tex">U_V=9{,}00\cdot\frac{1000}{10+1000}=8{,}911</span> V.</li>
+<li><span class="tex">E=8{,}911-9{,}00=-0{,}089</span> V, and <span class="tex">e=-0{,}089/9{,}00=-0{,}99\,\%</span>.</li>
+</ol>
+<p>The quick formula: <span class="tex">e=-\frac{R_0}{R_0+R_V}=-\frac{10}{1010}=-0{,}99\,\%</span>. Minus means the meter shows too little.</p>
+<p><em>Ammeter.</em> A 10 V source drives a 100 Ω resistor. The ammeter has <span class="tex">R_A=1</span> Ω.</p>
+<ol>
+<li>Without the meter: <span class="tex">I=10/100=100</span> mA.</li>
+<li>With it, 1 Ω is added in series: <span class="tex">I_A=10/101=99{,}01</span> mA.</li>
+<li><span class="tex">E=-0{,}99</span> mA, <span class="tex">e=-\frac{R_A}{R+R_A}=-\frac1{101}=-0{,}99\,\%</span>.</li>
+</ol>
+<p><strong>Do it with me 2: exam level, problem 49 (Zbirka p50)</strong></p>
+<p><em>How large may the internal resistance <span class="tex">R_0</span> of a source (<span class="tex">U_0=7</span> V) be, so that you can measure its open-circuit voltage without a correction? Voltmeter: <span class="tex">M_U=\pm(0{,}2\,\%\,U+0{,}2\,\%\,U_D)</span>, <span class="tex">U_D=10</span> V, <span class="tex">R_V=1</span> MΩ.</em></p>
+<p>&quot;Without a correction&quot; is the exam's way to say <span class="tex">\lvert E\rvert\le u/10</span>.</p>
+<ol>
+<li>Limit of error: <span class="tex">M=0{,}002\cdot7+0{,}002\cdot10=0{,}014+0{,}020=0{,}034</span> V.</li>
+<li>Standard uncertainty: <span class="tex">u=0{,}034/\sqrt3=0{,}01963</span> V <span class="tex">=19{,}63</span> mV.</li>
+<li>Allowed error: <span class="tex">\lvert E\rvert=u/10=1{,}963</span> mV.</li>
+<li>Error from the divider, as above: <span class="tex">\lvert E\rvert=U_0\frac{R_0}{R_0+R_V}</span>.</li>
+<li>Solve for <span class="tex">R_0</span>. Multiply by the bottom: <span class="tex">\lvert E\rvert R_0+\lvert E\rvert R_V=U_0R_0</span>. Put the <span class="tex">R_0</span> terms on one side: <span class="tex">\lvert E\rvert R_V=R_0(U_0-\lvert E\rvert)</span>. Divide:</li>
+</ol>
+<div class="tex">R_0=\frac{\lvert E\rvert R_V}{U_0-\lvert E\rvert}=\frac{0{,}001963\cdot10^6}{7-0{,}001963}=280{,}5\ \Omega</div>
+<p><strong>Answer:</strong> <span class="tex">R_0\le280{,}5</span> Ω. Sense check: <span class="tex">R_0</span> must be much smaller than <span class="tex">R_V</span>, and it is.</p>
+<p>The ammeter version is problem 45. The steps are the same, but the answer is &quot;<span class="tex">R_0</span> at least&quot;, because a current source must have a <em>large</em> internal resistance.</p>
+<p><strong>Do it with me 3: resistance from U and I, problem 130 (Zbirka p131)</strong></p>
+<p>You want <span class="tex">R_x=U/I</span>. There are two ways to connect the meters, and each one spoils one reading.</p>
+<pre><code class="language-text"> A: voltmeter right at Rx            B: ammeter right at Rx
+
+  o--(A)--+------+                    o--+--(A)--+
+          |      |                       |       |
+         (V)    [Rx]                    (V)     [Rx]
+          |      |                       |       |
+  o-------+------+                    o--+-------+
+
+ U is right, I is too big            I is right, U is too big
+ (it also feeds the voltmeter)       (it includes the drop on A)
+ you get Rx parallel RV: too small   you get Rx + RA: too big
+ e = -Rx/(Rx+RV)   good for SMALL Rx e = +RA/Rx   good for LARGE Rx
+</code></pre>
+<p>Where B comes from: you calculate <span class="tex">R&#x27;=R_x+R_A</span>, so <span class="tex">e=(R_x+R_A-R_x)/R_x=R_A/R_x</span>.</p>
+<p><em>Data: voltmeter <span class="tex">U=7{,}60</span> V, <span class="tex">U_D=20</span> V, <span class="tex">M_U=\pm(0{,}10\,\%\,U+0{,}10\,\%\,U_D+10</span> mV), <span class="tex">R_V=10</span> MΩ. Ammeter <span class="tex">I=167{,}3</span> mA, <span class="tex">I_D=200</span> mA, <span class="tex">M_I=\pm(0{,}10\,\%\,I+0{,}10\,\%\,I_D+1</span> dig), <span class="tex">U_{A0}=200</span> mV.</em></p>
+<ol>
+<li>First estimate: <span class="tex">R_x=7{,}60/0{,}1673=45{,}43</span> Ω.</li>
+<li><span class="tex">R_A=U_{A0}/I_D=200/200=1</span> Ω.</li>
+<li>Errors: <span class="tex">e_A\approx-45{,}43/10^7=-4{,}54\cdot10^{-6}</span> and <span class="tex">e_B=+1/45{,}43=+2{,}2\cdot10^{-2}</span>. Connection A is far better.</li>
+<li><span class="tex">M_U=0{,}0076+0{,}020+0{,}010=0{,}0376</span> V, so <span class="tex">w(U)=\frac{0{,}0376}{\sqrt3\cdot7{,}60}=2{,}856\cdot10^{-3}</span>.</li>
+<li>1 digit is 0,1 mA. <span class="tex">M_I=0{,}1673+0{,}2+0{,}1=0{,}4673</span> mA, so <span class="tex">w(I)=\frac{0{,}4673}{\sqrt3\cdot167{,}3}=1{,}613\cdot10^{-3}</span>.</li>
+<li>Only ÷, so <span class="tex">w(R_x)=\sqrt{2{,}856^2+1{,}613^2}\cdot10^{-3}=3{,}28\cdot10^{-3}</span>.</li>
+<li>Is <span class="tex">e_A</span> negligible? <span class="tex">w/10=3{,}28\cdot10^{-4}</span> is much larger than <span class="tex">4{,}54\cdot10^{-6}</span>. Yes, no correction.</li>
+<li><span class="tex">u(R_x)=3{,}28\cdot10^{-3}\cdot45{,}43=0{,}149</span> Ω. With <span class="tex">k=2</span>: <span class="tex">U=0{,}298</span> Ω.</li>
+</ol>
+<p><strong>Result:</strong> <span class="tex">R_x=45{,}43</span> Ω, <span class="tex">u=0{,}15</span> Ω, <span class="tex">n=1</span>. Expanded: <span class="tex">U=0{,}30</span> Ω, <span class="tex">k=2</span>.</p>
+<p><strong>Do it with me 4: the wattmeter, problem 50 (Zbirka p51)</strong></p>
+<p>A wattmeter (<strong>vatmeter</strong>) is an ammeter and a voltmeter in one box. It should show <span class="tex">P_W=U_WI_W</span>. Its current part has resistance <span class="tex">R_{W,t}</span> (t = <strong>tok</strong>) and its voltage part <span class="tex">R_{W,n}</span> (n = <strong>napetost</strong>). So the two connections A and B above are back again.</p>
+<pre><code class="language-text">  o--[R0]--[RW,t]--+------+        here U is right, I_W is too big:
+                   |      |        it also feeds RW,n
+ U0             [RW,n]   [Rb]
+                   |      |
+  o----------------+------+
+</code></pre>
+<p><em>Data: <span class="tex">U_0=10{,}0</span> V, <span class="tex">R_0=R_b=390</span> Ω, <span class="tex">P_W=63{,}2</span> mW, <span class="tex">U_W=4{,}96</span> V, <span class="tex">I_W=12{,}72</span> mA. On the 30 V range <span class="tex">R_{W,n}=10</span> MΩ.</em></p>
+<ol>
+<li>Power <strong>before</strong> the wattmeter: <span class="tex">I=10/780=12{,}82</span> mA, <span class="tex">U=5{,}0</span> V, <span class="tex">P_{b,0}=64{,}1</span> mW.</li>
+<li>Power on the load <strong>now</strong>: <span class="tex">P_b=U_W\left(I_W-\frac{U_W}{R_{W,n}}\right)=4{,}96\cdot(12{,}72\text{ mA}-0{,}0005\text{ mA})=63{,}09</span> mW.</li>
+<li>Error from connecting (<em>vključitev</em>), against before: <span class="tex">e=63{,}2/64{,}1-1=-1{,}4\,\%</span>.</li>
+<li>Error from the wiring (<em>vezava</em>), against now: <span class="tex">e=63{,}2/63{,}09-1=+0{,}17\,\%</span>.</li>
+</ol>
+<p><strong>Answer:</strong> the wattmeter shows too little because of connecting it (<em>vključitev</em>).</p>
+<p><em>What is inside the 0,17 %?</em> Mostly not the wiring. The wiring alone adds the power used by <span class="tex">R_{W,n}</span>: <span class="tex">U_W^2/R_{W,n}=4{,}96^2/10^7=2{,}5</span> µW, only +0,004 %. The rest is there because the display shows 63,2 mW, but <span class="tex">U_WI_W=63{,}09</span> mW. That gap is the meter's own error and the rounding of the three readings. The Zbirka doesn't separate them, also in 43 and 54. Calculate it the Zbirka's way. The answer stays the same.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li><span class="tex">U_0=12{,}0</span> V, <span class="tex">R_0=2</span> kΩ, <span class="tex">R_V=1</span> MΩ. The voltmeter has <span class="tex">u=0{,}03</span> V. Find E. Is it negligible?</li>
+<li>An ammeter has <span class="tex">I_D=30</span> mA and <span class="tex">U_{A0}=150</span> mV. It is in series with 995 Ω and a 6,00 V source. Find <span class="tex">R_A</span>, the reading and e.</li>
+<li><span class="tex">R_x\approx47</span> kΩ, <span class="tex">R_A=5</span> Ω, <span class="tex">R_V=10</span> MΩ. Which UI connection is better?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">U_V=12\cdot1000/1002=11{,}976</span> V, E = −0,024 V. Allowed: u/10 = 0,003 V. Not negligible, so you must correct it.</li>
+<li><span class="tex">R_A=150/30=5</span> Ω. Reading 6/(995 + 5) = 6,000 mA. Without the meter 6/995 = 6,030 mA. e = −5/1000 = −0,5 %.</li>
+<li>Voltmeter at the resistor: e = −47/10047 = −0,47 %. Ammeter at the resistor: e = +5/47000 = +0,011 %. The second is better, as expected for a large R.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><em>You start with the formula.</em> Start with two drawings instead: without the meter, with the meter. Then it is only Ohm's law.</li>
+<li><em>You lose the sign.</em> A voltmeter or ammeter you connect always lowers what it measures, so E is negative. Then the correction is plus.</li>
+<li><em>You compare the wrong pair.</em> Compare E with <span class="tex">u/10</span> (both in volts) or e with <span class="tex">w/10</span> (both without units). Never mix them.</li>
+<li><em>You use the wrong range.</em> <span class="tex">R_A</span> and <span class="tex">R_V</span> can change with the range. In problem 50, 4,96 V doesn't fit on the 3 V range, so you take the 30 V one.</li>
+</ul>
+<p><strong>Done when:</strong> you can draw both UI connections on empty paper, say which reading is wrong in each, and get <span class="tex">e=+R_A/R_x</span> yourself.</p>
+<p><strong>Next:</strong> read L06 p10–17 and p24–27, then L10 p8–10 (a shunt, <strong>soupor</strong>, is a small resistor in parallel with an ammeter that takes most of the current). Two misprints in L06 are in <a href="../../html/meritve/nacrt.html#mistakes-in-the-materials">the list of mistakes</a>. In the Zbirka first do 49, 45 and 130 on paper (p50, p46, p131), then 42, 46, 133 and 47 (p43, p47, p134, p48). Leave 51, 50 and 43 for the end. Tests: 53, 56, 55, 48 (p54, p57, p56, p49), then the rest of the table, but keep 57 for mock exam 1. In problem 44 the source has a coil, so you need complex numbers. Do it last.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/meritve/lekcije-4.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/meritve/lekcije-6.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

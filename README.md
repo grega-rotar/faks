@@ -14,6 +14,7 @@
 
 | I want to… | Go to |
 |---|---|
+| **use it as web pages** (today's plan, all lessons) | [download everything](#download), then open `index.html` in a browser |
 | start from zero | [Where do I start?](STUDY.md#i-know-nothing-where-do-i-start) |
 | see past questions sorted by topic, with results | [Matematika III](<Matematika III/text/QUESTIONS.md>) · [Osnove elektrotehnike II](<Osnove elektrotehnike II/text/QUESTIONS.md>) |
 | practise in the app, with the solutions covered | [Practice app](#practice-app) |

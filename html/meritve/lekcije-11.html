@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Stage 10: dynamics, 1st order, Meritve</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Meritve</summary><ol><li><a href="../../html/meritve/nacrt.html">Načrt</a></li>
+<li><a data-page="html/meritve/lekcije.html" href="../../html/meritve/lekcije.html">Meritve: lessons from zero</a></li>
+<li><a data-page="html/meritve/lekcije-1.html" href="../../html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
+<li><a data-page="html/meritve/lekcije-2.html" href="../../html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
+<li><a data-page="html/meritve/lekcije-3.html" href="../../html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
+<li><a data-page="html/meritve/lekcije-4.html" href="../../html/meritve/lekcije-4.html">Stage 3: indirect measurement</a></li>
+<li><a data-page="html/meritve/lekcije-5.html" href="../../html/meritve/lekcije-5.html">Stage 4: connecting instruments</a></li>
+<li><a data-page="html/meritve/lekcije-6.html" href="../../html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
+<li><a data-page="html/meritve/lekcije-7.html" href="../../html/meritve/lekcije-7.html">Stage 6: noise, averaging, ENOD</a></li>
+<li><a data-page="html/meritve/lekcije-8.html" href="../../html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
+<li><a data-page="html/meritve/lekcije-9.html" href="../../html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
+<li><a data-page="html/meritve/lekcije-10.html" href="../../html/meritve/lekcije-10.html">Stage 9: bridges</a></li>
+<li><a data-page="html/meritve/lekcije-11.html" href="../../html/meritve/lekcije-11.html" aria-current=page>Stage 10: dynamics, 1st order</a></li>
+<li><a data-page="html/meritve/lekcije-12.html" href="../../html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
+<li><a data-page="html/meritve/lekcije-13.html" href="../../html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
+<li><a data-page="html/meritve/lekcije-14.html" href="../../html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></aside><main class="text" data-page="html/meritve/lekcije-11.html"><h2 id="stage-10-dynamics-1st-order">Stage 10: dynamics, 1st order</h2>
+<p><a href="../../html/meritve/nacrt.html#stage-10-dynamics-1st-order">Recipe, problem table and traps</a></p>
+<p><strong>In one sentence.</strong> Every instrument needs time to react, and this stage tells you how long you must wait and how fast a signal may change before the instrument starts to show the wrong value.</p>
+<p><strong>Words.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first order element</td>
+<td><strong>člen 1. reda</strong></td>
+<td>a device that reacts like one resistor and one capacitor</td>
+</tr>
+<tr>
+<td>time constant τ (tau)</td>
+<td><strong>časovna konstanta</strong></td>
+<td>the one number that says how slow it is, in seconds</td>
+</tr>
+<tr>
+<td>step</td>
+<td><strong>stopnica</strong></td>
+<td>a sudden jump of the input</td>
+</tr>
+<tr>
+<td>response time <span class="tex">T_a</span></td>
+<td><strong>odzivni čas</strong></td>
+<td>time until the output stays close enough to the final value</td>
+</tr>
+<tr>
+<td>rise time <span class="tex">T_r</span></td>
+<td><strong>dvižni čas</strong></td>
+<td>time to go from 10% to 90% of the jump</td>
+</tr>
+<tr>
+<td>dynamic error</td>
+<td><strong>dinamični pogrešek</strong></td>
+<td>output minus input because the output is late</td>
+</tr>
+<tr>
+<td>cutoff frequency <span class="tex">f_m</span></td>
+<td><strong>mejna frekvenca</strong></td>
+<td>the frequency where the size falls to 0,707, also called the 3 dB frequency</td>
+</tr>
+<tr>
+<td>bandwidth B</td>
+<td><strong>pasovna širina</strong></td>
+<td>the range of frequencies that pass. Here from 0 to <span class="tex">f_m</span>, so <span class="tex">B=f_m</span></td>
+</tr>
+<tr>
+<td>phase shift φ</td>
+<td><strong>fazni zamik</strong></td>
+<td>how late a sine wave is, as an angle</td>
+</tr>
+<tr>
+<td>in series, in a chain</td>
+<td><strong>zaporedno, v kaskadi</strong></td>
+<td>one element after another</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong></p>
+<p><em>The capacitor.</em> A capacitor (<strong>kondenzator</strong>) is like a small bucket for charge. Its size is the capacitance C, in farads (F). When it is empty its voltage is 0. To raise its voltage you must fill it, and filling takes time. The resistor R is the narrow pipe that fills it.</p>
+<pre><code class="language-text"> input u1 o----[ R ]----+-----o output u2
+                        |
+                      -----
+                      ----- C
+                        |
+          o-------------+-----o
+</code></pre>
+<p><em>Filling.</em> Connect <span class="tex">U_0=10</span> V at time 0. At first the gap between input and output is large, so a large current flows and <span class="tex">u_2</span> rises fast. When <span class="tex">u_2</span> gets closer to 10 V, the gap is smaller, the current is smaller, and the rise gets slower. The result is</p>
+<div class="tex">u_2=U_0\left(1-e^{-t/\tau}\right),\qquad \tau=RC</div>
+<p>Here t is the time since the jump and τ = R·C in seconds (ohm times farad is a second). The part <span class="tex">e^{-t/\tau}</span> is the <strong>gap that is still left</strong>. After each τ the gap is only 37% of what it was.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>1τ</th>
+<th>2τ</th>
+<th>3τ</th>
+<th>4τ</th>
+<th>5τ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reached</td>
+<td>63%</td>
+<td>86%</td>
+<td>95%</td>
+<td>98%</td>
+<td>99,3%</td>
+</tr>
+<tr>
+<td>Gap left</td>
+<td>37%</td>
+<td>14%</td>
+<td>5%</td>
+<td>2%</td>
+<td>0,7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>A sine at the input.</em> A slow sine gives the bucket time to follow. A fast sine turns around before the bucket is full, so the output is <strong>smaller</strong> and <strong>later</strong>. To calculate that, we need one tool.</p>
+<p><em>The tool j.</em> Engineers write two numbers that stand at a right angle as one: <span class="tex">a+jb</span> means &quot;go a to the right, then b up&quot;. The letter j only says &quot;this part is turned by 90°&quot;.</p>
+<pre><code class="language-text">          /|
+  size   / |
+        /  | b            size  = sqrt(a^2 + b^2)     (Pythagoras)
+       /   |              angle = arctan(b/a)
+      /____|
+        a
+</code></pre>
+<p>For a sine with frequency f (in Hz) we use <span class="tex">\omega=2\pi f</span> (omega, in rad/s). A capacitor then acts like a &quot;resistance&quot; <span class="tex">\frac{1}{j\omega C}</span>. High frequency makes it small. Now the circuit is a voltage divider from stage 0:</p>
+<div class="tex">\frac{U_2}{U_1}=\frac{\frac{1}{j\omega C}}{R+\frac{1}{j\omega C}}=\frac{1}{1+j\omega RC}=\frac{1}{1+j\omega\tau}</div>
+<p>In the second step we multiplied top and bottom by <span class="tex">j\omega C</span>. The bottom is &quot;1 to the right, ωτ up&quot;. Its size is <span class="tex">\sqrt{1+(\omega\tau)^2}</span> and its angle is <span class="tex">\arctan(\omega\tau)</span>. We divide by it, so the size goes to the bottom and the angle gets a minus:</p>
+<div class="tex">\text{size}=\frac{1}{\sqrt{1+(\omega\tau)^2}},\qquad \varphi=-\arctan(\omega\tau)</div>
+<p>The special point is <span class="tex">\omega\tau=1</span>. There the size is <span class="tex">1/\sqrt2=0{,}707</span> and the angle is −45°. This frequency is the cutoff frequency: <span class="tex">2\pi f_m\tau=1</span>, so <span class="tex">f_m=\frac{1}{2\pi\tau}</span>. Then ωτ is the same as <span class="tex">f/f_m</span>, which is easier to use.</p>
+<p>So τ and <span class="tex">f_m</span> are the same information. If you know one, you know everything.</p>
+<p><strong>Do it with me 1: one RC circuit, every number.</strong> R = 10 kΩ, C = 100 nF.</p>
+<ol>
+<li>Time constant: <span class="tex">\tau=RC=10\cdot10^3\cdot100\cdot10^{-9}=10^{-3}</span> s = 1 ms.</li>
+<li>Cutoff frequency: <span class="tex">f_m=\frac{1}{2\pi\cdot0{,}001}=159</span> Hz.</li>
+<li>Time to reach 95% (5% gap): <span class="tex">e^{-t/\tau}=0{,}05</span>. Take ln of both sides, because ln undoes e: <span class="tex">-t/\tau=\ln0{,}05=-3{,}00</span>. So <span class="tex">T_a=3{,}00\,\tau=3{,}00</span> ms.</li>
+<li>Time to reach 99% (1% gap): <span class="tex">\ln0{,}01=-4{,}61</span>, so 4,61 ms.</li>
+<li>Rise time: <span class="tex">T_r=2{,}2\,\tau=2{,}2</span> ms. (It is τ·ln 9, because the gap falls from 0,9 to 0,1, which is 9 times.)</li>
+<li>Size at 318 Hz, which is <span class="tex">2f_m</span>: <span class="tex">\frac{1}{\sqrt{1+2^2}}=0{,}447</span>. Phase: <span class="tex">-\arctan2=-63{,}4°</span>.</li>
+</ol>
+<p><strong>Do it with me 2: exam level, problem 99 (Zbirka p100).</strong> A voltmeter with <span class="tex">f_m=300</span> Hz and <span class="tex">M_U=\pm(0{,}2\%\,U+0{,}1\%\,U_D)</span>, <span class="tex">U_D=1{,}100</span> V, measures this signal. Can it measure both levels so that the dynamic error is negligible?</p>
+<pre><code class="language-text"> u/V
+ 1    |________          ________
+      |        |        |
+ 0,25 |        |________|
+      +--------+--------+-------- t/ms
+      0        6        10
+</code></pre>
+<ol>
+<li>Time constant: <span class="tex">\tau=\frac{1}{2\pi\cdot300}=530{,}5</span> µs = 0,5305 ms.</li>
+<li>We need the limit u/10 (rule 5: a systematic error is negligible below one tenth of u). Stage 1: <span class="tex">u=M/\sqrt3</span>.
+<ul>
+<li>Upper level, U = 1 V: <span class="tex">M=0{,}002\cdot1+0{,}001\cdot1{,}1=0{,}0031</span> V, so <span class="tex">u=1{,}790</span> mV and <span class="tex">u/10=0{,}1790</span> mV.</li>
+<li>Lower level, U = 0,25 V: <span class="tex">M=0{,}002\cdot0{,}25+0{,}001\cdot1{,}1=0{,}0016</span> V, so <span class="tex">u=0{,}924</span> mV and <span class="tex">u/10=0{,}0924</span> mV.</li>
+</ul>
+</li>
+<li>Jump: the voltage jumps by <span class="tex">1-0{,}25=0{,}75</span> V, up and also down. The gap at the start is the jump, not the level.</li>
+<li>Condition: gap left ≤ u/10, so <span class="tex">0{,}75\cdot e^{-t/\tau}\le u/10</span>.</li>
+<li>Solve for t. Divide by 0,75, take ln, multiply by −τ (the minus turns ≤ into ≥): <span class="tex">t\ge-\tau\ln\frac{u/10}{0{,}75}</span>.
+<ul>
+<li>Upper: <span class="tex">\frac{0{,}1790\cdot10^{-3}}{0{,}75}=2{,}386\cdot10^{-4}</span>, ln is −8,341, so <span class="tex">t\ge4{,}42</span> ms.</li>
+<li>Lower: <span class="tex">\frac{0{,}0924\cdot10^{-3}}{0{,}75}=1{,}232\cdot10^{-4}</span>, ln is −9,002, so <span class="tex">t\ge4{,}78</span> ms.</li>
+</ul>
+</li>
+<li>Compare with the drawing. The upper level lasts 6 ms, and 4,42 &lt; 6, so yes. The lower level lasts 4 ms, and 4,78 &gt; 4, so no.</li>
+</ol>
+<p>Answer: only the upper level can be measured with a negligible dynamic error.</p>
+<p><strong>Do it with me 3: the frequency version, problem 80 (Zbirka p81).</strong> A resistor standard has τ = 25 ns. Up to which frequency is its value wrong by at most <span class="tex">10^{-4}</span> and its phase by at most 1°?</p>
+<ol>
+<li>Size condition: <span class="tex">\frac{1}{\sqrt{1+(\omega\tau)^2}}=1-10^{-4}=0{,}9999</span>.</li>
+<li>Turn both sides over and square: <span class="tex">1+(\omega\tau)^2=\frac{1}{0{,}9999^2}</span>. So <span class="tex">\omega\tau=\sqrt{\frac{1}{0{,}9999^2}-1}=0{,}014143</span>.</li>
+<li><span class="tex">f=\frac{0{,}014143}{2\pi\cdot25\cdot10^{-9}}=90{,}04</span> kHz.</li>
+<li>Phase condition: <span class="tex">\omega\tau=\tan1°</span>, so <span class="tex">f=\frac{\tan1°}{2\pi\cdot25\cdot10^{-9}}=111{,}1</span> kHz.</li>
+<li>Both must be true, so take the smaller one: <strong>90,04 kHz</strong>.</li>
+</ol>
+<p>The same step 2 converts a cutoff &quot;for a 1% drop&quot; into the normal one. With <span class="tex">f/f_m=\sqrt{\frac{1}{0{,}99^2}-1}=0{,}1425</span> you get <span class="tex">f_m=f_{1\%}/0{,}1425</span>. For <span class="tex">f_{1\%}=1</span> kHz that is 7,02 kHz.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>R = 20 kΩ, C = 100 nF. Find τ, <span class="tex">f_m</span> and the response time to 5%.</li>
+<li>A first order element has <span class="tex">f_m=1</span> kHz. (a) Find size and phase at 500 Hz. (b) What is the highest frequency if the size may fall by at most 2% and the phase by at most 5°?</li>
+<li>A voltmeter has <span class="tex">M_U=\pm(0{,}1\%\,U+0{,}1\%\,U_D+2\text{ dig})</span>, <span class="tex">U_D=10</span> V, 1 dig = 1 mV, <span class="tex">f_m=50</span> Hz. You switch it from 2 V to 5 V. How long must you wait?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>τ = 2 ms, <span class="tex">f_m=79{,}6</span> Hz, <span class="tex">T_a=3{,}00\,\tau=5{,}99</span> ms.</li>
+<li>(a) <span class="tex">f/f_m=0{,}5</span>: size 0,894, phase −26,6°. (b) Size: <span class="tex">1000\cdot\sqrt{1/0{,}98^2-1}=203</span> Hz. Phase: <span class="tex">1000\cdot\tan5°=87{,}5</span> Hz. Take the smaller: 87,5 Hz.</li>
+<li>M = 5 + 10 + 2 = 17 mV, u = 9,81 mV, u/10 = 0,981 mV. Jump = 3 V. <span class="tex">\tau=3{,}183</span> ms. <span class="tex">t\ge-\tau\ln(0{,}981\cdot10^{-3}/3)=25{,}5</span> ms.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>Using the final voltage instead of the <strong>jump</strong>. From 2 V to 5 V the jump is 3 V. (Problem 86 in the Zbirka does it the other way, see <a href="../../html/meritve/nacrt.html#mistakes-in-the-materials">mistakes</a>.)</li>
+<li>Calculator in the wrong mode. For &quot;1°&quot; use DEG, for &quot;0,01 rad&quot; use RAD.</li>
+<li>Forgetting 2π: <span class="tex">\omega=2\pi f</span>. If your answer is about 6 times wrong, this is why.</li>
+<li>Two elements in a row: you add <span class="tex">1/f^2</span>, not f: <span class="tex">\frac{1}{f_{ms}^2}=\frac{1}{f_{m1}^2}+\frac{1}{f_{m2}^2}</span>, where <span class="tex">f_{ms}</span> is the cutoff of both together. The result is always <strong>lower</strong> than the lowest of the two. Rise times add as squares. The <span class="tex">1/f^2</span> rule is an approximation, but it is the one the lectures and solutions use.</li>
+</ul>
+<p><strong>Done when:</strong> I give you only <span class="tex">f_m=1</span> kHz and you can write τ, the 1% response time, the rise time and the size at 2 kHz without notes (0,159 ms, 0,733 ms, 0,35 ms, 0,447).</p>
+<p><strong>Next:</strong> read L08 p42 to 66. Then problem 80 (Zbirka p81) and 82 (p83) with the solution covered, then 99 (p100) again alone. After that follow the table in STUDY from 10a to 10g.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/meritve/lekcije-10.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/meritve/lekcije-12.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

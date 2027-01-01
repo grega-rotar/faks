@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L10 · Reading a circuit backwards, and choosing the method, Digitalne strukture</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Digitalne strukture</summary><ol><li><a href="../../html/ds/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ds/lekcije.html" href="../../html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
+<li><a data-page="html/ds/lekcije-1.html" href="../../html/ds/lekcije-1.html">L1 · Number systems and Boolean algebra</a></li>
+<li><a data-page="html/ds/lekcije-2.html" href="../../html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
+<li><a data-page="html/ds/lekcije-3.html" href="../../html/ds/lekcije-3.html">L3 · Karnaugh maps and minimal forms</a></li>
+<li><a data-page="html/ds/lekcije-4.html" href="../../html/ds/lekcije-4.html">L4 · Multiplexer, decoder, adder, comparator</a></li>
+<li><a data-page="html/ds/lekcije-5.html" href="../../html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
+<li><a data-page="html/ds/lekcije-6.html" href="../../html/ds/lekcije-6.html">L6 · Latches and flip-flops</a></li>
+<li><a data-page="html/ds/lekcije-7.html" href="../../html/ds/lekcije-7.html">L7 · Counters, and building a circuit from a state diagram</a></li>
+<li><a data-page="html/ds/lekcije-8.html" href="../../html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
+<li><a data-page="html/ds/lekcije-9.html" href="../../html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
+<li><a data-page="html/ds/lekcije-10.html" href="../../html/ds/lekcije-10.html" aria-current=page>L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details></aside><main class="text" data-page="html/ds/lekcije-10.html"><h2 id="l10--reading-a-circuit-backwards-and-choosing-the-method">L10 · Reading a circuit backwards, and choosing the method</h2>
+<p><em>Mon 1 Feb, 14:00-17:00</em></p>
+<p>Lesson and problems: about 75 minutes. Then mock exam 2, 75 minutes, then your mistakes. Stop by 17:00.</p>
+<h3 id="in-one-sentence-9">In one sentence</h3>
+<p>Somebody gives you a finished circuit with flip-flops and you find out what it does, which is also how you find a mistake in your own circuit.</p>
+<h3 id="words-9">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>analysis</td>
+<td><strong>analiza</strong></td>
+<td>from the circuit to what it does</td>
+</tr>
+<tr>
+<td>synthesis</td>
+<td><strong>sinteza</strong></td>
+<td>the opposite: from a description to the circuit</td>
+</tr>
+<tr>
+<td>present state, next state</td>
+<td><strong>sedanje stanje, naslednje stanje</strong></td>
+<td>Q now, <span class="tex">Q_{(n)}</span>, and Q after the clock edge, <span class="tex">Q_{(n+1)}</span></td>
+</tr>
+<tr>
+<td>input equations of the flip-flops</td>
+<td><strong>vhodne enačbe spominskih celic</strong>, <strong>vzbujalne enačbe</strong></td>
+<td>what arrives at each D, T, J or K</td>
+</tr>
+<tr>
+<td>excitation table</td>
+<td><strong>vzbujalna tabela</strong></td>
+<td>every x and Q, the flip-flop inputs, and the next Q</td>
+</tr>
+<tr>
+<td>characteristic table</td>
+<td><strong>karakteristična tabela</strong></td>
+<td>what one flip-flop does for its inputs</td>
+</tr>
+<tr>
+<td>state table, state diagram</td>
+<td><strong>tabela stanj, diagram stanj</strong></td>
+<td>the same behaviour by state names, as a table or as circles</td>
+</tr>
+<tr>
+<td>find and remove the faults</td>
+<td><strong>odkriti in odpraviti napake</strong></td>
+<td>compare the table you have with the table you want</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-9">The idea</h3>
+<p>In L7 and L8 you went from words to a circuit. Analysis walks the same road backwards. You did it once in L6, with one flip-flop. Now there are two.</p>
+<pre class="mermaid">flowchart LR
+    A[words] --&gt; B[state diagram] --&gt; C[state table] --&gt; D[excitation table] --&gt; E[equations] --&gt; F[circuit]
+    F -. analysis .-&gt; E -. analysis .-&gt; D -. analysis .-&gt; C -. analysis .-&gt; B -. analysis .-&gt; A
+</pre>
+<p>Analysis is easier than synthesis. There is nothing to invent and no K-map to draw. You only copy, fill in and read.</p>
+<p><strong>The recipe</strong></p>
+<ol>
+<li><strong>Equations.</strong> Go to the input of each flip-flop (D, T, J, K) and follow the wire back through the gates. Write what you find. Do the same for the output y. Watch for the small circles and for wires that come from <span class="tex">\overline{Q}</span>.</li>
+<li><strong>Moore or Mealy?</strong> Look at the equation for y. Only Q inside: <strong>Moore</strong>. Also x inside: <strong>Mealy</strong>.</li>
+<li><strong>Table, left side.</strong> Write all combinations of x and the Qs. One x and two flip-flops: 8 rows.</li>
+<li><strong>Flip-flop inputs.</strong> Fill in D, T, J, K and y from the equations, row by row.</li>
+<li><strong>Next state.</strong> For each flip-flop use its rule:</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Next state</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td><span class="tex">Q_{(n+1)} = D</span></td>
+<td>copy D</td>
+</tr>
+<tr>
+<td>T</td>
+<td><span class="tex">Q_{(n+1)} = T \oplus Q_{(n)}</span></td>
+<td>T = 0 keep, T = 1 flip</td>
+</tr>
+<tr>
+<td>JK</td>
+<td><span class="tex">Q_{(n+1)} = J\,\overline{Q_{(n)}} + \overline{K}\,Q_{(n)}</span></td>
+<td>00 keep, 01 write 0, 10 write 1, 11 flip</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="6">
+<li><strong>State table and diagram.</strong> Give the states names: S0 = 00, S1 = 01, S2 = 10, S3 = 11. Every row of the big table is one arrow.</li>
+<li><strong>One sentence in words.</strong> Start in S0, hold x = 1 for a few clocks, then x = 0, and say what happens.</li>
+</ol>
+<p>Which state is left, which is right? Use the order in the task. In the Zbirka Q1 is usually the left, more important bit.</p>
+<p><strong>Finding a fault.</strong> Make two tables: what the circuit does, and what it should do. Mark the rows that differ. Then make the correct equations and compare them with the wrong ones. The difference is the wire you have to move.</p>
+<p>Also check the <strong>S</strong> and <strong>R</strong> pins on top and bottom of a flip-flop. If they have a circle, they are active at 0. Then S at GND (0 V) means Q is stuck at 1, whatever the clock does. For normal work both must be at +5 V.</p>
+<h3 id="do-it-with-me-9">Do it with me</h3>
+<p><strong>Very easy: one flip-flop.</strong> One T cell, one input x, and one XOR gate. Its inputs are x and Q, its output goes to T. The output of the circuit is y = Q. What does it do?</p>
+<p>Step 1, the equation: <span class="tex">T = x \oplus Q</span>. Step 2: y = Q has no x, so it is Moore. Steps 3 to 5, the table:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>Q(n)</th>
+<th>T = x ⊕ Q</th>
+<th>Q(n+1)</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>flip</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>flip</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>keep</td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 7: compare the columns x and Q(n+1). They are equal. So the circuit copies x at every clock edge: it is a <strong>D flip-flop made from a T flip-flop</strong>.</p>
+<p><strong>Exam level: two cells of different type.</strong> Modelled on Zbirka 4.13 (p133-134), with other wires. The input is x. Cell 1 is JK, cell 2 is D.</p>
+<pre><code class="language-text">x ----------------------&gt; D2
+x AND Q2 ---------------&gt; J1
+x through an inverter --&gt; K1
+Q1 ---------------------&gt; y
+</code></pre>
+<p><strong>Step 1, equations.</strong></p>
+<div class="tex">J_1 = x\,Q_{2(n)} \qquad K_1 = \overline{x} \qquad D_2 = x \qquad y = Q_{1(n)}</div>
+<p><strong>Step 2.</strong> There is no x in y, so it is a <strong>Moore</strong> circuit.</p>
+<p><strong>Steps 3 to 5, the excitation table.</strong> First fill J1, K1, D2 and y. Then Q1(n+1) from the JK rule and Q2(n+1) = D2.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>Q1(n)</th>
+<th>Q2(n)</th>
+<th>J1</th>
+<th>K1</th>
+<th>D2</th>
+<th>Q1(n+1)</th>
+<th>Q2(n+1)</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two rows in slow motion:</p>
+<ul>
+<li>Row 1 0 1 (x = 1, Q1 = 0, Q2 = 1): J1 = 1 AND 1 = 1, K1 = NOT 1 = 0. J = 1, K = 0 means &quot;write 1&quot;, so Q1 becomes 1. D2 = 1, so Q2 becomes 1.</li>
+<li>Row 1 1 0: J1 = 1 AND 0 = 0, K1 = 0. J = K = 0 means &quot;keep&quot;. Q1 was 1, so it stays 1.</li>
+</ul>
+<p><strong>Step 6, state table and diagram.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Present state</th>
+<th>Next, x = 0</th>
+<th>Next, x = 1</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0 = 00</td>
+<td>S0</td>
+<td>S1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>S1 = 01</td>
+<td>S0</td>
+<td>S3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>S2 = 10</td>
+<td>S0</td>
+<td>S3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>S3 = 11</td>
+<td>S0</td>
+<td>S3</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">stateDiagram-v2
+    S0: S0, y=0
+    S1: S1, y=0
+    S2: S2, y=1
+    S3: S3, y=1
+    S0 --&gt; S0: 0
+    S0 --&gt; S1: 1
+    S1 --&gt; S0: 0
+    S1 --&gt; S3: 1
+    S3 --&gt; S3: 1
+    S3 --&gt; S0: 0
+    S2 --&gt; S0: 0
+    S2 --&gt; S3: 1
+</pre>
+<p>No arrow goes into S2, so after the start the circuit never gets there. S2 and S3 also have the same output and the same next states, so they can be joined (<strong>združljivi stanji</strong>). Three states are enough.</p>
+<p><strong>Step 7, in words.</strong> A zero always sends it back to S0. The first one goes to S1, the second one in a row goes to S3, and there y = 1. So: <strong>y is 1 when x was 1 at both of the last two clock edges.</strong> It is a detector of two (or more) ones in a row.</p>
+<p><strong>Find the fault.</strong> Modelled on Zbirka 4.16. A student wants a counter up modulo 4 (0, 1, 2, 3, 0, ...) with two D cells. The circuit has <span class="tex">D_1 = Q_1 + Q_2</span> (an OR gate) and <span class="tex">D_2 = \overline{Q_2}</span>.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Q1</th>
+<th>Q2</th>
+<th>the circuit goes to</th>
+<th>it should go to</th>
+<th>same?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>01</td>
+<td>01</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>10</td>
+<td>10</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>11</td>
+<td>11</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><strong>10</strong></td>
+<td><strong>00</strong></td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The circuit counts 0, 1, 2, 3, 2, 3, 2, 3, ... and never returns to 0. Only one row is wrong, and only in Q1: for Q1 = Q2 = 1 we need D1 = 0, but OR gives 1. The gate that gives 1 for 01 and 10, and 0 for 00 and 11, is XOR:</p>
+<div class="tex">D_1 = Q_1 \oplus Q_2</div>
+<p>Fix: replace the OR gate with an XOR gate. Nothing else changes.</p>
+<h4 id="which-method-for-which-question">Which method for which question</h4>
+<p>Find the words from the task on the left, then do the thing on the right. The words are from the Zbirka.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>The task says</th>
+<th>It means</th>
+<th>Do this</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S pravili Booleove algebre poenostavite</strong>, <strong>dokažite ali ovrzite</strong></td>
+<td>algebra, no K-map</td>
+<td>distributive law, then <span class="tex">X + \overline{X} = 1</span>, then De Morgan. To prove false, one counterexample is enough</td>
+<td>1.3, 1.9</td>
+</tr>
+<tr>
+<td><strong>zapišite pravilnostno tabelo</strong></td>
+<td>all combinations</td>
+<td>2, 4, 8 or 16 rows, one helper column per gate</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td><strong>v popolni obliki</strong></td>
+<td>full forms (PDNO, PKNO)</td>
+<td>every row with f = 1 is a minterm, every row with f = 0 a maxterm</td>
+<td>1.12, 1.17</td>
+</tr>
+<tr>
+<td><strong>v minimalni disjunktivni / konjunktivni obliki</strong></td>
+<td>MDNO / MKNO</td>
+<td>K-map, circle the ones / circle the zeros</td>
+<td>1.14</td>
+</tr>
+<tr>
+<td><strong>v smislu realizacijskega para</strong>, <strong>vrata NAND ali NOR</strong></td>
+<td>choose the cheaper one</td>
+<td>MDNO for NAND, MKNO for NOR, count inputs and gates, take the smaller</td>
+<td>D1.12</td>
+</tr>
+<tr>
+<td><strong>z multipleksorjem</strong></td>
+<td>MUX</td>
+<td>choose address variables, write f as <span class="tex">m_0D_0 + m_1D_1 + \dots</span>, read the D inputs</td>
+<td>2.14 b</td>
+</tr>
+<tr>
+<td><strong>z dekodirnikom</strong>, <strong>z demultipleksorjem</strong> + OR</td>
+<td>sum of minterms</td>
+<td>one decoder output per minterm, join them with OR</td>
+<td>2.7, D2.6</td>
+</tr>
+<tr>
+<td><strong>seštevalnik, odštevalnik</strong></td>
+<td>adder, subtractor</td>
+<td>truth table with the carry or borrow, then K-maps for two outputs</td>
+<td>2.10, 2.11</td>
+</tr>
+<tr>
+<td><strong>primerjalnik</strong></td>
+<td>comparator</td>
+<td>bit by bit with NXOR, or a 16-row table</td>
+<td>2.13</td>
+</tr>
+<tr>
+<td><strong>PROM</strong></td>
+<td>no minimisation</td>
+<td>write the whole truth table into the memory</td>
+<td>2.15</td>
+</tr>
+<tr>
+<td><strong>PAL, PLA</strong></td>
+<td>AND matrix, then OR</td>
+<td>K-maps. In a PLA look for products that the functions share</td>
+<td>2.16</td>
+</tr>
+<tr>
+<td><strong>ali lahko nastopi hazard</strong>, <strong>odpravite</strong></td>
+<td>static hazard</td>
+<td>K-map: two neighbours in different circles. Add the circle that covers both</td>
+<td>3.6, 3.8</td>
+</tr>
+<tr>
+<td><strong>s časovnim diagramom pokažite</strong></td>
+<td>timing</td>
+<td>one line per gate, each one delay later than its input</td>
+<td>3.3, 3.5</td>
+</tr>
+<tr>
+<td><strong>narišite časovni potek izhoda Q</strong></td>
+<td>latch or flip-flop</td>
+<td>first look at the clock symbol: level or edge</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td><strong>števec po modulu</strong> N</td>
+<td>counter</td>
+<td>states 0 to N-1, excitation table, K-maps, unused states are X</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td><strong>zaporedje</strong> 1011</td>
+<td>sequence detector</td>
+<td>one state per bit you already have, then where to go after a wrong bit</td>
+<td>4.11</td>
+</tr>
+<tr>
+<td><strong>iz diagrama stanj zgradite vezje</strong></td>
+<td>synthesis</td>
+<td>state table, coding, excitation table, K-maps, circuit</td>
+<td>4.6</td>
+</tr>
+<tr>
+<td><strong>pretvorite iz Mealyjeve v Mooreovo</strong></td>
+<td>conversion</td>
+<td>look at the arrows that enter a state. Different outputs: split the state</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td><strong>poiščite minimalno število stanj</strong></td>
+<td>state minimisation</td>
+<td>pairs with equal outputs, cross out pairs whose next states can't be joined</td>
+<td>4.8, 4.9</td>
+</tr>
+<tr>
+<td><strong>podano s časovnim diagramom</strong></td>
+<td>states from a timing diagram</td>
+<td>a new state at every clock edge, state table with gaps, then minimise</td>
+<td>4.14</td>
+</tr>
+<tr>
+<td><strong>analizirajte vezje</strong></td>
+<td>analysis</td>
+<td>the 7 steps of this lesson</td>
+<td>4.13</td>
+</tr>
+<tr>
+<td><strong>odkriti in odpraviti napake</strong></td>
+<td>fault finding</td>
+<td>table you have, table you want, compare</td>
+<td>4.16</td>
+</tr>
+<tr>
+<td><strong>deklarirajte, opišite z jezikom VHDL</strong></td>
+<td>VHDL</td>
+<td>library, entity, architecture</td>
+<td>5.1, 5.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more words that change the answer:</p>
+<ul>
+<li><strong>Dostopne so spremenljivke v negirani in nenegirani obliki</strong>: you get <span class="tex">\overline{x}</span> for free, don't draw inverters.</li>
+<li><strong>Vezja ni potrebno risati</strong>: stop at the equations.</li>
+</ul>
+<h3 id="your-turn-9">Your turn</h3>
+<p><strong>1.</strong> Two D cells, no input: <span class="tex">D_1 = Q_2</span>, <span class="tex">D_2 = \overline{Q_1}</span>. Start at Q1Q2 = 00. Which states follow?</p>
+<p><strong>2.</strong> One input x, two T cells: <span class="tex">T_1 = x\,Q_2</span>, <span class="tex">T_2 = x</span>, output <span class="tex">y = x\,Q_1Q_2</span>. Moore or Mealy? What does it do?</p>
+<p><strong>3.</strong> A student wants a counter up modulo 4 with T cells. The circuit has <span class="tex">T_1 = \overline{Q_2}</span> and <span class="tex">T_2 = 1</span>. What does it do instead, and what is the smallest repair?</p>
+<details>
+<summary>Answers</summary>
+<p><strong>1.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Q1</th>
+<th>Q2</th>
+<th>D1 = Q2</th>
+<th>D2 = NOT Q1</th>
+<th>next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>01</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>11</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>00</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sequence is 00, 01, 11, 10, 00. Four states, and only one bit changes each time, so it counts in Gray code.</p>
+<p><strong>2.</strong> x is in the equation for y, so it is <strong>Mealy</strong>. For x = 0 both T are 0 and the state stays. For x = 1:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Q1</th>
+<th>Q2</th>
+<th>T1</th>
+<th>T2</th>
+<th>next</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>01</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>00</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>It counts the ones on x, modulo 4. The output is 1 at every fourth one.</p>
+<p><strong>3.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Q1</th>
+<th>Q2</th>
+<th>T1</th>
+<th>T2</th>
+<th>goes to</th>
+<th>should go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>11</td>
+<td>01</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>00</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>01</td>
+<td>11</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>10</td>
+<td>00</td>
+</tr>
+</tbody>
+</table></div>
+<p>It goes 0, 3, 2, 1, 0: it counts <strong>down</strong>. Q2 is right in every row, Q1 is wrong in every row. Correct is <span class="tex">T_1 = Q_2</span>: move the wire from the output <span class="tex">\overline{Q_2}</span> to the output <span class="tex">Q_2</span>.</p>
+</details>
+<h3 id="stuck-9">Stuck?</h3>
+<ul>
+<li><strong>Using the new Q in the same row.</strong> Both flip-flops change at the same edge. All inputs in a row use the old values Q(n), also for the second cell.</li>
+<li><strong>Missing a circle.</strong> A wire from <span class="tex">\overline{Q}</span> read as Q ruins the whole table. Put a finger on the wire and go back to where it starts.</li>
+<li><strong>Using the wrong table for the cell.</strong> In analysis you know J and K and look for the next Q. In synthesis you know both Qs and look for J and K. The table with X in it is for synthesis.</li>
+<li><strong>Saying Moore because the next state depends on x.</strong> The next state depends on x in both types. Look only at the equation for y.</li>
+</ul>
+<h3 id="done-when-9">Done when</h3>
+<p>You can take any circuit with two flip-flops, and in 15 minutes write the equations, the 8-row table, the state diagram, the word Moore or Mealy with the reason, and one sentence about what it does.</p>
+<h3 id="next-9">Next</h3>
+<p><strong>Learn (about 30 min)</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Pages</th>
+<th>Time</th>
+<th>Why this one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zbirka <strong>4.13</strong></td>
+<td>p133-134</td>
+<td>12 min</td>
+<td>full analysis of a drawn circuit with D and JK, Moore</td>
+</tr>
+<tr>
+<td>Zbirka <strong>4.15</strong></td>
+<td>p137-139</td>
+<td>18 min</td>
+<td>analysis from equations, T cells, Mealy, then to Moore with the fewest states</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test, without notes (about 20 min)</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Pages</th>
+<th>Time</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zbirka <strong>4.16</strong></td>
+<td>p139-141</td>
+<td>20 min</td>
+<td>the S pin of the third cell is at GND</td>
+</tr>
+</tbody>
+</table></div>
+<p>The drawing for 4.16 is at the bottom of p139. Cover everything below it and don't turn the page.</p>
+<p><strong>Spare</strong></p>
+<ul>
+<li>Zbirka <strong>4.14</strong>, p134-137: the circuit is given by a timing diagram.</li>
+<li>Zbirka <strong>D4.9</strong>, p147-148: the same with two outputs.</li>
+<li>Lecture 7, p54-77: the same recipe on a lecture example, drawn slowly. The steps are listed on p77.</li>
+<li>AV7 p17-23: one T cell with two inputs, and p20 says which table is for what.</li>
+</ul>
+<p><strong>Then</strong> write <strong>mock exam 2</strong> in <a href="../../html/ds/nacrt.html#mock-exams">the plan</a>, 75 minutes, no notes. After that go through your mistakes: for each one write the task, the first wrong step, and the rule for next time. Read the method table above once more and stop by 17:00.</p>
+<footer class="foot"><a class="btn" href="../../html/ds/lekcije-9.html">Nazaj</a><button class="btn main" id="done">Končano</button></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

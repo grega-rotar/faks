@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 15: Real integrals with residues, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html" aria-current=page>Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije3-5.html"><h2 id="step-15-real-integrals-with-residues">Step 15: Real integrals with residues</h2>
+<p><strong>In one sentence:</strong> some normal integrals with x are hard by hand, but if you see them as a walk around a closed curve in the complex plane, one residue gives the answer.</p>
+<p>These are new: in the past papers we have they appear from 2025 on. So there are only three to practise on, and it's worth knowing the method well.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>real integral</td>
+<td><strong>realni integral</strong></td>
+<td>a normal integral with x</td>
+</tr>
+<tr>
+<td>unit circle</td>
+<td><strong>enotska krožnica</strong></td>
+<td>|z| = 1</td>
+</tr>
+<tr>
+<td>upper half plane</td>
+<td><strong>zgornja polravnina</strong></td>
+<td>all z with imaginary part above 0</td>
+</tr>
+<tr>
+<td>even function</td>
+<td><strong>soda funkcija</strong></td>
+<td>f(−x) = f(x), mirror image over the y axis</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are two types. Look at the limits: <strong>0 to 2π</strong> is type 1, <strong>infinity</strong> is type 2.</p>
+<h3 id="type-1-cos-or-sin-from-0-to-2π">Type 1: cos or sin, from 0 to 2π</h3>
+<p><strong>The idea.</strong> When x goes from 0 to 2π, the point <span class="tex">z=e^{ix}</span> goes once around the unit circle. And <span class="tex">e^{-ix}=\frac1z</span>, so the formulas for cos and sin from 12b let you replace x by z everywhere:</p>
+<div class="tex">\cos x=\frac{z+\frac1z}{2},\qquad \sin x=\frac{z-\frac1z}{2i},\qquad dx=\frac{dz}{iz}</div>
+<p>The last one: <span class="tex">dz=ie^{ix}dx=iz\,dx</span>, so <span class="tex">dx=\dfrac{dz}{iz}</span>. The z from it is helpful, it removes the <span class="tex">\frac1z</span>.</p>
+<p><strong>Do it with me 1: easy numbers.</strong> <span class="tex">\displaystyle\int_0^{2\pi}\frac{dx}{17+8\cos x}</span></p>
+<ol>
+<li><strong>Replace:</strong> <span class="tex">8\cos x=4z+\dfrac4z</span>.</li>
+<li><strong>Multiply by the z from dx:</strong> <span class="tex">z\left(17+4z+\dfrac4z\right)=4z^2+17z+4</span>. So the integral is</li>
+</ol>
+<div class="tex">\frac1i\oint_{|z|=1}\frac{dz}{4z^2+17z+4}</div>
+<ol start="3">
+<li><strong>Roots:</strong> <span class="tex">z=\dfrac{-17\pm\sqrt{289-64}}8=\dfrac{-17\pm15}8</span>, so <span class="tex">-\frac14</span> and −4.</li>
+<li><strong>Factor, with the 4 in front:</strong> <span class="tex">4\left(z+\frac14\right)(z+4)</span>.</li>
+<li><strong>Inside |z| = 1</strong> is only <span class="tex">-\frac14</span>. Its residue: <span class="tex">\dfrac{1}{4\left(-\frac14+4\right)}=\dfrac1{-1+16}=\dfrac1{15}</span>.</li>
+<li><strong>Result:</strong> <span class="tex">\dfrac1i\cdot2\pi i\cdot\dfrac1{15}=\dfrac{2\pi}{15}</span>. No i left, positive, good.</li>
+</ol>
+<p><strong>Do it with me 2: exam level.</strong> This is <a class="q" href="../../app/index.html#one/mat:2025_4:3">2025_4 no. 3</a>, page 2, 15 points: with the residue theorem calculate <span class="tex">\displaystyle\int_0^{2\pi}\frac{dx}{2+\cos x}</span>.</p>
+<ol>
+<li><strong>Replace:</strong> <span class="tex">\displaystyle\oint_{|z|=1}\frac{1}{2+\frac{z+1/z}{2}}\cdot\frac{dz}{iz}</span>.</li>
+<li><strong>Multiply the bottom by z:</strong> <span class="tex">z\left(2+\dfrac z2+\dfrac1{2z}\right)=2z+\dfrac{z^2}2+\dfrac12=\dfrac{z^2+4z+1}{2}</span>. The 2 goes to the top:</li>
+</ol>
+<div class="tex">\frac2i\oint_{|z|=1}\frac{dz}{z^2+4z+1}</div>
+<ol start="3">
+<li><strong>Roots:</strong> <span class="tex">z=\dfrac{-4\pm\sqrt{16-4}}2=\dfrac{-4\pm2\sqrt3}2=-2\pm\sqrt3</span>.</li>
+<li><strong>Inside?</strong> √3 is between 1 and 2. So <span class="tex">-2+\sqrt3</span> is between −1 and 0, <strong>inside</strong>. And <span class="tex">-2-\sqrt3</span> is below −3, <strong>outside</strong>.</li>
+<li><strong>Residue at</strong> <span class="tex">z_1=-2+\sqrt3</span>: the other factor is <span class="tex">z-z_2</span>, so</li>
+</ol>
+<div class="tex">\text{res}=\frac{1}{z_1-z_2}=\frac{1}{(-2+\sqrt3)-(-2-\sqrt3)}=\frac{1}{2\sqrt3}</div>
+<ol start="6">
+<li><strong>Result:</strong></li>
+</ol>
+<div class="tex">\frac2i\cdot2\pi i\cdot\frac1{2\sqrt3}=\frac{2\pi}{\sqrt3}=\frac{2\pi\sqrt3}{3}</div>
+<p>The last step is times <span class="tex">\frac{\sqrt3}{\sqrt3}</span>, to get the root out of the bottom.</p>
+<ol start="7">
+<li><strong>Check</strong> with the formula from PLAN.md, <span class="tex">\dfrac{2\pi}{\sqrt{a^2-b^2}}</span> with a = 2, b = 1: <span class="tex">\dfrac{2\pi}{\sqrt3}</span>. Same.</li>
+</ol>
+<h3 id="type-2-a-fraction-over-the-whole-x-axis">Type 2: a fraction, over the whole x axis</h3>
+<p><strong>The idea.</strong> Walk along the x axis from −R to R and go back on a big half circle above it. That's a closed curve.</p>
+<pre><code>          _______
+        /    * i  \        * = singularity inside
+      /             \
+     |               |
+ ----+-------0-------+----&gt;  x
+    -R               R
+</code></pre>
+<p>When R gets huge, the half circle adds nothing, <strong>if</strong> the degree of the bottom is at least 2 more than the degree of the top (P26 p6). The bottom also must not be 0 anywhere on the x axis. The curve goes in the positive direction, so</p>
+<div class="tex">\int_{-\infty}^\infty f(x)\,dx = 2\pi i\sum\text{res}\qquad\text{only singularities with a positive imaginary part}</div>
+<p><strong>Do it with me 3: very easy.</strong> <span class="tex">\displaystyle\int_{-\infty}^{\infty}\frac{dx}{x^2+1}</span></p>
+<ol>
+<li>Degrees: top 0, bottom 2. Allowed.</li>
+<li><span class="tex">z^2+1=(z-i)(z+i)</span>. Upper half: only i.</li>
+<li>Cover (z − i): <span class="tex">\text{res}=\dfrac1{i+i}=\dfrac1{2i}</span>.</li>
+<li>Result: <span class="tex">2\pi i\cdot\dfrac1{2i}=\pi</span>. That's what arctan gives too.</li>
+</ol>
+<p><strong>Do it with me 4: exam level</strong> (my own numbers, same type as <a class="q" href="../../app/index.html#one/mat:2025_2:3">2025_2 no. 3</a>, so that one stays new for you). <span class="tex">\displaystyle\int_0^\infty\frac{4x^2}{(x^2+1)^2}\,dx</span></p>
+<ol>
+<li><strong>From 0 to ∞:</strong> the function is even, so the integral is half of the one from −∞ to ∞. Write this down.</li>
+<li><strong>Degrees:</strong> top 2, bottom 4. Allowed.</li>
+<li><strong>Singularities:</strong> <span class="tex">(z^2+1)^2=(z-i)^2(z+i)^2</span>. In the upper half: i, a pole of <strong>order 2</strong>.</li>
+<li><strong>Order 2 means one derivative.</strong> Multiply by <span class="tex">(z-i)^2</span> and differentiate the rest:</li>
+</ol>
+<div class="tex">\left(\frac{4z^2}{(z+i)^2}\right)&#x27;=\frac{8z(z+i)^2-4z^2\cdot2(z+i)}{(z+i)^4}=\frac{8z(z+i)-8z^2}{(z+i)^3}=\frac{8iz}{(z+i)^3}</div>
+<ol start="5">
+<li><strong>Put in i:</strong> top <span class="tex">8i\cdot i=-8</span>. Bottom <span class="tex">(2i)^3=8i^3=-8i</span>. So <span class="tex">\text{res}=\dfrac{-8}{-8i}=\dfrac1i=-i</span>.</li>
+<li><strong>Result:</strong> <span class="tex">\dfrac12\cdot2\pi i\cdot(-i)=\pi</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li><span class="tex">\displaystyle\int_{-\infty}^\infty\frac{dx}{x^2+4}</span></li>
+<li><span class="tex">\displaystyle\int_0^{2\pi}\frac{dx}{13+5\cos x}</span></li>
+<li><span class="tex">\displaystyle\int_0^{2\pi}\frac{dx}{5+4\sin x}</span></li>
+</ol>
+<details><summary>Answers</summary>
+<ol>
+<li>Singularity 2i, <span class="tex">\text{res}=\dfrac1{4i}</span>, result <span class="tex">\dfrac\pi2</span>.</li>
+<li><span class="tex">\dfrac2i\displaystyle\oint\dfrac{dz}{5z^2+26z+5}</span>, and <span class="tex">5z^2+26z+5=5\left(z+\tfrac15\right)(z+5)</span>. <span class="tex">\text{res}_{-1/5}=\dfrac1{-1+25}=\dfrac1{24}</span>. Result <span class="tex">\dfrac{4\pi}{24}=\dfrac\pi6</span>.</li>
+<li><span class="tex">4\sin x=\dfrac2i\left(z-\dfrac1z\right)</span>. Times iz the bottom becomes <span class="tex">2z^2+5iz-2</span>. Roots <span class="tex">\dfrac{-5i\pm3i}4</span>: <span class="tex">-\dfrac i2</span> (inside) and −2i. <span class="tex">\text{res}=\dfrac1{2\left(-\frac i2+2i\right)}=\dfrac1{3i}</span>. Result <span class="tex">\dfrac{2\pi}3</span>.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>An i is left in the result: you lost the 1/i from <span class="tex">dx=\frac{dz}{iz}</span>.</li>
+<li>The result is wrong by a factor: you forgot the number in front of the factored quadratic, or the 2 that went to the top.</li>
+<li>You used both roots in type 1, or the lower singularities in type 2.</li>
+<li>You forgot the half when the integral starts at 0.</li>
+</ul>
+<p><strong>Done when:</strong> <a class="q" href="../../app/index.html#one/mat:2026_4:3">2026_4 no. 3</a> takes you 12 minutes.</p>
+<p><strong>Next</strong></p>
+<ol>
+<li>Look through P26 p3–9.</li>
+<li>Core, all three that exist: <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2025_4.pdf"><code>2025_4 no. 3</code></a> (p2, 15 points) (again, without looking), <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2026_4.pdf"><code>2026_4 no. 3</code></a> (p2, 15 points), <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2025_2.pdf"><code>2025_2 no. 3</code></a> (p2, 15 points).</li>
+<li>Spare time: the four extra integrals with answers in <a href="../../Matematika%20III/PLAN.html#k15">the plan</a>.</li>
+</ol>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije3-4.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije3-6.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

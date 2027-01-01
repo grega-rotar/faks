@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 5: Triple integral, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html" aria-current=page>Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije1-6.html"><h2 id="step-5-triple-integral">Step 5: Triple integral</h2>
+<p><a href="../../Matematika%20III/PLAN.html#k5">Step 5 in PLAN</a></p>
+<p><strong>In one sentence:</strong> you cut a body into tiny sugar cubes and add up what is in each of them: its volume, its mass or its charge.</p>
+<p><strong>Words</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>triple integral</td>
+<td><strong>trojni integral</strong></td>
+<td><span class="tex">\iiint_Vf\,dx\,dy\,dz</span>, the sum over a body</td>
+</tr>
+<tr>
+<td>body</td>
+<td><strong>telo</strong></td>
+<td>the filled shape V</td>
+</tr>
+<tr>
+<td>volume, mass</td>
+<td><strong>prostornina</strong>, <strong>masa</strong></td>
+<td>f = 1, f = density</td>
+</tr>
+<tr>
+<td>cylindrical coordinates</td>
+<td><strong>cilindrične koordinate</strong></td>
+<td>r, φ and z: polar plus the height</td>
+</tr>
+<tr>
+<td>spherical coordinates</td>
+<td><strong>sferične koordinate</strong></td>
+<td>distance r and two angles φ, ϑ (&quot;teta&quot;)</td>
+</tr>
+<tr>
+<td>projection</td>
+<td><strong>projekcija</strong></td>
+<td>the shadow D of the body on the xy plane</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> One cube has the volume dx dy dz.</p>
+<ol>
+<li><strong>First a tower.</strong> Over one point of the floor the cubes stand on each other from the floor surface z₁ to the roof surface z₂. That is the z integral.</li>
+<li><strong>Then all towers.</strong> They stand on the shadow D. That is a double integral, and you know it from step 4.</li>
+</ol>
+<div class="tex">\iiint_Vf\,dx\,dy\,dz=\iint_D\left(\int_{z_1}^{z_2}f\,dz\right)dx\,dy</div>
+<p>Which coordinates?</p>
+<pre class="mermaid">flowchart TD
+    Q[Look at the body] --&gt; A{x² + y² somewhere?}
+    A -- no, planes --&gt; B[&quot;x, y, z&quot;]
+    A -- yes --&gt; C{made of spheres around the origin?}
+    C -- yes --&gt; D[&quot;spherical, factor r² sin ϑ&quot;]
+    C -- no, cone, bowl, pipe --&gt; E[&quot;cylindrical, factor r&quot;]
+</pre>
+<p><strong>Where the factors come from.</strong> In cylindrical coordinates a small brick has the sides dr, r dφ and dz, so its volume is <strong>r dr dφ dz</strong>. In spherical coordinates the sides are dr, r dϑ and r sin ϑ dφ, so the volume is <strong>r² sin ϑ dr dϑ dφ</strong>.</p>
+<p>In spherical coordinates r is the distance to the <strong>origin</strong>. ϑ is the angle from the positive z axis: 0 straight up, π/2 in the xy plane, π straight down. Then z = r cos ϑ, and the shadow on the floor has the length r sin ϑ, so x = r sin ϑ cos φ and y = r sin ϑ sin φ. Together x² + y² + z² = r².</p>
+<p><strong>Do it with me, easy.</strong> The volume under z = x + y, above z = 0, over the rectangle 0 ≤ x ≤ 1, 0 ≤ y ≤ 2.</p>
+<ol>
+<li>Volume, so f = 1. Tower: from z = 0 to z = x + y.</li>
+<li><span class="tex">\int_0^1dx\int_0^2dy\int_0^{x+y}dz=\int_0^1dx\int_0^2(x+y)\,dy</span>.</li>
+<li>By y: <span class="tex">\left(xy+\frac{y^2}{2}\right)\Big|_0^2=2x+2</span>.</li>
+<li>By x: <span class="tex">(x^2+2x)\Big|_0^1=3</span>.</li>
+</ol>
+<p><strong>Do it with me, exam level.</strong> <a class="q" href="../../app/index.html#one/mat:K2_2020:1">K2 2020 no. 1</a>, 10 points: calculate <span class="tex">\iiint_Vz\,dx\,dy\,dz</span> for √(x² + y²) ≤ z ≤ 4.</p>
+<ol>
+<li><strong>Sketch.</strong> z ≥ √(x² + y²) is above the cone, z ≤ 4 is under a flat lid. It is a full cone with the tip at the origin.</li>
+</ol>
+<pre><code class="language-text"> z
+ 4|--------.          lid z = 4
+  |||||||/
+  |||||/              tower at distance r: from z = r to z = 4
+  |||/
+  |/
+  +--------- r
+  0        4
+</code></pre>
+<ol start="2">
+<li><strong>Coordinates.</strong> x² + y², but no sphere: cylindrical. The cone is z = r.</li>
+<li><strong>Tower:</strong> r ≤ z ≤ 4.</li>
+<li><strong>Shadow:</strong> where floor and roof meet, r = 4. So D is the disc 0 ≤ r ≤ 4, 0 ≤ φ ≤ 2π.</li>
+<li><strong>Write it, with the factor r:</strong></li>
+</ol>
+<div class="tex">\int_0^{2\pi}d\varphi\int_0^4dr\int_r^4z\cdot r\,dz</div>
+<ol start="6">
+<li><strong>By z</strong> (r is a number): <span class="tex">r\cdot\frac{z^2}{2}\Big|_r^4=\frac r2(16-r^2)=8r-\frac{r^3}{2}</span>.</li>
+<li><strong>By r:</strong> <span class="tex">\left(4r^2-\frac{r^4}{8}\right)\Big|_0^4=4\cdot16-\frac{256}{8}=64-32=32</span>.</li>
+<li><strong>By φ:</strong> nothing depends on φ, so multiply by 2π: <strong>64π</strong>.</li>
+</ol>
+<p><strong>Spherical example.</strong> The mass of the upper half of a ball with radius 2, density ρ = x² + y² + z².</p>
+<ol>
+<li>Limits: 0 ≤ r ≤ 2, 0 ≤ φ ≤ 2π, and the upper half is 0 ≤ ϑ ≤ π/2.</li>
+<li>ρ = r². Times the factor r² sin ϑ: <span class="tex">r^4\sin\vartheta</span>.</li>
+<li>The limits are numbers and the function is a product, so you can do three separate integrals:
+<ul>
+<li><span class="tex">\int_0^{2\pi}d\varphi=2\pi</span></li>
+<li><span class="tex">\int_0^{\pi/2}\sin\vartheta\,d\vartheta=-\cos\vartheta\Big|_0^{\pi/2}=-0+1=1</span></li>
+<li><span class="tex">\int_0^2r^4\,dr=\frac{32}{5}</span></li>
+</ul>
+</li>
+<li>Product: <span class="tex">\frac{64\pi}{5}</span>.</li>
+</ol>
+<p><strong>Your turn</strong></p>
+<ol>
+<li>The volume under z = 4 − x² − y² and above z = 0</li>
+<li>The volume between the cone z = √(x² + y²) and the paraboloid z = 6 − x² − y² (Sklop 05 p12)</li>
+<li>The mass of the half ball x² + y² + z² ≤ 1, z ≥ 0 with density ρ = √(x² + y² + z²)</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>Tower 0 to 4 − r², shadow r ≤ 2: <span class="tex">2\pi\int_0^2(4-r^2)\,r\,dr=2\pi\left(2r^2-\frac{r^4}{4}\right)\Big|_0^2=2\pi(8-4)=8\pi</span></li>
+<li>They meet where r = 6 − r², so r² + r − 6 = (r + 3)(r − 2) = 0 and r = 2 (r = −3 falls out, a distance is never negative). At r = 0 the cone has z = 0 and the paraboloid z = 6, so the cone is the floor. <span class="tex">2\pi\int_0^2(6-r^2-r)\,r\,dr=2\pi\left(12-4-\frac83\right)=\frac{32\pi}{3}</span></li>
+<li>ρ = r, so <span class="tex">2\pi\cdot1\cdot\int_0^1r^3\,dr=2\pi\cdot\frac14=\frac\pi2</span></li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><strong>You don't know which surface is the roof.</strong> Put in one point of the shadow, as in exercise 2, and compare the two z.</li>
+<li><strong>You forgot the factor</strong> r or r² sin ϑ.</li>
+<li><strong>r has two meanings.</strong> Cylindrical: distance to the z axis. Spherical: distance to the origin. Don't mix them in one problem.</li>
+<li><strong>The limits for z still contain x and y.</strong> In cylindrical coordinates write them with r and φ.</li>
+</ul>
+<p><strong>Done when:</strong> you can write the limits for the body of <a class="q" href="../../app/index.html#one/mat:2026_4:5">2026_4 no. 5</a>: x² + y² ≤ 4x, z ≥ 0, z ≤ y. Cover this and try first.</p>
+<details>
+<summary><b>Limits</b></summary>
+<p>Tower: 0 ≤ z ≤ y, so 0 ≤ z ≤ r sin φ. This needs y ≥ 0. Shadow: the upper half disc from the polar example in step 4, so 0 ≤ φ ≤ π/2 and 0 ≤ r ≤ 4cos φ. Don't forget the factor r.</p>
+</details>
+<p><strong>Next</strong></p>
+<ul>
+<li>Read: P10 (2026 version) p9–p11, p26–p27, p29 and p31. Then <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2005%20-%20Trojni%20integrali%20-%202026.pdf">Sklop 05</a> p1–p2, p4–p7 and p12.</li>
+<li>Core: <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Izpiti/izp_mat3_2025_3.pdf"><code>2025_3 no. 2</code></a>, only planes, the shadow is a triangle → <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%202/kol_mat3_2020.pdf"><code>K2 2020 no. 1</code></a> again, without notes → <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%201/kol_mat3_2021_1.pdf"><code>K1 2021 no. 5</code></a>, you described the body in 0.9 and calculated the last integral in 0.5.</li>
+<li>Spare time: the rest of the <a href="../../Matematika%20III/PLAN.html#k5">list in PLAN</a>.</li>
+</ul>
+<p><strong>After this file:</strong> <a href="../../html/mat/lekcije2.html">the lessons, part 2</a>, steps 6 to 11.</p>
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije1-5.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije3.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

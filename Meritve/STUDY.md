@@ -542,7 +542,7 @@ I recalculated the suspicious solutions. If your answer differs here, yours may 
 | **Problem 6** | The printed 0,10009 doesn't follow from w(R) = 1%. That gives w = 0,0100 and u = 0,90 mA. L04 p48 has the same problem with **0,01%**: u = 0,056 mA, and then the **second** method is better. |
 | **Problem 10** | The sensitivities have the unit µs/V, not "s µV⁻¹". The result is right. |
 | **Problem 23** | u(R_x) is 13,6 mΩ, not 13,44 mΩ. The rounded 14 mΩ is the same. |
-| **Problem 26** | $e_2$ should be **+**1,6·10⁻³ (as in 130). The result is the same. |
+| **Problem 26** | $e_2$ should be positive, +1,6·10⁻³ (as in 130). The result is the same. |
 | **Problem 33** | The solution writes cm in two places (18,59 cm and 18,6 cm). It is **m**. The final result is right. |
 | **Problem 41** | The text gives 0,750023 V, the solution uses 0,75023 V. With the number from the text the result is 0,754085 V, not 0,754292 V. Its final u is 1,3 µV, later rounded up to 2 µV. |
 | **Problems 43, 50, 54** | The printed wiring error also contains the wattmeter's own error. In 50 the wiring alone gives +0,004%, not 0,17%. |

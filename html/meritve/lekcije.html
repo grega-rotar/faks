@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Meritve: lessons from zero, Meritve</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Meritve</summary><ol><li><a href="../../html/meritve/nacrt.html">Načrt</a></li>
+<li><a data-page="html/meritve/lekcije.html" href="../../html/meritve/lekcije.html" aria-current=page>Meritve: lessons from zero</a></li>
+<li><a data-page="html/meritve/lekcije-1.html" href="../../html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
+<li><a data-page="html/meritve/lekcije-2.html" href="../../html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
+<li><a data-page="html/meritve/lekcije-3.html" href="../../html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
+<li><a data-page="html/meritve/lekcije-4.html" href="../../html/meritve/lekcije-4.html">Stage 3: indirect measurement</a></li>
+<li><a data-page="html/meritve/lekcije-5.html" href="../../html/meritve/lekcije-5.html">Stage 4: connecting instruments</a></li>
+<li><a data-page="html/meritve/lekcije-6.html" href="../../html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
+<li><a data-page="html/meritve/lekcije-7.html" href="../../html/meritve/lekcije-7.html">Stage 6: noise, averaging, ENOD</a></li>
+<li><a data-page="html/meritve/lekcije-8.html" href="../../html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
+<li><a data-page="html/meritve/lekcije-9.html" href="../../html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
+<li><a data-page="html/meritve/lekcije-10.html" href="../../html/meritve/lekcije-10.html">Stage 9: bridges</a></li>
+<li><a data-page="html/meritve/lekcije-11.html" href="../../html/meritve/lekcije-11.html">Stage 10: dynamics, 1st order</a></li>
+<li><a data-page="html/meritve/lekcije-12.html" href="../../html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
+<li><a data-page="html/meritve/lekcije-13.html" href="../../html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
+<li><a data-page="html/meritve/lekcije-14.html" href="../../html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></aside><main class="text" data-page="html/meritve/lekcije.html"><h1 id="meritve-lessons-from-zero">Meritve: lessons from zero</h1>
+<p>One lesson for every stage of the <a href="../../html/meritve/nacrt.html">study guide</a>. The guide tells you <strong>which problems to do and when</strong>. This file explains <strong>what is going on</strong>, for someone who knows nothing yet.</p>
+<p><strong>How to use it:</strong> read the lesson with a pen and a calculator, do the two worked examples on paper yourself, do <em>Your turn</em>, then open the same stage in the guide and do its <em>Learn</em> and <em>Test</em> problems.</p>
+<p><strong>Where things are:</strong> &quot;L04 p26&quot; is lecture 04, PDF page 26, in <a href="../../originals/Meritve/1%20Predavanja"><code>originals/Meritve/1 Predavanja</code></a>. &quot;Problem 16&quot; is in the <a href="../../originals/Meritve/3%20Naloge%20in%20izpiti/Zbirka%20re%C5%A1enih%20izpitnih%20nalog%20v3%20%28december%202026%29.pdf">Zbirka</a>, always on PDF page = number + 1.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>You learn to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../html/meritve/lekcije-1.html#stage-0-maths-and-circuits">0</a></td>
+<td>calculate with %, ppm, mV, roots, derivatives and simple circuits</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-2.html#stage-1-one-instrument-type-b">1</a></td>
+<td>say how much you can trust one reading</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-3.html#stage-2-repeated-readings-type-a--b">2</a></td>
+<td>say how much you can trust the mean of many readings</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-4.html#stage-3-indirect-measurement">3</a></td>
+<td>do the same for a result you calculate from a formula</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-5.html#stage-4-connecting-instruments">4</a></td>
+<td>find the error you make by connecting the instrument</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-6.html#stage-5-calibration-and-testing">5</a></td>
+<td>use a calibration certificate, test an energy meter</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-7.html#stage-6-noise-averaging-enod">6</a></td>
+<td>find how many digits are really useful</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-8.html#stage-7-measurement-methods">7</a></td>
+<td>measure better than your meter can</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-9.html#stage-8-static-properties">8</a></td>
+<td>find sensitivity and nonlinearity</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-10.html#stage-9-bridges">9</a></td>
+<td>measure very small changes of resistance</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-11.html#stage-10-dynamics-1st-order">10</a></td>
+<td>find how long to wait and how fast is too fast</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-12.html#stage-11-operating-conditions">11</a></td>
+<td>deal with an instrument outside its normal conditions</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-13.html#stage-12-ac-signals">12</a></td>
+<td>say what a meter shows for a signal that changes</td>
+</tr>
+<tr>
+<td><a href="../../html/meritve/lekcije-14.html#stage-13-si-theory-and-lecture-only-calculations">13</a></td>
+<td>handle units, theory and calculations that are only in the lectures</td>
+</tr>
+</tbody>
+</table></div>
+<p>Numbers use a decimal comma, like the exam: 1,5 is one and a half.</p>
+<hr />
+<footer class="foot"><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/meritve/lekcije-1.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

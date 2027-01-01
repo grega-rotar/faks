@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L6 (9 Jan): subnets with any mask, Komunikacijski sistemi</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Komunikacijski sistemi</summary><ol><li><a href="../../html/ks/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ks/lekcije.html" href="../../html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
+<li><a data-page="html/ks/lekcije-1.html" href="../../html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
+<li><a data-page="html/ks/lekcije-2.html" href="../../html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
+<li><a data-page="html/ks/lekcije-3.html" href="../../html/ks/lekcije-3.html">L3 (4 Jan): buses and the RS-232 frame</a></li>
+<li><a data-page="html/ks/lekcije-4.html" href="../../html/ks/lekcije-4.html">L4 (6 Jan): Ethernet and the switch</a></li>
+<li><a data-page="html/ks/lekcije-5.html" href="../../html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
+<li><a data-page="html/ks/lekcije-6.html" href="../../html/ks/lekcije-6.html" aria-current=page>L6 (9 Jan): subnets with any mask</a></li>
+<li><a data-page="html/ks/lekcije-7.html" href="../../html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
+<li><a data-page="html/ks/lekcije-8.html" href="../../html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
+<li><a data-page="html/ks/lekcije-9.html" href="../../html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
+<li><a data-page="html/ks/lekcije-10.html" href="../../html/ks/lekcije-10.html">L10 (14 Jan): mobile networks and 5G</a></li>
+<li><a data-page="html/ks/lekcije-11.html" href="../../html/ks/lekcije-11.html">L11 (16 Jan): applications and DNS</a></li>
+<li><a data-page="html/ks/lekcije-12.html" href="../../html/ks/lekcije-12.html">L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details></aside><main class="text" data-page="html/ks/lekcije-6.html"><h2 id="l6-9-jan-subnets-with-any-mask">L6 (9 Jan): subnets with any mask</h2>
+<p><strong>In one sentence:</strong> when the mask cuts in the middle of a number, addresses come in blocks, and you only need to find which block you are in.</p>
+<p>This is the most predictable calculation in the subject. The Vadnica sheet has 440 tasks of exactly this kind. Take your time here.</p>
+<h3 id="words-5">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>subnet</td>
+<td><strong>podomrežje</strong></td>
+<td>a smaller network cut from a bigger one</td>
+</tr>
+<tr>
+<td>mask length</td>
+<td><strong>dolžina maske</strong></td>
+<td>the number of ones, the number after the slash</td>
+</tr>
+<tr>
+<td>all addresses, usable addresses</td>
+<td><strong>vsi naslovi, uporabni naslovi</strong></td>
+<td>with and without the first and the last</td>
+</tr>
+<tr>
+<td>variable length subnet mask</td>
+<td><strong>VLSM</strong></td>
+<td>cutting a network into subnets, also of different sizes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-5">The idea</h3>
+<p>Take the last number of an address with mask /26. The mask there is 11000000. Two bits belong to the network, six to the device. Six bits give $2^6 = 64$ values, so addresses come in <strong>blocks of 64</strong>:</p>
+<pre><code class="language-text">last number:  0 ... 63 | 64 ... 127 | 128 ... 191 | 192 ... 255
+              block 1    block 2      block 3       block 4
+</code></pre>
+<p>The first number of a block is the <strong>Network ID</strong>, the last is the <strong>broadcast</strong>.</p>
+<p>Learn this table. You can also make it on the edge of the exam paper in one minute: halve the block each time.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Mask</th>
+<th>Bits for devices</th>
+<th>Block = all addresses</th>
+<th>Usable</th>
+<th>Mask number (256 − block)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/24</td>
+<td>8</td>
+<td>256</td>
+<td>254</td>
+<td>0</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>7</td>
+<td>128</td>
+<td>126</td>
+<td>128</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>6</td>
+<td>64</td>
+<td>62</td>
+<td>192</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>5</td>
+<td>32</td>
+<td>30</td>
+<td>224</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>4</td>
+<td>16</td>
+<td>14</td>
+<td>240</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>3</td>
+<td>8</td>
+<td>6</td>
+<td>248</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>252</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The method, four steps:</strong></p>
+<ol>
+<li>Which number does the mask cut? (/25 to /32: the fourth. /17 to /24: the third. /9 to /16: the second. /1 to /8: the first.)</li>
+<li>Block size in that number: 2 to the power of the bits left for devices <strong>in that number</strong>. Fourth number: 32 − mask, as in the table. Third number: 24 − mask, so /23 gives $2^1 = 2$, /22 gives $2^2 = 4$, /20 gives $2^4 = 16$.</li>
+<li>Go in steps of the block: 0, block, 2 · block, ... and stop at the last one that isn't bigger than your number. That is the <strong>Network ID</strong>.</li>
+<li>Broadcast = start of the next block − 1. Every number to the right of the cut is 0 in the Network ID and 255 in the broadcast.</li>
+</ol>
+<p>The number of usable addresses is always $2^{32 - \text{mask}} - 2$. It is block − 2 only when the cut is in the fourth number.</p>
+<h3 id="do-it-with-me-a-very-easy-one-5">Do it with me: a very easy one</h3>
+<p>192.168.10.100/27.</p>
+<ol>
+<li>/27 cuts the fourth number.</li>
+<li>Block: 32.</li>
+<li>0, 32, 64, <strong>96</strong>, 128. The number 100 is between 96 and 128. Network ID: <strong>192.168.10.96</strong>.</li>
+<li>Broadcast: $128 - 1 = 127$, so <strong>192.168.10.127</strong>.</li>
+<li>Host ID: $100 - 96 = 4$, so <strong>0.0.0.4</strong>.</li>
+<li>Usable: $32 - 2 =$ <strong>30</strong>, from .97 to .126.</li>
+</ol>
+<h3 id="do-it-with-me-exam-level-5">Do it with me: exam level</h3>
+<p><strong>A. Vadnica p2: 132.9.33.65/26, this time also in binary.</strong> On the exam you may have to show the bits.</p>
+<ol>
+<li>Write the fourth number: $65 = 64 + 1 = 01000001$.</li>
+<li>The mask /26: 24 ones in the first three numbers, then two more: 11000000.</li>
+<li>Draw a line after the second bit: <code>01|000001</code>. Left is network, right is device.</li>
+<li>Network ID: put zeros on the right: <code>01|000000</code> = 64. So <strong>132.9.33.64</strong>.</li>
+<li>Host ID: keep only the right side: <code>000001</code> = 1. So <strong>0.0.0.1</strong>.</li>
+<li>Broadcast: put ones on the right: <code>01|111111</code> = $64 + 63 = 127$. So <strong>132.9.33.127</strong>.</li>
+<li>Usable: $2^6 - 2 =$ <strong>62</strong>.</li>
+<li>Check with blocks: 0, <strong>64</strong>, 128. 65 is in the block from 64 to 127. Same result.</li>
+</ol>
+<p><strong>B. The mask cuts the third number: 192.168.15.8/23</strong> (Vaja 5 p2).</p>
+<ol>
+<li>/23 is one less than /24, so the cut is in the third number.</li>
+<li>There the mask is 11111110 = 254. Block: $256 - 254 = 2$.</li>
+<li>Third number 15: 0, 2, 4, ..., <strong>14</strong>, 16. So 15 is in block 14 to 15.</li>
+<li>Network ID: <strong>192.168.14.0</strong>. (Not 15.0!)</li>
+<li>Broadcast: the third number is $16 - 1 = 15$, the fourth is 255: <strong>192.168.15.255</strong>.</li>
+<li>Host ID: third number $15 - 14 = 1$, fourth 8: <strong>0.0.1.8</strong>.</li>
+<li>All addresses: $2^{32-23} = 2^9 = 512$. Usable: <strong>510</strong>.</li>
+<li>First usable: 192.168.14.1. Last usable: 192.168.15.254. Mask: 255.255.254.0.</li>
+</ol>
+<p><strong>C. Split 192.168.1.0/24 into 8 equal subnets</strong> (Vaja 5 p3). Give the data for table 3. The board is subnet 1, table 1 is subnet 2, and so on.</p>
+<ol>
+<li>All addresses: 256. Divided by 8: <strong>32</strong> for each. Usable: <strong>30</strong>.</li>
+<li>32 addresses need 5 bits ($2^5 = 32$), so the new mask is $32 - 5 =$ <strong>/27</strong>, that is 255.255.255.224. Another way: 8 subnets need 3 more bits ($2^3 = 8$), and $24 + 3 = 27$.</li>
+<li>The subnets start at 0, 32, 64, 96, 128, 160, 192, 224.</li>
+<li>Table 3 is the 4th one: <strong>192.168.1.96/27</strong>.</li>
+<li>Broadcast <strong>192.168.1.127</strong>, first usable <strong>.97</strong>, last usable <strong>.126</strong>.</li>
+<li>If all masks become one shorter (/26), two neighbours melt into one block of 64. Table 3 (96) is in block 64 to 127 with table 2 (64). So tables 2 and 3 see each other.</li>
+</ol>
+<h3 id="your-turn-5">Your turn</h3>
+<ol>
+<li>64.7.24.65/25 (Vadnica p1)</li>
+<li>72.128.12.132/27 (Vadnica p5)</li>
+<li>192.168.186.23/22 (the answer is on P4 p15, look only after you finish)</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Block 128, and 65 is in 0 to 127. Network ID 64.7.24.0, Host ID 0.0.0.65, broadcast 64.7.24.127, usable 126.</li>
+<li>Block 32: 0, 32, 64, 96, <strong>128</strong>, 160. Network ID 72.128.12.128, Host ID 0.0.0.4, broadcast 72.128.12.159, usable 30.</li>
+<li>The cut is in the third number, mask 252, block 4. 0, 4, ..., <strong>184</strong>, 188. Network ID 192.168.184.0, Host ID 0.0.2.23, broadcast 192.168.187.255, usable $1024 - 2 = 1022$.</li>
+</ol>
+<p>Extra (Vaja 5 avditorna p6): which mask do you need for 255 users? /24 has only 254 usable, so you need /23 (510).</p>
+</details>
+<h3 id="stuck-5">Stuck?</h3>
+<ul>
+<li><strong>You rounded up.</strong> The Network ID is never bigger than your address.</li>
+<li><strong>The broadcast is the next Network ID.</strong> No, it is one less.</li>
+<li><strong>With /23 and /22 you worked on the fourth number.</strong> First ask which number the mask cuts.</li>
+<li><strong>The sheet prints $2^{14}$ = 16386.</strong> That is a typing mistake, on every page. It is 16 384.</li>
+</ul>
+<h3 id="done-when-5">Done when</h3>
+<p>You do one whole page of the Vadnica (two tasks) in under 4 minutes, without a mistake, three pages in a row.</p>
+<h3 id="next-5">Next</h3>
+<p>The <strong>second</strong> task on pages 7 to 16 of the <a href="../../originals/Komunikacijski%20sistemi/3%20Naloge%20in%20izpiti/Vaja%205%20-%20Vadnica%20-%20Naloge%20IP%20ra%C4%8Dunanje.pdf">Vadnica</a> (they are all /25, /26 or /27). Then fill in <a href="../../originals/Komunikacijski%20sistemi/2%20Vaje/06%20Vaja%205%20-%20Nastavitve%20IP%20in%20ra%C4%8Dunanje.pdf">Vaja 5</a> p2 and p3 on paper. Check yourself with this, no internet needed:</p>
+<pre><code class="language-bash">python3 -c &quot;import ipaddress as i; a=i.ip_interface('132.9.33.65/26'); n=a.network; print(n, n.broadcast_address, n.num_addresses-2)&quot;
+</code></pre>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ks/lekcije-5.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ks/lekcije-7.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

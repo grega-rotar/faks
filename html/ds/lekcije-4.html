@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L4 · Multiplexer, decoder, adder, comparator, Digitalne strukture</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Digitalne strukture</summary><ol><li><a href="../../html/ds/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ds/lekcije.html" href="../../html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
+<li><a data-page="html/ds/lekcije-1.html" href="../../html/ds/lekcije-1.html">L1 · Number systems and Boolean algebra</a></li>
+<li><a data-page="html/ds/lekcije-2.html" href="../../html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
+<li><a data-page="html/ds/lekcije-3.html" href="../../html/ds/lekcije-3.html">L3 · Karnaugh maps and minimal forms</a></li>
+<li><a data-page="html/ds/lekcije-4.html" href="../../html/ds/lekcije-4.html" aria-current=page>L4 · Multiplexer, decoder, adder, comparator</a></li>
+<li><a data-page="html/ds/lekcije-5.html" href="../../html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
+<li><a data-page="html/ds/lekcije-6.html" href="../../html/ds/lekcije-6.html">L6 · Latches and flip-flops</a></li>
+<li><a data-page="html/ds/lekcije-7.html" href="../../html/ds/lekcije-7.html">L7 · Counters, and building a circuit from a state diagram</a></li>
+<li><a data-page="html/ds/lekcije-8.html" href="../../html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
+<li><a data-page="html/ds/lekcije-9.html" href="../../html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
+<li><a data-page="html/ds/lekcije-10.html" href="../../html/ds/lekcije-10.html">L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details></aside><main class="text" data-page="html/ds/lekcije-4.html"><h2 id="l4--multiplexer-decoder-adder-comparator">L4 · Multiplexer, decoder, adder, comparator</h2>
+<p><em>Fri 29 Jan, 14:00-17:00</em></p>
+<h3 id="in-one-sentence-3">In one sentence</h3>
+<p>These are ready-made blocks that switch, select, add and compare bits, so you can build a circuit from a few chips instead of from dozens of single gates.</p>
+<h3 id="words-3">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>combinational circuit</td>
+<td><strong>kombinacijsko vezje</strong></td>
+<td>the output depends only on the inputs right now, no memory</td>
+</tr>
+<tr>
+<td>encoder</td>
+<td><strong>kodirnik</strong></td>
+<td>many lines in, the number of the active line out</td>
+</tr>
+<tr>
+<td>priority encoder</td>
+<td><strong>kodirnik s prioriteto</strong></td>
+<td>if several lines are active, the highest one counts</td>
+</tr>
+<tr>
+<td>decoder</td>
+<td><strong>dekodirnik</strong></td>
+<td>a number in, exactly one output line goes to 1</td>
+</tr>
+<tr>
+<td>multiplexer, MUX</td>
+<td><strong>multipleksor</strong></td>
+<td>a switch: picks one of many data inputs</td>
+</tr>
+<tr>
+<td>demultiplexer</td>
+<td><strong>demultipleksor</strong></td>
+<td>the reverse switch: sends one input to one of many outputs</td>
+</tr>
+<tr>
+<td>address (select) input</td>
+<td><strong>naslovni</strong> or <strong>izbirni vhod</strong></td>
+<td>tells the switch which line, <span class="tex">A_i</span> or <span class="tex">S_i</span></td>
+</tr>
+<tr>
+<td>data input</td>
+<td><strong>podatkovni vhod</strong></td>
+<td>the value that goes through, <span class="tex">D_i</span></td>
+</tr>
+<tr>
+<td>enable</td>
+<td><strong>vhod E (enable)</strong></td>
+<td>turns the whole block on or off</td>
+</tr>
+<tr>
+<td>half adder, full adder</td>
+<td><strong>polovični, polni seštevalnik</strong></td>
+<td>adds two bits, or two bits and a carry</td>
+</tr>
+<tr>
+<td>carry</td>
+<td><strong>prenos</strong></td>
+<td>the bit that goes to the next place, <span class="tex">C_i</span></td>
+</tr>
+<tr>
+<td>subtractor, borrow</td>
+<td><strong>odštevalnik, sposojeni bit</strong></td>
+<td>subtracts, and borrows from the next place, <span class="tex">B_i</span></td>
+</tr>
+<tr>
+<td>comparator</td>
+<td><strong>primerjalnik</strong></td>
+<td>says if two numbers are equal, or which is bigger</td>
+</tr>
+</tbody>
+</table></div>
+<p>The name &quot;4/1&quot; means 4 data inputs and 1 output. &quot;2/4&quot; means 2 inputs and 4 outputs.</p>
+<h3 id="the-idea-3">The idea</h3>
+<p><strong>Encoder and decoder.</strong> Think of 4 doorbells. An encoder turns &quot;bell 2 is ringing&quot; into the number 10 (binary for 2). A decoder does the opposite: it gets 10 and turns on lamp 2.</p>
+<p>Decoder 2/4, where <span class="tex">A_1</span> is the more important address bit:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">A_1</span></th>
+<th><span class="tex">A_0</span></th>
+<th><span class="tex">y_3</span></th>
+<th><span class="tex">y_2</span></th>
+<th><span class="tex">y_1</span></th>
+<th><span class="tex">y_0</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each output is 1 in one row only. So <strong>each decoder output is a minterm</strong>: <span class="tex">y_0 = \overline{A_1}\,\overline{A_0}</span>, <span class="tex">y_1 = \overline{A_1}A_0</span>, <span class="tex">y_2 = A_1\overline{A_0}</span>, <span class="tex">y_3 = A_1A_0</span>.</p>
+<p><strong>Decoder + OR = any function.</strong> Write f as a sum of minterms, take those outputs, join them with one OR gate. For <span class="tex">f(x_1,x_2,x_3) = \sum 1, 2, 4</span> use a decoder 3/8 and <span class="tex">f = y_1 + y_2 + y_4</span>. Nothing to minimise.</p>
+<p>Real chips often have <strong>negated outputs</strong> (a small circle, active line = 0). Then use NAND on the ones, or AND on the zeros. A circle on E means that 0 turns the chip on (AV3 p6).</p>
+<p><strong>MUX = truth table in hardware.</strong> A MUX 4/1 does this:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">A_1</span></th>
+<th><span class="tex">A_0</span></th>
+<th>f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td><span class="tex">D_0</span></td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td><span class="tex">D_1</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td><span class="tex">D_2</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><span class="tex">D_3</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tex">f = \overline{A_1}\,\overline{A_0}D_0 + \overline{A_1}A_0D_1 + A_1\overline{A_0}D_2 + A_1A_0D_3</div>
+<p>Connect the variables to the address and write the column f of the truth table on the data inputs. The MUX then reads the right row for you. In the drawings of the Zbirka the <strong>left</strong> address input is the more important one, and the top data input is <span class="tex">D_0</span>.</p>
+<ul>
+<li>Number of address inputs = number of variables: the data inputs are only 0 and 1.</li>
+<li>One address input fewer: the last variable is left over, and each data input is one of <strong>0, 1, x, <span class="tex">\overline{x}</span></strong>.</li>
+</ul>
+<p><strong>Demultiplexer.</strong> One data input E, and <span class="tex">y_i = m_i \cdot E</span>. Here <span class="tex">m_i</span> is the minterm of the address. Put E = 1 and you have a decoder. Put a variable on E and it multiplies every output, which saves one address input.</p>
+<p><strong>Adder.</strong> Adding bits by hand: 0+0 = 0, 0+1 = 1, 1+1 = 10, so write 0 and carry 1. A <strong>half adder</strong> adds two bits:</p>
+<div class="tex">S = A \oplus B \qquad C = A \cdot B</div>
+<p>A <strong>full adder</strong> also takes the carry from the place on the right, <span class="tex">C_{i-1}</span>:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">A_i</span></th>
+<th><span class="tex">B_i</span></th>
+<th><span class="tex">C_{i-1}</span></th>
+<th><span class="tex">C_i</span></th>
+<th><span class="tex">S_i</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Don't learn the table. Count the ones in the inputs and write the count in binary: 0 = 00, 1 = 01, 2 = 10, 3 = 11. That is <span class="tex">C_i S_i</span>.</p>
+<div class="tex">S_i = A_i \oplus B_i \oplus C_{i-1} \qquad C_i = A_iB_i + A_iC_{i-1} + B_iC_{i-1}</div>
+<p>For longer numbers put full adders in a row. Each carry goes into the next one. The first carry is 0. This is a <strong>serijski seštevalnik</strong> (ripple adder).</p>
+<pre><code> A2 B2        A1 B1        A0 B0
+  |  |         |  |         |  |
+ [ FA ] &lt;-C1- [ FA ] &lt;-C0- [ FA ] &lt;- 0
+C2  |            |            |
+    S2           S1           S0
+</code></pre>
+<p><strong>Subtractor in brief.</strong> For X - Y with a borrow <span class="tex">B_{i-1}</span> from the right: the difference has the same formula as the sum, <span class="tex">D_i = X_i \oplus Y_i \oplus B_{i-1}</span> (here D means difference, not data input). The borrow is different:</p>
+<div class="tex">B_i = \overline{X_i}Y_i + \overline{X_i}B_{i-1} + Y_iB_{i-1}</div>
+<p>You borrow when X is too small. In practice you can also use an adder and add the two's complement (<strong>dvojiški komplement</strong>) of Y, lecture 4 p35-36.</p>
+<p><strong>Comparator.</strong> NXOR gives 1 when two bits are equal. Two numbers are equal when all their bits are equal, so: one NXOR per bit, then one AND. For &quot;bigger&quot;, start at the left bit. The first place where the bits differ decides. For two-bit numbers:</p>
+<div class="tex">[A &gt; B] = A_1\overline{B_1} + (\overline{A_1 \oplus B_1})\,A_0\overline{B_0}</div>
+<p>In words: the left bit wins, or the left bits are equal and the right bit wins.</p>
+<h3 id="do-it-with-me-3">Do it with me</h3>
+<p><strong>Easy.</strong> Realise <span class="tex">f(x_1,x_2,x_3) = \sum 1, 4, 6, 7</span> a) with a MUX 8/1, b) with a MUX 4/1.</p>
+<p>Write the table and draw a line after every two rows, so that <span class="tex">x_1x_2</span> is the same inside each pair.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><span class="tex">x_1</span></th>
+<th><span class="tex">x_2</span></th>
+<th><span class="tex">x_3</span></th>
+<th>f</th>
+<th>pair, compare f with <span class="tex">x_3</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>same as <span class="tex">x_3</span>, so <span class="tex">D_0 = x_3</span></td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>always 0, so <span class="tex">D_1 = 0</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>opposite of <span class="tex">x_3</span>, so <span class="tex">D_2 = \overline{x_3}</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>always 1, so <span class="tex">D_3 = 1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>a) MUX 8/1, address <span class="tex">x_1x_2x_3</span>: copy the column f. <span class="tex">D_0 \ldots D_7</span> = 0, 1, 0, 0, 1, 0, 1, 1.</p>
+<p>b) MUX 4/1, address <span class="tex">x_1x_2</span>: <span class="tex">D_0 = x_3</span>, <span class="tex">D_1 = 0</span>, <span class="tex">D_2 = \overline{x_3}</span>, <span class="tex">D_3 = 1</span>.</p>
+<p>Check row 4 = 100: the address is 10, so <span class="tex">D_2 = \overline{x_3} = \overline{0} = 1</span>. Correct.</p>
+<p><strong>Exam level</strong> (the lab comparator from AV3 p5). Two 2-bit numbers <span class="tex">A = A_1A_0</span> and <span class="tex">B = B_1B_0</span>. The output f must be 1 when A &gt; B. Use one MUX 8/1 with the address <span class="tex">A_1, A_0, B_1</span>.</p>
+<p>Step 1. Four variables, three address inputs. So <span class="tex">B_0</span> is left over, and each data input will be 0, 1, <span class="tex">B_0</span> or <span class="tex">\overline{B_0}</span>.</p>
+<p>Step 2. Go through the eight addresses. For each one ask: is A &gt; B when <span class="tex">B_0 = 0</span>, and when <span class="tex">B_0 = 1</span>?</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Address <span class="tex">A_1A_0B_1</span></th>
+<th>A</th>
+<th>B if <span class="tex">B_0=0</span></th>
+<th>B if <span class="tex">B_0=1</span></th>
+<th>f for <span class="tex">B_0=0</span></th>
+<th>f for <span class="tex">B_0=1</span></th>
+<th>Data input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>000</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td><span class="tex">D_0 = 0</span></td>
+</tr>
+<tr>
+<td>001</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td><span class="tex">D_1 = 0</span></td>
+</tr>
+<tr>
+<td>010</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><span class="tex">D_2 = \overline{B_0}</span></td>
+</tr>
+<tr>
+<td>011</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td><span class="tex">D_3 = 0</span></td>
+</tr>
+<tr>
+<td>100</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td><span class="tex">D_4 = 1</span></td>
+</tr>
+<tr>
+<td>101</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td><span class="tex">D_5 = 0</span></td>
+</tr>
+<tr>
+<td>110</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td><span class="tex">D_6 = 1</span></td>
+</tr>
+<tr>
+<td>111</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td><span class="tex">D_7 = \overline{B_0}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 3. Draw it: address <span class="tex">A_1</span> (left), <span class="tex">A_0</span>, <span class="tex">B_1</span>. Data from top to bottom: 0, 0, <span class="tex">\overline{B_0}</span>, 0, 1, 0, 1, <span class="tex">\overline{B_0}</span>. The same circuit is drawn on AV5 p8.</p>
+<p>Step 4. Compare with gates. The K-map of the same function, with the groups 8, 9, 12, 13, then 12, 14, then 4, 12:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>B1B0 \ A1A0</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00</strong></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>01</strong></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tex">f_{MDNO} = A_1\overline{B_1} + A_1A_0\overline{B_0} + A_0\overline{B_1}\,\overline{B_0}</div>
+<p>With NAND that is 4 gates and 11 inputs, pair {11, 4}. The MUX does it with one chip and one inverter.</p>
+<p>Step 5. Check one case: A = 3, B = 2, so <span class="tex">A_1A_0B_1B_0 = 1110</span>. The address is 111, <span class="tex">D_7 = \overline{0} = 1</span>. And 3 &gt; 2 is true.</p>
+<h3 id="your-turn-3">Your turn</h3>
+<ol>
+<li>A MUX 4/1 has the address <span class="tex">x_1</span> (left), <span class="tex">x_2</span> and the data <span class="tex">D_0 = 0</span>, <span class="tex">D_1 = x_3</span>, <span class="tex">D_2 = 1</span>, <span class="tex">D_3 = \overline{x_3}</span>. Write f as a sum of minterms and as MDNO.</li>
+<li>Realise <span class="tex">f(x_1,x_2,x_3) = \sum 0, 3, 6</span> with a decoder 3/8 a) with normal outputs, b) with negated outputs.</li>
+<li>Build a full adder from two MUX 4/1 with the address <span class="tex">A_i, B_i</span>.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>
+<p>Address 01 gives <span class="tex">x_3</span>: row 3. Address 10 gives 1: rows 4 and 5. Address 11 gives <span class="tex">\overline{x_3}</span>: row 6. So <span class="tex">f = \sum 3, 4, 5, 6</span>.</p>
+<p>MDNO <span class="tex">= \overline{x_1}x_2x_3 + x_1\overline{x_2} + x_1\overline{x_3}</span>.</p>
+</li>
+<li>
+<p>a) One 3-input OR: <span class="tex">f = y_0 + y_3 + y_6</span>.</p>
+<p>b) One 3-input NAND on the same three outputs, because <span class="tex">\overline{\overline{y_0} \cdot \overline{y_3} \cdot \overline{y_6}} = y_0 + y_3 + y_6</span>. Or a 5-input AND on the negated outputs of the zeros 1, 2, 4, 5, 7.</p>
+</li>
+<li>
+<p>Read the full adder table in pairs and compare with <span class="tex">C_{i-1}</span>.</p>
+<p>Sum: <span class="tex">D_0 = C_{i-1}</span>, <span class="tex">D_1 = \overline{C_{i-1}}</span>, <span class="tex">D_2 = \overline{C_{i-1}}</span>, <span class="tex">D_3 = C_{i-1}</span>.</p>
+<p>Carry: <span class="tex">D_0 = 0</span>, <span class="tex">D_1 = C_{i-1}</span>, <span class="tex">D_2 = C_{i-1}</span>, <span class="tex">D_3 = 1</span>.</p>
+</li>
+</ol>
+</details>
+<h3 id="stuck-3">Stuck?</h3>
+<ul>
+<li><strong>Address bits swapped.</strong> Write next to the drawing which address input is the more important one. If you swap them, <span class="tex">D_1</span> and <span class="tex">D_2</span> change places. On the drawing of the real chip 74HC151 (AV3 p5) the order is the other way round: <span class="tex">S_0</span>, the least important one, is on the left.</li>
+<li><strong>MUX or demultiplexer?</strong> Many inputs and one output is a MUX. One input and many outputs is a demultiplexer. A demultiplexer gives you only products, so you still need an OR.</li>
+<li><strong>Function given with <span class="tex">\prod</span>.</strong> The Zbirka counts maxterms backwards: <span class="tex">M_i</span> puts the 0 in row <span class="tex">2^n - 1 - i</span>. In problem 2.7 that turns <span class="tex">\prod 1, 3, 4, 5, 7</span> into <span class="tex">\sum 1, 5, 7</span>.</li>
+<li><strong>Minimising when you don't need to.</strong> If all variables fit on the address of the MUX or decoder, the truth table is enough. Minimise only for gates, or when you have to save blocks.</li>
+</ul>
+<h3 id="done-when-3">Done when</h3>
+<p>You can take a truth table with three variables and realise it in three ways (MUX 8/1, MUX 4/1, decoder with OR) in 10 minutes, and write the full adder table without looking.</p>
+<h3 id="next-3">Next</h3>
+<p><strong>Look first (10 min):</strong> <a href="../../originals/Digitalne%20strukture/1%20Predavanja/4%20Kombinacijska%20vezja.pdf">lecture 4</a> p5-12 (encoder, decoder), p14-18 (MUX, and how to realise a function with it, p18 is the important one), p24-26 (demultiplexer), p28-31 (comparators, adders), p35-36 (subtraction). <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV3%20-%20Multipleksor%2C%20dekodirnik.pdf">AV3</a> p2-3.</p>
+<p><strong>Learn</strong> (<a href="../../originals/Digitalne%20strukture/3%20Naloge%20in%20izpiti/Zbirka%20re%C5%A1enih%20nalog%202022.pdf">Zbirka</a>, and AV3):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Page</th>
+<th>Minutes</th>
+<th>What it teaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Zbirka p43-44</td>
+<td>8</td>
+<td>priority encoder, a table with &quot;0 ali 1&quot;</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Zbirka p44-45</td>
+<td>5</td>
+<td>decoder 2/4</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Zbirka p48-50</td>
+<td>6</td>
+<td>MUX 2/1 and demultiplexer 1/2 from gates</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Zbirka p50</td>
+<td>6</td>
+<td>reading the output of a MUX</td>
+</tr>
+<tr>
+<td>AV3 task 6</td>
+<td>AV3 p10-11</td>
+<td>8</td>
+<td>the same function with MUX 8/1 and 4/1</td>
+</tr>
+<tr>
+<td>AV3 task 7</td>
+<td>AV3 p12</td>
+<td>8</td>
+<td>two MUX in a row</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Zbirka p51-52</td>
+<td>8</td>
+<td>demultiplexer and OR</td>
+</tr>
+<tr>
+<td>2.10</td>
+<td>Zbirka p57-58</td>
+<td>12</td>
+<td>full adder with NAND, three in a row</td>
+</tr>
+<tr>
+<td>2.13</td>
+<td>Zbirka p61</td>
+<td>4</td>
+<td>equal numbers with NXOR</td>
+</tr>
+<tr>
+<td>2.14</td>
+<td>Zbirka p62-63</td>
+<td>15</td>
+<td>one task with NAND and with MUX 8/1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Careful with 2.7: the text on p52 says that <span class="tex">x_3</span> goes to the address input (&quot;naslovni vhod&quot;). The drawing below it is right: <span class="tex">x_3</span> is on the <strong>data</strong> input, <span class="tex">x_1</span> and <span class="tex">x_2</span> are the address.</p>
+<p><strong>Test</strong> (no notes): D2.2 (Zbirka p72, 4 min), D2.6 (p73, 5 min), 2.11 (p58-59, 12 min), <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV4%20-%20Naloge%2011-13%20%28kombinacijska%20vezja%29.pdf">AV4</a> task 12 (p2, 8 min).</p>
+<p>AV3 and AV4 have no printed solutions, so here are mine:</p>
+<details>
+<summary>Answers to AV3 tasks 6, 7 and AV4 tasks 11, 12</summary>
+<p><strong>AV3 task 6.</strong> <span class="tex">\sum 1,2,3,4</span>. a) Address <span class="tex">x_1x_2x_3</span>, data 0, 1, 1, 1, 1, 0, 0, 0. b) Address <span class="tex">x_1x_2</span>: <span class="tex">D_0 = x_3</span>, <span class="tex">D_1 = 1</span>, <span class="tex">D_2 = \overline{x_3}</span>, <span class="tex">D_3 = 0</span>.</p>
+<p><strong>AV3 task 7.</strong> The left address input of the first MUX is fixed at 1, so only <span class="tex">D_2 = x_4</span> and <span class="tex">D_3 = x_1</span> can come through: <span class="tex">A = \overline{x_3}x_4 + x_3x_1</span>. The second MUX gives <span class="tex">f = \overline{x_2}A + x_2x_4</span>. That is <span class="tex">\sum 1, 5, 7, 9, 10, 11, 13, 15</span>, and the map gives MDNO <span class="tex">= x_2x_4 + \overline{x_3}x_4 + x_1\overline{x_2}x_3</span>.</p>
+<p><strong>AV4 task 12.</strong> Prime digits are 2, 3, 5, 7. The codes 10 to 15 are X. MDNO <span class="tex">= \overline{x_2}x_3 + x_2x_4</span>, three NAND gates, pair {6, 3}. MKNO <span class="tex">= (x_2+x_3)(\overline{x_2}+x_4)</span> also has {6, 3}, so NOR is just as good.</p>
+<p><strong>AV4 task 11.</strong> <span class="tex">A = x_1x_3</span>, <span class="tex">C = \overline{x_4} + \overline{x_1}</span>, <span class="tex">B = x_3C</span>, <span class="tex">f = \overline{x_2}A + x_2B</span>. That is <span class="tex">\sum 6, 7, 10, 11, 14</span>. With the address <span class="tex">x_1x_2x_3</span> the data inputs are 0, 0, 0, 1, 0, 1, 0, <span class="tex">\overline{x_4}</span>.</p>
+</details>
+<p><strong>Spare, easy first:</strong> D2.3 (p72), D2.12 (p76), D2.1 (p71), 2.3 (p45-47, don't cares and the 7-segment display), D2.7 (p73-74), D2.5 (p73), D2.9 (p74), 2.9 (p54-55), 2.12 (p59-60), AV4 task 11 (p1), D2.10 (p75), 2.8 (p52-53), D2.8 (p74, hard), D2.4 (p72, looking up chips).</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ds/lekcije-3.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ds/lekcije-5.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

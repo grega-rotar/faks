@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L1 · Number systems and Boolean algebra, Digitalne strukture</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Digitalne strukture</summary><ol><li><a href="../../html/ds/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ds/lekcije.html" href="../../html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
+<li><a data-page="html/ds/lekcije-1.html" href="../../html/ds/lekcije-1.html" aria-current=page>L1 · Number systems and Boolean algebra</a></li>
+<li><a data-page="html/ds/lekcije-2.html" href="../../html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
+<li><a data-page="html/ds/lekcije-3.html" href="../../html/ds/lekcije-3.html">L3 · Karnaugh maps and minimal forms</a></li>
+<li><a data-page="html/ds/lekcije-4.html" href="../../html/ds/lekcije-4.html">L4 · Multiplexer, decoder, adder, comparator</a></li>
+<li><a data-page="html/ds/lekcije-5.html" href="../../html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
+<li><a data-page="html/ds/lekcije-6.html" href="../../html/ds/lekcije-6.html">L6 · Latches and flip-flops</a></li>
+<li><a data-page="html/ds/lekcije-7.html" href="../../html/ds/lekcije-7.html">L7 · Counters, and building a circuit from a state diagram</a></li>
+<li><a data-page="html/ds/lekcije-8.html" href="../../html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
+<li><a data-page="html/ds/lekcije-9.html" href="../../html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
+<li><a data-page="html/ds/lekcije-10.html" href="../../html/ds/lekcije-10.html">L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details></aside><main class="text" data-page="html/ds/lekcije-1.html"><h2 id="l1--number-systems-and-boolean-algebra">L1 · Number systems and Boolean algebra</h2>
+<p><em>Thu 28 Jan, 09:00-12:00</em></p>
+<h3 id="in-one-sentence">In one sentence</h3>
+<p>A digital circuit only knows 0 and 1, so you need two things first: how to write numbers with only 0 and 1, and how to calculate with &quot;true&quot; and &quot;false&quot;.</p>
+<h3 id="words">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bit</td>
+<td><strong>bit</strong></td>
+<td>one digit that is 0 or 1</td>
+</tr>
+<tr>
+<td>byte</td>
+<td><strong>bajt</strong></td>
+<td>8 bits</td>
+</tr>
+<tr>
+<td>binary system</td>
+<td><strong>dvojiški (binarni) sistem</strong></td>
+<td>numbers written with 0 and 1</td>
+</tr>
+<tr>
+<td>decimal system</td>
+<td><strong>desetiški sistem</strong></td>
+<td>normal numbers, digits 0 to 9</td>
+</tr>
+<tr>
+<td>hexadecimal system</td>
+<td><strong>šestnajstiški (heksadecimalni) sistem</strong></td>
+<td>digits 0 to 9, then A to F for 10 to 15</td>
+</tr>
+<tr>
+<td>code</td>
+<td><strong>koda</strong></td>
+<td>an agreed way to write something with bits</td>
+</tr>
+<tr>
+<td>two's complement</td>
+<td><strong>dvojiški komplement</strong></td>
+<td>the way to write negative numbers with bits</td>
+</tr>
+<tr>
+<td>Boolean variable</td>
+<td><strong>Booleova spremenljivka</strong></td>
+<td>a letter that can only be 0 (false) or 1 (true)</td>
+</tr>
+<tr>
+<td>NOT</td>
+<td><strong>negacija</strong> (NE)</td>
+<td>turns 0 into 1 and 1 into 0</td>
+</tr>
+<tr>
+<td>AND</td>
+<td><strong>konjunkcija</strong> (IN)</td>
+<td>1 only if everything is 1</td>
+</tr>
+<tr>
+<td>OR</td>
+<td><strong>disjunkcija</strong> (ALI)</td>
+<td>1 if at least one thing is 1</td>
+</tr>
+<tr>
+<td>theorem</td>
+<td><strong>teorem</strong></td>
+<td>a rule you may use to rewrite an expression</td>
+</tr>
+<tr>
+<td>to simplify</td>
+<td><strong>poenostaviti</strong></td>
+<td>to write the same thing shorter</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea">The idea</h3>
+<h4 id="1-every-place-in-a-number-has-a-weight">1. Every place in a number has a weight</h4>
+<p>In 325 the digits mean 3 hundreds, 2 tens and 5 ones. Each place is worth 10 times more than the place to its right. In binary each place is worth <strong>2 times</strong> more. After the point the weights keep halving.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Weight</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+<th>.</th>
+<th>1/2</th>
+<th>1/4</th>
+<th>1/8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As a power</td>
+<td><span class="tex">2^4</span></td>
+<td><span class="tex">2^3</span></td>
+<td><span class="tex">2^2</span></td>
+<td><span class="tex">2^1</span></td>
+<td><span class="tex">2^0</span></td>
+<td>.</td>
+<td><span class="tex">2^{-1}</span></td>
+<td><span class="tex">2^{-2}</span></td>
+<td><span class="tex">2^{-3}</span></td>
+</tr>
+<tr>
+<td>As a decimal</td>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>.</td>
+<td>0.5</td>
+<td>0.25</td>
+<td>0.125</td>
+</tr>
+</tbody>
+</table></div>
+<p>The small number at the bottom right says which system it is: <span class="tex">101_2</span> is binary five, <span class="tex">101_{10}</span> is one hundred and one.</p>
+<ul>
+<li><strong>Binary to decimal:</strong> add the weights where there is a 1.</li>
+<li><strong>Decimal to binary, whole part:</strong> take away the biggest weight that fits, then the next one. Write 1 where it fitted, 0 where it didn't.</li>
+<li><strong>Decimal to binary, part after the point:</strong> multiply by 2 again and again. The whole part that appears (0 or 1) is the next digit.</li>
+<li><strong>Binary to hex:</strong> cut into groups of 4 bits, starting <strong>at the point</strong>. Each group is one hex digit. 0 to 7 are the same in hex and decimal: 0000, 0001, 0010, 0011, 0100, 0101, 0110, 0111.</li>
+</ul>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Hex</th>
+<th>8</th>
+<th>9</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decimal</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>1000</td>
+<td>1001</td>
+<td>1010</td>
+<td>1011</td>
+<td>1100</td>
+<td>1101</td>
+<td>1110</td>
+<td>1111</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="2-two-codes-you-will-meet-again">2. Two codes you will meet again</h4>
+<ul>
+<li><strong>BCD</strong> (<strong>naravna BCD koda</strong>): each decimal digit gets its own 4 bits. 28 is 0010 1000. That is not the binary number 28, which is 11100.</li>
+<li><strong>Gray</strong> (<strong>Grayeva koda</strong>): neighbouring numbers differ in <strong>exactly one bit</strong>. For 2 bits the order is 00, 01, 11, 10. Learn this order now, every K-map tomorrow uses it.</li>
+</ul>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary</td>
+<td>000</td>
+<td>001</td>
+<td>010</td>
+<td>011</td>
+<td>100</td>
+<td>101</td>
+<td>110</td>
+<td>111</td>
+</tr>
+<tr>
+<td>Gray</td>
+<td>000</td>
+<td>001</td>
+<td>011</td>
+<td>010</td>
+<td>110</td>
+<td>111</td>
+<td>101</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Negative numbers</strong> (lecture 4, p35-36): write the positive number, flip all bits, add 1. For -6 with 4 bits: 0110, flipped 1001, plus 1 gives 1010 (this is normal counting: 1+1 is binary 10, so write 0 and carry 1 to the left). The first bit is 1, so the number is negative.</p>
+<h4 id="3-calculating-with-true-and-false">3. Calculating with true and false</h4>
+<p>There are only three operations. Think of switches and a lamp.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A·B (AND)</th>
+<th>A+B (OR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>NOT is written as a bar: <span class="tex">\overline{A}</span>. If <span class="tex">A=0</span> then <span class="tex">\overline{A}=1</span>.</p>
+<p>The plus is <strong>not</strong> normal addition. <span class="tex">1+1=1</span>, because &quot;true or true&quot; is true.</p>
+<p>Order: first the bar over a single letter, then AND, then OR. Brackets go first. A long bar works like brackets: <span class="tex">\overline{A+B}</span> means &quot;calculate <span class="tex">A+B</span>, then flip&quot;.</p>
+<h4 id="4-the-rules">4. The rules</h4>
+<p>Same numbers as in Zbirka p10. Left and right are a pair: swap + with · and 0 with 1, and one becomes the other (<strong>dualnost</strong>).</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>OR version</th>
+<th>AND version</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><span class="tex">X+0=X</span></td>
+<td><span class="tex">X\cdot 1=X</span></td>
+<td>changes nothing</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><span class="tex">X+1=1</span></td>
+<td><span class="tex">X\cdot 0=0</span></td>
+<td>the constant wins</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><span class="tex">X+X=X</span></td>
+<td><span class="tex">X\cdot X=X</span></td>
+<td>twice is the same as once</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><span class="tex">X+\overline{X}=1</span></td>
+<td><span class="tex">X\cdot\overline{X}=0</span></td>
+<td>one of them is always true, never both</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><span class="tex">\overline{\overline{X}}=X</span></td>
+<td></td>
+<td>two bars cancel</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><span class="tex">X+Y=Y+X</span></td>
+<td><span class="tex">XY=YX</span></td>
+<td>order doesn't matter</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><span class="tex">(X+Y)+Z=X+(Y+Z)</span></td>
+<td><span class="tex">(XY)Z=X(YZ)</span></td>
+<td>grouping doesn't matter</td>
+</tr>
+<tr>
+<td>T8</td>
+<td><span class="tex">X(Y+Z)=XY+XZ</span></td>
+<td><span class="tex">X+YZ=(X+Y)(X+Z)</span></td>
+<td>multiply out, in both directions</td>
+</tr>
+<tr>
+<td>T9</td>
+<td><span class="tex">X+XY=X</span></td>
+<td><span class="tex">X(X+Y)=X</span></td>
+<td>the longer term is swallowed</td>
+</tr>
+<tr>
+<td>T10</td>
+<td><span class="tex">XY+X\overline{Y}=X</span></td>
+<td><span class="tex">(X+Y)(X+\overline{Y})=X</span></td>
+<td>the letter that differs disappears</td>
+</tr>
+<tr>
+<td>T11</td>
+<td><span class="tex">XY+\overline{X}Z+YZ=XY+\overline{X}Z</span></td>
+<td><span class="tex">(X+Y)(\overline{X}+Z)(Y+Z)=(X+Y)(\overline{X}+Z)</span></td>
+<td>the third term is not needed</td>
+</tr>
+<tr>
+<td>T12</td>
+<td><span class="tex">\overline{XY}=\overline{X}+\overline{Y}</span></td>
+<td><span class="tex">\overline{X+Y}=\overline{X}\cdot\overline{Y}</span></td>
+<td><strong>De Morgan</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The rules in the AND column get a small dash in their name: T1', T2' and so on. T8' looks wrong because normal numbers don't do it. In Boolean algebra it is true, and it gives a very useful shortcut: <span class="tex">X+\overline{X}Y=(X+\overline{X})(X+Y)=1\cdot(X+Y)=X+Y</span>.</p>
+<p><strong>De Morgan in one line:</strong> break the bar, and change the sign under the break. AND becomes OR, OR becomes AND.</p>
+<p><strong>Careful with names:</strong> lecture 2 p15 numbers its theorems differently (there De Morgan is T12 and T13). In an answer, write the rule itself, not only its number.</p>
+<h3 id="do-it-with-me">Do it with me</h3>
+<h4 id="easy-a-10011_2-to-decimal-av0-task-1-p15">Easy A: <span class="tex">100.11_2</span> to decimal (AV0, task 1, p15)</h4>
+<ol>
+<li>Write the weights above the digits: 4, 2, 1, then 1/2, 1/4.</li>
+<li>Add the weights that have a 1 under them: <span class="tex">4+\frac12+\frac14</span>.</li>
+<li><span class="tex">4+0.5+0.25=4.75</span>.</li>
+</ol>
+<div class="tex">100.11_2=4.75_{10}</div>
+<h4 id="easy-b-simplify-fabaoverlinebac">Easy B: simplify <span class="tex">f=AB+A\overline{B}+AC</span></h4>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">f=A\,(B+\overline{B}+C)</span></td>
+<td><span class="tex">A</span> is in every term, take it out (T8)</td>
+</tr>
+<tr>
+<td><span class="tex">f=A\,(1+C)</span></td>
+<td><span class="tex">B+\overline{B}=1</span> (T4)</td>
+</tr>
+<tr>
+<td><span class="tex">f=A\cdot 1</span></td>
+<td><span class="tex">1+C=1</span> (T2)</td>
+</tr>
+<tr>
+<td><span class="tex">f=A</span></td>
+<td>T1'</td>
+</tr>
+</tbody>
+</table></div>
+<p>So <span class="tex">B</span> and <span class="tex">C</span> don't matter at all. Three AND gates became one wire.</p>
+<h4 id="exam-level-a-45625_10-to-binary-and-hex">Exam level A: <span class="tex">45.625_{10}</span> to binary and hex</h4>
+<p><strong>Whole part 45.</strong> Weights: 32, 16, 8, 4, 2, 1.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Weight</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is left before</td>
+<td>45</td>
+<td>13</td>
+<td>13</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Does it fit?</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Digit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>What is left after</td>
+<td>13</td>
+<td>13</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>So <span class="tex">45=101101_2</span>.</p>
+<p><strong>Part after the point, 0.625.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Multiply by 2</th>
+<th>Result</th>
+<th>Digit</th>
+<th>Carry on with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">0.625\cdot 2</span></td>
+<td>1.25</td>
+<td>1</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td><span class="tex">0.25\cdot 2</span></td>
+<td>0.5</td>
+<td>0</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><span class="tex">0.5\cdot 2</span></td>
+<td>1.0</td>
+<td>1</td>
+<td>0, stop</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the digits <strong>from top to bottom</strong>: <span class="tex">0.625=0.101_2</span>. This is also AV0 task 2a.</p>
+<p><strong>Together:</strong> <span class="tex">45.625=101101.101_2</span>.</p>
+<p><strong>Hex:</strong> groups of 4 from the point, fill with zeros on the outside: <code>0010 1101 . 1010</code>. That is 2, D, A, so <span class="tex">45.625=2\text{D.A}_{16}</span>.</p>
+<p>Check: <span class="tex">2\cdot16+13+\frac{10}{16}=45.625</span>. Correct.</p>
+<h4 id="exam-level-b-simplify-with-de-morgan-modelled-on-zbirka-14-p12">Exam level B: simplify with De Morgan (modelled on Zbirka 1.4, p12)</h4>
+<div class="tex">f(A,B,C)=\overline{\overline{A\overline{B}}\cdot(B+\overline{C})}</div>
+<p>Start with the <strong>longest</strong> bar. Inside there are two parts joined by AND: <span class="tex">\overline{A\overline{B}}</span> and <span class="tex">(B+\overline{C})</span>.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">f=\overline{\overline{A\overline{B}}}+\overline{B+\overline{C}}</span></td>
+<td>De Morgan: break the long bar, AND becomes OR</td>
+</tr>
+<tr>
+<td><span class="tex">f=A\overline{B}+\overline{B+\overline{C}}</span></td>
+<td>two bars cancel (T5)</td>
+</tr>
+<tr>
+<td><span class="tex">f=A\overline{B}+\overline{B}\cdot\overline{\overline{C}}</span></td>
+<td>De Morgan again: OR becomes AND</td>
+</tr>
+<tr>
+<td><span class="tex">f=A\overline{B}+\overline{B}C</span></td>
+<td>two bars cancel (T5)</td>
+</tr>
+<tr>
+<td><span class="tex">f=\overline{B}\,(A+C)</span></td>
+<td>take out <span class="tex">\overline{B}</span> (T8)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check one row: <span class="tex">A=1,\ B=0,\ C=0</span>. Original: <span class="tex">A\overline{B}=1</span>, its bar is 0, 0 times anything is 0, the long bar makes 1. Result: <span class="tex">1\cdot(1+0)=1</span>. Same.</p>
+<h3 id="your-turn">Your turn</h3>
+<ol>
+<li>Write 58 in binary and hex. Then write <span class="tex">\frac{11}{16}</span> in binary.</li>
+<li>Simplify <span class="tex">f=ABC+AB\overline{C}+\overline{A}B</span>.</li>
+<li>Simplify <span class="tex">f=\overline{\overline{x+y}+y\overline{z}}</span> to a sum with only two terms.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>
+<p><span class="tex">58=32+16+8+2=111010_2</span>. Groups of 4: <code>0011 1010</code>, so <span class="tex">3\text{A}_{16}</span>. And <span class="tex">\frac{11}{16}=\frac{8}{16}+\frac{2}{16}+\frac{1}{16}=\frac12+\frac18+\frac1{16}=0.1011_2</span>.</p>
+</li>
+<li>
+<p><span class="tex">AB(C+\overline{C})+\overline{A}B=AB+\overline{A}B=B(A+\overline{A})=B</span>. Key step: T10, used twice.</p>
+</li>
+<li>
+<p>Break the long bar: <span class="tex">f=(x+y)\cdot\overline{y\overline{z}}</span>. Break the second one: <span class="tex">f=(x+y)(\overline{y}+z)</span>. Multiply out: <span class="tex">x\overline{y}+xz+y\overline{y}+yz=x\overline{y}+xz+yz</span>. Now T11 with <span class="tex">y</span> as the letter that has both forms: <span class="tex">xz</span> is not needed. Result: <span class="tex">f=x\overline{y}+yz</span>.</p>
+</li>
+</ol>
+</details>
+<h3 id="stuck">Stuck?</h3>
+<ul>
+<li><strong>Breaking a bar without changing the sign.</strong> <span class="tex">\overline{AB}</span> is not <span class="tex">\overline{A}\,\overline{B}</span>. Try <span class="tex">A=0,\ B=1</span>: the left side is 1, the right side is 0.</li>
+<li><strong>Losing brackets after De Morgan.</strong> <span class="tex">\overline{\overline{A}B+C}=(A+\overline{B})\,\overline{C}</span>. Without the brackets it is a different function. This is exactly the mistake in D1.1.</li>
+<li><strong>&quot;Cancelling&quot; like in normal algebra.</strong> There is no minus and no division here. From <span class="tex">A+B=A+C</span> you can't conclude <span class="tex">B=C</span>.</li>
+<li><strong>Hex groups from the wrong side.</strong> Start at the point and go outwards in both directions.</li>
+</ul>
+<h3 id="done-when">Done when</h3>
+<p>You can write all 12 rule pairs on an empty sheet, and you can do Zbirka 1.1 to 1.4 with the solutions covered, naming the rule in each step.</p>
+<h3 id="next">Next</h3>
+<ol>
+<li><strong>Skim (20 min).</strong> Lecture <a href="../../originals/Digitalne%20strukture/1%20Predavanja/1%20%C5%A0tevilski%20sistemi%20in%20kode.pdf">1 Številski sistemi in kode</a> p14-15 (conversion), p17-19 (BCD) and p24 (Gray). Skip p2-13. Then lecture <a href="../../originals/Digitalne%20strukture/1%20Predavanja/2%20Booleova%20algebra.pdf">2 Booleova algebra</a> p5-10 and p15.</li>
+<li><strong>Learn.</strong> <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV0%20-%20Uvod.pdf">AV0</a> tasks 1 and 2 (p15-16). For 2b the hint is a sum: <span class="tex">\frac13=\frac14+\frac1{16}+\frac1{64}+\dots</span>, so the answer is <span class="tex">0.010101\dots_2</span>, and it never ends. Then the <a href="../../originals/Digitalne%20strukture/3%20Naloge%20in%20izpiti/Zbirka%20re%C5%A1enih%20nalog%202022.pdf">Zbirka</a>: the theorem table on p10, problems 1.1 and 1.2 (p11), 1.3 (p11-12), 1.4 (p12). Then <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV1%20-%20Booleova%20algebra%20in%20preklopne%20funkcije.pdf">AV1</a> task 3 a and b (p8, the answers JE = true and NI = false are printed next to them, so cover the right side).</li>
+<li><strong>Test, without notes.</strong> Zbirka D1.2 (p34), 1.9 a (p17), D1.5 b and c (p35).</li>
+<li><strong>After L2.</strong> These use the signs ⊕, ≡, ↑ and ↓, which you learn this afternoon: 1.9 b and c (p17), D1.5 a (p35), AV1 task 3 c (p8).</li>
+<li><strong>Spare.</strong> D1.1 (p34) and D1.6 (p35, also after L2).</li>
+</ol>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ds/lekcije.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ds/lekcije-2.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

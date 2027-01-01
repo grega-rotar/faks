@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Stage 6: noise, averaging, ENOD, Meritve</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Meritve</summary><ol><li><a href="../../html/meritve/nacrt.html">Načrt</a></li>
+<li><a data-page="html/meritve/lekcije.html" href="../../html/meritve/lekcije.html">Meritve: lessons from zero</a></li>
+<li><a data-page="html/meritve/lekcije-1.html" href="../../html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
+<li><a data-page="html/meritve/lekcije-2.html" href="../../html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
+<li><a data-page="html/meritve/lekcije-3.html" href="../../html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
+<li><a data-page="html/meritve/lekcije-4.html" href="../../html/meritve/lekcije-4.html">Stage 3: indirect measurement</a></li>
+<li><a data-page="html/meritve/lekcije-5.html" href="../../html/meritve/lekcije-5.html">Stage 4: connecting instruments</a></li>
+<li><a data-page="html/meritve/lekcije-6.html" href="../../html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
+<li><a data-page="html/meritve/lekcije-7.html" href="../../html/meritve/lekcije-7.html" aria-current=page>Stage 6: noise, averaging, ENOD</a></li>
+<li><a data-page="html/meritve/lekcije-8.html" href="../../html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
+<li><a data-page="html/meritve/lekcije-9.html" href="../../html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
+<li><a data-page="html/meritve/lekcije-10.html" href="../../html/meritve/lekcije-10.html">Stage 9: bridges</a></li>
+<li><a data-page="html/meritve/lekcije-11.html" href="../../html/meritve/lekcije-11.html">Stage 10: dynamics, 1st order</a></li>
+<li><a data-page="html/meritve/lekcije-12.html" href="../../html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
+<li><a data-page="html/meritve/lekcije-13.html" href="../../html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
+<li><a data-page="html/meritve/lekcije-14.html" href="../../html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></aside><main class="text" data-page="html/meritve/lekcije-7.html"><h2 id="stage-6-noise-averaging-enod">Stage 6: noise, averaging, ENOD</h2>
+<p><a href="../../html/meritve/nacrt.html#stage-6-noise-averaging-enod">Recipe, problem table and traps</a></p>
+<p><strong>In one sentence.</strong> The last digits on a display often jump around, so this stage teaches you to say how many digits are really useful, and how averaging gives you more of them.</p>
+<p><strong>Words.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>noise</td>
+<td><strong>šum</strong></td>
+<td>small random jumping of the reading</td>
+</tr>
+<tr>
+<td>standard deviation</td>
+<td><strong>standardni odklon</strong>, s</td>
+<td>how big that jumping is, in the unit of the reading</td>
+</tr>
+<tr>
+<td>range</td>
+<td><strong>merilni doseg</strong>, <span class="tex">U_D</span></td>
+<td>the largest value the meter can show on this setting</td>
+</tr>
+<tr>
+<td>effective number of steps</td>
+<td><strong>efektivno število amplitudnih stopenj</strong>, m</td>
+<td>how many different levels you can really tell apart</td>
+</tr>
+<tr>
+<td>effective number of digits</td>
+<td><strong>efektivno število mest prikaza</strong>, ENOD</td>
+<td>the same thing, counted in digits</td>
+</tr>
+<tr>
+<td>zero offset</td>
+<td><strong>ničelni odklon</strong></td>
+<td>what the meter shows when the input is zero</td>
+</tr>
+<tr>
+<td>correction</td>
+<td><strong>korekcija</strong>, <span class="tex">K</span> or <span class="tex">U_{kor}</span></td>
+<td>what you add to the reading to fix a known error</td>
+</tr>
+<tr>
+<td>pooled standard deviation</td>
+<td><strong>združeni standardni odklon</strong>, in the Zbirka <strong>standardni odklon populacije</strong>, <span class="tex">s_p</span></td>
+<td>one common s made from several series</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Think of a ruler seen through a shaking camera. It may have marks every millimetre, but if the picture shakes by a centimetre, the millimetre marks are useless. The shaking is the noise.</p>
+<p>So take the whole range <span class="tex">U_D</span> and ask how many &quot;shakes&quot; fit in it:</p>
+<div class="tex">m=\frac{U_D}{s}\qquad\qquad \text{ENOD}=\log_{10}m</div>
+<ul>
+<li><span class="tex">U_D</span> is the range in volts, s is the noise in volts. The volts cancel, so m is a plain number.</li>
+<li><span class="tex">\log_{10}</span> turns a number into &quot;how many digits&quot;. <span class="tex">\log_{10}1000=3</span>, because 1000 steps (0 to 999) need 3 digits. Nothing more is hidden in ENOD.</li>
+<li>To go back: <span class="tex">m=10^{\text{ENOD}}</span>, and so <span class="tex">s=U_D/10^{\text{ENOD}}</span>.</li>
+</ul>
+<p>From <a href="../../html/meritve/lekcije-3.html#stage-2-repeated-readings-type-a--b">lesson 2</a> you know that the mean of n readings jumps <span class="tex">\sqrt n</span> times less than one reading. So m becomes <span class="tex">\sqrt n</span> times larger:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>n readings averaged</th>
+<th>noise is smaller by</th>
+<th>ENOD grows by <span class="tex">\log_{10}\sqrt n</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>3,16</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>100</td>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>31,6</td>
+<td>1,5</td>
+</tr>
+<tr>
+<td>10000</td>
+<td>100</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the price: every extra digit costs 100 times more readings. And averaging removes only noise. If the meter shows 1 mV too much, the mean of a million readings is still 1 mV too much.</p>
+<p><strong>Do it with me 1: a meter with its input shorted.</strong> You join the two input terminals with a wire, so the true voltage is 0. The range is 2 V. The meter shows 2,1; 2,3; 2,0; 2,2; 2,4 mV. Find the correction and ENOD.</p>
+<ol>
+<li>Mean: <span class="tex">(2{,}1+2{,}3+2{,}0+2{,}2+2{,}4)/5=11{,}0/5=2{,}2</span> mV. It should be 0, so this is the zero offset.</li>
+<li>Correction = the same size, opposite sign: <span class="tex">K=-2{,}2</span> mV. You add it to every later reading.</li>
+<li>Differences from the mean: −0,1; +0,1; −0,2; 0; +0,2 mV.</li>
+<li>Squares: 0,01 + 0,01 + 0,04 + 0 + 0,04 = 0,10 mV².</li>
+<li>Divide by n − 1 = 4 and take the root: <span class="tex">s=\sqrt{0{,}10/4}=\sqrt{0{,}025}=0{,}158</span> mV. This is the noise.</li>
+<li>Same units first: 2 V = 2000 mV. Then <span class="tex">m=2000/0{,}1581=12\,650</span> steps.</li>
+<li><span class="tex">\text{ENOD}=\log_{10}12\,650=4{,}10</span> digits.</li>
+<li>What if you average 25 readings? <span class="tex">\sqrt{25}=5</span>, so <span class="tex">m=5\cdot12\,650\approx63\,200</span> and <span class="tex">\text{ENOD}=4{,}80</span>. Check: <span class="tex">4{,}10+\log_{10}5=4{,}10+0{,}70=4{,}80</span>.</li>
+</ol>
+<p><strong>Do it with me 2: exam level, problem 111 (Zbirka p112).</strong> A voltmeter on the range <span class="tex">U_D=1</span> V reads a voltage eight times: 0,780500; 0,780451; 0,780485; 0,780488; 0,780479; 0,780450; 0,780499; 0,780512 V. The meter has ENOD = 5,7. Its zero correction is <span class="tex">U_{kor}=-0{,}418</span> mV. How large is the type A standard uncertainty?</p>
+<ol>
+<li>All readings start with 0,780. Work only with the last three digits, in µV: 500, 451, 485, 488, 479, 450, 499, 512. This saves a lot of typing.</li>
+<li>Mean: <span class="tex">3864/8=483</span>. So <span class="tex">\bar U=0{,}780483</span> V.</li>
+<li>Differences: 17, −32, 2, 5, −4, −33, 16, 29 µV. They add up to 0, which is a good check.</li>
+<li>Squares: 289 + 1024 + 4 + 25 + 16 + 1089 + 256 + 841 = 3544 µV².</li>
+<li><span class="tex">s_0=\sqrt{3544/7}=\sqrt{506{,}3}=22{,}5</span> µV. This is the scatter of these readings.</li>
+<li>Correct the value: <span class="tex">0{,}780483-0{,}000418=0{,}780065</span> V.</li>
+<li>The zero correction was measured with the same noisy meter, so it has noise too. Get it back from ENOD: <span class="tex">s_{kor}=U_D/10^{5{,}7}=1\ \text{V}/501\,187=2{,}00</span> µV.</li>
+<li>Two independent random parts add as squares: <span class="tex">s_{sk}=\sqrt{22{,}5^2+2{,}00^2}=22{,}59</span> µV. The second part almost disappears, because it is less than 1/5 of the first.</li>
+<li>We use the mean of 8 readings: <span class="tex">u_A=s_{sk}/\sqrt8=22{,}59/2{,}828=7{,}99</span> µV.</li>
+</ol>
+<p>Result: corrected voltage 0,780065 V, <span class="tex">u_A=8{,}0</span> µV, n = 8.</p>
+<p><strong>One more formula: several series.</strong> If you have r series made with the same equipment, a long series should count more than a short one. Weight every <span class="tex">s_i^2</span> with <span class="tex">n_i-1</span>:</p>
+<div class="tex">s_p=\sqrt{\frac{(n_1-1)s_1^2+(n_2-1)s_2^2+\dots}{(n_1-1)+(n_2-1)+\dots}}</div>
+<p>You average the <strong>squares</strong>, and take the root at the end. Problems 109 and 113 then ask how many readings n you need. Write the condition as an equation and <span class="tex">s_p</span> cancels. Example: &quot;the expanded uncertainty (k = 2) should be half of <span class="tex">s_p</span>&quot; means <span class="tex">2s_p/\sqrt n=s_p/2</span>, so <span class="tex">\sqrt n=4</span> and n = 16.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Range 10 V, noise s = 0,5 mV. Find m and ENOD.</li>
+<li>A meter has ENOD 4,3. How many readings must you average to get 5,5?</li>
+<li>Series 1: <span class="tex">s_1=0{,}30</span> mV, <span class="tex">n_1=10</span>. Series 2: <span class="tex">s_2=0{,}40</span> mV, <span class="tex">n_2=20</span>. Find <span class="tex">s_p</span>.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">m=10/0{,}0005=20\,000</span>, ENOD = 4,30.</li>
+<li>The gain is 1,2 digits. <span class="tex">\log_{10}\sqrt n=1{,}2</span>, so <span class="tex">\sqrt n=10^{1{,}2}</span> and <span class="tex">n=10^{2{,}4}=251{,}2</span>. Round up: 252 readings.</li>
+<li><span class="tex">s_p=\sqrt{(9\cdot0{,}30^2+19\cdot0{,}40^2)/(9+19)}=\sqrt{3{,}85/28}=0{,}371</span> mV. It is closer to 0,40, because series 2 is longer.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li>You used the measured value instead of the range. In problem 104 the voltage is 0,46 V, but m uses <span class="tex">U_D=1</span> V. (Problems 108 and 112 do it the other way. See <a href="../../html/meritve/nacrt.html#mistakes-in-the-materials">Mistakes in the materials</a>.)</li>
+<li>You used the <code>ln</code> key. ENOD needs <code>log</code>, base 10.</li>
+<li>V and µV mixed. Turn both into the same unit before dividing.</li>
+<li>The calculator has two standard deviations. Take the one with n − 1 (often called <span class="tex">s_x</span> or <span class="tex">\sigma_{n-1}</span>).</li>
+</ul>
+<p><strong>Done when:</strong> you can explain to someone why 1000 readings give 1,5 more digits, and why they do nothing for the zero offset.</p>
+<p><strong>Next:</strong> read <a href="../../originals/Meritve/1%20Predavanja/08%20-%20Lastnosti%20merilnih%20naprav.pdf">lecture 08</a> p9–13 (the pictures show a signal with 8, 32 and 1024 steps) and lecture 03 p14–16. Then problems 102 and 104 with the solution covered, then 107 alone. After that 111, 108, 109, 113.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/meritve/lekcije-6.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/meritve/lekcije-8.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

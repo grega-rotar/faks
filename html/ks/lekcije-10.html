@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L10 (14 Jan): mobile networks and 5G, Komunikacijski sistemi</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Komunikacijski sistemi</summary><ol><li><a href="../../html/ks/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ks/lekcije.html" href="../../html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
+<li><a data-page="html/ks/lekcije-1.html" href="../../html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
+<li><a data-page="html/ks/lekcije-2.html" href="../../html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
+<li><a data-page="html/ks/lekcije-3.html" href="../../html/ks/lekcije-3.html">L3 (4 Jan): buses and the RS-232 frame</a></li>
+<li><a data-page="html/ks/lekcije-4.html" href="../../html/ks/lekcije-4.html">L4 (6 Jan): Ethernet and the switch</a></li>
+<li><a data-page="html/ks/lekcije-5.html" href="../../html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
+<li><a data-page="html/ks/lekcije-6.html" href="../../html/ks/lekcije-6.html">L6 (9 Jan): subnets with any mask</a></li>
+<li><a data-page="html/ks/lekcije-7.html" href="../../html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
+<li><a data-page="html/ks/lekcije-8.html" href="../../html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
+<li><a data-page="html/ks/lekcije-9.html" href="../../html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
+<li><a data-page="html/ks/lekcije-10.html" href="../../html/ks/lekcije-10.html" aria-current=page>L10 (14 Jan): mobile networks and 5G</a></li>
+<li><a data-page="html/ks/lekcije-11.html" href="../../html/ks/lekcije-11.html">L11 (16 Jan): applications and DNS</a></li>
+<li><a data-page="html/ks/lekcije-12.html" href="../../html/ks/lekcije-12.html">L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details></aside><main class="text" data-page="html/ks/lekcije-10.html"><h2 id="l10-14-jan-mobile-networks-and-5g">L10 (14 Jan): mobile networks and 5G</h2>
+<p><strong>In one sentence:</strong> a mobile network covers the country with many small radio cells, and behind them a core network knows who you are, where you are, and carries your data to the internet.</p>
+<h3 id="words-9">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base station</td>
+<td><strong>bazna postaja</strong></td>
+<td>the mast your phone talks to</td>
+</tr>
+<tr>
+<td>cell</td>
+<td><strong>celica</strong></td>
+<td>the area one base station covers</td>
+</tr>
+<tr>
+<td>frequency reuse</td>
+<td><strong>pouporaba frekvenc</strong></td>
+<td>the same frequency again in a cell far enough away</td>
+</tr>
+<tr>
+<td>handover</td>
+<td><strong>predaja, handover</strong></td>
+<td>moving to another cell without losing the call</td>
+</tr>
+<tr>
+<td>core</td>
+<td><strong>jedro</strong></td>
+<td>the central part with the control functions</td>
+</tr>
+<tr>
+<td>user plane, control plane, service plane</td>
+<td><strong>uporabniška, kontrolna, storitvena raven</strong></td>
+<td>your data, the management, the services</td>
+</tr>
+<tr>
+<td>network slicing</td>
+<td><strong>rezinjenje omrežja</strong></td>
+<td>several virtual networks on the same equipment</td>
+</tr>
+<tr>
+<td>delay</td>
+<td><strong>zakasnitev, latenca</strong></td>
+<td>how long a packet needs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-9">The idea</h3>
+<p><strong>Why cells?</strong> The state sells only a few frequencies. One huge mast would have to share them among everybody. Many small cells can use the same frequencies again and again. Smaller cells mean more capacity for the same area. The rule on P7 p29: two cells with the same frequency need a distance $d &gt; 2r$, where $r$ is the radius of a cell.</p>
+<p><strong>Generations, very short</strong> (P7 p5): 1G voice. 2G voice, SMS, a little data. 3G more data. 4G everything over IP, fast data. 5G very fast data, and many things connected.</p>
+<p><strong>What 5G wants to do</strong> (P9b p41):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>For</th>
+<th>Key number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>eMBB</strong></td>
+<td>fast internet, video</td>
+<td>peak 20 Gbit/s</td>
+</tr>
+<tr>
+<td><strong>mMTC</strong></td>
+<td>very many small sensors</td>
+<td>up to 1 million devices per km² in the picture, 200 000 in the text of the same slide</td>
+</tr>
+<tr>
+<td><strong>URLLC</strong></td>
+<td>robots, vehicles</td>
+<td>under 1 ms on the air, 99.999 % reliable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The 5G core</strong> is a team of programs (<strong>omrežne funkcije</strong>) on ordinary servers:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Everyday job</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AMF</strong></td>
+<td>reception desk</td>
+<td>access, sign-in, mobility</td>
+</tr>
+<tr>
+<td><strong>AUSF</strong></td>
+<td>ID check</td>
+<td>authentication</td>
+</tr>
+<tr>
+<td><strong>UDM</strong></td>
+<td>customer file</td>
+<td>subscriber data</td>
+</tr>
+<tr>
+<td><strong>SMF</strong></td>
+<td>planner</td>
+<td>sets up the data session (<strong>PDU Session</strong>), gives the IP address, controls the UPF</td>
+</tr>
+<tr>
+<td><strong>PCF</strong></td>
+<td>rule book</td>
+<td>QoS (quality of service: who gets how much and how fast), limits, charging</td>
+</tr>
+<tr>
+<td><strong>UPF</strong></td>
+<td>delivery van</td>
+<td><strong>the only one that carries your data</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NSA or SA?</strong> <strong>NSA</strong> (non-standalone): 5G radio, but still the 4G core. <strong>SA</strong> (standalone): 5G radio and 5G core. Only SA gives you everything, for example slicing.</p>
+<p><strong>Sharing the radio:</strong> 4G and 5G use OFDMA (L9). 2G first split by frequency and place (cells), then by time slots (TDM).</p>
+<h3 id="do-it-with-me-a-very-easy-one-9">Do it with me: a very easy one</h3>
+<p>You switch on your phone and open a page. Who works, in which order?</p>
+<ol>
+<li>The phone finds a base station (5G NR, the radio part).</li>
+<li><strong>AMF</strong> takes the sign-in. <strong>AUSF</strong> checks who you are with the data from <strong>UDM</strong>.</li>
+<li><strong>SMF</strong> sets up a PDU session and gives the phone an IP address. <strong>PCF</strong> tells it the rules of your subscription.</li>
+<li>Your data goes: phone, base station, <strong>UPF</strong>, internet. AMF and SMF never see it.</li>
+</ol>
+<h3 id="do-it-with-me-exam-level-9">Do it with me: exam level</h3>
+<p><strong>700 MHz or 3500 MHz?</strong> An operator has 10 MHz of bandwidth at 700 MHz and 140 MHz at 3500 MHz (numbers like those of Telekom Slovenije on P7 p38). Same mast, same power, same antennas, same distance. At 3500 MHz the phone has $S/N = 15$. Compare the received power and the capacity.</p>
+<ol>
+<li>Friis: the received power falls with the square of frequency. Ratio of frequencies: $3500 / 700 = 5$. So at 700 MHz the signal is $5^2 = 25$ times stronger.</li>
+<li>In dB: $25 = 100 / 4$, so $20 - 6 =$ <strong>14 dB</strong> stronger.</li>
+<li>With the same noise, at 700 MHz $S/N = 15 \cdot 25 = 375$.</li>
+<li>Capacity at 3500 MHz: $C = 140 \cdot \log_2(16) = 140 \cdot 4 =$ <strong>560 Mbit/s</strong>.</li>
+<li>Capacity at 700 MHz: $C = 10 \cdot \log_2(376)$. $2^8 = 256$ and $2^9 = 512$, so the logarithm is between 8 and 9 (exactly 8.55). $C \approx$ <strong>86 Mbit/s</strong>.</li>
+<li>Conclusion in words: the low frequency reaches further and better through walls, so you need fewer masts. The high frequency has much more bandwidth, so it gives more capacity where many people are. Operators use both. This is exactly the argument on P6a p29.</li>
+</ol>
+<p>(I simplified: the noise also grows with bandwidth. The conclusion is the same.)</p>
+<p><strong>Signal from your phone:</strong> −53 dBm. $-53 = -50 - 3$: 10 nW / 2 = <strong>5 nW</strong>. By the table in Vaja 8 p2 this is &quot;zelo dober&quot; (−65 dBm or more).</p>
+<h3 id="your-turn-9">Your turn</h3>
+<ol>
+<li>Which function: (a) gives the phone its IP address, (b) carries a video, (c) keeps your subscription data, (d) handles moving to another cell?</li>
+<li>At place A you measure −65 dBm, at place C −95 dBm. How many times stronger is A? For GSM the phone shows ASU = 10 (ASU is the phone's own number for signal strength). How many dBm is that? ($P = 2 \cdot ASU - 113$, Vaja 8 avditorna p7.)</li>
+<li>Cells have a radius of 500 m. How far apart must two cells with the same frequency be? What do you gain and what do you pay when you make cells smaller?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>(a) SMF, (b) UPF, (c) UDM, (d) AMF.</li>
+<li>30 dB = 1000 times. $2 \cdot 10 - 113 = -93$ dBm.</li>
+<li>More than $2 \cdot 500 = 1000$ m. You gain capacity (frequencies are used more often, fewer users per cell). You pay with more base stations and more handovers.</li>
+</ol>
+</details>
+<h3 id="stuck-9">Stuck?</h3>
+<ul>
+<li><strong>Too many short names.</strong> For a pass you need AMF, SMF, UPF, UDM, PCF: the ones P7 p18 calls &quot;bistvene&quot;.</li>
+<li><strong>&quot;Higher frequency means faster.&quot;</strong> Not by itself. It is faster because there is more free bandwidth up there.</li>
+<li><strong>The nearest mast is not always yours.</strong> It can be full, or something blocks it, or another operator owns it.</li>
+</ul>
+<h3 id="done-when-9">Done when</h3>
+<p>You can draw phone, base station, AMF, SMF, UPF and internet, and show with two colours where signalling goes and where data goes.</p>
+<h3 id="next-9">Next</h3>
+<p><a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/12%20P7%20-%20Mobilne%20komunikacije.pdf">P7</a> p7, p24, p28, p29 (marked Pomni), plus p16 to p18, p26 and p35. Then the questions on <a href="../../originals/Komunikacijski%20sistemi/2%20Vaje/13%20Vaja%208%20-%20Mobilne%20Komunikacije.pdf">Vaja 8</a> p2 and p4. Skim <a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/15%20P8c%20-%20Vabljeno%20predavanje%20Miha%20King%20-%205G%20skozi%20o%C4%8Di%20mobilnega%20operaterja%20-%20Telekom%20Slovenije.pdf">P8c</a> p4, p21 and p30 only if you have time.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ks/lekcije-9.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ks/lekcije-11.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Step 6: Gradient, divergence, rotor, potential, Matematika III</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Matematika III</summary><ol><li><a href="../../Matematika%20III/PLAN.html">Načrt</a></li>
+<li><a data-page="html/mat/lekcije1.html" href="../../html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
+<li><a data-page="html/mat/lekcije1-1.html" href="../../html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
+<li><a data-page="html/mat/lekcije1-2.html" href="../../html/mat/lekcije1-2.html">Step 1: Curves</a></li>
+<li><a data-page="html/mat/lekcije1-3.html" href="../../html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
+<li><a data-page="html/mat/lekcije1-4.html" href="../../html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
+<li><a data-page="html/mat/lekcije1-5.html" href="../../html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
+<li><a data-page="html/mat/lekcije1-6.html" href="../../html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
+<li><a data-page="html/mat/lekcije3.html" href="../../html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
+<li><a data-page="html/mat/lekcije3-1.html" href="../../html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
+<li><a data-page="html/mat/lekcije3-2.html" href="../../html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
+<li><a data-page="html/mat/lekcije3-3.html" href="../../html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
+<li><a data-page="html/mat/lekcije3-4.html" href="../../html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
+<li><a data-page="html/mat/lekcije3-5.html" href="../../html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
+<li><a data-page="html/mat/lekcije3-6.html" href="../../html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
+<li><a data-page="html/mat/lekcije2.html" href="../../html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
+<li><a data-page="html/mat/lekcije2-1.html" href="../../html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
+<li><a data-page="html/mat/lekcije2-2.html" href="../../html/mat/lekcije2-2.html" aria-current=page>Step 6: Gradient, divergence, rotor, potential</a></li>
+<li><a data-page="html/mat/lekcije2-3.html" href="../../html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
+<li><a data-page="html/mat/lekcije2-4.html" href="../../html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
+<li><a data-page="html/mat/lekcije2-5.html" href="../../html/mat/lekcije2-5.html">Step 8: Green</a></li>
+<li><a data-page="html/mat/lekcije2-6.html" href="../../html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
+<li><a data-page="html/mat/lekcije2-7.html" href="../../html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
+<li><a data-page="html/mat/lekcije2-8.html" href="../../html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details></aside><main class="text" data-page="html/mat/lekcije2-2.html"><h2 id="step-6-gradient-divergence-rotor-potential">Step 6: Gradient, divergence, rotor, potential</h2>
+<h3 id="in-one-sentence">In one sentence</h3>
+<p>Three small recipes made of partial derivatives tell you where a number field grows fastest (grad), where a vector field flows out (div) and where it spins (rot). The three theorems can't be used without them.</p>
+<h3 id="words">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>partial derivative <span class="tex">u_x</span></td>
+<td>parcialni odvod</td>
+<td>derivative with respect to x, where y and z are treated as plain numbers</td>
+</tr>
+<tr>
+<td>gradient, <span class="tex">\operatorname{grad}u</span> or <span class="tex">\nabla u</span></td>
+<td>gradient</td>
+<td>arrow in the direction where u grows fastest</td>
+</tr>
+<tr>
+<td>directional derivative</td>
+<td>smerni odvod</td>
+<td>how fast u changes if you go in a given direction</td>
+</tr>
+<tr>
+<td>divergence, <span class="tex">\operatorname{div}\vec V</span></td>
+<td>divergenca</td>
+<td>number: how much flows out of a point</td>
+</tr>
+<tr>
+<td>curl, <span class="tex">\operatorname{rot}\vec V</span></td>
+<td>rotor</td>
+<td>arrow: the axis and strength of the spin</td>
+</tr>
+<tr>
+<td>potential</td>
+<td>potencial</td>
+<td>a scalar field u with <span class="tex">\operatorname{grad}u=\vec V</span></td>
+</tr>
+<tr>
+<td>potential field</td>
+<td>potencialno polje</td>
+<td>a field that has a potential</td>
+</tr>
+<tr>
+<td>level surface</td>
+<td>nivojska ploskev</td>
+<td>all points where u has the same value</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sign ∇ is called &quot;nabla&quot;. It only means &quot;take the partial derivatives&quot;.</p>
+<h3 id="the-idea">The idea</h3>
+<p><strong>Gradient: you stand on a hill.</strong> The height is u. The gradient is an arrow on the map (not up into the air). It shows which way to walk for the steepest climb, and its length says how steep it is there. Walk across the slope and the height doesn't change, so the gradient is perpendicular to the lines of equal height. In space it is perpendicular to the level surface.</p>
+<p>If you walk in another direction <span class="tex">\vec e</span>, you feel only a part of the steepness:</p>
+<div class="tex">\frac{\partial u}{\partial\vec e}=\operatorname{grad}u\cdot\frac{\vec e}{|\vec e|}</div>
+<p>The dot is the dot product: multiply matching components and add. We divide by the length <span class="tex">|\vec e|</span> because only the direction matters, not how long somebody drew the arrow.</p>
+<p><strong>Divergence: a tap or a drain.</strong> Put a tiny box around a point. More flows out than in: div &gt; 0, there is a tap inside (<strong>izvir</strong>). More flows in: div &lt; 0, a drain (<strong>ponor</strong>). Field A above has div = 1 + 1 = 2 everywhere.</p>
+<p><strong>Rotor: a tiny paddle wheel.</strong> Put it in the water. If it turns, rot is not zero. The axis of the wheel is the direction of rot, by the right-hand rule: fingers turn with the water, the thumb is rot. Field B lies in the plane, spins counterclockwise, and has rot = (0, 0, 2), straight up at you.</p>
+<p><strong>The recipes</strong> for <span class="tex">\vec V=(P,Q,R)</span>:</p>
+<div class="tex">\operatorname{grad}u=(u_x,\,u_y,\,u_z)\qquad \operatorname{div}\vec V=P_x+Q_y+R_z</div>
+<div class="tex">\operatorname{rot}\vec V=(R_y-Q_z,\;\;P_z-R_x,\;\;Q_x-P_y)</div>
+<p>How to remember rot: component number 1 uses only letters 2 and 3, component 2 uses 3 and 1, component 3 uses 1 and 2. Always in the circle x → y → z → x and P → Q → R → P.</p>
+<p><strong>What goes in, what comes out.</strong> Some exam questions ask only this.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>You put in</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grad</td>
+<td>a scalar field (numbers)</td>
+<td>a vector field</td>
+</tr>
+<tr>
+<td>div</td>
+<td>a vector field</td>
+<td>a scalar field (numbers)</td>
+</tr>
+<tr>
+<td>rot</td>
+<td>a vector field</td>
+<td>a vector field</td>
+</tr>
+</tbody>
+</table></div>
+<p>So rot(grad u) makes sense and is always (0, 0, 0). But rot(div V) does not exist, because div V is a number and rot needs a vector.</p>
+<p><strong>Potential.</strong> Sometimes a vector field is the gradient of some u. Then the whole field hides in one function, and step 7 becomes very short. The test is rot V = (0, 0, 0). In this course's exercises the test is enough (Sklop 06 p6 says so). In the theory exam you must add a condition on the region. Either every loop in it can be shrunk to a point without leaving it (<strong>enostavno povezano območje</strong>, P16 p8), or it has one point from which you see all the others in a straight line (<strong>zvezdasto območje</strong>, star-shaped, P13 2026 p14–15).</p>
+<h3 id="do-it-with-me">Do it with me</h3>
+<p><strong>Easy.</strong> For <span class="tex">\vec V=(2xy,\;x^2+z,\;y)</span> find div, rot and the potential if there is one.</p>
+<ol>
+<li>Name the parts: P = 2xy, Q = x² + z, R = y.</li>
+<li>div: <span class="tex">P_x=2y</span> (y is a plain number here), <span class="tex">Q_y=0</span> (there is no y in Q), <span class="tex">R_z=0</span>. So div V = 2y.</li>
+<li>rot, one component at a time:
+<ul>
+<li><span class="tex">R_y-Q_z=1-1=0</span></li>
+<li><span class="tex">P_z-R_x=0-0=0</span></li>
+<li><span class="tex">Q_x-P_y=2x-2x=0</span></li>
+</ul>
+</li>
+<li>rot V = (0, 0, 0), so there is a potential u with <span class="tex">u_x=P</span>, <span class="tex">u_y=Q</span>, <span class="tex">u_z=R</span>. Undo each derivative by integrating:
+<ul>
+<li><span class="tex">\int 2xy\,dx=x^2y</span>, because y is only a number here and ∫2x dx = x²</li>
+<li><span class="tex">\int (x^2+z)\,dy=x^2y+zy</span></li>
+<li><span class="tex">\int y\,dz=yz</span></li>
+</ul>
+</li>
+<li>Collect every different term <strong>once</strong>: x²y and yz. So <span class="tex">u=x^2y+yz+C</span>.</li>
+<li>Check by differentiating: <span class="tex">u_x=2xy</span>, <span class="tex">u_y=x^2+z</span>, <span class="tex">u_z=y</span>. That is V.</li>
+</ol>
+<p><strong>Exam level:</strong> <a href="../../originals/Matematika%20III/3%20Naloge%20in%20izpiti/Kolokvij%202/kol_mat3_2024_2.pdf">K2 2024 no. 1</a>, 15 points.</p>
+<p><em>Given are <span class="tex">\vec e_1=(3,4,0)</span>, <span class="tex">\vec e_2=(-2,2,1)</span>, the point T(2, 0, 1) and <span class="tex">u=xyz^2-xz</span>. Does u change faster in T in the direction e₁ or e₂? Find a vector in whose direction u changes even faster.</em></p>
+<ol>
+<li>
+<p>Gradient: <span class="tex">u_x=yz^2-z</span>, <span class="tex">u_y=xz^2</span> (there is no y in xz, so it gives 0), <span class="tex">u_z=2xyz-x</span>. In the last one the derivative of z² is 2z and the derivative of z is 1.</p>
+</li>
+<li>
+<p>Put in x = 2, y = 0, z = 1:</p>
+<ul>
+<li><span class="tex">u_x=0\cdot1-1=-1</span></li>
+<li><span class="tex">u_y=2\cdot1=2</span></li>
+<li><span class="tex">u_z=2\cdot2\cdot0\cdot1-2=-2</span></li>
+</ul>
+<p>So grad u(T) = (−1, 2, −2).</p>
+</li>
+<li>
+<p>Lengths: <span class="tex">|\vec e_1|=\sqrt{9+16+0}=\sqrt{25}=5</span> and <span class="tex">|\vec e_2|=\sqrt{4+4+1}=\sqrt9=3</span>.</p>
+</li>
+<li>
+<p>Directional derivatives:</p>
+</li>
+</ol>
+<div class="tex">\frac{(-1)\cdot3+2\cdot4+(-2)\cdot0}{5}=\frac{5}{5}=1\qquad\qquad \frac{(-1)(-2)+2\cdot2+(-2)\cdot1}{3}=\frac{4}{3}</div>
+<ol start="5">
+<li>4/3 &gt; 1, so u changes faster in the direction of e₂.</li>
+<li>Fastest of all is the gradient itself, so take <span class="tex">\vec e=(-1,2,-2)</span>. The derivative in that direction is its length: <span class="tex">\sqrt{1+4+4}=3</span>, and 3 &gt; 4/3.</li>
+</ol>
+<h3 id="your-turn">Your turn</h3>
+<ol>
+<li>u = x²y + z³. Find grad u in T(1, 2, 1) and the derivative in the direction <span class="tex">\vec e=(2,-1,2)</span>.</li>
+<li><span class="tex">\vec V=(xz,\;-y^2,\;2yz)</span>. Find div V and rot V. Does V have a potential?</li>
+<li><span class="tex">\vec V=(2x+yz,\;xz+1,\;xy+2z)</span>. Show that it has a potential and find it.</li>
+</ol>
+<details>
+<summary><b>Answers</b></summary>
+<ol>
+<li>grad u = (2xy, x², 3z²), in T that is (4, 1, 3). <span class="tex">|\vec e|=\sqrt{4+1+4}=3</span>. Derivative = (4·2 − 1·1 + 3·2)/3 = <strong>13/3</strong>.</li>
+<li>div V = z − 2y + 2y = <strong>z</strong>. rot V = (2z − 0, x − 0, 0 − 0) = <strong>(2z, x, 0)</strong>. It is not zero, so there is <strong>no potential</strong>.</li>
+<li>rot V = (x − x, y − y, z − z) = (0, 0, 0). The three integrals are x² + xyz, then xyz + y, then xyz + z². Each term once: <strong>u = x² + xyz + y + z² + C</strong>.</li>
+</ol>
+</details>
+<h3 id="stuck">Stuck?</h3>
+<ul>
+<li><strong>You forgot to divide by <span class="tex">|\vec e|</span>.</strong> Then the answer depends on how long the arrow is, which makes no sense.</li>
+<li><strong>The middle component of rot has the wrong sign.</strong> It is <span class="tex">P_z-R_x</span>, not <span class="tex">R_x-P_z</span>.</li>
+<li><strong>You added the three integrals of the potential.</strong> Don't add. xyz appears three times but goes into u once.</li>
+<li><strong>A letter that is frozen gives 0, not itself.</strong> The derivative of z with respect to x is 0. The derivative of xz with respect to x is z.</li>
+</ul>
+<h3 id="done-when">Done when</h3>
+<p>You can check yourself without a solution: invent any u, compute grad u, then take the rot of that. You must get (0, 0, 0). Do five in a row without an error.</p>
+<h3 id="next">Next</h3>
+<ul>
+<li>Read <a href="../../originals/Matematika%20III/1%20Predavanja/P11%20-%20Uporaba%20trojnega%20integrala%2C%20skalarno%20in%20vektorsko%20polje%2C%20gradient%20%282022%29.pdf">P11</a> p11–20 (gradient), <a href="../../originals/Matematika%20III/1%20Predavanja/P12%20-%20Gradient%2C%20Laplaceov%20operator%2C%20divergenca%20%282025%29.pdf">P12</a> p6–10 (divergence), <a href="../../originals/Matematika%20III/1%20Predavanja/P13%20-%20Rotor%2C%20Laplaceova%20ena%C4%8Dba%20%282026%2C%20P16%29.pdf">P13 2026</a> p3–18 (rotor and potential).</li>
+<li>Solved examples: <a href="../../originals/Matematika%20III/2%20Vaje/Avditorne%20%28as.%20Cafuta%29/Sklop%2006%20-%20Teorija%20polja%20-%202026.pdf">Sklop 06</a> p3–5 (gradient, directional derivative), p7–8 (potential). More with answers on p10.</li>
+<li>Core problems: <a class="q" href="../../app/index.html#one/mat:K2_2024:1">K2 2024 no. 1</a> again on a blank page, <a class="q" href="../../app/index.html#one/mat:2019_2:1">2019_2 no. 1</a>, <a class="q" href="../../app/index.html#one/mat:K2_2021:1">K2 2021 no. 1</a>. The rest of the <a href="../../Matematika%20III/PLAN.html#k6">step 6 list</a> is for spare time.</li>
+<li>In <a class="q" href="../../app/index.html#one/mat:K2_2021:1">K2 2021 no. 1</a> the sign ∇g is grad g, and f∇g is a number times a vector: <span class="tex">(fg_x,fg_y,fg_z)</span>. You need the product rule, for example <span class="tex">(fg_z)_y=f_yg_z+fg_{zy}</span>.</li>
+<li>In <a class="q" href="../../app/index.html#one/mat:2019_2:1">2019_2 no. 1</a> the official solution takes E = grad u. In physics, and in OE II, it is E = −grad u. In this exam follow the official way, and write down which one you use. Also, <strong>log</strong> in this course means the natural logarithm ln.</li>
+</ul>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/mat/lekcije2-1.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/mat/lekcije2-3.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

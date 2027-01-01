@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L11 (16 Jan): applications and DNS, Komunikacijski sistemi</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Komunikacijski sistemi</summary><ol><li><a href="../../html/ks/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ks/lekcije.html" href="../../html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
+<li><a data-page="html/ks/lekcije-1.html" href="../../html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
+<li><a data-page="html/ks/lekcije-2.html" href="../../html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
+<li><a data-page="html/ks/lekcije-3.html" href="../../html/ks/lekcije-3.html">L3 (4 Jan): buses and the RS-232 frame</a></li>
+<li><a data-page="html/ks/lekcije-4.html" href="../../html/ks/lekcije-4.html">L4 (6 Jan): Ethernet and the switch</a></li>
+<li><a data-page="html/ks/lekcije-5.html" href="../../html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
+<li><a data-page="html/ks/lekcije-6.html" href="../../html/ks/lekcije-6.html">L6 (9 Jan): subnets with any mask</a></li>
+<li><a data-page="html/ks/lekcije-7.html" href="../../html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
+<li><a data-page="html/ks/lekcije-8.html" href="../../html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
+<li><a data-page="html/ks/lekcije-9.html" href="../../html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
+<li><a data-page="html/ks/lekcije-10.html" href="../../html/ks/lekcije-10.html">L10 (14 Jan): mobile networks and 5G</a></li>
+<li><a data-page="html/ks/lekcije-11.html" href="../../html/ks/lekcije-11.html" aria-current=page>L11 (16 Jan): applications and DNS</a></li>
+<li><a data-page="html/ks/lekcije-12.html" href="../../html/ks/lekcije-12.html">L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details></aside><main class="text" data-page="html/ks/lekcije-11.html"><h2 id="l11-16-jan-applications-and-dns">L11 (16 Jan): applications and DNS</h2>
+<p><strong>In one sentence:</strong> programs on the internet work by asking and answering (client and server), and DNS is the phone book that turns a name like www.ltfe.org into an IP address.</p>
+<p>You have 90 minutes: 50 for this lesson, then 20 for one IP page and one dB page, then 20 for theory questions from <a href="../../html/ks/nacrt.html#theory-questions">the plan</a>.</p>
+<h3 id="words-10">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>client, server</td>
+<td><strong>odjemalec, strežnik</strong></td>
+<td>asks, answers</td>
+</tr>
+<tr>
+<td>request, response</td>
+<td><strong>zahteva (zahtevek), odgovor</strong></td>
+<td>the two messages</td>
+</tr>
+<tr>
+<td>domain name</td>
+<td><strong>domensko ime</strong></td>
+<td>a name people can read</td>
+</tr>
+<tr>
+<td>top-level domain</td>
+<td><strong>vrhnja domena (TLD)</strong></td>
+<td>the last part: .si, .com</td>
+</tr>
+<tr>
+<td>resolver</td>
+<td><strong>lokalni strežnik DNS</strong></td>
+<td>asks around on your behalf</td>
+</tr>
+<tr>
+<td>root server</td>
+<td><strong>korenski strežnik</strong></td>
+<td>the top of the tree</td>
+</tr>
+<tr>
+<td>authoritative server</td>
+<td><strong>pooblaščeni strežnik</strong></td>
+<td>has the real record</td>
+</tr>
+<tr>
+<td>cache</td>
+<td><strong>predpomnilnik</strong></td>
+<td>answers kept for a while</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-10">The idea</h3>
+<p><strong>Client and server.</strong> The client starts, the server waits and answers many clients. The form of the messages is a <strong>protocol</strong>, usually written in an RFC document. The other way is <strong>peer-to-peer</strong>, where there is no central server.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>For</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP, HTTPS</td>
+<td>web</td>
+<td>80, 443</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>encrypted command line on another computer</td>
+<td>22</td>
+</tr>
+<tr>
+<td>SMTP</td>
+<td><strong>sending</strong> mail, and between mail servers</td>
+<td>25, 587</td>
+</tr>
+<tr>
+<td>IMAP</td>
+<td><strong>reading</strong> mail, kept in sync on all your devices</td>
+<td>(not on the slides)</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>name to IP address</td>
+<td>53 over UDP (the lab sheet leaves it blank for you)</td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>IP settings</td>
+<td>(not on the slides)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A name is read from the right.</strong> <code>www.ltfe.org</code>: <strong>org</strong> is the TLD, <strong>ltfe</strong> is the second-level domain (<strong>SLD</strong>), <strong>www</strong> is the host. The whole name is an <strong>FQDN</strong> (polno domensko ime). TLDs are of three kinds: <strong>gTLD</strong> (.com, .org), <strong>ccTLD</strong> for countries (.si, .at), and new ones (.info, .biz).</p>
+<p><strong>DNS is spread over many servers</strong> (&quot;nihče ne pozna vsakogar&quot;), so there is no single point of failure:</p>
+<pre class="mermaid">sequenceDiagram
+    participant B as Browser
+    participant L as Lokalni DNS
+    participant K as Korenski
+    participant T as TLD .si
+    participant P as Pooblaščeni primer.si
+    B-&gt;&gt;L: 1. www.primer.si?
+    L-&gt;&gt;K: 2. www.primer.si?
+    K-&gt;&gt;L: 3. ask the .si servers
+    L-&gt;&gt;T: 4. www.primer.si?
+    T-&gt;&gt;L: 5. ask the server for primer.si
+    L-&gt;&gt;P: 6. www.primer.si?
+    P-&gt;&gt;L: 7. here is the IP address
+    L-&gt;&gt;B: 8. here is the IP address
+</pre>
+<p>Only step 7 is the real answer. The root and the TLD server only tell you whom to ask next. The local server then keeps the answer for the time called <strong>TTL</strong>.</p>
+<h3 id="do-it-with-me-a-very-easy-one-10">Do it with me: a very easy one</h3>
+<p>Name the parts of <code>vaje.ltfe.org</code> and say which server knows what.</p>
+<ol>
+<li>From the right: <strong>org</strong> = TLD (vrhnja domena). The root servers know who looks after .org.</li>
+<li><strong>ltfe</strong> = second-level domain. The .org servers know which server is responsible for ltfe.org.</li>
+<li><strong>vaje</strong> = host. The authoritative server for ltfe.org knows its IP address.</li>
+</ol>
+<h3 id="do-it-with-me-exam-level-10">Do it with me: exam level</h3>
+<p><strong>What happens from the moment you type http://www.primer.si until you see the page?</strong> Your laptop has just joined the home Wi-Fi. This one question connects L4 to L11. Write it as a numbered list.</p>
+<ol>
+<li><strong>DHCP:</strong> discover, offer, request, ACK. The laptop now has an IP address (say 192.168.1.77), mask /24, gateway 192.168.1.1 and a DNS server.</li>
+<li><strong>DNS:</strong> the browser needs the IP address of www.primer.si. The question goes to the local DNS server, port 53, UDP. First time: steps 1 to 8 in the drawing.</li>
+<li><strong>Local or remote?</strong> The server's IP is not in 192.168.1.0/24, so the packet goes to the gateway.</li>
+<li><strong>ARP:</strong> &quot;who has 192.168.1.1?&quot; The answer is the MAC address of the router. (In practice this comes before step 2: the DNS question also travels in a frame and needs a MAC address.)</li>
+<li><strong>TCP:</strong> SYN, SYN + ACK, ACK with the server on port 80.</li>
+<li><strong>HTTP:</strong> the browser sends <code>GET / HTTP/1.1</code>. Nested: HTTP in TCP, in IP, in the frame.</li>
+<li><strong>NAT:</strong> the home router changes the source 192.168.1.77 to its public address and notes it in the table.</li>
+<li>Routers on the way read the destination IP address and pass the packet on.</li>
+<li>The server answers <code>200 OK</code> with the HTML. The NAT table brings it back to you.</li>
+<li>The browser draws the page and asks for the pictures, each with a new request.</li>
+</ol>
+<p>Second visit: step 1 is done and step 2 is answered from the cache, so it is quicker.</p>
+<h3 id="your-turn-10">Your turn</h3>
+<ol>
+<li>Match: reading mail on two devices, sending mail, remote command line, encrypted web. Give the protocol, and the port where you know it.</li>
+<li>Somebody has already visited www.primer.si through your local DNS server. You now ask for <strong>mail</strong>.primer.si. Which servers must the local one still ask?</li>
+<li><code>ping 8.8.8.8</code> works, but <code>ping rtvslo.si</code> says it can't find the host. What is broken? Which command would you try next?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>IMAP. SMTP (25, 587). SSH (22). HTTPS (443).</li>
+<li>Only the authoritative server for primer.si. Who looks after .si and primer.si is still in the cache (if TTL hasn't run out).</li>
+<li>The network works, because 8.8.8.8 answers. Names don't, so DNS is the problem. Check the DNS server with <code>ipconfig /all</code> and try <code>nslookup rtvslo.si</code>.</li>
+</ol>
+</details>
+<h3 id="stuck-10">Stuck?</h3>
+<ul>
+<li><strong>The local DNS server is not the authoritative one.</strong> Local means &quot;the one that asks for you&quot;.</li>
+<li><strong>TTL has two meanings.</strong> In DNS it is how long an answer may be kept (time). In an IP packet it is how many more routers it may pass (a number of hops). Vaja 9 p4 warns about this.</li>
+<li><strong>DNSSEC is not encryption.</strong> DNSSEC proves that an answer is real. <strong>DoH</strong> and <strong>DoT</strong> hide your questions.</li>
+<li><strong>SMTP or IMAP?</strong> S for sending.</li>
+</ul>
+<h3 id="done-when-10">Done when</h3>
+<p>You can draw the eight DNS steps without looking, and tell the ten-step story aloud in two minutes.</p>
+<h3 id="next-10">Next</h3>
+<p><a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/13%20P8a%20-%20Internetne%20aplikacije%20in%20protokoli.pdf">P8a</a> p4, p5, p6 (marked Pomni) and p7. <a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/14%20P8b%20-%20DNS.pdf">P8b</a> p3, p5, p7 (marked Pomni), p4 and p9. Then answer the questions on <a href="../../originals/Komunikacijski%20sistemi/2%20Vaje/17%20Vaja%209%20-%20PiholeDNS.pdf">Vaja 9</a> p1, p2 and p4.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ks/lekcije-10.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ks/lekcije-12.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L3 · Karnaugh maps and minimal forms, Digitalne strukture</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Digitalne strukture</summary><ol><li><a href="../../html/ds/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ds/lekcije.html" href="../../html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
+<li><a data-page="html/ds/lekcije-1.html" href="../../html/ds/lekcije-1.html">L1 · Number systems and Boolean algebra</a></li>
+<li><a data-page="html/ds/lekcije-2.html" href="../../html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
+<li><a data-page="html/ds/lekcije-3.html" href="../../html/ds/lekcije-3.html" aria-current=page>L3 · Karnaugh maps and minimal forms</a></li>
+<li><a data-page="html/ds/lekcije-4.html" href="../../html/ds/lekcije-4.html">L4 · Multiplexer, decoder, adder, comparator</a></li>
+<li><a data-page="html/ds/lekcije-5.html" href="../../html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
+<li><a data-page="html/ds/lekcije-6.html" href="../../html/ds/lekcije-6.html">L6 · Latches and flip-flops</a></li>
+<li><a data-page="html/ds/lekcije-7.html" href="../../html/ds/lekcije-7.html">L7 · Counters, and building a circuit from a state diagram</a></li>
+<li><a data-page="html/ds/lekcije-8.html" href="../../html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
+<li><a data-page="html/ds/lekcije-9.html" href="../../html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
+<li><a data-page="html/ds/lekcije-10.html" href="../../html/ds/lekcije-10.html">L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details></aside><main class="text" data-page="html/ds/lekcije-3.html"><h2 id="l3--karnaugh-maps-and-minimal-forms">L3 · Karnaugh maps and minimal forms</h2>
+<p><em>Fri 29 Jan, 09:00-12:00</em></p>
+<h3 id="in-one-sentence-2">In one sentence</h3>
+<p>A Karnaugh map is a truth table folded into a small grid, so that you can see with your eyes which rows join into one shorter term, and the shorter the formula, the fewer gates you have to buy and solder.</p>
+<h3 id="words-2">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karnaugh map, K-map</td>
+<td><strong>Karnaughov diagram</strong></td>
+<td>truth table drawn as a grid, one field per row of the table</td>
+</tr>
+<tr>
+<td>Veitch diagram</td>
+<td><strong>Veitchev diagram</strong></td>
+<td>the same grid, but the sides are marked with a line where a variable is 1</td>
+</tr>
+<tr>
+<td>minterm</td>
+<td><strong>minterm</strong> <span class="tex">m_i</span></td>
+<td>product of all variables that is 1 in exactly one row, row number i</td>
+</tr>
+<tr>
+<td>maxterm</td>
+<td><strong>maksterm</strong> <span class="tex">M_i</span></td>
+<td>sum of all variables that is 0 in exactly one row (careful with its number, see below)</td>
+</tr>
+<tr>
+<td>neighbours</td>
+<td><strong>sosednja polja</strong></td>
+<td>two fields that differ in exactly one variable</td>
+</tr>
+<tr>
+<td>to circle a group</td>
+<td><strong>obkrožiti</strong></td>
+<td>draw a loop around 1, 2, 4, 8 or 16 neighbouring fields</td>
+</tr>
+<tr>
+<td>minimal sum of products</td>
+<td><strong>MDNO</strong>, minimalna disjunktivna normalna oblika</td>
+<td>shortest &quot;products joined with +&quot;, read from the ones</td>
+</tr>
+<tr>
+<td>minimal product of sums</td>
+<td><strong>MKNO</strong>, minimalna konjunktivna normalna oblika</td>
+<td>shortest &quot;sums multiplied together&quot;, read from the zeros</td>
+</tr>
+<tr>
+<td>don't care</td>
+<td><strong>poljubna vrednost</strong>, X</td>
+<td>an input that never happens, so you may choose 0 or 1</td>
+</tr>
+<tr>
+<td>realisation pair</td>
+<td><strong>realizacijski par</strong> {A, B}</td>
+<td>A = number of all gate inputs, B = number of gates</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full forms with all minterms or maxterms are <strong>PDNO</strong> and <strong>PKNO</strong> (P = <strong>popolna</strong>, complete). You met them in L2.</p>
+<h3 id="the-idea-2">The idea</h3>
+<p><strong>Why neighbours join.</strong> Look at two products that differ in one variable only:</p>
+<div class="tex">x_1 x_2 x_3 + x_1 \overline{x_2} x_3 = x_1 x_3 (x_2 + \overline{x_2}) = x_1 x_3 \cdot 1 = x_1 x_3</div>
+<p><span class="tex">x_2</span> is 1 in one of them and 0 in the other, so it makes no difference and it drops out. The map only helps you find such pairs quickly.</p>
+<p><strong>The grid.</strong> The columns are <span class="tex">x_1 x_2</span>, the rows are <span class="tex">x_3</span> or <span class="tex">x_3 x_4</span>. The number in each field is the row number of the truth table.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x3 \ x1x2</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>2</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>3</td>
+<td>7</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x3x4 \ x1x2</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00</strong></td>
+<td>0</td>
+<td>4</td>
+<td>12</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>01</strong></td>
+<td>1</td>
+<td>5</td>
+<td>13</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>3</td>
+<td>7</td>
+<td>15</td>
+<td>11</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>2</td>
+<td>6</td>
+<td>14</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>The order is 00, 01, <strong>11, 10</strong>, not 00, 01, 10, 11. This is Gray order: each step changes one bit only. That is what makes fields next to each other real neighbours. The column 10 and the column 00 also differ in one bit, so <strong>the left edge touches the right edge, and the top touches the bottom</strong>. The four corners touch each other too.</p>
+<p><strong>The rules for circling</strong></p>
+<ol>
+<li>A group has 1, 2, 4, 8 or 16 fields and is a rectangle (it may go over the edge). Never 3, never 6.</li>
+<li>Make each group as big as possible. Twice as big means one variable less.</li>
+<li>Use as few groups as possible. Groups may overlap.</li>
+<li>Each group must cover at least one field that no other group covers. Otherwise it is not needed.</li>
+</ol>
+<p>Start with the field that has only one possible biggest group. That group is certain. Then look at what is left.</p>
+<p><strong>Reading a group.</strong> Look at each variable in turn:</p>
+<ul>
+<li>it is the same in the whole group: keep it,</li>
+<li>it changes inside the group: drop it.</li>
+</ul>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>You circle</th>
+<th>Form</th>
+<th>Kept variable is 0</th>
+<th>Kept variable is 1</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ones</td>
+<td>MDNO</td>
+<td>with a bar, <span class="tex">\overline{x}</span></td>
+<td>without a bar, <span class="tex">x</span></td>
+<td>a product per group, join with +</td>
+</tr>
+<tr>
+<td>zeros</td>
+<td>MKNO</td>
+<td>without a bar, <span class="tex">x</span></td>
+<td>with a bar, <span class="tex">\overline{x}</span></td>
+<td>a sum per group, multiply</td>
+</tr>
+</tbody>
+</table></div>
+<p>For zeros everything is the other way round. Reason: circling the zeros gives you <span class="tex">\overline{f}</span>, and De Morgan turns <span class="tex">\overline{\overline{x_1} x_3}</span> into <span class="tex">(x_1 + \overline{x_3})</span>.</p>
+<p><strong>Don't cares.</strong> Put X in the field. When you circle ones, an X may join a group if that makes the group bigger. If it doesn't help, leave it out. You never have to cover an X. When you circle zeros, an X may join them in the same way. Example: a circuit that says 1 when a BCD digit (0 to 9 in four bits) is 5 or more. The codes 10 to 15 never come.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x3x4 \ x1x2</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00</strong></td>
+<td>0</td>
+<td>0</td>
+<td>X</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>01</strong></td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>0</td>
+<td>1</td>
+<td>X</td>
+<td>X</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the X the columns 11 and 10 become one group of eight: <span class="tex">x_1</span>. The rest gives two groups of four:</p>
+<div class="tex">f = x_1 + x_2 x_4 + x_2 x_3</div>
+<p>Without the X you would need three products with three variables each: <span class="tex">x_1 \overline{x_2}\,\overline{x_3} + \overline{x_1} x_2 x_4 + \overline{x_1} x_2 x_3</span>.</p>
+<p><strong>Only NAND, or only NOR.</strong> Negate the formula twice (that changes nothing), then use De Morgan on the inner bar.</p>
+<div class="tex">f = ab + cd = \overline{\overline{ab + cd}} = \overline{\overline{ab} \cdot \overline{cd}}</div>
+<p>Three NAND gates. So <strong>MDNO goes to NAND</strong>: same drawing as AND-OR, every gate becomes NAND.</p>
+<div class="tex">f = (a+b)(c+d) = \overline{\overline{(a+b)(c+d)}} = \overline{\overline{(a+b)} + \overline{(c+d)}}</div>
+<p>Three NOR gates. So <strong>MKNO goes to NOR</strong>.</p>
+<p>One trap: a term with a single letter goes straight to the last gate, <strong>negated</strong>. For example <span class="tex">x_1 + x_2\overline{x_3}</span> becomes <span class="tex">\overline{\overline{x_1} \cdot \overline{x_2 \overline{x_3}}}</span>.</p>
+<p><strong>Realizacijski par {A, B}.</strong> Zbirka p23 defines it: A is the number of all inputs, B is the number of all logic gates in the circuit. Count like this:</p>
+<ul>
+<li>A: for each gate in the circuit count its input wires, also the wires that go into the <strong>last</strong> gate. Add them.</li>
+<li>B: count the gates, also the last one.</li>
+<li>Inverters for <span class="tex">\overline{x}</span> are not counted when the task says both forms are available (<strong>&quot;spremenljivke v negirani in nenegirani obliki&quot;</strong>).</li>
+</ul>
+<p>For <span class="tex">x_1 + x_2\overline{x_3}</span> with NAND: the first gate has 2 inputs, the last one has 2 inputs (<span class="tex">\overline{x_1}</span> and the first gate). Pair {4, 2}. For <span class="tex">(x_1+x_2)(x_1+\overline{x_3})</span> with NOR: 2 + 2 + 2 inputs, 3 gates. Pair {6, 3}. It is the same function (it is the function of problem 1.17), so NAND wins.</p>
+<p>Smaller is better. When a task says <strong>&quot;v smislu realizacijskega para omogočajo optimalno realizacijo&quot;</strong>, it wants: both minimal forms, both pairs, pick the smaller one, draw it.</p>
+<h3 id="do-it-with-me-2">Do it with me</h3>
+<p><strong>Easy.</strong> Minimise <span class="tex">f(x_1,x_2,x_3) = \sum 0, 2, 4, 6, 7</span>.</p>
+<p>The sign <span class="tex">\sum</span> lists the rows where f = 1. Put the ones in the fields 0, 2, 4, 6, 7, zeros elsewhere.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x3 \ x1x2</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 1, the biggest group. The whole row <span class="tex">x_3 = 0</span> is four ones. <span class="tex">x_1</span> changes, <span class="tex">x_2</span> changes, only <span class="tex">x_3 = 0</span> stays. Term: <span class="tex">\overline{x_3}</span>.</p>
+<p>Step 2, what is left. Only field 7 (column 11, row 1). Alone it would be <span class="tex">x_1 x_2 x_3</span>. Its neighbour above is also 1, so take both: the column 11. <span class="tex">x_3</span> changes and drops out. Term: <span class="tex">x_1 x_2</span>.</p>
+<div class="tex">f_{MDNO} = \overline{x_3} + x_1 x_2</div>
+<p>Step 3, the same with zeros. Zeros are in the fields 1, 3, 5.</p>
+<ul>
+<li>Fields 1 and 3: <span class="tex">x_1 = 0</span> and <span class="tex">x_3 = 1</span> stay. For zeros we flip: <span class="tex">(x_1 + \overline{x_3})</span>.</li>
+<li>Fields 1 and 5: over the edge, columns 00 and 10. <span class="tex">x_2 = 0</span> and <span class="tex">x_3 = 1</span> stay: <span class="tex">(x_2 + \overline{x_3})</span>.</li>
+</ul>
+<div class="tex">f_{MKNO} = (x_1 + \overline{x_3})(x_2 + \overline{x_3})</div>
+<p>Check: multiply with the rule <span class="tex">(a+c)(b+c) = ab + c</span>. You get <span class="tex">x_1 x_2 + \overline{x_3}</span>, the same function.</p>
+<p><strong>Exam level</strong> (my own function, same kind of task as AV2 p13 and 1.17). Write <span class="tex">f(x_1,x_2,x_3,x_4) = \sum 0, 1, 2, 5, 8, 9, 10</span> in MDNO and MKNO and realise it with NAND or NOR, whichever gives the better realizacijski par. Both <span class="tex">x</span> and <span class="tex">\overline{x}</span> are available.</p>
+<p>Step 1, the map.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x3x4 \ x1x2</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00</strong></td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>01</strong></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 2, the ones.</p>
+<ul>
+<li>Field 2 (column 00, row 10): its biggest group is the <strong>four corners</strong> 0, 2, 8, 10. <span class="tex">x_1</span> changes, <span class="tex">x_3</span> changes. <span class="tex">x_2 = 0</span>, <span class="tex">x_4 = 0</span> stay: <span class="tex">\overline{x_2}\,\overline{x_4}</span>.</li>
+<li>Field 9 (column 10, row 01): group 0, 1, 8, 9, the top two rows over the left and right edge. <span class="tex">x_2 = 0</span>, <span class="tex">x_3 = 0</span> stay: <span class="tex">\overline{x_2}\,\overline{x_3}</span>.</li>
+<li>Field 5 (column 01, row 01): only one neighbour is 1, field 1. Group 1, 5: <span class="tex">x_1 = 0</span>, <span class="tex">x_3 = 0</span>, <span class="tex">x_4 = 1</span> stay: <span class="tex">\overline{x_1}\,\overline{x_3} x_4</span>.</li>
+</ul>
+<p>All seven ones are covered:</p>
+<div class="tex">f_{MDNO} = \overline{x_2}\,\overline{x_4} + \overline{x_2}\,\overline{x_3} + \overline{x_1}\,\overline{x_3} x_4</div>
+<p>Step 3, the zeros. They are in 3, 4, 6, 7, 11, 12, 13, 14, 15.</p>
+<ul>
+<li>Row 11, fields 3, 7, 15, 11: <span class="tex">x_3 = 1</span>, <span class="tex">x_4 = 1</span> stay. Flip: <span class="tex">(\overline{x_3} + \overline{x_4})</span>.</li>
+<li>Column 11, fields 12, 13, 15, 14: <span class="tex">x_1 = 1</span>, <span class="tex">x_2 = 1</span> stay. Flip: <span class="tex">(\overline{x_1} + \overline{x_2})</span>.</li>
+<li>Fields 4, 12, 6, 14, columns 01 and 11, top row and bottom row: <span class="tex">x_2 = 1</span>, <span class="tex">x_4 = 0</span> stay. Flip: <span class="tex">(\overline{x_2} + x_4)</span>.</li>
+</ul>
+<div class="tex">f_{MKNO} = (\overline{x_3} + \overline{x_4})(\overline{x_1} + \overline{x_2})(\overline{x_2} + x_4)</div>
+<p>Step 4, the pairs.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>First-level gates</th>
+<th>Last gate</th>
+<th>{A, B}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MDNO, NAND</td>
+<td>2 + 2 + 3 = 7 inputs, 3 gates</td>
+<td>3 inputs, 1 gate</td>
+<td>{10, 4}</td>
+</tr>
+<tr>
+<td>MKNO, NOR</td>
+<td>2 + 2 + 2 = 6 inputs, 3 gates</td>
+<td>3 inputs, 1 gate</td>
+<td><strong>{9, 4}</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Same number of gates, one input less with NOR. NOR wins.</p>
+<p>Step 5, negate twice and draw.</p>
+<div class="tex">f = \overline{\overline{(\overline{x_3} + \overline{x_4})} + \overline{(\overline{x_1} + \overline{x_2})} + \overline{(\overline{x_2} + x_4)}}</div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Type</th>
+<th>Inputs</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>NOR</td>
+<td><span class="tex">\overline{x_3}</span>, <span class="tex">\overline{x_4}</span></td>
+<td>a</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>NOR</td>
+<td><span class="tex">\overline{x_1}</span>, <span class="tex">\overline{x_2}</span></td>
+<td>b</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>NOR</td>
+<td><span class="tex">\overline{x_2}</span>, <span class="tex">x_4</span></td>
+<td>c</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>NOR</td>
+<td>a, b, c</td>
+<td>f</td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 6, test one row. Row 5 is <span class="tex">x_1x_2x_3x_4 = 0101</span>. a = NOR(1, 0) = 0, b = NOR(1, 0) = 0, c = NOR(0, 1) = 0, so f = NOR(0, 0, 0) = 1. The map says 1. Good.</p>
+<h3 id="your-turn-2">Your turn</h3>
+<ol>
+<li>Find MDNO and MKNO of <span class="tex">f(x_1,x_2,x_3) = \sum 1, 3, 5, 6, 7</span>.</li>
+<li><span class="tex">f(x_1,x_2,x_3,x_4) = \sum 0, 2, 8, 10, 11, 12, 13, 14, 15</span>. Find MDNO, MKNO, both pairs {A, B}, and say which gates you take.</li>
+<li><span class="tex">f(x_1,x_2,x_3) = \prod 0, 1, 2, 6</span>, with the Zbirka's numbering of maxterms. Find MDNO and MKNO.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>
+<p>The row <span class="tex">x_3 = 1</span> is four ones: <span class="tex">x_3</span>. Field 6 joins with 7: <span class="tex">x_1 x_2</span>.</p>
+<p>MDNO <span class="tex">= x_3 + x_1 x_2</span>. The zeros are 0, 2, 4: MKNO <span class="tex">= (x_1 + x_3)(x_2 + x_3)</span>.</p>
+</li>
+<li>
+<p>Four corners: <span class="tex">\overline{x_2}\,\overline{x_4}</span>. Column 11: <span class="tex">x_1 x_2</span>. Fields 10, 11, 14, 15: <span class="tex">x_1 x_3</span>.</p>
+<p>MDNO <span class="tex">= \overline{x_2}\,\overline{x_4} + x_1 x_2 + x_1 x_3</span>, pair {2+2+2+3, 4} = <strong>{9, 4}</strong>.</p>
+<p>Zeros: fields 1, 3, 5, 7, then 4, 5, 6, 7, then 1 and 9 over the edge. MKNO <span class="tex">= (x_1 + \overline{x_4})(x_1 + \overline{x_2})(x_2 + x_3 + \overline{x_4})</span>, pair {2+2+3+3, 4} = {10, 4}. Take NAND.</p>
+</li>
+<li>
+<p>Key step: <span class="tex">M_i</span> puts a zero in row 7 - i. So the zeros are in rows 7, 6, 5, 1 and the ones in 0, 2, 3, 4.</p>
+<p>MDNO <span class="tex">= \overline{x_2}\,\overline{x_3} + \overline{x_1} x_2</span>, MKNO <span class="tex">= (x_2 + \overline{x_3})(\overline{x_1} + \overline{x_2})</span>.</p>
+<p>If you got <span class="tex">x_2 x_3 + x_1 \overline{x_2}</span>, you put the zeros in rows 0, 1, 2, 6. That is the numbering of other books, not of this one.</p>
+</li>
+</ol>
+</details>
+<h3 id="stuck-2">Stuck?</h3>
+<ul>
+<li><strong>The numbers after <span class="tex">\prod</span> run backwards in the Zbirka and in lecture 3.</strong> <span class="tex">M_i</span> puts the 0 in row <span class="tex">2^n - 1 - i</span> (n = number of variables): for 3 variables row 7 - i, for 4 variables row 15 - i. Proof: Zbirka p22 and p28, lecture 3 p14. Many books and websites use row i, so a tool from the internet will give you a different function.</li>
+<li><strong>Order 00, 01, 10, 11 on the edge of the map.</strong> Write 00, 01, 11, 10 first, before anything else. A wrong order makes every group wrong.</li>
+<li><strong>Forgetting the edges.</strong> Before you accept a group of 1 or 2, check the left-right edge, the top-bottom edge and the corners.</li>
+<li><strong>Bars in the MKNO.</strong> For zeros: the variable is 1, so it gets a bar. If you don't trust yourself, write <span class="tex">\overline{f}</span> from the zeros like a normal MDNO, then negate it with De Morgan. That is how Zbirka p26 does it.</li>
+</ul>
+<p>Two solutions can both be right. Problems 1.14 a) and D1.10 each have two different MDNO with the same length.</p>
+<h3 id="done-when-2">Done when</h3>
+<p>You can take a 4-variable function, and in 15 minutes without notes write MDNO, MKNO and both pairs {A, B}, choose NAND or NOR, draw the circuit, and check two rows of the table.</p>
+<h3 id="next-2">Next</h3>
+<p><strong>Look first (10 min):</strong> <a href="../../originals/Digitalne%20strukture/1%20Predavanja/3%20Preklopne%20funkcije%20in%20logi%C4%8Dna%20vrata.pdf">lecture 3</a> p3-4 (the map), p13-17 (from table to map, Veitch), p30-36 (neighbours, minimisation, conversion to NAND). <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV2%20-%20Minimizacija%20funkcij.pdf">AV2</a> p1-2, p6, p8.</p>
+<p><strong>Learn</strong> (<a href="../../originals/Digitalne%20strukture/3%20Naloge%20in%20izpiti/Zbirka%20re%C5%A1enih%20nalog%202022.pdf">Zbirka</a>, cover the solution, uncover line by line):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Zbirka</th>
+<th>Minutes</th>
+<th>What it teaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.12</td>
+<td>p20-23</td>
+<td>10</td>
+<td>the minimal part: MDNO and MKNO of one table, and the definition of realizacijski par</td>
+</tr>
+<tr>
+<td>1.13</td>
+<td>p24-25</td>
+<td>8</td>
+<td>first circles, one over the edge</td>
+</tr>
+<tr>
+<td>1.14</td>
+<td>p25-27</td>
+<td>15</td>
+<td>MDNO and MKNO, two right answers, what a useless group looks like</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td>p27-29</td>
+<td>12</td>
+<td><span class="tex">\prod</span> and its numbering</td>
+</tr>
+<tr>
+<td>1.16</td>
+<td>p29</td>
+<td>8</td>
+<td>Veitch diagram</td>
+</tr>
+<tr>
+<td>1.17</td>
+<td>p29-31</td>
+<td>15</td>
+<td>the whole road: full forms, minimal forms, NAND and NOR circuits</td>
+</tr>
+<tr>
+<td>1.18</td>
+<td>p31-32</td>
+<td>5</td>
+<td>NOT, AND, OR from NAND only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Test</strong> (no notes): D1.9 and D1.10 (Zbirka p37, 15 min), D1.12 (p38, 7 min), AV2 task 5 (p13, 12 min).</p>
+<p>AV2 has no printed solutions, so here are mine:</p>
+<details>
+<summary>Answers to AV2 tasks 4a, 4b and 5</summary>
+<p><strong>4a.</strong> Ones in rows 0, 1, 4, 6. PDNO <span class="tex">= \overline{A}\,\overline{B}\,\overline{C} + \overline{A}\,\overline{B}C + A\overline{B}\,\overline{C} + AB\overline{C}</span>. MDNO <span class="tex">= \overline{A}\,\overline{B} + A\overline{C}</span>. NAND: <span class="tex">\overline{\overline{\overline{A}\,\overline{B}} \cdot \overline{A\overline{C}}}</span>, pair {6, 3}.</p>
+<p><strong>4b.</strong> Zeros in rows 2, 3, 5, 7. PKNO <span class="tex">= (A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+\overline{C})(\overline{A}+\overline{B}+\overline{C})</span>. MKNO <span class="tex">= (A+\overline{B})(\overline{A}+\overline{C})</span>. NOR: <span class="tex">\overline{\overline{(A+\overline{B})} + \overline{(\overline{A}+\overline{C})}}</span>, pair {6, 3}.</p>
+<p><strong>5.</strong> The slide does not say which numbering it uses. The Zbirka and lecture 3 number backwards, so I expect that here too:</p>
+<ul>
+<li>Backwards numbering: ones in 0, 1, 3, 4, 5, 9, 11. MDNO <span class="tex">= \overline{x_1}\,\overline{x_3} + \overline{x_2} x_4</span>, pair {6, 3}. MKNO <span class="tex">= (\overline{x_1}+\overline{x_2})(\overline{x_2}+\overline{x_3})(\overline{x_1}+x_4)(\overline{x_3}+x_4)</span>, pair {12, 5}. Take NAND. This is exactly the function of D1.9 d), which is a good sign.</li>
+<li>If a teacher uses row = i: ones in 4, 6, 10, 11, 12, 14, 15. MDNO <span class="tex">= x_1 x_3 + x_2 \overline{x_4}</span>, pair {6, 3}. MKNO <span class="tex">= (x_1+x_2)(x_2+x_3)(x_1+\overline{x_4})(x_3+\overline{x_4})</span>, pair {12, 5}. Also NAND.</li>
+</ul>
+<p>Check your notes from the exam preparation on 15 January for which numbering counts at the exam. If you have none, use the backwards one and write next to your answer: &quot;<span class="tex">M_i = \overline{m_{2^n-1-i}}</span>&quot;.</p>
+</details>
+<p><strong>Spare:</strong> AV2 tasks 4a and 4b (p11, p12, 8 min each, do these first), 1.19 (p32, operators AND, XOR and 1 only), D1.11 (p38), D1.15 (p40, threshold element), and <a href="../../originals/Digitalne%20strukture/2%20Vaje/Avditorne%202026-27/AV4%20-%20Naloge%2011-13%20%28kombinacijska%20vezja%29.pdf">AV4</a> task 13 (p3). Task 13 is the same function as D1.12: <span class="tex">x_1\overline{x_2}\,\overline{x_3}</span>, one 3-input NOR with <span class="tex">\overline{x_1}, x_2, x_3</span>, pair {3, 1}.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ds/lekcije-2.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ds/lekcije-4.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

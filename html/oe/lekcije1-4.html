@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>F4 (7 Jan): the magnetic field of a wire, Osnove elektrotehnike II</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Osnove elektrotehnike II</summary><ol><li><a href="../../html/oe/nacrt.html">Načrt</a></li>
+<li><a data-page="html/oe/lekcije1.html" href="../../html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
+<li><a data-page="html/oe/lekcije1-1.html" href="../../html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
+<li><a data-page="html/oe/lekcije1-2.html" href="../../html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
+<li><a data-page="html/oe/lekcije1-3.html" href="../../html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
+<li><a data-page="html/oe/lekcije1-4.html" href="../../html/oe/lekcije1-4.html" aria-current=page>F4 (7 Jan): the magnetic field of a wire</a></li>
+<li><a data-page="html/oe/lekcije1-5.html" href="../../html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
+<li><a data-page="html/oe/lekcije1-6.html" href="../../html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
+<li><a data-page="html/oe/lekcije1-7.html" href="../../html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
+<li><a data-page="html/oe/lekcije1-8.html" href="../../html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
+<li><a data-page="html/oe/lekcije1-9.html" href="../../html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
+<li><a data-page="html/oe/lekcije1-10.html" href="../../html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
+<li><a data-page="html/oe/lekcije1-11.html" href="../../html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
+<li><a data-page="html/oe/lekcije1-12.html" href="../../html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
+<li><a data-page="html/oe/lekcije2.html" href="../../html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
+<li><a data-page="html/oe/lekcije2-1.html" href="../../html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
+<li><a data-page="html/oe/lekcije2-2.html" href="../../html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
+<li><a data-page="html/oe/lekcije2-3.html" href="../../html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
+<li><a data-page="html/oe/lekcije2-4.html" href="../../html/oe/lekcije2-4.html">B7: three-phase</a></li>
+<li><a data-page="html/oe/lekcije2-5.html" href="../../html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
+<li><a data-page="html/oe/lekcije2-6.html" href="../../html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
+<li><a data-page="html/oe/lekcije2-7.html" href="../../html/oe/lekcije2-7.html">One page to remember</a></li></ol></details></aside><main class="text" data-page="html/oe/lekcije1-4.html"><h2 id="f4-7-jan-the-magnetic-field-of-a-wire">F4 (7 Jan): the magnetic field of a wire</h2>
+<p><strong>In one sentence:</strong> every current makes a magnetic field around itself in circles, and the field gets weaker the further away you go.</p>
+<h3 id="words-3">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magnetic field</td>
+<td><strong>magnetno polje</strong></td>
+<td>the &quot;something&quot; around a magnet or current that pushes other currents</td>
+</tr>
+<tr>
+<td>magnetic flux density</td>
+<td><strong>gostota magnetnega pretoka</strong> <span class="tex">\mathbf B</span>, tesla T</td>
+<td>how strong the field is at a point, and where it points</td>
+</tr>
+<tr>
+<td>magnetic field strength</td>
+<td><strong>magnetna poljska jakost</strong> <span class="tex">\mathbf H</span>, A/m</td>
+<td>the part of the field that comes from the current in the wires</td>
+</tr>
+<tr>
+<td>permeability</td>
+<td><strong>permeabilnost</strong> <span class="tex">\mu</span></td>
+<td>how easily a material lets the field through</td>
+</tr>
+<tr>
+<td>long straight wire</td>
+<td><strong>tokovna premica, dolg raven vodnik</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>circle-shaped loop</td>
+<td><strong>krožna zanka, ovoj</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>absolute value</td>
+<td><strong>absolutna vrednost</strong></td>
+<td>the size only, without direction</td>
+</tr>
+<tr>
+<td>Ampere's law</td>
+<td><strong>Amperov zakon, vrtinčnost</strong></td>
+<td>the sum of the field around a closed path equals the current inside</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tex">\mathbf B</span> in bold is a <strong>vector</strong>: it has a size and a direction. <span class="tex">B</span> not bold is only the size.</p>
+<h3 id="the-idea-3">The idea</h3>
+<pre><code class="language-text">   current out of the page          current into the page
+
+          &lt;---                             ---&gt;
+       /        \                       /        \
+      |   (.)    ^                     |   (x)    v
+       \        /                       \        /
+          ---&gt;                             &lt;---
+
+   B goes anticlockwise              B goes clockwise
+</code></pre>
+<p><span class="tex">\odot</span> is the tip of an arrow coming at you: current out of the page. <span class="tex">\otimes</span> is the tail feathers of an arrow flying away: current into the page.</p>
+<p><strong>Right-hand rule (pravilo desne roke).</strong> Right thumb along the current. Your bent fingers show which way <span class="tex">\mathbf B</span> goes around.</p>
+<p>The size at distance <span class="tex">\rho</span> (Greek &quot;rho&quot;) from a long straight wire:</p>
+<div class="tex">B=\frac{\mu_0\,I}{2\pi\,\rho}</div>
+<p><span class="tex">\mu_0=4\pi\cdot10^{-7}\ \mathrm{Vs/(Am)}</span> is a constant of nature. Since <span class="tex">4\pi/2\pi=2</span>, there is a shortcut you will use a hundred times:</p>
+<div class="tex">\frac{\mu_0}{2\pi}=2\cdot10^{-7}\qquad\Rightarrow\qquad B=2\cdot10^{-7}\,\frac{I}{\rho}</div>
+<p>Twice as far, half the field.</p>
+<p><strong>Several wires:</strong> find the field of each one alone, with its direction, then add them as arrows. This is called <strong>superpozicija</strong>.</p>
+<p><strong>B and H.</strong> In air and in copper <span class="tex">B=\mu_0H</span>. In iron <span class="tex">B=\mu_0\mu_rH</span>, where <span class="tex">\mu_r</span> (<strong>relativna permeabilnost</strong>) is a plain number like 600. Think of <span class="tex">H</span> as what the current <em>asks for</em> and <span class="tex">B</span> as what you really <em>get</em>. For a straight wire <span class="tex">H=I/(2\pi\rho)</span>, with no material in it.</p>
+<p><strong>Ampere's law.</strong> Walk once around a closed path and add up the field along the way. You get the current that goes through the path, whatever its shape:</p>
+<div class="tex">\oint \mathbf H\cdot d\mathbf l=I_\mathrm{inside}\qquad\text{in air also}\qquad \frac{1}{\mu_0}\oint\mathbf B\cdot d\mathbf l=I_\mathrm{inside}</div>
+<p>Here <span class="tex">d\mathbf l</span> is one tiny step along the path. The dot means: take only the part of the field that points along the step, and multiply. The circle on the integral sign only means &quot;all the way around, back to the start&quot;. Currents outside the path don't count.</p>
+<h3 id="do-it-with-me-3">Do it with me</h3>
+<p><strong>Easy.</strong> A long wire carries 10 A. Find <span class="tex">B</span> and <span class="tex">H</span> at 5 cm.</p>
+<ol>
+<li>Plain units: <span class="tex">\rho=0.05\ \mathrm{m}</span>.</li>
+<li><span class="tex">B=2\cdot10^{-7}\cdot\frac{10}{0.05}=2\cdot10^{-7}\cdot200=4\cdot10^{-5}\ \mathrm{T}=40\ \mu\mathrm T</span>.</li>
+<li><span class="tex">H=\frac{I}{2\pi\rho}=\frac{10}{2\pi\cdot0.05}=31.8\ \mathrm{A/m}</span>.</li>
+<li>Check: <span class="tex">\mu_0H=4\pi\cdot10^{-7}\cdot31.8=4\cdot10^{-5}\ \mathrm T</span>. Same.</li>
+</ol>
+<p>For comparison, the Earth's field is about 50 µT (<a href="../../originals/Osnove%20elektrotehnike%20II/4%20Literatura/Elektrotehnika%201%20za%20ST%C5%A0.pdf#page%3D6">STŠ p6</a>).</p>
+<p><strong>Exam level:</strong> <a href="../../originals/Osnove%20elektrotehnike%20II/3%20Naloge%20in%20izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf">2026_06_12 no. 1</a></p>
+<p><img src="../../app/img/oe/2026_06_12/1q.webp" alt="Exam 2026_06_12, question 1" /></p>
+<p>Currents: <span class="tex">I_1=9\ \mathrm A</span>, <span class="tex">I_2=-6\ \mathrm A</span>, <span class="tex">I_3=0</span>, <span class="tex">I_4=4\ \mathrm A</span>. Find <span class="tex">\frac1{\mu_0}\oint\mathbf B\cdot d\mathbf l</span> along the curve with arrows. There is nothing to integrate. You only count.</p>
+<ol>
+<li>For each wire ask: how many times does the curve go around it, and which way?</li>
+<li>The sign rule is the right-hand rule again: a curve that goes <strong>clockwise</strong> counts current <strong>into</strong> the page <span class="tex">\otimes</span> as plus. Anticlockwise counts <span class="tex">\odot</span> as plus.</li>
+<li><span class="tex">I_1</span> is <span class="tex">\otimes</span>. The curve goes around it clockwise, twice (the small loop and the big one): <span class="tex">+2I_1</span>.</li>
+<li><span class="tex">I_2</span> is <span class="tex">\otimes</span>. The curve goes around it once, anticlockwise: <span class="tex">-I_2</span>.</li>
+<li><span class="tex">I_3</span> is <span class="tex">\odot</span>. Once, clockwise: <span class="tex">-I_3</span>.</li>
+<li><span class="tex">I_4</span> is <span class="tex">\otimes</span>. Twice, clockwise: <span class="tex">+2I_4</span>.</li>
+<li>Put the numbers in, and keep the minus of <span class="tex">I_2</span>:</li>
+</ol>
+<div class="tex">2\cdot9-(-6)-0+2\cdot4=18+6+8=32\ \mathrm A</div>
+<p>Official answer: 32 A.</p>
+<h3 id="your-turn-3">Your turn</h3>
+<ol>
+<li>A wire with 30 A. How big is <span class="tex">B</span> at 6 cm?</li>
+<li>Two parallel wires, 8 cm apart, each 40 A, in <strong>opposite</strong> directions. How big is <span class="tex">B</span> exactly in the middle?</li>
+<li>Same wires, but both currents in the <strong>same</strong> direction. How big is <span class="tex">B</span> in the middle? Explain with the right hand.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><span class="tex">2\cdot10^{-7}\cdot30/0.06=10^{-4}\ \mathrm T=100\ \mu\mathrm T</span>.</li>
+<li>Each wire is 4 cm away: <span class="tex">2\cdot10^{-7}\cdot40/0.04=200\ \mu\mathrm T</span>. Opposite currents push the field the <em>same</em> way between the wires, so they add: <span class="tex">400\ \mu\mathrm T</span>.</li>
+<li>Zero. Between the wires one field points up and the other down, with equal size.</li>
+</ol>
+</details>
+<h3 id="stuck-3">Stuck?</h3>
+<ul>
+<li><strong>Left hand.</strong> Many right-handed people hold the pen in the right hand and use the left one for the rule. Put the pen down.</li>
+<li><strong>Distance from the surface instead of the axis.</strong> <span class="tex">\rho</span> is measured from the <em>middle</em> of the wire.</li>
+<li><strong>Adding sizes when directions are different.</strong> First draw the arrows, then add or subtract.</li>
+</ul>
+<p><strong>Done when:</strong> you can draw <span class="tex">\odot</span> and <span class="tex">\otimes</span> with field arrows around them, without thinking, and get 400 µT and 0 in exercises 2 and 3.</p>
+<p><strong>Next:</strong> videos <a href="https://www.youtube.com/watch?v=fgb7Ww92Ijc">Magnetno polje tokovne premice</a> and <a href="https://www.youtube.com/watch?v=_Syb9kIrX7o">polje v okolici dveh vzporednih žic</a>. Read <a href="../../originals/Osnove%20elektrotehnike%20II/4%20Literatura/Elektrotehnika%201%20za%20ST%C5%A0.pdf#page%3D162">STŠ p162</a> to p163 (example 28-1 has four points to check yourself: 150, 120, 100 and 60 µT). Look at the field in the <a href="https://www.falstad.com/vector3dm/">Falstad 3D viewer</a>.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/oe/lekcije1-3.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/oe/lekcije1-5.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

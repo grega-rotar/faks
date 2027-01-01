@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L6 · Latches and flip-flops, Digitalne strukture</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Digitalne strukture</summary><ol><li><a href="../../html/ds/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ds/lekcije.html" href="../../html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
+<li><a data-page="html/ds/lekcije-1.html" href="../../html/ds/lekcije-1.html">L1 · Number systems and Boolean algebra</a></li>
+<li><a data-page="html/ds/lekcije-2.html" href="../../html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
+<li><a data-page="html/ds/lekcije-3.html" href="../../html/ds/lekcije-3.html">L3 · Karnaugh maps and minimal forms</a></li>
+<li><a data-page="html/ds/lekcije-4.html" href="../../html/ds/lekcije-4.html">L4 · Multiplexer, decoder, adder, comparator</a></li>
+<li><a data-page="html/ds/lekcije-5.html" href="../../html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
+<li><a data-page="html/ds/lekcije-6.html" href="../../html/ds/lekcije-6.html" aria-current=page>L6 · Latches and flip-flops</a></li>
+<li><a data-page="html/ds/lekcije-7.html" href="../../html/ds/lekcije-7.html">L7 · Counters, and building a circuit from a state diagram</a></li>
+<li><a data-page="html/ds/lekcije-8.html" href="../../html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
+<li><a data-page="html/ds/lekcije-9.html" href="../../html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
+<li><a data-page="html/ds/lekcije-10.html" href="../../html/ds/lekcije-10.html">L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details></aside><main class="text" data-page="html/ds/lekcije-6.html"><h2 id="l6--latches-and-flip-flops">L6 · Latches and flip-flops</h2>
+<p><em>Sat 30 Jan, 14:00-17:00</em></p>
+<h3 id="in-one-sentence-5">In one sentence</h3>
+<p>A <strong>memory cell</strong> (latch or flip-flop) is a small circuit that remembers one bit. Without it a circuit can't count, wait for a code or know what happened before.</p>
+<h3 id="words-5">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sequential circuit</td>
+<td><strong>sekvenčno vezje</strong></td>
+<td>the output depends on the inputs and on the past</td>
+</tr>
+<tr>
+<td>memory cell</td>
+<td><strong>spominska celica</strong></td>
+<td>stores one bit, called Q</td>
+</tr>
+<tr>
+<td>feedback</td>
+<td><strong>povratna vezava</strong></td>
+<td>an output goes back to an input</td>
+</tr>
+<tr>
+<td>latch</td>
+<td><strong>zapah</strong></td>
+<td>listens during the whole time the clock is 1</td>
+</tr>
+<tr>
+<td>flip-flop</td>
+<td><strong>flip-flop</strong></td>
+<td>listens only at the clock edge</td>
+</tr>
+<tr>
+<td>clock</td>
+<td><strong>ura</strong> (CLK or C)</td>
+<td>a signal that jumps 0, 1, 0, 1 and gives the rhythm</td>
+</tr>
+<tr>
+<td>rising edge</td>
+<td><strong>pozitivna (naraščajoča) fronta</strong></td>
+<td>the moment when the clock goes 0 → 1</td>
+</tr>
+<tr>
+<td>triggering</td>
+<td><strong>proženje</strong></td>
+<td>what makes the cell take new data: level (static) or edge (dynamic)</td>
+</tr>
+<tr>
+<td>state</td>
+<td><strong>stanje</strong></td>
+<td>what the memory holds now</td>
+</tr>
+<tr>
+<td>characteristic table, equation</td>
+<td><strong>karakteristična tabela, enačba</strong></td>
+<td>inputs and Q now → Q next</td>
+</tr>
+<tr>
+<td>excitation table</td>
+<td><strong>vzbujalna tabela</strong></td>
+<td>wanted change of Q → which inputs you need</td>
+</tr>
+<tr>
+<td>register</td>
+<td><strong>register</strong></td>
+<td>several D cells with one clock, stores a word</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two symbols for the whole lesson:</p>
+<ul>
+<li><span class="tex">Q(n)</span> = what the cell holds <strong>now</strong>.</li>
+<li><span class="tex">Q(n+1)</span> = what it holds <strong>after the next clock edge</strong>.</li>
+</ul>
+<h3 id="the-idea-5">The idea</h3>
+<h4 id="memory-is-a-loop">Memory is a loop</h4>
+<p>Put two inverters in a ring. If Q is 1, the first gives 0, the second gives 1 again, and that 1 comes back to the start. The value keeps itself alive. But you can't write anything into it. So replace the inverters with NOR gates, because each has one free input:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Inputs</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOR 1</td>
+<td>R, <span class="tex">\overline{Q}</span></td>
+<td>Q</td>
+</tr>
+<tr>
+<td>NOR 2</td>
+<td>S, Q</td>
+<td><span class="tex">\overline{Q}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the <strong>SR latch</strong>. S means set (write 1), R means reset (write 0). A NOR gate gives 1 only when both inputs are 0. So with S = 1, R = 0: NOR 2 gives <span class="tex">\overline{Q}=0</span>, NOR 1 now sees 0 and 0 and gives Q = 1. Let S go back to 0: nothing changes, because Q = 1 still holds NOR 2 at 0. That is the memory.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>S</th>
+<th>R</th>
+<th>Q next</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>Q</td>
+<td>keeps</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>resets</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>sets</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>forbidden</td>
+<td>both outputs become equal, and when S and R drop together you can't predict Q</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can build the same latch from NAND gates. In the last row the NOR version shows 0 and 0, the NAND version 1 and 1 (Zbirka p99-100). Both are forbidden: always keep <span class="tex">S \cdot R = 0</span>.</p>
+<p>In practice S and R first go through two more gates with a third input C (the clock). Then they reach the latch only while C = 1. While C = 0 the latch keeps its value.</p>
+<h4 id="level-or-edge">Level or edge</h4>
+<ul>
+<li><strong>Latch:</strong> the door is open all the time while C = 1. Every change of the input goes through.</li>
+<li><strong>Flip-flop:</strong> takes a photo at the rising edge. Before and after it is blind.</li>
+</ul>
+<p>In the symbol, a plain <strong>C</strong> means latch and a <strong>small triangle</strong> at C means flip-flop. Look for the triangle first in every exam question.</p>
+<p>Counters and state machines need flip-flops. There Q goes back through gates to the input. With an open latch the new Q would run around the loop several times in one clock pulse. With a flip-flop you get exactly one step per clock.</p>
+<h4 id="the-four-cells">The four cells</h4>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>In words</th>
+<th>Characteristic equation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D</strong></td>
+<td>next Q is D</td>
+<td><span class="tex">Q(n+1) = D</span></td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>T = 1 flips, T = 0 keeps</td>
+<td><span class="tex">Q(n+1) = T \oplus Q(n)</span></td>
+</tr>
+<tr>
+<td><strong>JK</strong></td>
+<td>J sets, K resets, both flip</td>
+<td><span class="tex">Q(n+1) = J\,\overline{Q(n)} + \overline{K}\,Q(n)</span></td>
+</tr>
+<tr>
+<td><strong>SR</strong></td>
+<td>S sets, R resets, both forbidden</td>
+<td><span class="tex">Q(n+1) = S + \overline{R}\,Q(n)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tex">\oplus</span> is XOR: 1 when the two values are different. In this course T and JK exist only as flip-flops, D as both, SR only as a latch (AV7 p6-7).</p>
+<h4 id="two-tables-two-directions">Two tables, two directions</h4>
+<p>This is the point most people mix up.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>You have</th>
+<th>You want</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a finished circuit (<strong>analiza</strong>)</td>
+<td>what it does</td>
+<td><strong>characteristic</strong> equation: inputs → Q(n+1)</td>
+</tr>
+<tr>
+<td>a wanted behaviour (<strong>sinteza</strong>)</td>
+<td>the circuit</td>
+<td><strong>excitation</strong> table: Q(n) → Q(n+1) gives the inputs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Excitation table of all four cells. <strong>X</strong> means any value, 0 or 1. Learn this one by heart:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Q(n) → Q(n+1)</th>
+<th>D</th>
+<th>T</th>
+<th>J K</th>
+<th>S R</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 → 0</td>
+<td>0</td>
+<td>0</td>
+<td>0 X</td>
+<td>0 X</td>
+</tr>
+<tr>
+<td>0 → 1</td>
+<td>1</td>
+<td>1</td>
+<td>1 X</td>
+<td>1 0</td>
+</tr>
+<tr>
+<td>1 → 0</td>
+<td>0</td>
+<td>1</td>
+<td>X 1</td>
+<td>0 1</td>
+</tr>
+<tr>
+<td>1 → 1</td>
+<td>1</td>
+<td>0</td>
+<td>X 0</td>
+<td>X 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>You don't have to memorise it blindly:</p>
+<ul>
+<li>D copies Q(n+1).</li>
+<li>T is 1 when the bit changes.</li>
+<li>JK at 0 → 1: you can set it (J K = 1 0) or flip it (1 1). J must be 1, K doesn't matter, so <strong>1 X</strong>.</li>
+<li>JK at 1 → 0: reset (0 1) or flip (1 1). K must be 1, J doesn't matter, so <strong>X 1</strong>.</li>
+</ul>
+<h4 id="registers-in-brief">Registers, in brief</h4>
+<p>Take several D flip-flops and give them the same clock. Each stores one bit, so four of them store a 4-bit number. That is a <strong>register</strong>. If the output of each cell goes to the D of the next one, the bits move one place at every clock: a <strong>shift register</strong> (<strong>pomikalni register</strong>).</p>
+<h3 id="do-it-with-me-5">Do it with me</h3>
+<h4 id="example-1-very-easy-latch-d-against-flip-flop-d">Example 1, very easy: latch D against flip-flop D</h4>
+<p>Time is cut into 16 equal pieces. Both cells get the same CLK and D and start with Q = 0.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLK</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Q latch</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Q flip-flop</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Latch:</strong> first mark the pieces with CLK = 1: 3-5, 8-10, 13-15. There copy D. Everywhere else carry the last value on.</p>
+<p><strong>Flip-flop:</strong> first mark the rising edges: the start of pieces 3, 8 and 13. Read D only there: 1, 0, 1. Hold each value until the next edge.</p>
+<p>Look at piece 9: D jumps to 1 while CLK is 1. The latch shows it, the flip-flop doesn't.</p>
+<h4 id="example-2-exam-level-analyse-a-circuit-with-one-t-flip-flop">Example 2, exam level: analyse a circuit with one T flip-flop</h4>
+<p>AV7 p17-23, task 22. Inputs X1 and X2, output f. Read the circuit from the drawing:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Inputs</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AND</td>
+<td>X2, <span class="tex">\overline{Q}</span></td>
+<td>P</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>X1, P</td>
+<td>T</td>
+</tr>
+<tr>
+<td>T flip-flop</td>
+<td>T, CLK (with triangle)</td>
+<td>Q, <span class="tex">\overline{Q}</span></td>
+</tr>
+<tr>
+<td>wire</td>
+<td>Q</td>
+<td>f</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 1: how many states?</strong> One cell, so <span class="tex">2^1 = 2</span> states. Name them S0 (Q = 0) and S1 (Q = 1).</p>
+<p><strong>Step 2: input equation of the cell</strong>, read from the gates:</p>
+<div class="tex">T = X_1 + X_2\,\overline{Q}</div>
+<p><strong>Step 3: characteristic equation of the cell:</strong> <span class="tex">Q(n+1) = T \oplus Q(n)</span>. When T = 1, Q flips.</p>
+<p><strong>Step 4: table.</strong> Write all combinations of X1, X2 and Q(n). First calculate T, then Q(n+1).</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>X1</th>
+<th>X2</th>
+<th>Q(n)</th>
+<th>T</th>
+<th>Q(n+1)</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>keeps</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>keeps</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>X2 = 1 and not Q = 1, flips</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>not Q = 0, keeps</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>X1 = 1, flips</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>X1 = 1, flips</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>flips</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>flips</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 5: state table</strong> (<strong>tabela prehajanja stanj</strong>). The same data, one row per state:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>State now</th>
+<th>X1X2 = 00</th>
+<th>01</th>
+<th>10</th>
+<th>11</th>
+<th>f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S0</strong></td>
+<td>S0</td>
+<td>S1</td>
+<td>S1</td>
+<td>S1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>S1</strong></td>
+<td>S1</td>
+<td>S1</td>
+<td>S0</td>
+<td>S0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 6: state diagram</strong> (<strong>diagram stanj</strong>). Each entry of the table is one arrow. The label is X1X2.</p>
+<pre class="mermaid">stateDiagram-v2
+    S0: S0, f = 0
+    S1: S1, f = 1
+    S0 --&gt; S0: 00
+    S0 --&gt; S1: 01, 10, 11
+    S1 --&gt; S1: 00, 01
+    S1 --&gt; S0: 10, 11
+</pre>
+<p>The output f is just Q, so it depends only on the state. Such a circuit is called a <strong>Moore</strong> machine. More about that in lesson L8.</p>
+<p><strong>Check:</strong> the labels on the arrows that leave one state must contain all four combinations exactly once. S0: 00 and 01, 10, 11. S1: 00, 01 and 10, 11. Correct.</p>
+<p>These six steps work for every circuit with flip-flops. Two cells only make the table longer (D4.5).</p>
+<h3 id="your-turn-5">Your turn</h3>
+<ol>
+<li>A JK flip-flop starts with Q = 0. At six clock edges JK is: 10, 00, 11, 11, 01, 11. What is Q after each edge?</li>
+<li>Q should go 0, 1, 1, 0, 0, 1. Write D, T and JK for each of the five steps.</li>
+<li>One D flip-flop has the input <span class="tex">D = X_1\overline{Q} + \overline{X_2}\,Q</span>. Make the table for all X1, X2, Q(n). Which known cell behaves like this?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Q = <strong>1, 1, 0, 1, 0, 1</strong>. (set, keep, flip, flip, reset, flip)</li>
+<li>Compare Q before and after each step:</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>D</th>
+<th>T</th>
+<th>J K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 → 1</td>
+<td>1</td>
+<td>1</td>
+<td>1 X</td>
+</tr>
+<tr>
+<td>1 → 1</td>
+<td>1</td>
+<td>0</td>
+<td>X 0</td>
+</tr>
+<tr>
+<td>1 → 0</td>
+<td>0</td>
+<td>1</td>
+<td>X 1</td>
+</tr>
+<tr>
+<td>0 → 0</td>
+<td>0</td>
+<td>0</td>
+<td>0 X</td>
+</tr>
+<tr>
+<td>0 → 1</td>
+<td>1</td>
+<td>1</td>
+<td>1 X</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>For a D cell Q(n+1) = D:</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>X1</th>
+<th>X2</th>
+<th>Q(n)</th>
+<th>Q(n+1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep, reset, set, flip: this is a <strong>JK</strong> flip-flop with J = X1 and K = X2. The equation is the same as the JK characteristic equation.</p>
+</details>
+<h3 id="stuck-5">Stuck?</h3>
+<ul>
+<li><strong>Missing the triangle.</strong> No triangle at C = latch, and Q follows D for the whole pulse. Check this before you draw.</li>
+<li><strong>Using the new Q in the same row.</strong> T and JK use the <strong>old</strong> Q(n). All cells in a circuit read their inputs at the same moment, then all change together.</li>
+<li><strong>Excitation table in analysis.</strong> If you have the circuit, you need the characteristic equation. X never appears in an analysis table.</li>
+<li><strong>Q or <span class="tex">\overline{Q}</span>?</strong> Look where the feedback wire starts. In task 22 it is <span class="tex">\overline{Q}</span>. One missed circle changes the whole table.</li>
+</ul>
+<h3 id="done-when-5">Done when</h3>
+<p>You can write the excitation table of D, T and JK from memory in 2 minutes, and turn a circuit with one flip-flop into a state diagram without notes.</p>
+<h3 id="next-5">Next</h3>
+<p>Read first (25 min): Zbirka p98-104 (all cells, one per page), AV7 p4-9 (the best summary). Lecture 7 p5-8 (memory loop), p25-27 (latch against flip-flop), p31-33 (T and JK), p40 (registers). Skip Lecture 7 p35-39, switch bounce.</p>
+<p><strong>Learn:</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Where</th>
+<th>Minutes</th>
+<th>What it trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 19</td>
+<td>AV7 p10-11</td>
+<td>5</td>
+<td>recognise a cell from its diagram</td>
+</tr>
+<tr>
+<td>Task 20</td>
+<td>AV7 p12-13</td>
+<td>5</td>
+<td>characteristic equation</td>
+</tr>
+<tr>
+<td>Task 21</td>
+<td>AV7 p14-15</td>
+<td>10</td>
+<td>latch against flip-flop</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td>Zbirka p106-107</td>
+<td>20</td>
+<td>the same with D latch, D flip-flop, SR latch</td>
+</tr>
+<tr>
+<td>Task 22</td>
+<td>AV7 p17-23</td>
+<td>25</td>
+<td>whole analysis, now without this lesson</td>
+</tr>
+</tbody>
+</table></div>
+<p>After task 22 look at AV7 p24-25: the same circuit with a D cell needs more gates.</p>
+<p><strong>Test</strong> (no notes):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Where</th>
+<th>Minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D4.5</td>
+<td>Zbirka p144-145</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spare:</strong> 4.2 (Zbirka p107-108, looking up chips), D4.10 (p148-150, a shift register with mistakes in it, 30 min). In D4.10 the second cell has its S input tied to ground, so Q2 is always 1. The first solution table uses Q2 = 1 in every row, even where the column Q2(n) says 0.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ds/lekcije-5.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ds/lekcije-7.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/mermaid.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

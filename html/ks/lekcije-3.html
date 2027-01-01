@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>L3 (4 Jan): buses and the RS-232 frame, Komunikacijski sistemi</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Komunikacijski sistemi</summary><ol><li><a href="../../html/ks/nacrt.html">Načrt</a></li>
+<li><a data-page="html/ks/lekcije.html" href="../../html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
+<li><a data-page="html/ks/lekcije-1.html" href="../../html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
+<li><a data-page="html/ks/lekcije-2.html" href="../../html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
+<li><a data-page="html/ks/lekcije-3.html" href="../../html/ks/lekcije-3.html" aria-current=page>L3 (4 Jan): buses and the RS-232 frame</a></li>
+<li><a data-page="html/ks/lekcije-4.html" href="../../html/ks/lekcije-4.html">L4 (6 Jan): Ethernet and the switch</a></li>
+<li><a data-page="html/ks/lekcije-5.html" href="../../html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
+<li><a data-page="html/ks/lekcije-6.html" href="../../html/ks/lekcije-6.html">L6 (9 Jan): subnets with any mask</a></li>
+<li><a data-page="html/ks/lekcije-7.html" href="../../html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
+<li><a data-page="html/ks/lekcije-8.html" href="../../html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
+<li><a data-page="html/ks/lekcije-9.html" href="../../html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
+<li><a data-page="html/ks/lekcije-10.html" href="../../html/ks/lekcije-10.html">L10 (14 Jan): mobile networks and 5G</a></li>
+<li><a data-page="html/ks/lekcije-11.html" href="../../html/ks/lekcije-11.html">L11 (16 Jan): applications and DNS</a></li>
+<li><a data-page="html/ks/lekcije-12.html" href="../../html/ks/lekcije-12.html">L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details></aside><main class="text" data-page="html/ks/lekcije-3.html"><h2 id="l3-4-jan-buses-and-the-rs-232-frame">L3 (4 Jan): buses and the RS-232 frame</h2>
+<p><strong>In one sentence:</strong> a bus is a shared set of wires over which chips and devices close to each other talk, and the whole question is how the receiver knows when each bit starts.</p>
+<h3 id="words-2">Words</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian exam term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bus</td>
+<td><strong>vodilo</strong></td>
+<td>a shared signal path, all devices see the same signal</td>
+</tr>
+<tr>
+<td>serial, parallel</td>
+<td><strong>zaporedno (serijsko), vzporedno (paralelno)</strong></td>
+<td>bits one after another, or many at once on many wires</td>
+</tr>
+<tr>
+<td>synchronous</td>
+<td><strong>sinhrono</strong></td>
+<td>there is a separate clock wire</td>
+</tr>
+<tr>
+<td>asynchronous</td>
+<td><strong>asinhrono</strong></td>
+<td>no clock wire, both sides agree on the speed in advance</td>
+</tr>
+<tr>
+<td>clock</td>
+<td><strong>ura, takt</strong></td>
+<td>the signal that says &quot;read the bit now&quot;</td>
+</tr>
+<tr>
+<td>parity bit</td>
+<td><strong>paritetni bit</strong></td>
+<td>one extra bit for finding an error</td>
+</tr>
+<tr>
+<td>master, slave</td>
+<td><strong>gospodar, suženj</strong> (also nadrejen, podrejen)</td>
+<td>who leads, who answers</td>
+</tr>
+<tr>
+<td>effective rate</td>
+<td><strong>efektivna (koristna) hitrost</strong></td>
+<td>useful data bits per second</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-idea-2">The idea</h3>
+<p><strong>Bus or network?</strong> On a bus everybody hears the same signal on one path, so the length is limited. A network joins many separate paths (P3a p7).</p>
+<p><strong>The receiver must know two things</strong> (P3a p11): when the sender starts, and when to read each bit. A synchronous bus sends the clock on its own wire. An asynchronous bus has no clock wire, so each character begins with a <strong>start bit</strong> and both sides must be set to the same speed. The slide warns you: it is wrong to say that an asynchronous bus doesn't care about timing.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Bus</th>
+<th>Clock wire?</th>
+<th>Wires</th>
+<th>How it picks a device</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RS-232</strong></td>
+<td>no</td>
+<td>TXD, RXD, GND</td>
+<td>it doesn't, only two devices</td>
+<td>old serial ports, text consoles of devices</td>
+</tr>
+<tr>
+<td><strong>CAN</strong></td>
+<td>no</td>
+<td>CAN-H, CAN-L, GND *</td>
+<td>by an identifier in the frame *</td>
+<td>cars, very robust</td>
+</tr>
+<tr>
+<td><strong>I2C</strong></td>
+<td>yes</td>
+<td>SDA (data), SCL (clock)</td>
+<td>7-bit address, then 1 bit: 0 write, 1 read</td>
+<td>sensors, slow and with few wires</td>
+</tr>
+<tr>
+<td><strong>SPI</strong></td>
+<td>yes</td>
+<td>SCLK, MOSI, MISO, SS/CS</td>
+<td>a separate select wire for each device</td>
+<td>displays, SD cards, fast</td>
+</tr>
+<tr>
+<td><strong>DDR5</strong></td>
+<td>yes</td>
+<td>64 or more in parallel</td>
+<td>memory address lines</td>
+<td>RAM, at most about 15 cm long</td>
+</tr>
+</tbody>
+</table></div>
+<p>* Not on the slides, this is from the <a href="../../originals/Komunikacijski%20sistemi/4%20Literatura/Uvod%20v%20komunikacijske%20sisteme%20%28u%C4%8Dbenik%29.pdf">textbook</a> p71 and p72.</p>
+<p>USB is a tree: a host (the computer) at the top, hubs below, up to 127 devices. The Pomni slide P3a p11 lists it as asynchronous, but p25 and the textbook (p72) call it &quot;sinhrona&quot;. The textbook also says it has no clock wire. If you are asked, write that.</p>
+<p><strong>RS-232 frame.</strong> Every character is packed like this:</p>
+<pre><code class="language-text">idle 1 | START 0 | data bits, smallest first | parity (optional) | STOP 1 | idle 1
+</code></pre>
+<p>The setting <strong>8N1</strong> means 8 data bits, <strong>N</strong>o parity, <strong>1</strong> stop bit. <strong>E</strong> is even parity (<strong>soda</strong>), <strong>O</strong> is odd parity (<strong>liha</strong>).</p>
+<p><strong>Even parity:</strong> choose the parity bit so that the number of ones, parity bit included, is even. So: odd number of ones in the data gives parity 1, even number gives 0.</p>
+<h3 id="do-it-with-me-a-very-easy-one-2">Do it with me: a very easy one</h3>
+<p>9600 bit/s, setting 8N1. How many characters per second, and how many useful bits per second?</p>
+<ol>
+<li>Bits on the wire for one character: 1 start + 8 data + 0 parity + 1 stop = 10.</li>
+<li>Characters per second: $9600 / 10 = 960$.</li>
+<li>Useful bits: 8 of every 10. $9600 \cdot 8 / 10 = 7680$ bit/s. This is the number on P3a p15.</li>
+</ol>
+<h3 id="do-it-with-me-exam-level-2">Do it with me: exam level</h3>
+<p><strong>A. Draw the frame for the letter J, setting 8E1</strong> (P3a p15).</p>
+<ol>
+<li>J is number 74 in the ASCII table, a list that gives every character a number. $74 = 64 + 8 + 2$, so 01001010.</li>
+<li>RS-232 sends the smallest bit first, so write it backwards: 0 1 0 1 0 0 1 0.</li>
+<li>Count ones: there are 3. That is odd, so the even parity bit is 1.</li>
+<li>Put it together:</li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>start</th>
+<th>b0</th>
+<th>b1</th>
+<th>b2</th>
+<th>b3</th>
+<th>b4</th>
+<th>b5</th>
+<th>b6</th>
+<th>b7</th>
+<th>parity</th>
+<th>stop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="5">
+<li>Voltage: in RS-232 a logical 0 is <strong>positive</strong> (+3 to +15 V) and a logical 1 is <strong>negative</strong> (−3 to −15 V). So the drawing looks upside down. The start bit goes up.</li>
+<li>Time: 11 bits at 9600 bit/s take $11 / 9600 = 1.146$ ms.</li>
+</ol>
+<p><strong>B. How long does a file take?</strong> (Vaja 4, NALOGA D.) A 10 kB text file, 1200 bit/s, 8N1.</p>
+<ol>
+<li>Characters: $10 \cdot 1024 = 10,240$ bytes, and one byte is one character.</li>
+<li>Each costs 10 bits on the wire: $10,240 \cdot 10 = 102,400$ bits.</li>
+<li>Time: $102,400 / 1200 = 85.3$ s.</li>
+<li>Without start and stop bits it would be $10,240 \cdot 8 / 1200 = 68.3$ s. Vaja 8 avditorna p5 has this same example &quot;without overhead&quot; and gives 68,2 s (they cut the digits off). So read whether the question mentions 8N1.</li>
+<li>In the lab the measured time is longer than the calculated one, because there can be gaps between characters. If you measured 90 s: real bit rate $102,400 / 90 = 1138$ bit/s, and $10,240 / 90 = 113.8$ characters per second.</li>
+</ol>
+<h3 id="your-turn-2">Your turn</h3>
+<ol>
+<li>115 200 bit/s, 8N1. Characters per second? Useful bit rate?</li>
+<li>Write the 8E1 frame for the letter C (ASCII 67).</li>
+<li>At 9600 bit/s, compare 7E1, 8N1 and 8E2: bits per character, characters per second, useful bit rate.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>$115,200 / 10 = 11,520$ characters per second. Useful: $11,520 \cdot 8 = 92,160$ bit/s.</li>
+<li>$67 = 64 + 2 + 1 = 01000011$. Smallest first: 1 1 0 0 0 0 1 0. Three ones, so parity 1. Frame: <strong>0 | 1 1 0 0 0 0 1 0 | 1 | 1</strong>.</li>
+<li></li>
+</ol>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>bits per character</th>
+<th>characters/s</th>
+<th>useful bit/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7E1</td>
+<td>1 + 7 + 1 + 1 = 10</td>
+<td>960</td>
+<td>960 · 7 = 6720</td>
+</tr>
+<tr>
+<td>8N1</td>
+<td>1 + 8 + 0 + 1 = 10</td>
+<td>960</td>
+<td>960 · 8 = 7680</td>
+</tr>
+<tr>
+<td>8E2</td>
+<td>1 + 8 + 1 + 2 = 12</td>
+<td>800</td>
+<td>800 · 8 = 6400</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="stuck-2">Stuck?</h3>
+<ul>
+<li><strong>You forgot the start bit.</strong> It is always there and it isn't written in &quot;8N1&quot;.</li>
+<li><strong>You sent the bits in reading order.</strong> The smallest bit goes first.</li>
+<li><strong>TXD to TXD.</strong> Wrong between two computers: what one sends, the other must receive. Cross them (TXD to RXD). That cable is called <strong>null-modem</strong>.</li>
+<li><strong>Different settings on the two sides.</strong> Then you get rubbish or nothing. Speed, data bits, parity and stop bits must be equal.</li>
+</ul>
+<h3 id="done-when-2">Done when</h3>
+<p>You get 7680 bit/s from &quot;9600, 8N1&quot; in your head, and you can explain in two sentences how I2C and SPI choose which device they talk to.</p>
+<h3 id="next-2">Next</h3>
+<p><a href="../../originals/Komunikacijski%20sistemi/1%20Predavanja/05%20P3a%20-%20Komunikacijska%20vodila.pdf">P3a</a> p3, p7, p11, p12, p20, p22, p23 (marked Pomni), plus p14 to p17 for RS-232. Then <a href="../../originals/Komunikacijski%20sistemi/2%20Vaje/04%20Vaja%204%20-%20Komunikacijska%20vodila.pdf">Vaja 4</a> p2 and p3: fill in the tables with calculated numbers.</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/ks/lekcije-2.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/ks/lekcije-4.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>

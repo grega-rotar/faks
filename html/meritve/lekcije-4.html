@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Stage 3: indirect measurement, Meritve</title>
+<link rel="stylesheet" href="../../html/assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../html/assets/style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="../../index.html">faks</a>
+<nav aria-label="Glavni meni"><a href="../../index.html">Danes</a><a href="../../html/nacrt.html">Ves načrt</a><a href="../../app/index.html">Vaja z izpiti</a></nav></header>
+<div class="cols"><aside><details class="menu" open><summary>Meritve</summary><ol><li><a href="../../html/meritve/nacrt.html">Načrt</a></li>
+<li><a data-page="html/meritve/lekcije.html" href="../../html/meritve/lekcije.html">Meritve: lessons from zero</a></li>
+<li><a data-page="html/meritve/lekcije-1.html" href="../../html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
+<li><a data-page="html/meritve/lekcije-2.html" href="../../html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
+<li><a data-page="html/meritve/lekcije-3.html" href="../../html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
+<li><a data-page="html/meritve/lekcije-4.html" href="../../html/meritve/lekcije-4.html" aria-current=page>Stage 3: indirect measurement</a></li>
+<li><a data-page="html/meritve/lekcije-5.html" href="../../html/meritve/lekcije-5.html">Stage 4: connecting instruments</a></li>
+<li><a data-page="html/meritve/lekcije-6.html" href="../../html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
+<li><a data-page="html/meritve/lekcije-7.html" href="../../html/meritve/lekcije-7.html">Stage 6: noise, averaging, ENOD</a></li>
+<li><a data-page="html/meritve/lekcije-8.html" href="../../html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
+<li><a data-page="html/meritve/lekcije-9.html" href="../../html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
+<li><a data-page="html/meritve/lekcije-10.html" href="../../html/meritve/lekcije-10.html">Stage 9: bridges</a></li>
+<li><a data-page="html/meritve/lekcije-11.html" href="../../html/meritve/lekcije-11.html">Stage 10: dynamics, 1st order</a></li>
+<li><a data-page="html/meritve/lekcije-12.html" href="../../html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
+<li><a data-page="html/meritve/lekcije-13.html" href="../../html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
+<li><a data-page="html/meritve/lekcije-14.html" href="../../html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></aside><main class="text" data-page="html/meritve/lekcije-4.html"><h2 id="stage-3-indirect-measurement">Stage 3: indirect measurement</h2>
+<p><a href="../../html/meritve/nacrt.html#stage-3-indirect-measurement">Recipe, problem table and traps</a></p>
+<p><strong>In one sentence.</strong> Often you can't measure the thing you want, so you measure other things and calculate it, and this stage tells you how uncertain the calculated result is.</p>
+<p><strong>Words.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>Slovenian</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>direct measurement</td>
+<td><strong>neposredna meritev</strong></td>
+<td>the instrument shows the value you want</td>
+</tr>
+<tr>
+<td>indirect measurement</td>
+<td><strong>posredna meritev</strong></td>
+<td>you calculate the value from other measured values</td>
+</tr>
+<tr>
+<td>measurement model</td>
+<td><strong>model meritve</strong></td>
+<td>the formula you calculate with, for example <span class="tex">P=UI</span></td>
+</tr>
+<tr>
+<td>partial derivative</td>
+<td><strong>parcialni odvod</strong></td>
+<td>how fast the result changes when only one input changes</td>
+</tr>
+<tr>
+<td>sensitivity coefficient</td>
+<td><strong>občutljivostni koeficient</strong>, <strong>faktor občutljivosti</strong></td>
+<td>the value of that derivative, symbol <span class="tex">c</span></td>
+</tr>
+<tr>
+<td>combined uncertainty</td>
+<td><strong>skupna (kombinirana) negotovost</strong></td>
+<td>all the parts together, symbol <span class="tex">u_c</span></td>
+</tr>
+<tr>
+<td>correlation</td>
+<td><strong>korelacija</strong></td>
+<td>two inputs are wrong in the same way, for example because you used the same meter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea.</strong> Think of a rectangular field. You measure the sides <span class="tex">a</span> and <span class="tex">b</span> and calculate the area <span class="tex">A=ab</span>. If <span class="tex">a</span> is 1 cm wrong, how wrong is the area? That depends on <span class="tex">b</span>. A long field gets a big error, a short one a small error. So an uncertainty of an input doesn't go into the result as it is. It is multiplied by a number first. That number is the sensitivity <span class="tex">c</span>.</p>
+<pre><code class="language-text"> u(a) ---&gt; times c_a ---&gt; part from a ---+
+                                         +--&gt; square, add, root --&gt; u_c
+ u(b) ---&gt; times c_b ---&gt; part from b ---+
+</code></pre>
+<p><em>Partial derivative, from zero.</em> It is an ordinary derivative with one extra rule: <strong>every other letter is treated like a fixed number.</strong> The sign is ∂ instead of d.</p>
+<ul>
+<li><span class="tex">P=UI</span>. Differentiate by U: I is just a number, like 5 in <span class="tex">5U</span>. So <span class="tex">\partial P/\partial U=I</span>. By I: <span class="tex">\partial P/\partial I=U</span>.</li>
+<li><span class="tex">P=I^2R</span>. By I: R is a number, <span class="tex">I^2</span> gives <span class="tex">2I</span>, so <span class="tex">\partial P/\partial I=2IR</span>. By R: <span class="tex">\partial P/\partial R=I^2</span>.</li>
+</ul>
+<p>The general rule, for a result <span class="tex">y</span> with inputs <span class="tex">x_1,x_2,\dots</span>:</p>
+<div class="tex">u_c(y)=\sqrt{(c_1u_1)^2+(c_2u_2)^2+\dots},\qquad c_i=\frac{\partial y}{\partial x_i}</div>
+<p><em>The shortcut.</em> If the formula has <strong>only × and ÷</strong>, you don't need derivatives. Add the relative uncertainties <span class="tex">w=u/\text{value}</span> as squares. A power multiplies its own w: for <span class="tex">I^2R</span> use <span class="tex">2w(I)</span> and <span class="tex">w(R)</span>. If the formula has <strong>only + and −</strong>, every c is 1 or −1, so you add the plain u as squares.</p>
+<p><em>Always check the units.</em> <span class="tex">c\cdot u</span> must have the unit of the result. If it doesn't, the derivative is wrong.</p>
+<p><strong>Do it with me 1: power from U and I</strong></p>
+<p>You measured <span class="tex">U=12{,}0</span> V with <span class="tex">u(U)=0{,}06</span> V, and <span class="tex">I=0{,}500</span> A with <span class="tex">u(I)=0{,}004</span> A. Find the power and its uncertainty.</p>
+<ol>
+<li>Model: <span class="tex">P=UI=12{,}0\cdot0{,}500=6{,}00</span> W.</li>
+<li>Sensitivities: <span class="tex">c_U=\partial P/\partial U=I=0{,}500</span> A and <span class="tex">c_I=\partial P/\partial I=U=12{,}0</span> V.</li>
+<li>Part from U: <span class="tex">0{,}500\cdot0{,}06=0{,}030</span> W. Part from I: <span class="tex">12{,}0\cdot0{,}004=0{,}048</span> W.</li>
+<li>Combine: <span class="tex">u_c=\sqrt{0{,}030^2+0{,}048^2}=\sqrt{0{,}003204}=0{,}0566</span> W.</li>
+<li>Result: <span class="tex">P=6{,}000</span> W, <span class="tex">u(P)=0{,}057</span> W, <span class="tex">n=1</span>.</li>
+</ol>
+<p>Now the shortcut, because P has only ×:</p>
+<ol>
+<li><span class="tex">w(U)=0{,}06/12{,}0=0{,}005</span> and <span class="tex">w(I)=0{,}004/0{,}500=0{,}008</span>.</li>
+<li><span class="tex">w(P)=\sqrt{0{,}005^2+0{,}008^2}=0{,}00943</span>.</li>
+<li><span class="tex">u(P)=w(P)\cdot P=0{,}00943\cdot6{,}00=0{,}0566</span> W. The same answer.</li>
+</ol>
+<p>The current gives the larger part. If you want a better result, buy a better ammeter, not a better voltmeter.</p>
+<p><strong>Do it with me 2: exam level, problem 22 (Zbirka p23)</strong></p>
+<p><em>A metal cylinder is a mass standard. Its density is <span class="tex">\rho=21{,}5</span> g/cm³ with expanded uncertainty 2 g/m³ (<span class="tex">k=2</span>). Height and diameter are both 39,17 mm, measured with a calliper with limit of error 0,01 mm. Temperature adds <span class="tex">u(T)=0{,}001</span> g. Find the full result for the mass.</em></p>
+<p><strong>Step 1, the model.</strong> Mass = density × volume. The volume of a cylinder is circle area × height <span class="tex">v</span>, and the circle has radius <span class="tex">d/2</span>:</p>
+<div class="tex">m=\rho\,\pi\left(\frac d2\right)^2v=\frac{\rho\,\pi\,d^2\,v}{4}</div>
+<p>Everything in cm: <span class="tex">d=v=3{,}917</span> cm. So <span class="tex">m=1014{,}820</span> g.</p>
+<p><strong>Step 2, u for every input.</strong></p>
+<ul>
+<li>Density: <span class="tex">u(\rho)=U/k=2/2=1</span> g/m³. One m³ is 10⁶ cm³, so <span class="tex">u(\rho)=10^{-6}</span> g/cm³.</li>
+<li>Both lengths: <span class="tex">u=M/\sqrt3=0{,}01/\sqrt3=0{,}005774</span> mm <span class="tex">=0{,}0005774</span> cm.</li>
+</ul>
+<p><strong>Step 3, sensitivities.</strong> One letter moves, the rest are numbers.</p>
+<ul>
+<li><span class="tex">\partial m/\partial\rho=\pi d^2v/4=47{,}20</span> cm³</li>
+<li><span class="tex">\partial m/\partial d=\rho\pi\cdot2d\cdot v/4=\rho\pi dv/2=518{,}16</span> g/cm, because <span class="tex">d^2</span> gives <span class="tex">2d</span></li>
+<li><span class="tex">\partial m/\partial v=\rho\pi d^2/4=259{,}08</span> g/cm</li>
+</ul>
+<p><strong>Step 4, the parts.</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th><span class="tex">c\cdot u</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ρ</td>
+<td>47,20 · 10⁻⁶ = 0,00005 g</td>
+</tr>
+<tr>
+<td>d</td>
+<td>518,16 · 0,0005774 = 0,2992 g</td>
+</tr>
+<tr>
+<td>v</td>
+<td>259,08 · 0,0005774 = 0,1496 g</td>
+</tr>
+<tr>
+<td>T</td>
+<td>0,001 g, it is already in grams, so <span class="tex">c=1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The diameter counts twice as much as the height, because it is squared.</p>
+<p><strong>Step 5, combine.</strong> <span class="tex">u(m)=\sqrt{0{,}00005^2+0{,}2992^2+0{,}1496^2+0{,}001^2}=0{,}3345</span> g, rounded up to 0,34 g.</p>
+<p><strong>Result:</strong> <span class="tex">m=1014{,}82</span> g, <span class="tex">u(m)=0{,}34</span> g, <span class="tex">n=1</span>.</p>
+<p><em>Check with the shortcut:</em> <span class="tex">w(d)=w(v)=0{,}0005774/3{,}917=1{,}474\cdot10^{-4}</span>. Then <span class="tex">w(m)=\sqrt{(2\cdot1{,}474)^2+1{,}474^2}\cdot10^{-4}=3{,}296\cdot10^{-4}</span>, times 1014,82 g gives 0,3345 g.</p>
+<p><em>When the inputs are correlated.</em> If both parts were measured with the same meter, they can be wrong in the same direction. With correlation <span class="tex">r=1</span> and sensitivities of the same sign, you add the parts directly, without squares: <span class="tex">u_c=c_1u_1+c_2u_2</span>. With <span class="tex">r=-1</span> they work against each other, so you subtract: <span class="tex">u_c=\lvert c_1u_1-c_2u_2\rvert</span>. Problem 27 needs only the first. Problem 17 asks for the largest (<span class="tex">r=1</span>) and the smallest (<span class="tex">r=-1</span>) uncertainty, and the smallest is 0, because both parts are equal.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li><span class="tex">R=U/I</span> with <span class="tex">U=5{,}00</span> V, <span class="tex">w(U)=0{,}4\,\%</span>, <span class="tex">I=25{,}0</span> mA, <span class="tex">w(I)=0{,}3\,\%</span>. Find R, w(R) and u(R).</li>
+<li><span class="tex">P=I^2R</span> with <span class="tex">I=0{,}200</span> A, <span class="tex">u(I)=0{,}001</span> A, <span class="tex">R=50{,}0</span> Ω, <span class="tex">u(R)=0{,}2</span> Ω. Find P and u(P).</li>
+<li>Divider ratio <span class="tex">\alpha=R_2/(R_1+R_2)</span> with <span class="tex">R_1=3000</span> Ω, <span class="tex">u(R_1)=6</span> Ω, <span class="tex">R_2=1000</span> Ω, <span class="tex">u(R_2)=2</span> Ω. Find α and u(α).</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>R = 5,00/0,0250 = 200 Ω. Only ÷, so <span class="tex">w(R)=\sqrt{0{,}4^2+0{,}3^2}\,\%=0{,}5\,\%</span> and u(R) = 0,005 · 200 = 1,0 Ω.</li>
+<li>P = 0,04 · 50 = 2,00 W. w(I) = 0,005 counts twice, w(R) = 0,004. <span class="tex">w(P)=\sqrt{0{,}010^2+0{,}004^2}=0{,}01077</span>, so u(P) = 0,0215 W, rounded up 0,022 W.</li>
+<li>α = 0,2500. R₂ is in the formula twice and there is a +, so use derivatives, with the rule for <span class="tex">f/g</span>: <span class="tex">f=R_2</span>, <span class="tex">g=R_1+R_2</span>. By R₁: <span class="tex">f&#x27;=0</span>, <span class="tex">g&#x27;=1</span>, so the top is <span class="tex">0\cdot g-R_2\cdot1=-R_2</span>. By R₂: <span class="tex">f&#x27;=1</span>, <span class="tex">g&#x27;=1</span>, so the top is <span class="tex">(R_1+R_2)-R_2=R_1</span>. The bottom is <span class="tex">(R_1+R_2)^2=4000^2</span>. So <span class="tex">c_1=-R_2/(R_1+R_2)^2=-6{,}25\cdot10^{-5}</span> 1/Ω and <span class="tex">c_2=R_1/(R_1+R_2)^2=1{,}875\cdot10^{-4}</span> 1/Ω. Both parts are 0,000375. <span class="tex">u(\alpha)=0{,}000375\cdot\sqrt2=0{,}00053</span>.</li>
+</ol>
+</details>
+<p><strong>Stuck?</strong></p>
+<ul>
+<li><em>You used the shortcut where it isn't allowed.</em> One + or − in the formula, or the same letter twice, means derivatives. <span class="tex">R_2/(R_1+R_2)</span> has both.</li>
+<li><em>You forgot the power.</em> <span class="tex">d^2</span> gives <span class="tex">2w(d)</span>, not <span class="tex">w(d)</span>.</li>
+<li><em>You mixed mm and cm, or Ω and kΩ.</em> Change everything to one unit before the first calculation.</li>
+<li><em>You don't trust your derivative.</em> Test it with the calculator: put <span class="tex">x+u</span> instead of <span class="tex">x</span> into the formula. The change of the result should be almost <span class="tex">c\cdot u</span>. In example 1, 12,06 · 0,5 = 6,03 W, so the change is 0,03 W, as in step 3.</li>
+</ul>
+<p><strong>Done when:</strong> you can look at any formula and say &quot;shortcut&quot; or &quot;derivatives&quot; in five seconds, and you get <span class="tex">u(\alpha)</span> in exercise 3 without looking.</p>
+<p><strong>Next:</strong> read L04 p14–18 and p56–73. Then in the <a href="../../originals/Meritve/3%20Naloge%20in%20izpiti/Zbirka%20re%C5%A1enih%20izpitnih%20nalog%20v3%20%28december%202026%29.pdf">Zbirka</a> do 6 (p7), 22 again on paper (p23) and 25 (p26). In 6 take <span class="tex">w(R)=0{,}01\,\%</span>, see <a href="../../html/meritve/nacrt.html#mistakes-in-the-materials">the list of mistakes</a>. Then 12 (p13) and 17 (p18). Test yourself on 135 (p136), 13 (p14) and 27 (p28).</p>
+<hr />
+<footer class="foot"><a class="btn" href="../../html/meritve/lekcije-3.html">Nazaj</a><button class="btn main" id="done">Končano</button><a class="btn" href="../../html/meritve/lekcije-5.html">Naprej</a></footer></main></div>
+<script src="../../html/assets/katex/katex.min.js"></script>
+<script src="../../html/assets/page.js"></script>
+</body>
+</html>
