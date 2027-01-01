@@ -3,6 +3,251 @@ title: Ploskve
 goal: Zapišeš tangentno ravnino in normalno premico ter izračunaš kot med krivuljama na ploskvi.
 page: mat/1-3
 keys: [sin, cos, sqrt, "^", pi]
+start:
+  about: "Na izpitu dobiš **ukrivljeno ploskev** in točko na njej. Nanjo v mislih prisloniš ravno desko in zapišeš njeno enačbo. Poskusi najprej z jadrom, po en majhen korak naenkrat."
+  figure:
+    box: [0, 4.5, -0.5, 6, 0, 5]
+    turn: -0.7
+    slide: {name: s, from: 0, to: 3, start: 1, label: "število u"}
+    items:
+    - {surface: "(u, u v, v)", u: [0, 3], v: [0, 2]}
+    - {point: "(2, 2, 1)", label: T, side: left, after: 1}
+    - {curve: "(t, t, 1)", t: [0, 3], look: main, after: 1}
+    - {point: "(s, s, 1)", after: 2}
+    - {arrow: "(1, 1, 0)", at: "(2, 2, 1)", after: 2}
+    - {arrow: "(1, 1, 0)", at: "(2, 2, 1)", label: rᵤ, after: 3}
+    - {curve: "(2, 2t, t)", t: [0, 2], look: main, after: 3}
+    - {arrow: "(0, 2, 1)", at: "(2, 2, 1)", label: rᵥ, after: 4}
+    - {surface: "(2+u, 2+u+2v, 1+v)", u: [-0.9, 0.9], v: [-0.7, 0.7], look: main, after: 4}
+    - {arrow: "(1, -1, 2)", at: "(2, 2, 1)", label: n, after: 7}
+    - {curve: "(2+t, 2-t, 1+2t)", t: [-0.5, 2], look: dark, after: 9}
+  steps:
+  - say: |-
+      Mreža na sliki je jadro, ki ga napne veter. Točko na njem izbereš z dvema številoma: $u$ pove, kako daleč v desno greš, $v$ pa, kako visoko. Veter jadro tam izboči za $u\cdot v$.
+
+      Vsaka točka ima zato tri števila: $(u,\;uv,\;v)$. Prvo je $x$ (v desno), drugo $y$ (izbočenost), tretje $z$ (višina). Katera točka je pri $u=2$ in $v=1$?
+    line: "(2,\\;\\;2\\cdot1,\\;\\;1)=@"
+    answer: "(2, 2, 1)"
+    hint: "Zmnoži v sredini in napiši tri števila v oklepaj, ločena z vejico."
+    wrong: {"(2, 1, 2)": "Višina $v$ je na koncu, zmnožek $uv$ pa v sredini.", "(2, 3, 1)": "V sredini $u$ in $v$ zmnožiš, ne sešteješ."}
+    why: "Na izpitu to zapišejo kot $\\vec r(u,v)=(u,\\,uv,\\,v)$. Beri: »točka pri številih $u$ in $v$«. Vse take točke skupaj so **ploskev**. Naša točka ima zdaj na sliki ime $T$."
+    more: |-
+      Predstavljaj si hišne številke na jadru. $u$ je stolpec, $v$ je vrstica. Obe skupaj določita natanko eno točko.
+
+      Kje v prostoru je, povedo tri formule:
+      $$x=u,\qquad y=uv,\qquad z=v$$
+      Vstavi $u=2$ in $v=1$:
+      $$x=2$$
+      $$y=2\cdot1=2$$
+      $$z=1$$
+      Točka je $T(2,2,1)$: 2 v desno, 2 izbočeno in 1 visoko.
+
+      Zapis $\vec r(u,v)$ je samo krajše ime za vse tri formule skupaj. Puščica nad $r$ pove, da gre za več števil hkrati.
+    check: "tuple(c.subs({u: 2, v: 1}) for c in (u, u*v, v))"
+  - say: |-
+      V $T$ prisloni na jadro ravno desko. Kako naj bo nagnjena? Tako kot poti, ki gredo po jadru skozi $T$.
+
+      Prva pot je na sliki modra: $v$ ostane 1, $u$ pa naj zraste z 2 na 3. Iz $(2,2,1)$ prideš v $(3,3,1)$. Katera puščica te pelje tja? Od vsakega števila konca odštej število začetka.
+    line: "(3-2,\\;\\;3-2,\\;\\;1-1)=@"
+    answer: "(1, 1, 0)"
+    hint: "Trikrat odštej in napiši v oklepaj."
+    wrong: {"(3, 3, 1)": "To je konec poti. Odštej še začetek $(2,2,1)$.", "(-1, -1, 0)": "To je puščica nazaj. Konec minus začetek."}
+    why: "Puščici s tremi števili se reče **vektor**: 1 v smeri $x$, 1 v smeri $y$ in nič navzgor. Na sliki se začne v $T$. Povleci drsnik in pojdi po modri poti."
+    more: |-
+      Zakaj $(3,3,1)$? V $(u,\;uv,\;v)$ vstavi $u=3$ in $v=1$:
+      $$(3,\;3\cdot1,\;1)=(3,3,1)$$
+      Puščica pove, za koliko se vsako število spremeni na poti od začetka do konca:
+      $$x:\;3-2=1$$
+      $$y:\;3-2=1$$
+      $$z:\;1-1=0$$
+      Višina je enaka, ker $v$ miruje.
+
+      Pazi na razliko: točka $(3,3,1)$ pove, **kje** si. Puščica $(1,1,0)$ pove, **v katero smer** in kako daleč greš.
+    check: "tuple(c.subs({u: 3, v: 1})-c.subs({u: 2, v: 1}) for c in (u, u*v, v))"
+  - say: |-
+      Večina poti na ploskvah je krivih, zato z odštevanjem ne dobiš prave smeri. Dobiš jo z **odvodom**: pove, kako hitro se spreminja vsaka koordinata, ko raste $u$.
+
+      Pri tem $v$ miruje, zato ga imej za navadno število. Odvod od $5u$ je 5, torej je odvod od $vu$ kar $v$. Odvod števila brez $u$ je 0. Zapis $\vec r_u$ pomeni: vse tri koordinate odvajaj po $u$.
+    line: "(u,\\;uv,\\;v)\\;\\to\\;\\vec r_u=@"
+    answer: "(1, v, 0)"
+    hint: "Prva: odvod od $u$ je 1. V tretji koordinati ni nobenega $u$."
+    wrong:
+      "(1, u, 0)": "Odvod od $uv$ po $u$ je tisto, s čimer je $u$ pomnožen. To je $v$."
+      "(1, v, 1)": "V tretji koordinati je $v$. Ta miruje, zato je njegov odvod 0."
+      "(1, 1, 0)": "Za točko $T$ je to prav, ker je tam $v=1$. Tu pa v sredini pusti črko."
+    why: "V $T$ je $v=1$, zato je to $(1,1,0)$, ista puščica kot prej."
+    more: |-
+      V šoli odvajaš formulo z eno črko. Tu sta dve, zato se vprašaš: katera se spreminja? Zdaj je to $u$. Na $v$ glej, kot da na njegovem mestu piše 5.
+
+      Prva koordinata:
+      $$(u)'=1$$
+      Druga, najprej s 5 in nato z $v$:
+      $$(u\cdot5)'=5$$
+      $$(u\cdot v)'=v$$
+      Tretja je samo število:
+      $$(5)'=0,\quad\text{zato}\quad(v)'=0$$
+      Skupaj:
+      $$\vec r_u=(1,\;v,\;0)$$
+      Takemu odvodu se reče **parcialni odvod**. Parcialni pomeni delni, ker se spreminja samo ena črka.
+    check: "tuple(diff(c,u) for c in (u, u*v, v))"
+  - say: "Skozi $T$ gre še druga pot: $u$ miruje, $v$ raste in ti greš navzgor po jadru. Njena smer je $\\vec r_v$: vse tri koordinate odvajaj po $v$, na $u$ pa glej kot na navadno število."
+    line: "(u,\\;uv,\\;v)\\;\\to\\;\\vec r_v=@"
+    answer: "(0, u, 1)"
+    hint: "V prvi koordinati ni $v$, zato 0. V sredini je $v$ pomnožen z $u$."
+    wrong:
+      "(1, u, 1)": "V prvi koordinati je $u$. Ta zdaj miruje, zato je njegov odvod 0."
+      "(0, v, 1)": "Odvod od $uv$ po $v$ je tisto, s čimer je $v$ pomnožen. To je $u$."
+      "(0, 2, 1)": "Za točko $T$ je to prav, ker je tam $u=2$. Tu pa v sredini pusti črko."
+    why: "V $T$ je $u=2$, zato je to $(0,2,1)$. Na sliki je zdaj tudi deska (modra mreža). Obe puščici ležita na njej. Taki deski se reče **tangentna ravnina**."
+    more: |-
+      Zdaj se spreminja $v$. Na mestu $u$ si predstavljaj 5.
+
+      Prva koordinata je samo število:
+      $$(5)'=0,\quad\text{zato}\quad(u)'=0$$
+      Druga:
+      $$(5\cdot v)'=5,\quad\text{zato}\quad(u\cdot v)'=u$$
+      Tretja:
+      $$(v)'=1$$
+      Skupaj:
+      $$\vec r_v=(0,\;u,\;1)$$
+      V točki $T$ vstavi $u=2$ in dobiš $(0,2,1)$.
+
+      Zakaj dve puščici? Če desko držiš le ob eni, se okoli nje še lahko vrti, kot vrata okoli tečajev. Druga jo ustavi.
+    check: "tuple(diff(c,v) for c in (u, u*v, v))"
+  - say: |-
+      Nagib deske opiše ena puščica, pravokotna na obe naši. To je **normala**, kot žebelj v deski. Kako pravi kot vidiš v številih?
+
+      Na papirju puščico $(2,1)$ zavrti za 90° in dobiš $(-1,2)$. Zmnoži prvi števili, zmnoži drugi, seštej: $2\cdot(-1)+1\cdot2=0$. Pri pravem kotu je vedno 0.
+
+      Račun najprej preizkusi na puščicah, ki ju že imaš: $(1,1,0)$ in $(0,2,1)$. Koliko dobiš?
+    line: "1\\cdot0+1\\cdot2+0\\cdot1=@"
+    answer: "2"
+    hint: "Prvi in zadnji zmnožek sta 0."
+    wrong: {"0": "Poglej srednji zmnožek: $1\\cdot2=2$.", "3": "Kar je pomnoženo z 0, je 0. Ostane samo srednji zmnožek."}
+    why: "Ni 0, zato naši puščici nista pravokotni. Nič hudega. Temu številu se reče **skalarni produkt**, piše se s piko: $(1,1,0)\\cdot(0,2,1)=2$. Normala pa mora dati 0 z obema."
+    more: |-
+      Zakaj 0 pomeni pravi kot? Preveri s Pitagorovim izrekom na puščicah $(2,1)$ in $(-1,2)$.
+
+      Kvadrata njunih dolžin:
+      $$2^2+1^2=5$$
+      $$(-1)^2+2^2=5$$
+      Od konca druge do konca prve je $(2-(-1),\;1-2)=(3,-1)$:
+      $$3^2+(-1)^2=10$$
+      $$5+5=10$$
+      Pitagorov izrek drži, zato je kot pravi.
+
+      Zakaj to velja vedno? V kvadratu razlike je srednji člen:
+      $$(a-b)^2=a^2-2ab+b^2$$
+      Pitagorov izrek drži le, če se ti srednji členi skupaj izničijo. Njihova vsota je ravno $-2$ krat skalarni produkt.
+
+      V prostoru so števila tri, zato zmnožiš tri pare:
+      $$1\cdot0+1\cdot2+0\cdot1=0+2+0=2$$
+    check: |-
+      a, b = [Matrix([diff(c,q).subs({u: 2, v: 1}) for c in (u, u*v, v)]) for q in (u, v)]
+      a.dot(b)
+  - say: |-
+      Puščico, ki da 0 z obema, dobiš po receptu, ki se mu reče **vektorski produkt**. Puščici napiši eno pod drugo, kot spodaj.
+
+      Za prvo koordinato prekrij prvi stolpec (siv). Ostala štiri števila zmnoži navzkriž: levo zgoraj krat desno spodaj, minus desno zgoraj krat levo spodaj. Koliko dobiš?
+    line: "\\begin{matrix}\\textcolor{#999}{1}&1&0\\\\\\textcolor{#999}{0}&2&1\\end{matrix}\\;\\;\\Rightarrow\\;\\;\\text{prva}=@"
+    answer: "1"
+    hint: "$1\\cdot1-0\\cdot2$"
+    wrong: {"-1": "Obrni vrstni red: začni levo zgoraj, torej $1\\cdot1$, in odštej $0\\cdot2$.", "2": "Prekrij prvi stolpec, ne zadnjega, in množi navzkriž: $1\\cdot1$ minus $0\\cdot2$."}
+    more: |-
+      Zgoraj je $\vec r_u=(1,1,0)$, spodaj $\vec r_v=(0,2,1)$, obe v točki $T$.
+
+      Ko prekriješ prvi stolpec, ostane:
+      $$\begin{matrix}1&0\\2&1\end{matrix}$$
+      Od leve zgoraj do desne spodaj:
+      $$1\cdot1=1$$
+      Od desne zgoraj do leve spodaj:
+      $$0\cdot2=0$$
+      Odštej drugo od prvega:
+      $$1-0=1$$
+      Recepta se samo navadiš. Da res deluje, preveriš v naslednjem koraku: z obema puščicama mora dati 0.
+    check: |-
+      a, b = [Matrix([diff(c,q).subs({u: 2, v: 1}) for c in (u, u*v, v)]) for q in (u, v)]
+      a.cross(b)[0]
+  - say: |-
+      Še druga in tretja. Za drugo prekrij srednji stolpec, za tretjo zadnjega, in spet množi navzkriž. Posebnost: srednji na koncu **obrni predznak**.
+
+      Zapiši vse tri. Znak $\times$ pomeni vektorski produkt.
+    line: "\\begin{matrix}1&1&0\\\\0&2&1\\end{matrix}\\;\\;\\Rightarrow\\;\\;\\vec r_u\\times\\vec r_v=@"
+    answer: "(1, -1, 2)"
+    scale: true
+    hint: "Druga: $-(1\\cdot1-0\\cdot0)$. Tretja: $1\\cdot2-1\\cdot0$."
+    wrong: {"(1, 1, 2)": "Srednji koordinati obrni predznak.", "(1, -1, -2)": "Tretja: najprej levo zgoraj krat desno spodaj, torej $1\\cdot2-1\\cdot0$."}
+    why: "To je normala $\\vec n$. Preveri, da da 0 z obema: $1\\cdot1-1\\cdot1+2\\cdot0=0$ in $1\\cdot0-1\\cdot2+2\\cdot1=0$. Na sliki stoji pravokotno na deski."
+    more: |-
+      Prva je že znana, 1.
+
+      Druga. Prekrij srednji stolpec, ostane:
+      $$\begin{matrix}1&0\\0&1\end{matrix}$$
+      $$1\cdot1-0\cdot0=1$$
+      Obrni predznak: $-1$.
+
+      Tretja. Prekrij zadnji stolpec, ostane:
+      $$\begin{matrix}1&1\\0&2\end{matrix}$$
+      $$1\cdot2-1\cdot0=2$$
+      Skupaj:
+      $$\vec n=(1,-1,2)$$
+      Preizkus z $(1,1,0)$:
+      $$1\cdot1+(-1)\cdot1+2\cdot0=0$$
+      Preizkus z $(0,2,1)$:
+      $$1\cdot0+(-1)\cdot2+2\cdot1=0$$
+      Obakrat 0, torej obakrat pravi kot. Ta preizkus naredi tudi na izpitu, traja deset sekund.
+    check: |-
+      a, b = [Matrix([diff(c,q).subs({u: 2, v: 1}) for c in (u, u*v, v)]) for q in (u, v)]
+      a.cross(b)
+  - say: |-
+      Zdaj enačba deske. To je pogoj, ki velja za vse njene točke. Tla na višini 2 imajo na primer pogoj $z=2$.
+
+      Ko greš po deski iz $T(2,2,1)$ v točko $(x,y,z)$, je tvoja puščica $(x-2,\;y-2,\;z-1)$. Leži na deski, normala $(1,-1,2)$ pa je pravokotna na desko, zato skupaj dasta 0: $1(x-2)-1(y-2)+2(z-1)=0$. Odpravi oklepaje in prestavi števila na desno.
+    line: "x-y+2z=@"
+    answer: "2"
+    hint: "Brez oklepajev: $x-2-y+2+2z-2=0$."
+    wrong: {"-2": "Na levi ostane $-2$. Ko ga prestaviš na desno, postane $+2$.", "6": "Pred drugim oklepajem je minus, zato je $-1\\cdot(-2)=+2$.", "0": "Seštej števila na levi: $-2+2-2$."}
+    why: "Poglej: števila pred $x$, $y$, $z$ so kar normala. Desno stran dobiš hitreje, če na levi vstaviš točko $T$: $2-2+2\\cdot1=2$."
+    more: |-
+      Puščica od $T$ do točke $(x,y,z)$ je konec minus začetek:
+      $$(x-2,\;y-2,\;z-1)$$
+      Leži na deski, normala pa stoji pravokotno nanjo. Zato je njun skalarni produkt 0:
+      $$1(x-2)-1(y-2)+2(z-1)=0$$
+      Odpravi oklepaje. Pazi na drugega, minus krat minus je plus:
+      $$x-2-y+2+2z-2=0$$
+      Seštej števila: $-2+2-2=-2$.
+      $$x-y+2z-2=0$$
+      $$x-y+2z=2$$
+      Preveri s točko $(3,3,1)$, ki leži na deski, ker do nje pelje $\vec r_u$:
+      $$3-3+2\cdot1=2$$
+      Drži. Vsaka ravnina ima tako enačbo:
+      $$ax+by+cz=d$$
+      Levo je normala $(a,b,c)$, število $d$ pa dobiš z vstavljeno točko.
+    check: |-
+      a, b = [Matrix([diff(c,q).subs({u: 2, v: 1}) for c in (u, u*v, v)]) for q in (u, v)]
+      a.cross(b).dot(Matrix([2, 2, 1]))
+  - say: |-
+      Zadnja stvar: skozi $T$ zapiči v desko dolgo ravno palico, v smeri normale. To je **normalna premica**.
+
+      En korak po njej je normala $(1,-1,2)$. Iz $T(2,2,1)$ te pripelje v $(3,1,3)$. Kje si po dveh korakih?
+    line: "(2,2,1)+2\\cdot(1,-1,2)=@"
+    answer: "(4, 0, 5)"
+    hint: "Dva koraka sta $(2,-2,4)$. Prištej ju točki $T$."
+    wrong: {"(3, 1, 3)": "To je en korak. Naredi še enega.", "(2, -2, 4)": "To sta samo koraka. Prištej še točko $T$.", "(6, 2, 6)": "Z 2 pomnoži samo korak, točke $T$ ne."}
+    why: "Po $t$ korakih si v $(2+t,\\;2-t,\\;1+2t)$. S tem je zapisana vsa palica naenkrat. Prva naloga gre po istem vrstnem redu: $u$ in $v$, dve puščici, normala, deska, palica."
+    more: |-
+      Za premico rabiš dvoje: točko, kjer začneš, in smer, v katero greš.
+
+      Korak pomnoži z 2:
+      $$2\cdot(1,-1,2)=(2,-2,4)$$
+      Prištej ga točki, vsako število posebej:
+      $$x=2+2=4$$
+      $$y=2-2=0$$
+      $$z=1+4=5$$
+      Namesto 2 lahko vzameš katerokoli število korakov. Napiši zanj črko $t$:
+      $$(2,2,1)+t\,(1,-1,2)=(2+t,\;2-t,\;1+2t)$$
+      Pri $t=0$ stojiš v $T$, pri $t=-1$ si en korak na drugi strani deske.
+    check: "tuple(p+2*q for p,q in zip((2,2,1), Matrix([1,1,0]).cross(Matrix([0,2,1]))))"
 tasks:
 - paper: "2026_2 no. 1"
   pts: 15
@@ -11,79 +256,195 @@ tasks:
     Določi tangentno ravnino in normalno premico na ploskev
     $$\vec r(u,v)=(u+v,\;u-v,\;uv)$$
     v točki $T(3,1,2)$.
-  idea: "**Tangentna ravnina** je ravna deska, ki se v točki $T$ nasloni na ploskev. Določata jo točka in puščica, ki stoji pravokotno nanjo, **normala**. Točko že imaš, torej iščeš samo normalo. Isti postopek reši tudi 2. nalogo z izpita 2026_1."
+  plain: "Na ukrivljeno ploskev v točki $T$ prisloni ravno desko (**tangentna ravnina**) in vanjo pravokotno zapiči palico (**normalna premica**). Napiši enačbo deske in formule za točke na palici."
+  idea: "Oboje dobiš iz ene same puščice, **normale**. Pot do nje je ista kot pri jadru."
   figure:
-    box: [0, 6, -2, 4, -1, 6]
+    box: [0, 7, -2, 4, -1, 6]
+    turn: -2.5
     items:
     - {surface: "(u+v, u-v, u v)", u: [1, 3], v: [0, 2]}
-    - {point: "(3, 1, 2)", label: T}
+    - {point: "(3, 1, 2)", label: T, side: left}
     - {curve: "(t+1, t-1, t)", t: [1, 3], look: main, after: 2}
     - {arrow: "(1, 1, 1)", at: "(3, 1, 2)", label: rᵤ, after: 2}
     - {curve: "(2+t, 2-t, 2t)", t: [0, 2], look: main, after: 3}
     - {arrow: "(1, -1, 2)", at: "(3, 1, 2)", label: rᵥ, after: 3}
+    - {surface: "(3+u+v, 1+u-v, 2+u+2v)", u: [-0.9, 0.9], v: [-0.9, 0.9], look: main, after: 3}
     - {arrow: "(3, -1, -2)", at: "(3, 1, 2)", label: n, after: 4}
-    - {surface: "(3+u+v, 1+u-v, 2+u+2v)", u: [-0.9, 0.9], v: [-0.9, 0.9], after: 5}
     - {curve: "(3+3t, 1-t, 2-2t)", t: [-1, 1], look: dark, after: 6}
   steps:
-  - say: "Točka $T$ je podana z $x,y,z$, računaš pa z $u$ in $v$. Kateri par te pripelje v $T$? Uporabi prvi dve koordinati."
+  - say: |-
+      Formula računa z $u$ in $v$, ti pa poznaš samo točko $T(3,1,2)$. Zato najprej poišči $u$ in $v$, ki te pripeljeta v $T$.
+
+      Prva koordinata $u+v$ mora biti 3, druga $u-v$ pa 1. Enačbi seštej, da $v$ izgine. Nato poišči še $v$ in napiši par.
     line: "u+v=3,\\;\\;u-v=1\\;\\Rightarrow\\;(u,v)=@"
     answer: "(2, 1)"
-    hint: "Enačbi seštej: $2u=4$."
+    hint: "Vsota je $2u=4$."
     wrong:
       "(3, 1)": "To sta $x$ in $y$ točke $T$. Iščeš $u$ in $v$, ki dasta vsoto 3 in razliko 1."
       "(1, 2)": "Vsota je prava, razlika $u-v$ pa bi bila $-1$. Zamenjaj ju."
     why: "Preveri še tretjo koordinato: $uv=2\\cdot1=2$. Drži."
+    more: |-
+      $T(3,1,2)$ pomeni $x=3$, $y=1$, $z=2$. Formula pravi $x=u+v$, $y=u-v$ in $z=uv$. Zato mora veljati:
+      $$u+v=3$$
+      $$u-v=1$$
+      Seštej levi strani in desni strani. $+v$ in $-v$ se izničita:
+      $$2u=4$$
+      $$u=2$$
+      Vstavi v prvo enačbo:
+      $$2+v=3\;\Rightarrow\;v=1$$
+      Zakaj ravno prvi dve? Ker v njiju ni množenja. Tretja je za preizkus:
+      $$uv=2\cdot1=2$$
     check: |-
       s = solve([u+v-3, u-v-1], [u, v])
       (s[u], s[v])
-  - say: "Če spreminjaš samo $u$, hodiš po ploskvi v smeri $\\vec r_u$. Odvajaj po $u$, $v$ pa imej za navadno število. Črke naj še ostanejo."
+  - say: |-
+      Do normale prideš z dvema puščicama, ki ležita na deski. Prva gre v smer, v katero se premakneš, ko raste samo $u$.
+
+      Odvajaj vse tri koordinate po $u$, na $v$ pa glej kot na navadno število. Črke naj ostanejo, števila vstaviš šele po odvajanju.
     line: "\\vec r_u=@"
     answer: "(1, 1, v)"
-    hint: "V tretji koordinati je $uv$ kot $u\\cdot5$. Odvod po $u$ je tisto, s čimer je $u$ pomnožen."
+    hint: "V tretji koordinati je $uv$. Če bi bil $v=5$, bi bil odvod od $u\\cdot5$ enak 5."
     wrong:
-      "(1, 1, u)": "Odvod od $uv$ po $u$ je tisto, kar stoji ob $u$, torej ne $u$."
-      "(1, -1, v)": "Druga koordinata je $u-v$. Odvajaš po $u$, ki ima pred seboj plus."
-      "(1, 1, 1)": "Kot vrednost v $T$ je to v redu. Tu pa v tretji koordinati pusti črko: kaj stoji ob $u$?"
+      "(1, 1, u)": "Odvod od $uv$ po $u$ je tisto, s čimer je $u$ pomnožen. To je $v$."
+      "(1, -1, v)": "Druga koordinata je $u-v$. Odvajaš po $u$, pred njim pa je plus."
+      "(1, 1, 1)": "V točki $T$ je to prav. Tu pa v tretji koordinati pusti črko: s čim je $u$ pomnožen?"
+    why: "Na sliki sta nova pot, po kateri raste $u$, in puščica $\\vec r_u$ v točki $T$."
+    more: |-
+      Mali $u$ v $\vec r_u$ pove, po kateri črki odvajaš. $v$ miruje, zato je zate kot število 5.
+
+      Prva koordinata $u+v$. Odvod od $u$ je 1, odvod števila je 0:
+      $$(u+v)'=1+0=1$$
+      Druga koordinata $u-v$:
+      $$(u-v)'=1-0=1$$
+      Tretja koordinata $uv$. Tu je $v$ množen z $u$, zato ostane:
+      $$(u\cdot v)'=v$$
+      Skupaj:
+      $$\vec r_u=(1,1,v)$$
+      Zakaj števila ne vstaviš prej? Če $u$ zamenjaš z 2, ni več česa odvajati.
     check: "tuple(diff(c,u) for c in (u+v, u-v, u*v))"
-  - say: "Še druga smer: zdaj $u$ miruje, odvajaš po $v$."
+  - say: "Še druga smer: zdaj $u$ miruje, raste pa $v$. Odvajaj po $v$."
     line: "\\vec r_v=@"
     answer: "(1, -1, u)"
     hint: "Druga koordinata je $u-v$, torej odvod $-1$."
     wrong:
       "(1, 1, u)": "V drugi koordinati je pred $v$ minus."
-      "(1, -1, v)": "Odvod od $uv$ po $v$ je tisto, kar stoji ob $v$."
-      "(1, -1, 2)": "Kot vrednost v $T$ je to v redu. Tu pa v tretji koordinati pusti črko: kaj stoji ob $v$?"
+      "(1, -1, v)": "Odvod od $uv$ po $v$ je tisto, s čimer je $v$ pomnožen. To je $u$."
+      "(1, -1, 2)": "V točki $T$ je to prav. Tu pa v tretji koordinati pusti črko: s čim je $v$ pomnožen?"
+    why: "Na sliki je zdaj tudi deska skozi $T$. Obe puščici ležita na njej."
+    more: |-
+      Zdaj je $u$ kot navadno število.
+
+      Prva koordinata:
+      $$(u+v)'=0+1=1$$
+      Druga, pred $v$ je minus:
+      $$(u-v)'=0-1=-1$$
+      Tretja, $v$ je pomnožen z $u$:
+      $$(u\cdot v)'=u$$
+      Skupaj:
+      $$\vec r_v=(1,-1,u)$$
     check: "tuple(diff(c,v) for c in (u+v, u-v, u*v))"
-  - say: "Vstavi $u=2$, $v=1$. Obe puščici ležita v tangentni ravnini, zato njun **vektorski produkt** stoji pravokotno nanjo. Za vsako koordinato prekrij njen stolpec, ostalo množi navzkriž in odštej. Srednji na koncu obrni predznak."
+  - say: |-
+      Vstavi $u=2$ in $v=1$: puščici sta $(1,1,1)$ in $(1,-1,2)$. Normala $\vec n$ mora biti pravokotna na obe, zato rabiš **vektorski produkt**.
+
+      Za vsako koordinato prekrij njen stolpec, ostala štiri števila zmnoži navzkriž in odštej. Srednji na koncu obrni predznak. Zgornja vrstica $\vec\imath,\vec\jmath,\vec k$ so samo imena stolpcev za $x$, $y$ in $z$. Navpični črti ob tabeli sta del zapisa, ne dolžina.
     line: "\\vec n=\\vec r_u\\times\\vec r_v=\\begin{vmatrix}\\vec\\imath&\\vec\\jmath&\\vec k\\\\1&1&1\\\\1&-1&2\\end{vmatrix}=@"
     answer: "(3, -1, -2)"
     scale: true
     hint: "Prva: $1\\cdot2-1\\cdot(-1)$. Druga: $-(1\\cdot2-1\\cdot1)$. Tretja: $1\\cdot(-1)-1\\cdot1$."
     wrong:
       "(3, 1, -2)": "Srednji koordinati na koncu obrni predznak."
-      "(1, -1, -2)": "Prva: $2-(-1)$. Dva minusa dasta plus."
+      "(1, -1, -2)": "Prva: $1\\cdot2-1\\cdot(-1)$. Dva minusa dasta plus."
       "(3, -1, 0)": "Tretja: $-1-1$. Oba člena sta negativna."
-    why: "Hiter preizkus na izpitu: skalarni produkt z obema mora biti 0. $3-1-2=0$ in $3+1-4=0$."
+      "(u+v, v-u, -2)": "Formula je prava. Vstavi še $u=2$ in $v=1$."
+    why: "Preizkus z obema puščicama mora dati 0: $3\\cdot1-1\\cdot1-2\\cdot1=0$ in $3\\cdot1-1\\cdot(-1)-2\\cdot2=0$."
+    more: |-
+      V $\vec r_u=(1,1,v)$ vstavi $v=1$, v $\vec r_v=(1,-1,u)$ pa $u=2$:
+      $$(1,1,1)\quad\text{in}\quad(1,-1,2)$$
+      Prva koordinata. Prekrij prvi stolpec:
+      $$\begin{matrix}1&1\\-1&2\end{matrix}$$
+      $$1\cdot2-1\cdot(-1)=2+1=3$$
+      Druga. Prekrij srednji stolpec:
+      $$\begin{matrix}1&1\\1&2\end{matrix}$$
+      $$1\cdot2-1\cdot1=1$$
+      Obrni predznak: $-1$.
+
+      Tretja. Prekrij zadnji stolpec:
+      $$\begin{matrix}1&1\\1&-1\end{matrix}$$
+      $$1\cdot(-1)-1\cdot1=-2$$
+      Skupaj:
+      $$\vec n=(3,-1,-2)$$
+      Šteje samo smer. Zato je enako dobra tudi $(-3,1,2)$, ki kaže na drugo stran deske.
     check: "Matrix([1,1,1]).cross(Matrix([1,-1,2]))"
-  - say: "Koordinate normale so števila pred $x,y,z$: $3x-y-2z=d$. Ravnina gre skozi $T(3,1,2)$, zato $d$ dobiš z vstavljanjem. Zapiši celo enačbo."
-    line: "@"
+  - say: |-
+      Zdaj deska. Ravnina ima enačbo $ax+by+cz=d$, števila $a$, $b$, $c$ pa so kar normala. Z normalo $(3,-1,-2)$ je to $3x-y-2z=d$.
+
+      Število $d$ še ni znano. Ker $T(3,1,2)$ leži na deski, jo vstavi na levo in dobiš $d$. Zapiši celo enačbo.
+    line: "\\text{Ravnina: }\\;@"
     answer: "3x-y-2z=4"
     hint: "$d=3\\cdot3-1-2\\cdot2$"
     wrong:
-      "3x-y-2z=0": "Ta ravnina gre skozi izhodišče. Na levi vstavi $T$ in izračunaj desno stran."
-      "3x-y-2z=-4": "$d$ stoji na desni, zato mu predznaka ne obračaš: $9-1-4$."
+      "3x-y-2z=0": "Desno stran moraš izračunati: na levi vstavi $x=3$, $y=1$ in $z=2$."
+      "3x-y-2z=-4": "Poglej predznak: $9-1-4$ je pozitivno."
       "3x-y-2z=1": "Za $x$ in $y$ vstavi koordinati točke $T$, torej 3 in 1, ne $u=2$ in $v=1$."
+    more: |-
+      Zakaj so spredaj števila normale? Puščica od $T$ do točke $(x,y,z)$ na deski je $(x-3,\;y-1,\;z-2)$. Z normalo mora dati 0:
+      $$3(x-3)-1(y-1)-2(z-2)=0$$
+      Ko odpraviš oklepaje in števila prestaviš na desno, ostane na levi $3x-y-2z$.
+
+      Hitreje gre tako. Začni z
+      $$3x-y-2z=d.$$
+      Vstavi $x=3$, $y=1$, $z=2$:
+      $$d=3\cdot3-1-2\cdot2$$
+      $$d=9-1-4=4$$
+      Rezultat:
+      $$3x-y-2z=4$$
+      Če normalo obrneš, dobiš $-3x+y+2z=-4$. To je ista ravnina.
     check: "3*(x-3)-(y-1)-2*(z-2)"
-  - say: "**Normalna premica** gre skozi $T$ v smeri normale $(3,-1,-2)$: točka plus $t$ krat normala. Seštej po koordinatah in zapiši en vektor: (prva, druga, tretja)."
+  - say: |-
+      Ostane palica, **normalna premica**. Začneš v $T(3,1,2)$ in greš v smeri normale $(3,-1,-2)$. En korak te pripelje v $(3+3,\;1-1,\;2-2)$.
+
+      Če narediš $t$ korakov, vsako število normale pomnoži s $t$. Kje si takrat? Zapiši tri koordinate.
     line: "\\vec r(t)=@"
     answer: "(3+3t, 1-t, 2-2t)"
-    also: ["(3-3t, 1+t, 2+2t)"]
+    also: ["(3-3t, 1+t, 2+2t)", "(3+3s, 1-s, 2-2s)", "(3-3s, 1+s, 2+2s)", "(3+3u, 1-u, 2-2u)", "(3-3u, 1+u, 2+2u)", "(3+3lambda, 1-lambda, 2-2lambda)", "(3-3lambda, 1+lambda, 2+2lambda)"]
     hint: "Prva koordinata: $3+t\\cdot3$. Druga: $1+t\\cdot(-1)$."
     wrong:
-      "(3, -1, -2)": "To je samo smer. Dodaj še točko $T$ in parameter $t$."
+      "(3, -1, -2)": "To je samo smer. Prištej jo točki $T$, prej pa jo pomnoži s $t$."
+      "(6, 0, 0)": "To je en korak. Zapiši za $t$ korakov."
       "(3+3t, -1+t, -2+2t)": "Točka in smer sta zamenjani. Brez $t$ stoji točka, ob $t$ stoji normala."
-    why: "Enako dobra je oblika $\\frac{x-3}{3}=\\frac{y-1}{-1}=\\frac{z-2}{-2}$."
+    why: "Na sliki je to črna premica skozi $T$. Enako rešiš 2. nalogo s 1. roka 2026, le da odvajaš še $e^v$, ki ostane $e^v$."
+    more: |-
+      Premica je točka plus $t$ krat smer:
+      $$(3,1,2)+t\,(3,-1,-2)$$
+      Vsako koordinato zapiši posebej:
+      $$x=3+t\cdot3=3+3t$$
+      $$y=1+t\cdot(-1)=1-t$$
+      $$z=2+t\cdot(-2)=2-2t$$
+      Pri $t=0$ si v $T$. Pri $t=1$ si v $(6,0,0)$, torej en korak naprej.
+
+      V uradni rešitvi je še ena oblika. Iz vsake vrstice izraziš $t$, in ker je povsod isti, jih izenačiš:
+      $$\frac{x-3}3=\frac{y-1}{-1}=\frac{z-2}{-2}$$
+      Na izpitu velja katerakoli od obeh.
     check: "tuple(p+t*n for p,n in zip((3,1,2), Matrix([1,1,1]).cross(Matrix([1,-1,2]))))"
+  written: |-
+    Parametra za točko $T(3,1,2)$:
+    $$u+v=3,\quad u-v=1\;\Rightarrow\;u=2,\;v=1$$
+    Ustreza tudi tretja koordinata: $uv=2$.
+
+    Odvoda po $u$ in po $v$:
+    $$\vec r_u=(1,1,v),\qquad\vec r_v=(1,-1,u)$$
+    V točki $T$:
+    $$\vec r_u=(1,1,1),\qquad\vec r_v=(1,-1,2)$$
+    Normala:
+    $$\vec n=\vec r_u\times\vec r_v=\begin{vmatrix}\vec\imath&\vec\jmath&\vec k\\1&1&1\\1&-1&2\end{vmatrix}=(3,-1,-2)$$
+    Tangentna ravnina je $3x-y-2z=d$. Vstavim $T$:
+    $$d=9-1-4=4$$
+    **Tangentna ravnina:**
+    $$3x-y-2z=4$$
+    Normalna premica gre skozi $T$ v smeri $\vec n$.
+
+    **Normalna premica:**
+    $$\vec r(t)=(3+3t,\;1-t,\;2-2t)$$
 - paper: "2024_2 no. 1"
   pts: 15
   name: Kot med koordinatnima krivuljama
@@ -91,58 +452,126 @@ tasks:
     Izračunaj kot, pod katerim se v točki $T(6,6,-1)$ sekata koordinatni krivulji na ploskvi
     $$\vec r(u,v)=\left(2u\sin v,\;u^2\cos v,\;\cos(3v)\right),$$
     kjer je $u\ge0$ in $0\le v\le\pi$.
-  idea: "Na **koordinatni krivulji** en parameter miruje, drugi teče. Kot med krivuljama je kot med njunima smerema $\\vec r_u$ in $\\vec r_v$. Normale tu ne rabiš."
+  plain: "Po ploskvi gresta skozi $T$ dve poti. Na eni se spreminja samo $u$, na drugi samo $v$. To sta **koordinatni krivulji**. Pod kakšnim kotom se križata? Zadnja vrstica pove le, katere $u$ in $v$ smeš vzeti."
+  idea: "Kot med potema je kot med njunima smerema v $T$. Ti smeri sta $\\vec r_u$ in $\\vec r_v$. Normale tokrat ne rabiš."
   figure:
     box: [0, 10, 0, 14, -2, 2]
+    turn: -1.0
     slide: {name: s, from: 0.3, to: 1.5, start: 0.5, label: "v teče, u miruje"}
     items:
     - {surface: "(2u sin(v), u^2 cos(v), cos(3v))", u: [1.5, 4], v: [0.6, 1.55]}
-    - {point: "(6, 6, -1)", label: T}
-    - {curve: "(4sqrt(3)sin(t), 12cos(t), cos(3t))", t: [0.3, 1.55], look: main}
-    - {curve: "(sqrt(3)t, t^2/2, -1)", t: [1, 4.8], look: main}
+    - {point: "(6, 6, -1)", label: T, side: left}
+    - {curve: "(4sqrt(3)sin(t), 12cos(t), cos(3t))", t: [0.3, 1.55], look: soft}
+    - {curve: "(sqrt(3)t, t^2/2, -1)", t: [1, 4.8], look: soft}
+    - {curve: "(sqrt(3)t, t^2/2, -1)", t: [1, 4.8], look: main, after: 1}
+    - {curve: "(4sqrt(3)sin(t), 12cos(t), cos(3t))", t: [0.3, 1.55], look: main, after: 2}
     - {point: "(4sqrt(3)sin(s), 12cos(s), cos(3s))", after: 2}
     - {arrow: "(1.6, 3.2, 0)", at: "(6, 6, -1)", label: rᵤ, after: 5}
-    - {arrow: "(1.3, -3.9, 0)", at: "(6, 6, -1)", label: rᵥ, after: 6}
-    - {curve: "(6-t, 6+3t, -1)", t: [0, 1.4], look: dash, after: 8}
-    - {curve: "(6+2cos(t), 6+2sin(t), -1)", t: ["arctan(2)", "arctan(2)+pi/4"], look: dark, after: 8}
-  final: {answer: "pi/4", line: "\\alpha=@"}
+    - {arrow: "(2, -6, 0)", at: "(6, 6, -1)", label: rᵥ, side: left, after: 6}
+    - {curve: "(6-t, 6+3t, -1)", t: [0, 1.4], look: dash, after: 9}
+    - {curve: "(6+2cos(t), 6+2sin(t), -1)", t: ["arctan(2)", "arctan(2)+pi/4"], look: dark, after: 9}
+  final:
+    answer: "pi/4"
+    line: "\\alpha=@"
+    wrong:
+      "3pi/4": "To je topi kot med puščicama. Vzemi ostrega."
+      "45": "Velikost je prava, zapiši jo še v radianih."
   steps:
-  - say: "Najprej $u$ in $v$ za točko $T$. Začni pri tretji koordinati, ker je v njej samo $v$. Možna sta dva $v$, a le pri enem je lahko tudi $x=6$."
+  - say: |-
+      Najprej $u$ in $v$ za točko $T(6,6,-1)$. Začni pri tretji koordinati, ker je v njej samo $v$: $\cos(3v)=-1$.
+
+      Kosinus je $-1$ pri pol kroga, torej pri kotu $\pi$, in potem spet pri $3\pi$. Dlje ne gre, ker je $v$ največ $\pi$. Zato je $v=\frac\pi3$ ali $v=\pi$. Kateri je pravi? Tisti, pri katerem je lahko $x=2u\sin v$ enak 6.
     line: "\\cos(3v)=-1\\;\\Rightarrow\\;v=@"
     answer: "pi/3"
-    hint: "Kosinus je $-1$ pri kotih $\\pi$ in $3\\pi$. Torej $3v=\\pi$ ali $3v=3\\pi$."
+    hint: "Izračunaj $\\sin\\pi$. Kakšen bi bil potem $x$?"
     wrong:
       "pi": "Tretja koordinata je prava, a $\\sin\\pi=0$ da $x=0$. Točka $T$ ima $x=6$."
-      "3pi": "$3v=\\pi$, zato moraš s 3 deliti, ne množiti."
+      "3pi": "To je $3v$. Deli s 3 in poglej, ali je $x$ lahko 6."
+    why: "Pot skozi $T$, na kateri $v$ ostane $\\frac\\pi3$, raste pa $u$, je na sliki zdaj modra."
+    more: |-
+      V prvi in drugi koordinati sta $u$ in $v$ skupaj. V tretji je samo $v$, zato ga tam najhitreje dobiš.
+      $$\cos(3v)=-1$$
+      Kosinus je $-1$ pri kotih $\pi$, $3\pi$, $5\pi$ in tako naprej. V kosinusu je $3v$:
+      $$3v=\pi\;\Rightarrow\;v=\tfrac\pi3$$
+      $$3v=3\pi\;\Rightarrow\;v=\pi$$
+      Pri $5\pi$ bi bil $v$ večji od $\pi$, tega pa naloga ne dovoli.
+
+      Poskusi $v=\pi$ v prvi koordinati. Ker je $\sin\pi=0$:
+      $$x=2u\cdot0=0$$
+      $T$ pa ima $x=6$. Ostane samo
+      $$v=\tfrac\pi3.$$
+      To je kot 60°.
     check: "[c for c in (pi*n/36 for n in range(37)) if cos(3*c)==-1 and sin(c)>0][0]"
-  - say: "Zdaj $u$ iz prve koordinate."
+  - say: "Zdaj $u$ iz prve koordinate: $2u\\sin v=6$. Vstavi $v=\\frac\\pi3$. Iz šole veš, da je $\\sin\\frac\\pi3=\\frac{\\sqrt3}2$."
     line: "2u\\sin\\tfrac\\pi3=6\\;\\Rightarrow\\;u=@"
     answer: "2sqrt(3)"
-    hint: "$\\sin\\frac\\pi3=\\frac{\\sqrt3}{2}$, zato ostane $u\\sqrt3=6$."
+    hint: "Dvojki se pokrajšata, ostane $u\\sqrt3=6$."
     wrong:
-      "6": "$\\frac12$ je kosinus kota $\\frac\\pi3$. Sinus je $\\frac{\\sqrt3}{2}$."
+      "6": "Sinus kota $\\frac\\pi3$ ni $\\frac12$, to je njegov kosinus. Sinus je $\\frac{\\sqrt3}{2}$."
       "sqrt(3)": "Dvojki se pokrajšata: $2u\\cdot\\frac{\\sqrt3}{2}=u\\sqrt3$. Nato $\\frac{6}{\\sqrt3}$."
-    why: "Preveri $y$: $u^2\\cos v=12\\cdot\\frac12=6$. Drži."
+    why: "Preveri $y$: $u^2\\cos v=12\\cdot\\frac12=6$. Drži. Na sliki je modra še druga pot, na njej $u$ miruje. Povleci drsnik in pojdi po njej."
+    more: |-
+      Prva koordinata mora biti 6:
+      $$2u\cdot\tfrac{\sqrt3}2=6$$
+      Dvojki se pokrajšata:
+      $$u\sqrt3=6$$
+      $$u=\tfrac6{\sqrt3}$$
+      Ulomek razširi s $\sqrt3$, da koren spodaj izgine:
+      $$u=\tfrac{6\sqrt3}3=2\sqrt3$$
+      Preveri še drugo koordinato. Najprej kvadrat:
+      $$u^2=4\cdot3=12$$
+      $$y=12\cdot\cos\tfrac\pi3=12\cdot\tfrac12=6$$
+      Res prideš v $T(6,6,-1)$.
     check: "solve(2*u*sin(pi/3)-6, u)[0]"
-  - say: "Smer prve krivulje: teče $u$, $v$ miruje. Odvajaj po $u$, $\\sin v$ in $\\cos v$ sta zdaj navadni števili."
+  - say: |-
+      Smer prve poti: raste $u$, $v$ miruje. Odvajaj po $u$.
+
+      Ker $v$ miruje, so $\sin v$, $\cos v$ in $\cos(3v)$ zdaj navadna števila. Števila za $u$ in $v$ vstaviš šele po odvajanju.
     line: "\\vec r_u=@"
     answer: "(2sin v, 2u cos v, 0)"
     hint: "$(u^2)'=2u$, v tretji koordinati pa $u$ sploh ne nastopa."
     wrong:
       "(2sin v, 2u cos v, -3sin(3v))": "V tretji koordinati ni $u$, zato je odvod po $u$ nič."
-      "(2sin v, 2u cos v, cos(3v))": "$\\cos(3v)$ je tu konstanta. Odvod konstante je nič."
+      "(2sin v, 2u cos v, cos(3v))": "$\\cos(3v)$ je tu navadno število. Njegov odvod je nič."
       "(2cos v, -2u sin v, 0)": "Odvajaš samo po $u$. $\\sin v$ in $\\cos v$ ostaneta taka, kot sta."
+    more: |-
+      Na $v$ glej, kot da je že številka. Potem je na primer $\sin v$ kar neko število spredaj.
+
+      Prva koordinata. Odvod od $2u$ je 2, $\sin v$ ostane:
+      $$(2u\cdot\sin v)'=2\sin v$$
+      Druga. Odvod od $u^2$ je $2u$, $\cos v$ ostane:
+      $$(u^2\cdot\cos v)'=2u\cos v$$
+      Tretja. V njej ni $u$, zato se ne spreminja:
+      $$(\cos(3v))'=0$$
+      Skupaj:
+      $$\vec r_u=(2\sin v,\;2u\cos v,\;0)$$
     check: "tuple(diff(c,u) for c in (2*u*sin(v), u**2*cos(v), cos(3*v)))"
-  - say: "Smer druge krivulje: teče $v$, $u$ miruje."
+  - say: |-
+      Smer druge poti: raste $v$, $u$ miruje. Odvajaj po $v$.
+
+      V tretji koordinati je v kosinusu $3v$. Odvajaj kosinus in množi še z odvodom tega, kar je v njem. Primer: $(\cos(5v))'=-5\sin(5v)$.
     line: "\\vec r_v=@"
     answer: "(2u cos v, -u^2 sin v, -3sin(3v))"
-    hint: "$(\\sin v)'=\\cos v$, $(\\cos v)'=-\\sin v$. Pri $\\cos(3v)$ pride ven še faktor 3."
+    hint: "$(\\sin v)'=\\cos v$ in $(\\cos v)'=-\\sin v$. Pri $\\cos(3v)$ pride še faktor 3."
     wrong:
-      "(2u cos v, -u^2 sin v, -sin(3v))": "Manjka odvod notranje funkcije $3v$, torej faktor 3."
+      "(2u cos v, -u^2 sin v, -sin(3v))": "Manjka odvod tega, kar je v kosinusu. Odvod od $3v$ je 3."
       "(2u cos v, u^2 sin v, -3sin(3v))": "Odvod kosinusa ima minus, tudi v drugi koordinati."
       "(2cos v, -2u sin v, -3sin(3v))": "$u$ zdaj miruje, zato $2u$ in $u^2$ samo prepišeš."
+    more: |-
+      Zdaj je $u$ kot navadno število, zato $2u$ in $u^2$ samo prepišeš.
+
+      Prva koordinata. Sinus postane kosinus:
+      $$(2u\cdot\sin v)'=2u\cos v$$
+      Druga. Kosinus postane minus sinus:
+      $$(u^2\cdot\cos v)'=-u^2\sin v$$
+      Tretja je funkcija v funkciji. Zunaj je kosinus, v njem $3v$. Odvod kosinusa je $-\sin(3v)$, odvod od $3v$ je 3. Zmnoži:
+      $$(\cos(3v))'=-\sin(3v)\cdot3=-3\sin(3v)$$
+      Temu se reče **verižno pravilo**.
     check: "tuple(diff(c,v) for c in (2*u*sin(v), u**2*cos(v), cos(3*v)))"
-  - say: "Šele zdaj vstavi $u=2\\sqrt3$ in $v=\\frac\\pi3$. Za kot šteje samo smer, zato smeš vektor deliti s skupnim faktorjem."
+  - say: |-
+      Zdaj vstavi $u=2\sqrt3$ in $v=\frac\pi3$ v $\vec r_u=(2\sin v,\;2u\cos v,\;0)$. Velja $\sin\frac\pi3=\frac{\sqrt3}2$ in $\cos\frac\pi3=\frac12$.
+
+      Za kot šteje samo smer, ne dolžina. Zato puščico smeš deliti s skupnim faktorjem: $(4,12,0)$ kaže enako kot $(1,3,0)$. Znak $\parallel$ pomeni »vzporedno«.
     line: "\\vec r_u\\;\\parallel\\;@"
     answer: "(1, 2, 0)"
     scale: true
@@ -150,39 +579,136 @@ tasks:
     wrong:
       "(1, 6, 0)": "Zamenjana sta $\\sin\\frac\\pi3=\\frac{\\sqrt3}2$ in $\\cos\\frac\\pi3=\\frac12$."
       "(sqrt(3), 4sqrt(3), 0)": "V drugi koordinati manjka še $\\cos\\frac\\pi3=\\frac12$."
+    why: "Na sliki je ta puščica v točki $T$. Narisana je malo krajša kot $\\vec r_u$, smer pa je prava."
+    more: |-
+      Prva koordinata:
+      $$2\cdot\tfrac{\sqrt3}2=\sqrt3$$
+      Druga. Ker je $u=2\sqrt3$, je $2u=4\sqrt3$:
+      $$4\sqrt3\cdot\tfrac12=2\sqrt3$$
+      Tretja je 0. Torej:
+      $$\vec r_u=(\sqrt3,\;2\sqrt3,\;0)$$
+      V vseh treh je skupni faktor $\sqrt3$. Deli z njim:
+      $$(1,2,0)$$
+      Delitev puščico samo skrajša, obrne pa je ne. Računanje je zato lažje, kot ostane isti.
+
+      Točke tako ne smeš deliti, samo puščico.
     check: "tuple(diff(c,u).subs({u: 2*sqrt(3), v: pi/3}) for c in (2*u*sin(v), u**2*cos(v), cos(3*v)))"
-  - say: "Enako za $\\vec r_v$. Pazi: $u^2=12$ in $3v=\\pi$."
+  - say: "Enako za $\\vec r_v=(2u\\cos v,\\;-u^2\\sin v,\\;-3\\sin(3v))$. Pri tem je $u^2=12$ in $3v=\\pi$, za sinus pa veš, da je $\\sin\\pi=0$."
     line: "\\vec r_v\\;\\parallel\\;@"
     answer: "(1, -3, 0)"
     scale: true
-    hint: "Brez krajšanja: $\\left(4\\sqrt3\\cdot\\frac12,\\;-12\\cdot\\frac{\\sqrt3}2,\\;-3\\sin\\pi\\right)$. Zdaj deli z $2\\sqrt3$."
+    hint: "Brez krajšanja: $\\left(4\\sqrt3\\cdot\\frac12,\\;-12\\cdot\\frac{\\sqrt3}2,\\;-3\\cdot0\\right)$. Zdaj deli z $2\\sqrt3$."
     wrong:
       "(1, 3, 0)": "Druga koordinata je $-u^2\\sin v$. Minus ostane."
       "(1, -1, 0)": "Zamenjana sta $\\sin\\frac\\pi3=\\frac{\\sqrt3}2$ in $\\cos\\frac\\pi3=\\frac12$."
       "(2sqrt(3), -6sqrt(3), -3)": "$\\sin(3v)=\\sin\\pi$, to pa je 0."
+    why: "Tudi ta je na sliki, narisana krajše. Zdaj vidiš obe smeri in kot med njima."
+    more: |-
+      Prva koordinata:
+      $$4\sqrt3\cdot\tfrac12=2\sqrt3$$
+      Druga:
+      $$-12\cdot\tfrac{\sqrt3}2=-6\sqrt3$$
+      Tretja:
+      $$-3\sin\pi=-3\cdot0=0$$
+      Torej:
+      $$\vec r_v=(2\sqrt3,\;-6\sqrt3,\;0)$$
+      Skupni faktor je $2\sqrt3$. Deli z njim:
+      $$(1,-3,0)$$
     check: "tuple(diff(c,v).subs({u: 2*sqrt(3), v: pi/3}) for c in (2*u*sin(v), u**2*cos(v), cos(3*v)))"
-  - say: "Kot med vektorjema da **skalarni produkt**, deljen z obema dolžinama."
-    line: "\\cos\\varphi=\\frac{(1,2,0)\\cdot(1,-3,0)}{\\left|(1,2,0)\\right|\\,\\left|(1,-3,0)\\right|}=@"
-    answer: "-1/sqrt(2)"
-    hint: "Zgoraj $1\\cdot1+2\\cdot(-3)$, spodaj $\\sqrt5\\cdot\\sqrt{10}=5\\sqrt2$."
+  - say: |-
+      Kot med puščicama dobiš iz **skalarnega produkta**. Pri pravem kotu je 0, pa tudi vsak drug kot se skriva v njem.
+
+      Najprej ga izračunaj: zmnoži istoležna števila in vse tri zmnožke seštej.
+    line: "(1,2,0)\\cdot(1,-3,0)=@"
+    answer: "-5"
+    hint: "$1\\cdot1+2\\cdot(-3)+0\\cdot0$"
     wrong:
-      "-5": "To je samo števec. Deli še z dolžinama $\\sqrt5$ in $\\sqrt{10}$."
+      "7": "$2\\cdot(-3)$ je $-6$, ne $+6$."
+      "5": "Poglej predznak: $1-6$."
+      "(1, -6, 0)": "Skalarni produkt je eno samo število. Te tri zmnožke še seštej."
+    why: "Negativen skalarni produkt pomeni, da je kot med puščicama večji od 90°."
+    more: |-
+      Zmnoži prvo s prvim, drugo z drugim, tretje s tretjim:
+      $$1\cdot1=1$$
+      $$2\cdot(-3)=-6$$
+      $$0\cdot0=0$$
+      Seštej:
+      $$1-6+0=-5$$
+      Pika med puščicama pomeni skalarni produkt, rezultat je eno število. Križec $\times$ pomeni vektorski produkt, tam je rezultat puščica. Za kot rabiš piko.
+    check: "Matrix([1,2,0]).dot(Matrix([1,-3,0]))"
+  - say: |-
+      Daljši puščici dasta večji produkt, kot pa je isti. Zato produkt deliš z obema dolžinama in dobiš kosinus kota $\varphi$ med puščicama. Dolžina je po Pitagori koren iz vsote kvadratov: $|(1,2,0)|=\sqrt{1+4}=\sqrt5$.
+
+      Preizkusi na papirju: med $(1,0)$ in $(1,1)$ je 45°. Produkt je 1, dolžini 1 in $\sqrt2$, ulomek $\frac1{\sqrt2}$. To je res $\cos45°$.
+    line: "\\cos\\varphi=\\frac{-5}{|(1,2,0)|\\,|(1,-3,0)|}=@"
+    answer: "-1/sqrt(2)"
+    hint: "$|(1,-3,0)|=\\sqrt{1+9}=\\sqrt{10}$. Spodaj je $\\sqrt5\\cdot\\sqrt{10}$."
+    wrong:
       "-1/10": "Dolžina je koren vsote kvadratov. Spodaj je $\\sqrt5\\cdot\\sqrt{10}$, ne $5\\cdot10$."
-      "1/sqrt(2)": "Poglej števec: $1-6$ je negativno."
+      "1/sqrt(2)": "Zgoraj je $-5$. Minus ostane."
+      "-5/sqrt(15)": "Korena zmnožiš, ne sešteješ števil pod njima: $\\sqrt5\\cdot\\sqrt{10}=\\sqrt{50}$."
+    more: |-
+      Navpični črti $|\;|$ pomenita dolžino puščice, $\varphi$ je kot med puščicama.
+
+      Dolžini:
+      $$|(1,2,0)|=\sqrt{1^2+2^2+0^2}=\sqrt5$$
+      $$|(1,-3,0)|=\sqrt{1^2+(-3)^2+0^2}=\sqrt{10}$$
+      Zmnoži:
+      $$\sqrt5\cdot\sqrt{10}=\sqrt{50}$$
+      Ker je $50=25\cdot2$, je $\sqrt{50}=5\sqrt2$. Ulomek:
+      $$\cos\varphi=\frac{-5}{5\sqrt2}=-\frac1{\sqrt2}$$
+      Isto število pogosto zapišejo kot $-\frac{\sqrt2}2$.
+
+      Splošno pravilo za puščici $\vec a$ in $\vec b$:
+      $$\cos\varphi=\frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}$$
     check: |-
       a = Matrix([diff(c,u).subs({u: 2*sqrt(3), v: pi/3}) for c in (2*u*sin(v), u**2*cos(v), cos(3*v))])
       b = Matrix([diff(c,v).subs({u: 2*sqrt(3), v: pi/3}) for c in (2*u*sin(v), u**2*cos(v), cos(3*v))])
       simplify(a.dot(b)/a.norm()/b.norm())
-  - say: "Kosinus je negativen, torej je kot med puščicama topi: $\\varphi=\\frac{3\\pi}4$. Za kot med krivuljama pa vzameš ostrega. Koliko je?"
-    line: "\\alpha=\\pi-\\varphi=@"
+  - say: |-
+      Kosinus kota 45° je $\frac1{\sqrt2}$. Minus pomeni, da je kot med puščicama topi: $180°-45°=135°$, torej $\varphi=\frac{3\pi}4$.
+
+      Kjer se križata dve poti, pa nastaneta dva kota, topi in ostri. Skupaj sta $\pi$. Za kot med krivuljama, $\alpha$, vzameš ostrega. Koliko je?
+    line: "\\alpha=\\pi-\\tfrac{3\\pi}4=@"
     answer: "pi/4"
-    hint: "$\\pi-\\frac{3\\pi}4$"
+    hint: "$\\pi=\\frac{4\\pi}4$"
     wrong:
-      "3pi/4": "To je kot med puščicama. Če eno obrneš nazaj, krivulja ostane ista, kot pa postane ostri."
+      "3pi/4": "To je topi kot med puščicama. Vzemi ostrega."
       "-pi/4": "Od $\\pi$ odštej $\\frac{3\\pi}4$. Kot med krivuljama ni negativen."
       "45": "Velikost je prava, zapiši jo še v radianih."
-    why: "Bližnjica: v števcu že takoj vzemi absolutno vrednost, pa dobiš ostri kot."
+    why: "Na sliki črtkana črta podaljša drugo pot nazaj čez $T$. Ostri kot je označen z lokom. Pravo velikost vidiš, če sliko obrneš in gledaš od zgoraj."
+    more: |-
+      Najprej kot med puščicama. Poznaš:
+      $$\cos45°=\tfrac1{\sqrt2}$$
+      Kosinus z minusom pripada kotu na drugi strani pravega kota:
+      $$\cos135°=-\tfrac1{\sqrt2}$$
+      V radianih je $135°=\frac{3\pi}4$.
+
+      Nariši dve ravni črti, ki se križata. Nastaneta dva različna kota, skupaj pol kroga:
+      $$\tfrac{3\pi}4+\alpha=\pi$$
+      $$\alpha=\tfrac{4\pi}4-\tfrac{3\pi}4=\tfrac\pi4$$
+      Puščica ima smer, pot pa je ista, če greš po njej naprej ali nazaj. Zato pri poteh velja ostri kot.
+
+      Bližnjica: če v skalarnem produktu minus takoj izpustiš, dobiš naravnost ostri kot.
     check: "acos(Rational(5)/(sqrt(5)*sqrt(10)))"
+  written: |-
+    Parametra za točko $T(6,6,-1)$. Iz tretje koordinate:
+    $$\cos(3v)=-1\;\Rightarrow\;v=\tfrac\pi3\;\text{ ali }\;v=\pi$$
+    Pri $v=\pi$ bi bil $x=0$, zato je $v=\frac\pi3$. Iz prve koordinate:
+    $$2u\cdot\tfrac{\sqrt3}2=6\;\Rightarrow\;u=2\sqrt3$$
+    Ustreza tudi druga: $u^2\cos v=12\cdot\frac12=6$.
+
+    Smeri koordinatnih krivulj:
+    $$\vec r_u=(2\sin v,\;2u\cos v,\;0)$$
+    $$\vec r_v=(2u\cos v,\;-u^2\sin v,\;-3\sin(3v))$$
+    V točki $T$:
+    $$\vec r_u=(\sqrt3,\;2\sqrt3,\;0)=\sqrt3\,(1,2,0)$$
+    $$\vec r_v=(2\sqrt3,\;-6\sqrt3,\;0)=2\sqrt3\,(1,-3,0)$$
+    Kot med smerema:
+    $$\cos\varphi=\frac{(1,2,0)\cdot(1,-3,0)}{\sqrt5\cdot\sqrt{10}}=\frac{-5}{5\sqrt2}=-\frac1{\sqrt2}$$
+    $$\varphi=\tfrac{3\pi}4$$
+    Kot je topi, zato je kot med krivuljama
+    $$\alpha=\pi-\tfrac{3\pi}4=\tfrac\pi4.$$
 - paper: "2023_4 no. 4"
   pts: 30
   name: Ravnina, vzporedna dani ravnini
@@ -190,95 +716,269 @@ tasks:
     Poišči enačbo tiste tangentne ravnine na ploskev
     $$\vec r(u,v)=\left(u-v,\;u^2+v^2,\;u^2-v^2\right),$$
     ki je vzporedna ravnini $16x-3y-5z=0$.
-  idea: "Zdaj je obrnjeno: normalo že poznaš, $(16,-3,-5)$, iščeš pa točko. Misli si, da desko s tem nagibom premikaš, dokler se ne nasloni na ploskev. Kje se je dotakne?"
+  plain: "Dana ravnina je deska z določenim nagibom. Premikaj jo z istim nagibom (**vzporedna** ravnina), dokler se ne nasloni na ploskev (**tangentna ravnina**). Napiši enačbo deske v tej legi."
+  idea: "Zdaj je obrnjeno: nagib deske poznaš, točke dotika pa ne. Je tam, kjer je normala ploskve vzporedna normali dane ravnine."
   figure:
     box: [-7, 7, 8, 29, -23, -3]
+    turn: -2.3
     slide: {name: s, from: -2.5, to: 1.3, start: -2.2, label: premik točke}
-    note: "Povleci točko po ploskvi. Iščeš mesto, kjer sta puščici vzporedni."
+    note: "Osenčena je dana ravnina z normalo n₀, siva mreža je ploskev z normalo n v modri točki. Z drsnikom poišči, kje sta vzporedni."
     items:
     - {surface: "(u-v, u^2+v^2, u^2-v^2)", u: [0, 2.5], v: [3.2, 4.7]}
-    - {surface: "((3u+5v)/16, u, v)", u: [10, 24], v: [-21, -9]}
+    - {area: "((-24+51cos(t)abs(cos(t))+9sin(t)abs(sin(t)))/16, 17+7(cos(t)abs(cos(t))-sin(t)abs(sin(t))), -15+6(cos(t)abs(cos(t))+sin(t)abs(sin(t))))", t: [0, 2pi]}
     - {arrow: "(7.5, -1.4, -2.35)", at: "(-3.375, 12, -18)", label: n₀}
     - {point: "(2^s-4, 4^s+16, 4^s-16)"}
     - {arrow: "(256*2^s/sqrt(1032*4^s+128), (16*2^s-64)/sqrt(1032*4^s+128), (-16*2^s-64)/sqrt(1032*4^s+128))", at: "(2^s-4, 4^s+16, 4^s-16)", label: n}
-    - {point: "(-3, 17, -15)", label: T, after: 7}
-    - {surface: "((3u+5v-24)/16, u, v)", u: [12, 22], v: [-20, -10], after: 8}
+    - {point: "(-3, 17, -15)", label: T, after: 8}
+    - {surface: "((3u+5v-24)/16, u, v)", u: [12, 22], v: [-20, -10], look: main, after: 9}
   final: {answer: "16x-3y-5z=-24", line: "@"}
   steps:
-  - say: "Začetek je enak kot vedno: normala ploskve, le da točke še ne poznaš, zato črke ostanejo. Najprej odvod po $u$."
+  - say: |-
+      Začni kot vedno: z dvema puščicama do normale ploskve. Točke še ne poznaš, zato v formulah ostanejo črke.
+
+      Najprej odvajaj po $u$, na $v$ glej kot na navadno število.
     line: "\\vec r_u=@"
     answer: "(1, 2u, 2u)"
     hint: "$v$ miruje, zato je odvod od $v^2$ nič."
     wrong:
-      "(1, 2u+2v, 2u-2v)": "Odvajaš samo po $u$. $v^2$ je konstanta in izgine."
+      "(1, 2u+2v, 2u-2v)": "Odvajaš samo po $u$. $v^2$ je kot število in izgine."
       "(1, 2u, -2u)": "V tretji koordinati ima minus $v^2$, pred $u^2$ je plus."
+    more: |-
+      Prva koordinata $u-v$:
+      $$(u-v)'=1-0=1$$
+      Druga koordinata $u^2+v^2$. Odvod od $u^2$ je $2u$, $v^2$ je število:
+      $$(u^2+v^2)'=2u+0=2u$$
+      Tretja koordinata $u^2-v^2$:
+      $$(u^2-v^2)'=2u-0=2u$$
+      Skupaj:
+      $$\vec r_u=(1,2u,2u)$$
     check: "tuple(diff(c,u) for c in (u-v, u**2+v**2, u**2-v**2))"
-  - say: "In odvod po $v$."
+  - say: "Še druga puščica: $u$ miruje, odvajaj po $v$."
     line: "\\vec r_v=@"
     answer: "(-1, 2v, -2v)"
-    hint: "Pred $v$ je v prvi koordinati minus, v tretji pred $v^2$ tudi."
+    hint: "V prvi koordinati je pred $v$ minus, v tretji je minus pred $v^2$."
     wrong:
       "(1, 2v, -2v)": "Prva koordinata je $u-v$. Odvod po $v$ je negativen."
       "(-1, 2v, 2v)": "Tretja koordinata je $u^2-v^2$. Odvod po $v$ je negativen."
+    more: |-
+      Zdaj je $u$ kot število.
+      $$(u-v)'=0-1=-1$$
+      $$(u^2+v^2)'=0+2v=2v$$
+      $$(u^2-v^2)'=0-2v=-2v$$
+      Skupaj:
+      $$\vec r_v=(-1,2v,-2v)$$
     check: "tuple(diff(c,v) for c in (u-v, u**2+v**2, u**2-v**2))"
-  - say: "Vektorski produkt s črkami. Postopek je isti: prekrij stolpec, množi navzkriž, srednji obrni predznak."
+  - say: |-
+      Normala ploskve $\vec n$ je vektorski produkt teh dveh puščic, tokrat s črkami. Dobiš formulo, ki da normalo v vsaki točki ploskve.
+
+      Postopek je isti: za vsako koordinato prekrij njen stolpec, ostalo zmnoži navzkriž in odštej. Srednji na koncu obrni predznak.
     line: "\\vec n=\\begin{vmatrix}\\vec\\imath&\\vec\\jmath&\\vec k\\\\1&2u&2u\\\\-1&2v&-2v\\end{vmatrix}=@"
     answer: "(-8uv, 2v-2u, 2u+2v)"
     scale: true
     hint: "Prva: $2u\\cdot(-2v)-2u\\cdot2v$. Druga: $-\\left(1\\cdot(-2v)-2u\\cdot(-1)\\right)$. Tretja: $1\\cdot2v-2u\\cdot(-1)$."
     wrong:
-      "(0, 2v-2u, 2u+2v)": "Prva: $-4uv-4uv$. Člena se seštejeta, ne odštejeta."
+      "(0, 2v-2u, 2u+2v)": "Prva: $-4uv-4uv$. Oba člena sta negativna, zato se ne izničita."
       "(-8uv, 2u-2v, 2u+2v)": "Srednji koordinati na koncu obrni predznak."
       "(-8uv, 2v-2u, 2v-2u)": "Tretja: $2v-2u\\cdot(-1)$. Dva minusa dasta plus."
+    why: "Na sliki je ta normala narisana krajše in kaže na drugo stran ploskve. Za nagib deske je vseeno, na katero stran kaže."
+    more: |-
+      Prva koordinata. Prekrij prvi stolpec:
+      $$\begin{matrix}2u&2u\\2v&-2v\end{matrix}$$
+      $$2u\cdot(-2v)-2u\cdot2v$$
+      $$=-4uv-4uv=-8uv$$
+      Druga. Prekrij srednji stolpec:
+      $$\begin{matrix}1&2u\\-1&-2v\end{matrix}$$
+      $$1\cdot(-2v)-2u\cdot(-1)=-2v+2u$$
+      Obrni predznak: $2v-2u$.
+
+      Tretja. Prekrij zadnji stolpec:
+      $$\begin{matrix}1&2u\\-1&2v\end{matrix}$$
+      $$1\cdot2v-2u\cdot(-1)=2v+2u$$
+      Skupaj:
+      $$\vec n=(-8uv,\;2v-2u,\;2u+2v)$$
+      Preizkus z $\vec r_u=(1,2u,2u)$ mora dati 0:
+      $$-8uv+2u(2v-2u)+2u(2u+2v)$$
+      $$=-8uv+4uv-4u^2+4u^2+4uv=0$$
     check: "Matrix([1,2*u,2*u]).cross(Matrix([-1,2*v,-2*v]))"
-  - say: "Kdaj je tangentna ravnina vzporedna ravnini $16x-3y-5z=0$?"
+  - say: |-
+      Števila pred $x$, $y$, $z$ v ${16x-3y-5z=0}$ so normala dane ravnine: $(16,-3,-5)$.
+
+      Vzporedni deski imata vzporedni normali, dolžina normale pa ni pomembna. $(1,2,3)$ in $(2,4,6)$ na primer kažeta enako, druga je samo dvakrat daljša. Kaj mora torej veljati za normalo ploskve $\vec n$?
     pick:
-    - {a: "Ko je $\\vec n=(16,-3,-5)$", why: "Prestrogo. Normali morata biti vzporedni, dolžini pa sta lahko različni."}
-    - {a: "Ko je $\\vec n=k\\,(16,-3,-5)$ za neki $k\\ne0$", ok: true}
-    - {a: "Ko je $\\vec n\\cdot(16,-3,-5)=0$", why: "Skalarni produkt 0 pomeni, da sta normali pravokotni. Potem sta pravokotni tudi ravnini."}
-    why: "Neznani faktor $k$ je bistvo te naloge. Brez njega dobiš tri enačbe za dve neznanki in rešitve ni."
-  - say: "Izenači $(-8uv,\\,2v-2u,\\,2u+2v)=k\\,(16,-3,-5)$ po koordinatah. Dobiš tri enačbe, druga in tretja sta preprosti: seštej ju, pa izgine $u$. Odštej ju, pa izgine $v$. Izrazi oba s $k$."
-    line: "\\left.\\begin{aligned}2v-2u&=-3k\\\\2u+2v&=-5k\\end{aligned}\\right\\}\\;\\Rightarrow\\;(u,v)=@"
-    answer: "(-k/2, -2k)"
-    hint: "Vsota: $4v=-8k$. Tretja minus druga: $4u=-5k+3k$."
+    - {a: "$\\vec n=(16,-3,-5)$", why: "Prestrogo. Normali morata biti vzporedni, dolžini pa sta lahko različni."}
+    - {a: "$\\vec n=k\\,(16,-3,-5)$ za neko število $k\\ne0$", ok: true}
+    - {a: "$\\vec n\\cdot(16,-3,-5)=0$", why: "Skalarni produkt 0 pomeni, da sta normali pravokotni. Potem sta pravokotni tudi ravnini."}
+    why: "Črka $k$ pove, kolikokrat daljša je ena normala. Če je negativna, kaže na drugo stran, a ravnini sta vseeno vzporedni."
+    more: |-
+      Kadar sta puščici vzporedni, dobiš eno iz druge z množenjem z enim samim številom:
+      $$(2,4,6)=2\cdot(1,2,3)$$
+      Tu tega števila še ne poznaš, zato mu rečeš $k$:
+      $$\vec n=k\,(16,-3,-5)$$
+      Zakaj ne kar $k=1$? Dobiš tri enačbe za samo dve neznanki, $u$ in $v$. Običajno nimajo skupne rešitve. Ko dodaš $k$, so neznanke tri in se izide.
+
+      $k=0$ ne pride v poštev. Puščica $(0,0,0)$ nima smeri.
+  - say: |-
+      Izenačiti moraš vse tri koordinate: $(-8uv,\;2v-2u,\;2u+2v)$ in $(16k,\;-3k,\;-5k)$. V prvi je zmnožek $uv$, zato naj počaka.
+
+      Druga in tretja sta $2v-2u=-3k$ in $2u+2v=-5k$. Seštej ju, da $u$ izgine. $k$ še ni znan, zato naj v odgovoru ostane.
+    line: "4v=-3k-5k\\;\\Rightarrow\\;v=@"
+    answer: "-2k"
+    hint: "Na desni je $-8k$. Deli s 4."
     wrong:
-      "(k/2, -2k)": "Tretja minus druga: $4u=-5k-(-3k)=-2k$. Poglej predznak."
-      "(-2k, -k/2)": "Zamenjana sta. Ko enačbi sešteješ, ostane $v$: $4v=-8k$."
-      "(-2k, -8k)": "To sta $4u$ in $4v$. Deli še s 4."
+      "-8k": "To je še $4v$. Deli s 4."
+      "2k": "Obe števili na desni sta negativni: $-3k-5k=-8k$."
+      "k/2": "Na desni seštevaš: $-3k-5k=-8k$."
+    more: |-
+      Puščici sta enaki, kadar se ujemajo vse tri koordinate:
+      $$-8uv=16k$$
+      $$2v-2u=-3k$$
+      $$2u+2v=-5k$$
+      Zadnji dve sta preprosti, ker v njiju ni množenja. Seštej levi strani:
+      $$(2v-2u)+(2u+2v)=4v$$
+      Seštej desni strani:
+      $$-3k-5k=-8k$$
+      Torej:
+      $$4v=-8k\;\Rightarrow\;v=-2k$$
     check: |-
       U, V = Symbol('U'), Symbol('V')
-      s = solve([2*V-2*U+3*k, 2*U+2*V+5*k], [U, V])
-      (s[U], s[V])
-  - say: "Oba vstavi v prvo enačbo in izračunaj $k$."
-    line: "-8\\left(-\\tfrac k2\\right)(-2k)=16k\\;\\Rightarrow\\;k=@"
-    answer: "-2"
-    hint: "Na levi je $-8k^2$. Ker $k$ ni 0, smeš z njim deliti."
+      solve([2*V-2*U+3*k, 2*U+2*V+5*k], [U, V])[V]
+  - say: "Isti enačbi zdaj odštej: od $2u+2v=-5k$ vzemi $2v-2u=-3k$, da izgine $v$. Na levi ostane $2u-(-2u)=4u$, na desni $-5k-(-3k)$."
+    line: "4u=-5k+3k\\;\\Rightarrow\\;u=@"
+    answer: "-k/2"
+    hint: "Na desni je $-2k$. Deli s 4."
     wrong:
-      "2": "$\\left(-\\frac k2\\right)(-2k)=k^2$, pred njim pa je $-8$. Torej $-8k^2=16k$."
-      "0": "$k=0$ enačbo sicer reši, a da $u=v=0$ in normalo $(0,0,0)$. Iščeš drugo rešitev."
+      "k/2": "Poglej predznak: $-5k+3k=-2k$."
+      "-2k": "Na desni je $-5k+3k=-2k$, to pa je $4u$. Deli še s 4."
+      "-k": "Deliš s 4, ne z 2: $4u=-2k$."
+    why: "Oba sta zdaj izražena s $k$. Manjka samo še $k$."
+    more: |-
+      Odštej levi strani. Minus obrne oba predznaka v oklepaju:
+      $$(2u+2v)-(2v-2u)$$
+      $$=2u+2v-2v+2u=4u$$
+      Odštej desni strani:
+      $$-5k-(-3k)=-5k+3k=-2k$$
+      Torej:
+      $$4u=-2k$$
+      $$u=-\tfrac{2k}4=-\tfrac k2$$
+      Lahko pa $v=-2k$ vstaviš v $2u+2v=-5k$:
+      $$2u-4k=-5k\;\Rightarrow\;u=-\tfrac k2$$
+    check: |-
+      U, V = Symbol('U'), Symbol('V')
+      solve([2*V-2*U+3*k, 2*U+2*V+5*k], [U, V])[U]
+  - say: |-
+      Ostala je prva koordinata, $-8uv=16k$. Vanjo vstavi $u=-\frac k2$ in $v=-2k$. Minus krat minus je plus, zato je $uv=k^2$.
+
+      Dobiš $-8k^2=16k$. Ker $k$ ni 0, smeš obe strani deliti s $k$.
+    line: "-8k^2=16k\\;\\Rightarrow\\;k=@"
+    answer: "-2"
+    hint: "Po deljenju s $k$ ostane $-8k=16$."
+    wrong:
+      "2": "Poglej predznak: $-8k=16$."
+      "0": "Pri $k=0$ bi bila normala $(0,0,0)$, ta pa nima smeri. Iščeš drugo rešitev."
       "-1/2": "Ulomek je obrnjen: $k=\\frac{16}{-8}$."
+    more: |-
+      Zmnoži $u$ in $v$:
+      $$uv=\left(-\tfrac k2\right)\cdot(-2k)=k^2$$
+      Vstavi v prvo enačbo:
+      $$-8k^2=16k$$
+      Zakaj smeš deliti s $k$? Ker je $k\ne0$. Pri $k=0$ bi bila tudi $u$ in $v$ enaka 0, normala pa $(0,0,0)$, in to ni smer. Deli:
+      $$-8k=16$$
+      $$k=\tfrac{16}{-8}=-2$$
+      Na izpitu zapiši, zakaj $k=0$ odpade.
     check: |-
       q = Symbol('q')
       [r for r in solve(-8*(-q/2)*(-2*q)-16*q, q) if r != 0][0]
-  - say: "Iz $k=-2$ sledi $u=1$ in $v=4$. Katera točka na ploskvi je to?"
+  - say: |-
+      Zdaj poznaš mesto dotika: $u=-\frac k2=1$ in $v=-2k=4$.
+
+      Katera točka je to? Vstavi v formulo ploskve $(u-v,\;u^2+v^2,\;u^2-v^2)$.
     line: "T=\\vec r(1,4)=@"
     answer: "(-3, 17, -15)"
-    hint: "Vstavi v $(u-v,\\;u^2+v^2,\\;u^2-v^2)$."
+    hint: "$(1-4,\\;1+16,\\;1-16)$"
     wrong:
       "(3, 17, -15)": "Prva: $u-v=1-4$."
       "(-3, 17, 15)": "Tretja: $u^2-v^2=1-16$."
       "(-32, 6, 10)": "To je normala v tej točki. Vstavi v $\\vec r(u,v)$, ne v $\\vec n$."
+    why: "Na sliki je to točka $T$. Povleci drsnik do nje in puščici postaneta vzporedni."
+    more: |-
+      Najprej $u$ in $v$ iz $k=-2$:
+      $$u=-\tfrac{-2}2=1$$
+      $$v=-2\cdot(-2)=4$$
+      Koordinate točke:
+      $$x=u-v=1-4=-3$$
+      $$y=u^2+v^2=1+16=17$$
+      $$z=u^2-v^2=1-16=-15$$
+      Torej $T(-3,17,-15)$.
+
+      Preveri še normalo v tej točki:
+      $$(-8\cdot1\cdot4,\;2\cdot4-2\cdot1,\;2\cdot1+2\cdot4)$$
+      $$=(-32,6,10)=-2\cdot(16,-3,-5)$$
+      Res je vzporedna dani normali.
     check: |-
       U, V, K = Symbol('U'), Symbol('V'), Symbol('K')
       s = [s for s in solve([-8*U*V-16*K, 2*V-2*U+3*K, 2*U+2*V+5*K], [U, V, K], dict=True) if s[K] != 0][0]
       (s[U]-s[V], s[U]**2+s[V]**2, s[U]**2-s[V]**2)
-  - say: "Za normalo vzemi kar $(16,-3,-5)$, saj je vzporedna. Vstavi $T$, da dobiš desno stran, in zapiši celo enačbo."
-    line: "@"
+  - say: |-
+      Točko imaš, normala pa je lahko kar $(16,-3,-5)$, saj ima pravo smer. Ravnina je torej $16x-3y-5z=d$.
+
+      Število $d$ dobiš kot prej: na levi vstavi $T(-3,17,-15)$. Zapiši celo enačbo.
+    line: "\\text{Ravnina: }\\;@"
     answer: "16x-3y-5z=-24"
-    hint: "$16\\cdot(-3)-3\\cdot17-5\\cdot(-15)$"
+    hint: "$d=16\\cdot(-3)-3\\cdot17-5\\cdot(-15)$"
     wrong:
       "16x-3y-5z=0": "To je dana ravnina. Tangentna gre skozi $T$, zato desno stran izračunaj."
       "16x-3y-5z=-174": "Zadnji člen je $-5\\cdot(-15)=+75$."
       "16x-3y-5z=24": "$-48-51+75$ je negativno."
-    why: "Če je ploskev podana z enačbo, na primer $4x^2+y^2+4z^2=12$ (izpit 2026_4), je normala kar **gradient**, to so odvodi leve strani po $x$, $y$ in $z$: $(8x,2y,8z)$. Naprej gre enako: $\\vec n=k\\cdot$ dana normala."
+    why: "Modra mreža na sliki je iskana ravnina. Na 4. roku 2026 je bila ploskev dana z eno enačbo, brez $u$ in $v$. Kako rešiš tako nalogo, piše na koncu razlage »Razloži počasi«."
+    more: |-
+      Začni z normalo:
+      $$16x-3y-5z=d$$
+      Vstavi $x=-3$, $y=17$, $z=-15$:
+      $$16\cdot(-3)=-48$$
+      $$-3\cdot17=-51$$
+      $$-5\cdot(-15)=+75$$
+      $$d=-48-51+75=-24$$
+      Rezultat:
+      $$16x-3y-5z=-24$$
+      Leva stran je ista kot pri dani ravnini, zato sta vzporedni. Druga je samo desna stran.
+
+      **Kaj pa ploskev brez $u$ in $v$?** Na 4. roku 2026 je bila dana z enačbo
+      $$4x^2+y^2+4z^2=12.$$
+      Iskani ravnini sta vzporedni ravnini $2x+y+2z=0$, torej normali $(2,1,2)$ iščeš vzporedno normalo ploskve. Ta je tu še lažja. Levo stran odvajaj po $x$, po $y$ in po $z$:
+      $$\vec n=(8x,\;2y,\;8z)$$
+      Tej puščici se reče **gradient**. Zakaj je pravokotna na ploskev? Ko greš po ploskvi, leva stran ves čas ostane 12, torej je njen odvod 0. Ta odvod pa je ravno skalarni produkt gradienta in tvoje smeri.
+
+      Naprej gre enako kot prej, $\vec n=k\,(2,1,2)$:
+      $$8x=2k,\quad2y=k,\quad8z=2k$$
+      $$x=\tfrac k4,\quad y=\tfrac k2,\quad z=\tfrac k4$$
+      Točka leži na ploskvi, zato to vstavi v njeno enačbo:
+      $$4\cdot\tfrac{k^2}{16}+\tfrac{k^2}4+4\cdot\tfrac{k^2}{16}=12$$
+      $$\tfrac{3k^2}4=12\;\Rightarrow\;k^2=16$$
+      Zato je $k=4$ ali $k=-4$. Točki sta dve, $(1,2,1)$ in $(-1,-2,-1)$. Vstavi vsako v $2x+y+2z$ in dobiš ravnini:
+      $$2x+y+2z=6$$
+      $$2x+y+2z=-6$$
     check: "16*(x+3)-3*(y-17)-5*(z+15)"
+  written: |-
+    Normala ploskve:
+    $$\vec r_u=(1,2u,2u),\qquad\vec r_v=(-1,2v,-2v)$$
+    $$\vec n=\vec r_u\times\vec r_v=(-8uv,\;2v-2u,\;2u+2v)$$
+    Ravnini sta vzporedni, kadar sta vzporedni njuni normali:
+    $$\vec n=k\,(16,-3,-5),\quad k\ne0$$
+    Po koordinatah:
+    $$-8uv=16k$$
+    $$2v-2u=-3k$$
+    $$2u+2v=-5k$$
+    Vsota in razlika zadnjih dveh enačb:
+    $$4v=-8k\;\Rightarrow\;v=-2k$$
+    $$4u=-2k\;\Rightarrow\;u=-\tfrac k2$$
+    Vstavim v prvo enačbo:
+    $$-8\left(-\tfrac k2\right)(-2k)=16k$$
+    $$-8k^2=16k$$
+    Pri $k=0$ bi bila $u=v=0$ in normala $(0,0,0)$, ki nima smeri. Zato je $k\ne0$ in $k=-2$. Sledi $u=1$ in $v=4$.
+
+    Točka dotika:
+    $$T=\vec r(1,4)=(-3,17,-15)$$
+    Ravnina $16x-3y-5z=d$ gre skozi $T$:
+    $$d=-48-51+75=-24$$
+    **Iskana tangentna ravnina:**
+    $$16x-3y-5z=-24$$
