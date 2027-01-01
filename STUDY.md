@@ -33,7 +33,7 @@ It is possible, but not if you treat them all the same. Decide on these dates, n
 |---|---|---|
 | **Fri 8 Jan** | the math checkpoint | Under 2 of 5 right: move the KS and OE II evenings to math until the 10th. |
 | **Sat 16 Jan** | your first math mock | Under 25 points: 28 January is the second date, but it is the day after OE II. |
-| **Sun 17 Jan** | how many KS lessons you did | Fewer than 8: write KS on 29 January instead. That takes the 28th away from Digitalne strukture. |
+| **Sun 17 Jan** | how many KS lessons you did | Fewer than 8: write KS on 29 January instead. That takes the 28th and 29th away from Digitalne strukture. |
 | **Mon 1 Feb** | your DS mock | Not ready: the second date is 9 February, but it cuts into Meritve. |
 
 OE II has only one winter date, 27 January, so **protect 21–26 January** whatever happens. Before you move anything, check the sign-up and cancellation deadlines in STUDIS. If you don't cancel in time and don't come, you get a negative grade in Matematika III, and probably elsewhere too.

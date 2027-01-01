@@ -3,279 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>faks</title>
+<meta name="theme-color" content="#f4f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1520" media="(prefers-color-scheme: dark)">
+<title>Faks</title>
+<link rel="icon" href="html/assets/icon.svg">
+<link rel="apple-touch-icon" href="html/assets/icon-180.png">
+<link rel="manifest" href="html/assets/app.webmanifest">
 <link rel="stylesheet" href="html/assets/katex/katex.min.css">
-<link rel="stylesheet" href="html/assets/style.css">
+<link rel="stylesheet" href="html/assets/app.css">
+<script>try { const t = localStorage.getItem("faks-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body>
-<header class="bar"><a class="brand" href="index.html">faks</a>
-<nav aria-label="Glavni meni"><a href="index.html">Danes</a><a href="html/nacrt.html">Ves načrt</a><a href="app/index.html">Vaja z izpiti</a></nav></header>
-<main class="home">
-<h1 id="next">Načrt učenja</h1>
-<section><div class="row"><h2 id="date">Danes</h2><span><button class="btn" id="prev" aria-label="Prejšnji dan">←</button> <button class="btn" id="now">Danes</button> <button class="btn" id="later" aria-label="Naslednji dan">→</button></span></div>
-<ol class="day" data-day="2027-01-01"><li><time>18:00–20:30</time><div><span class="soft">Mat III</span><p><strong>Fractions, derivatives, integrals</strong></p>
-<p>Step 0, lessons 0.1–0.4. Minute by minute in <a href="Matematika%20III/PLAN.html">the plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-1.html" href="html/mat/lekcije1-1.html">Korak 0</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-02"><li><time>09:00–12:00</time><div><span class="soft">Mat III</span><p><strong>Sine, vectors, circles, then curves</strong></p>
-<p>Lessons 0.5–0.7, then start step 1. Sklop 01.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-1.html" href="html/mat/lekcije1-1.html">Korak 0</a><a class="btn" data-page="html/mat/lekcije1-2.html" href="html/mat/lekcije1-2.html">Korak 1</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Mat III</span><p><strong>Curves, surfaces, tangent plane</strong></p>
-<p>Steps 1 and 2, first three problems each. Sklop 02. Last 30 min: Mathematica Sklop 01.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-2.html" href="html/mat/lekcije1-2.html">Korak 1</a><a class="btn" data-page="html/mat/lekcije1-3.html" href="html/mat/lekcije1-3.html">Korak 2</a></p></div></li><li><time>18:00–20:00</time><div><span class="soft">KS + OE II</span><p><strong>KS: From a voice to bits. OE II: Units, charge, current, voltage, Ohm</strong></p>
-<p>KS 60 min with the first hour from the <a href="html/ks/nacrt.html">KS plan</a>, OE II from 19:00. <a href="html/ks/lekcije.html">KS lesson L1</a> (P1). <a href="html/oe/lekcije1.html">OE II lesson F1</a>.</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-1.html" href="html/ks/lekcije-1.html">KS 1</a><a class="btn" data-page="html/oe/lekcije1-1.html" href="html/oe/lekcije1-1.html">OE F1</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-03"><li><time>09:00–12:00</time><div><span class="soft">Mat III</span><p><strong>Integral with a parameter</strong></p>
-<p>Step 3. Sklop 03.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-4.html" href="html/mat/lekcije1-4.html">Korak 3</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Mat III</span><p><strong>Complex numbers and functions</strong></p>
-<p>First part of LESSONS-3, then step 12. P19–P21.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-1.html" href="html/mat/lekcije3-1.html">Kompleksna števila</a><a class="btn" data-page="html/mat/lekcije3-2.html" href="html/mat/lekcije3-2.html">Korak 12</a></p></div></li><li><time>18:00–19:30</time><div><span class="soft">KS + OE II</span><p><strong>KS: Networks, layers, binary. OE II: Series, parallel, Kirchhoff, divider</strong></p>
-<p>45 min each. <a href="html/ks/lekcije.html">KS lesson L2</a> (P2). <a href="html/oe/lekcije1.html">OE II lesson F2</a>.</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-2.html" href="html/ks/lekcije-2.html">KS 2</a><a class="btn" data-page="html/oe/lekcije1-2.html" href="html/oe/lekcije1-2.html">OE F2</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-04"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Complex equations, complex integrals</strong></p>
-<p>Steps 12 and 13. P21–P22.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-2.html" href="html/mat/lekcije3-2.html">Korak 12</a><a class="btn" data-page="html/mat/lekcije3-3.html" href="html/mat/lekcije3-3.html">Korak 13</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">KS</span><p><strong>Buses and the RS-232 frame</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L3</a> (P3a, Vaja 4).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-3.html" href="html/ks/lekcije-3.html">KS 3</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-05"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Complex integrals, Laurent series</strong></p>
-<p>Steps 13 and 14. P22–P24.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-3.html" href="html/mat/lekcije3-3.html">Korak 13</a><a class="btn" data-page="html/mat/lekcije3-4.html" href="html/mat/lekcije3-4.html">Korak 14</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">OE II</span><p><strong>Capacitor and coil</strong></p>
-<p><a href="html/oe/lekcije1.html">OE II lesson F3</a>.</p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-3.html" href="html/oe/lekcije1-3.html">OE F3</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-06"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Residues</strong></p>
-<p>Step 14. P25.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-4.html" href="html/mat/lekcije3-4.html">Korak 14</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">KS</span><p><strong>Ethernet and the switch</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L4</a> (P3b).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-4.html" href="html/ks/lekcije-4.html">KS 4</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-07"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Real integrals with residues</strong></p>
-<p>Step 15. P26.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-5.html" href="html/mat/lekcije3-5.html">Korak 15</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">OE II</span><p><strong>Magnetic field of a wire</strong></p>
-<p><a href="html/oe/lekcije1.html">OE II lesson F4</a>.</p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-4.html" href="html/oe/lekcije1-4.html">OE F4</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-08"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Mappings, first checkpoint</strong></p>
-<p>Step 16. P27. Then one question each from curves, surfaces, parameter, complex integral and residues, without notes.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-6.html" href="html/mat/lekcije3-6.html">Korak 16</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">KS</span><p><strong>IP addresses and easy masks</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L5</a> (P4).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-5.html" href="html/ks/lekcije-5.html">KS 5</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-09"><li><time>09:00–12:00</time><div><span class="soft">Mat III</span><p><strong>Polar coordinates, double integral</strong></p>
-<p>Lessons 0.8–0.9, then step 4. Sklop 04.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-1.html" href="html/mat/lekcije1-1.html">Korak 0</a><a class="btn" data-page="html/mat/lekcije1-5.html" href="html/mat/lekcije1-5.html">Korak 4</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Mat III</span><p><strong>Double integral in polar form, triple integral</strong></p>
-<p>Steps 4 and 5. Sklop 04 and 05.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-5.html" href="html/mat/lekcije1-5.html">Korak 4</a><a class="btn" data-page="html/mat/lekcije1-6.html" href="html/mat/lekcije1-6.html">Korak 5</a></p></div></li><li><time>18:00–19:30</time><div><span class="soft">KS + OE II</span><p><strong>KS: Subnets with any mask. OE II: Magnetic flux</strong></p>
-<p>45 min each. <a href="html/ks/lekcije.html">KS lesson L6</a> (Vadnica, Vaja 5). <a href="html/oe/lekcije1.html">OE II lesson F5</a>.</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-6.html" href="html/ks/lekcije-6.html">KS 6</a><a class="btn" data-page="html/oe/lekcije1-5.html" href="html/oe/lekcije1-5.html">OE F5</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-10"><li><time>09:00–12:00</time><div><span class="soft">Mat III</span><p><strong>Triple integral, gradient, divergence, rotor</strong></p>
-<p>Steps 5 and 6. Sklop 05 and 06.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije1-6.html" href="html/mat/lekcije1-6.html">Korak 5</a><a class="btn" data-page="html/mat/lekcije2-2.html" href="html/mat/lekcije2-2.html">Korak 6</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Mat III</span><p><strong>Line integrals</strong></p>
-<p>Step 7. Sklop 07. Last 30 min: Mathematica Sklop 02 and 03.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije2-3.html" href="html/mat/lekcije2-3.html">Korak 7</a></p></div></li><li><time>18:00–19:30</time><div><span class="soft">KS + OE II</span><p><strong>KS: Ports, TCP, UDP, NAT. OE II: Force on a wire, torque on a loop</strong></p>
-<p>45 min each. <a href="html/ks/lekcije.html">KS lesson L7</a> (P5). <a href="html/oe/lekcije1.html">OE II lesson F6</a>.</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-7.html" href="html/ks/lekcije-7.html">KS 7</a><a class="btn" data-page="html/oe/lekcije1-6.html" href="html/oe/lekcije1-6.html">OE F6</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-11"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Green</strong></p>
-<p>Step 8. P15, end of Sklop 07.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije2-5.html" href="html/mat/lekcije2-5.html">Korak 8</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">KS</span><p><strong>dB and dBm without a calculator</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L8</a> (P6a, Vaja 8).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-8.html" href="html/ks/lekcije-8.html">KS 8</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-12"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Surface integrals</strong></p>
-<p>Step 9. P17, Sklop 08.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije2-6.html" href="html/mat/lekcije2-6.html">Korak 9</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">OE II</span><p><strong>Complex numbers for AC</strong></p>
-<p><a href="html/oe/lekcije1.html">OE II lesson F7</a>.</p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-7.html" href="html/oe/lekcije1-7.html">OE F7</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-13"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Lab test practice, A4 formula sheet</strong></p>
-<p>Redo the four Mathematica labs without looking. If your lab test is earlier, do this two days before it. Write the first version of your A4 sheet.</p>
-</div></li><li><time>21:15–22:00</time><div><span class="soft">KS</span><p><strong>Wi-Fi</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L9</a> (P6b).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-9.html" href="html/ks/lekcije-9.html">KS 9</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-14"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Gauss</strong></p>
-<p>Step 10. P18, Sklop 09.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije2-7.html" href="html/mat/lekcije2-7.html">Korak 10</a></p></div></li><li><time>21:15–22:00</time><div><span class="soft">KS</span><p><strong>Mobile networks and 5G</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L10</a> (P7).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-10.html" href="html/ks/lekcije-10.html">KS 10</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-15"><li><time>18:30–21:00</time><div><span class="soft">Mat III</span><p><strong>Stokes</strong></p>
-<p>Step 11. P18–P19, Sklop 09. DS exam prep is also today (P1, see the DS timetable for the hour).</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije2-8.html" href="html/mat/lekcije2-8.html">Korak 11</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-16"><li><time>09:00–12:00</time><div><span class="soft">Mat III</span><p><strong>Full exam 2023_3, then correct it</strong></p>
-<p>Only the A4 sheet and handbook, no calculator. Write every mistake in the error log.</p>
-<p class="go"><a class="btn" href="app/index.html#paper/mat:2023_3">Odpri izpit</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Mat III</span><p><strong>Repair</strong></p>
-<p>The two steps where you lost the most points: lesson again, then three problems each.</p>
-</div></li><li><time>18:00–19:30</time><div><span class="soft">KS</span><p><strong>Applications and DNS, then practice</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L11</a> (P8a, P8b).</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-11.html" href="html/ks/lekcije-11.html">KS 11</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-17"><li><time>09:00–12:00</time><div><span class="soft">Mat III</span><p><strong>Full exam 2024_3, then correct it</strong></p>
-<p>Same rules as the real exam. Finish the A4 sheet. Under 40 points yesterday: skip this mock and repeat steps 13 and 14, then your weakest of 1–3.</p>
-<p class="go"><a class="btn" data-page="html/mat/lekcije3-3.html" href="html/mat/lekcije3-3.html">Korak 13</a><a class="btn" data-page="html/mat/lekcije3-4.html" href="html/mat/lekcije3-4.html">Korak 14</a><a class="btn" href="app/index.html#paper/mat:2024_3">Odpri izpit</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Mat III</span><p><strong>Error log and theory</strong></p>
-<p>Redo old mistakes. Explain each theorem out loud: what it says, when it applies. Stop by 17:00 and sleep.</p>
-</div></li></ol>
-<ol class="day" data-day="2027-01-18"><li><time>14:00–17:00</time><div><span class="soft">KS</span><p><strong>Web, IoT, cloud, wired access</strong></p>
-<p><a href="html/ks/lekcije.html">KS lesson L12</a> (P9a, P9b, P10a, P8d). Rest first, the Mat III exam is this morning.</p>
-<p class="go"><a class="btn" data-page="html/ks/lekcije-12.html" href="html/ks/lekcije-12.html">KS 12</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-19"><li><time>09:00–12:00</time><div><span class="soft">KS</span><p><strong>Mock exam, IP and dB problems</strong></p>
-<p>Hour by hour in the <a href="html/ks/nacrt.html">KS plan</a>.</p>
-</div></li><li><time>14:00–17:00</time><div><span class="soft">KS</span><p><strong>Theory questions, slides marked &quot;Pomni&quot;</strong></p>
-<p>Hour by hour in the <a href="html/ks/nacrt.html">KS plan</a>. Stop by 17:00 and sleep.</p>
-</div></li></ol>
-<ol class="day" data-day="2027-01-21"><li><time>09:00–12:00</time><div><span class="soft">OE II</span><p><strong>Transients</strong></p>
-<p><a href="html/oe/lekcije2.html">Lesson B8</a>. <a class="q" href="app/index.html#one/oe:2025_06_16:4">2025_06_16 no. 4</a>, <a class="q" href="app/index.html#one/oe:2025_06_27:4">2025_06_27 no. 4</a>, <a class="q" href="app/index.html#one/oe:2025_01_23:5">2025_01_23 no. 5</a>, <a class="q" href="app/index.html#one/oe:2026_06_29:5">2026_06_29 no. 5</a>, <a class="q" href="app/index.html#one/oe:2026_06_12:5">2026_06_12 no. 5</a>, <a class="q" href="app/index.html#one/oe:2026_02_09:4">2026_02_09 no. 4</a>, <a class="q" href="app/index.html#one/oe:2026_09_03:5">2026_09_03 no. 5</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije2-5.html" href="html/oe/lekcije2-5.html">OE B8</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">OE II</span><p><strong>AC circuits</strong></p>
-<p><a href="html/oe/lekcije2.html">Lesson B5</a>. K2 2026 no. 2, then <a class="q" href="app/index.html#one/oe:2025_09_03:5">2025_09_03 no. 5</a>, <a class="q" href="app/index.html#one/oe:2026_02_09:1">2026_02_09 no. 1</a>, <a class="q" href="app/index.html#one/oe:2026_06_29:4">2026_06_29 no. 4</a>, <a class="q" href="app/index.html#one/oe:2026_02_09:5">2026_02_09 no. 5</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije2-1.html" href="html/oe/lekcije2-1.html">OE B5</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-22"><li><time>09:00–12:00</time><div><span class="soft">OE II</span><p><strong>Resonance, coupled coils</strong></p>
-<p><a href="html/oe/lekcije2.html">Lesson B6</a>. <a class="q" href="app/index.html#one/oe:2025_06_16:5">2025_06_16 no. 5</a>, <a class="q" href="app/index.html#one/oe:2025_06_27:5">2025_06_27 no. 5</a>, <a class="q" href="app/index.html#one/oe:2025_01_23:4">2025_01_23 no. 4</a>, <a class="q" href="app/index.html#one/oe:2026_06_12:4">2026_06_12 no. 4</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije2-3.html" href="html/oe/lekcije2-3.html">OE B6</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">OE II</span><p><strong>Magnetic circuits</strong></p>
-<p><a href="html/oe/lekcije1.html">Lesson B3</a>. <a class="q" href="app/index.html#one/oe:2026_06_12:3">2026_06_12 no. 3</a>, <a class="q" href="app/index.html#one/oe:2025_01_23:3">2025_01_23 no. 3</a>, <a class="q" href="app/index.html#one/oe:2026_06_29:3">2026_06_29 no. 3</a>, <a class="q" href="app/index.html#one/oe:2025_06_16:2">2025_06_16 no. 2</a>, <a class="q" href="app/index.html#one/oe:2026_09_03:3">2026_09_03 no. 3</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-10.html" href="html/oe/lekcije1-10.html">OE B3</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-23"><li><time>09:00–12:00</time><div><span class="soft">OE II</span><p><strong>Field and flux</strong></p>
-<p><a href="html/oe/lekcije1.html">Lesson B1</a>. <a class="q" href="app/index.html#one/oe:2025_01_23:1">2025_01_23 no. 1</a>, <a class="q" href="app/index.html#one/oe:2025_09_03:1">2025_09_03 no. 1</a>, <a class="q" href="app/index.html#one/oe:2025_06_27:1">2025_06_27 no. 1</a>, <a class="q" href="app/index.html#one/oe:2026_02_09:2">2026_02_09 no. 2</a>, <a class="q" href="app/index.html#one/oe:2025_06_16:1">2025_06_16 no. 1</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-8.html" href="html/oe/lekcije1-8.html">OE B1</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">OE II</span><p><strong>Force, work, magnetisation</strong></p>
-<p><a href="html/oe/lekcije1.html">Lesson B2</a>. <a class="q" href="app/index.html#one/oe:2026_06_29:1">2026_06_29 no. 1</a>, <a class="q" href="app/index.html#one/oe:2026_09_03:2">2026_09_03 no. 2</a>, <a class="q" href="app/index.html#one/oe:2026_06_29:2">2026_06_29 no. 2</a>, <a class="q" href="app/index.html#one/oe:2025_06_27:3">2025_06_27 no. 3</a>, <a class="q" href="app/index.html#one/oe:2026_09_03:1">2026_09_03 no. 1</a>, <a class="q" href="app/index.html#one/oe:2026_02_09:3">2026_02_09 no. 3</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-9.html" href="html/oe/lekcije1-9.html">OE B2</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-24"><li><time>09:00–12:00</time><div><span class="soft">OE II</span><p><strong>Induction, inductance, energy</strong></p>
-<p><a href="html/oe/lekcije1.html">Lesson B4</a>. <a class="q" href="app/index.html#one/oe:2025_06_27:2">2025_06_27 no. 2</a>, <a class="q" href="app/index.html#one/oe:2025_09_03:4">2025_09_03 no. 4</a>, <a class="q" href="app/index.html#one/oe:2025_06_16:3">2025_06_16 no. 3</a>, <a class="q" href="app/index.html#one/oe:2025_09_03:3">2025_09_03 no. 3</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-11.html" href="html/oe/lekcije1-11.html">OE B4</a></p></div></li><li><time>14:00–15:20</time><div><span class="soft">OE II</span><p><strong>Three-phase</strong></p>
-<p><a href="html/oe/lekcije2.html">Lesson B7</a>. <a class="q" href="app/index.html#one/oe:2026_09_03:4">2026_09_03 no. 4</a>, 2022-06-16 no. 5, 2023-01-27 no. 5</p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije2-4.html" href="html/oe/lekcije2-4.html">OE B7</a></p></div></li><li><time>15:30–17:00</time><div><span class="soft">OE II</span><p><strong>Field and flux, the harder half</strong></p>
-<p><a href="html/oe/lekcije1.html">Lesson B1</a>. <a class="q" href="app/index.html#one/oe:2026_06_12:1">2026_06_12 no. 1</a>, <a class="q" href="app/index.html#one/oe:2026_06_12:2">2026_06_12 no. 2</a>, <a class="q" href="app/index.html#one/oe:2025_01_23:2">2025_01_23 no. 2</a>, <a class="q" href="app/index.html#one/oe:2025_09_03:2">2025_09_03 no. 2</a></p>
-<p class="go"><a class="btn" data-page="html/oe/lekcije1-8.html" href="html/oe/lekcije1-8.html">OE B1</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-25"><li><time>09:00–12:00</time><div><span class="soft">OE II</span><p><strong>Full exam 2024_06_17, then correct it</strong></p>
-<p>Only the eFE formula sheet and calculator.</p>
-<p class="go"><a class="btn" href="app/index.html#paper/oe:2024_06_17">Odpri izpit</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">OE II</span><p><strong>Repair</strong></p>
-<p>The two weakest topics: lesson again, then three questions each from the lists in the <a href="html/oe/nacrt.html">OE II plan</a>.</p>
-</div></li></ol>
-<ol class="day" data-day="2027-01-26"><li><time>09:00–12:00</time><div><span class="soft">OE II</span><p><strong>Full exam 2024_06_28, then correct it</strong></p>
-<p>Only the eFE formula sheet and calculator.</p>
-<p class="go"><a class="btn" href="app/index.html#paper/oe:2024_06_28">Odpri izpit</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">OE II</span><p><strong>Full exam 2024_09_03, then correct it</strong></p>
-<p>Only the eFE formula sheet and calculator. Error log, pack your bag. Stop by 17:00 and sleep.</p>
-<p class="go"><a class="btn" href="app/index.html#paper/oe:2024_09_03">Odpri izpit</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-28"><li><time>09:00–12:00</time><div><span class="soft">DS</span><p><strong>Number systems, Boolean algebra</strong></p>
-<p>Lesson L1, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-1.html" href="html/ds/lekcije-1.html">Lekcija 1</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">DS</span><p><strong>Gates, truth tables, full forms</strong></p>
-<p>Lesson L2, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-2.html" href="html/ds/lekcije-2.html">Lekcija 2</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-29"><li><time>09:00–12:00</time><div><span class="soft">DS</span><p><strong>Karnaugh maps, minimal forms</strong></p>
-<p>Lesson L3, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-3.html" href="html/ds/lekcije-3.html">Lekcija 3</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">DS</span><p><strong>Multiplexer, decoder, adder, comparator</strong></p>
-<p>Lesson L4, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-4.html" href="html/ds/lekcije-4.html">Lekcija 4</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-30"><li><time>09:00–12:00</time><div><span class="soft">DS</span><p><strong>Programmable logic, hazards</strong></p>
-<p>Lesson L5, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-5.html" href="html/ds/lekcije-5.html">Lekcija 5</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">DS</span><p><strong>Latches and flip-flops</strong></p>
-<p>Lesson L6, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-6.html" href="html/ds/lekcije-6.html">Lekcija 6</a></p></div></li></ol>
-<ol class="day" data-day="2027-01-31"><li><time>09:00–12:00</time><div><span class="soft">DS</span><p><strong>Counters, circuit from a state diagram</strong></p>
-<p>Lesson L7, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-7.html" href="html/ds/lekcije-7.html">Lekcija 7</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">DS</span><p><strong>State machines: Moore, Mealy, fewer states</strong></p>
-<p>Lesson L8, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-8.html" href="html/ds/lekcije-8.html">Lekcija 8</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-01"><li><time>09:00–12:00</time><div><span class="soft">DS</span><p><strong>VHDL, then mock exam 1</strong></p>
-<p>Lesson L9, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-9.html" href="html/ds/lekcije-9.html">Lekcija 9</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">DS</span><p><strong>Reading a circuit backwards, then mock exam 2</strong></p>
-<p>Lesson L10, then its problems from the <a href="html/ds/nacrt.html">DS plan</a>. Stop by 17:00 and sleep.</p>
-<p class="go"><a class="btn" data-page="html/ds/lekcije-10.html" href="html/ds/lekcije-10.html">Lekcija 10</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-03"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 0–1: maths check, one instrument (type B)</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-1.html" href="html/meritve/lekcije-1.html">Lekcija 0</a><a class="btn" data-page="html/meritve/lekcije-2.html" href="html/meritve/lekcije-2.html">Lekcija 1</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 2: repeated readings (type A + B)</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-3.html" href="html/meritve/lekcije-3.html">Lekcija 2</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-04"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 3: indirect measurement</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-4.html" href="html/meritve/lekcije-4.html">Lekcija 3</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 4 a–d: connecting voltmeters and ammeters</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-5.html" href="html/meritve/lekcije-5.html">Lekcija 4</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-05"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 4 e–h: shunt, wattmeter, UI method</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-5.html" href="html/meritve/lekcije-5.html">Lekcija 4</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 5: calibration and testing</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-6.html" href="html/meritve/lekcije-6.html">Lekcija 5</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-06"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 6: noise, averaging, ENOD</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-7.html" href="html/meritve/lekcije-7.html">Lekcija 6</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 7 a–d: comparison methods</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-8.html" href="html/meritve/lekcije-8.html">Lekcija 7</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-07"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 7 e–g: differential, compensation. Mock exam 1</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-8.html" href="html/meritve/lekcije-8.html">Lekcija 7</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 8: static properties</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-9.html" href="html/meritve/lekcije-9.html">Lekcija 8</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-08"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 9: bridges</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-10.html" href="html/meritve/lekcije-10.html">Lekcija 9</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 10 a–d: dynamics</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-11.html" href="html/meritve/lekcije-11.html">Lekcija 10</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-09"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 10 e–g, stage 11: operating conditions</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-11.html" href="html/meritve/lekcije-11.html">Lekcija 10</a><a class="btn" data-page="html/meritve/lekcije-12.html" href="html/meritve/lekcije-12.html">Lekcija 11</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Stage 12: AC signals</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-13.html" href="html/meritve/lekcije-13.html">Lekcija 12</a></p></div></li></ol>
-<ol class="day" data-day="2027-02-10"><li><time>09:00–12:00</time><div><span class="soft">Meritve</span><p><strong>Stage 13: SI, lecture-only calculations, error log</strong></p>
-<p class="go"><a class="btn" data-page="html/meritve/lekcije-14.html" href="html/meritve/lekcije-14.html">Lekcija 13</a></p></div></li><li><time>14:00–17:00</time><div><span class="soft">Meritve</span><p><strong>Mock exam 2, formulas. Stop by 17:00 and sleep</strong></p>
-</div></li></ol>
-<p class="day free" id="free">Ta dan ni učenja po načrtu.</p></section>
-<section><h2>Predmeti</h2><details class="card" data-exam="2027-01-18"><summary><b>Matematika III</b><span>18. 1.</span><span class="left"></span></summary><p><a class="btn main" href="Matematika%20III/PLAN.html">Načrt</a></p><ol><li><a data-page="html/mat/lekcije1.html" href="html/mat/lekcije1.html">Matematika III, lessons from zero: steps 0 to 5</a></li>
-<li><a data-page="html/mat/lekcije1-1.html" href="html/mat/lekcije1-1.html">Step 0: Warm-up</a></li>
-<li><a data-page="html/mat/lekcije1-2.html" href="html/mat/lekcije1-2.html">Step 1: Curves</a></li>
-<li><a data-page="html/mat/lekcije1-3.html" href="html/mat/lekcije1-3.html">Step 2: Surfaces</a></li>
-<li><a data-page="html/mat/lekcije1-4.html" href="html/mat/lekcije1-4.html">Step 3: Integral with a parameter</a></li>
-<li><a data-page="html/mat/lekcije1-5.html" href="html/mat/lekcije1-5.html">Step 4: Double integral</a></li>
-<li><a data-page="html/mat/lekcije1-6.html" href="html/mat/lekcije1-6.html">Step 5: Triple integral</a></li>
-<li><a data-page="html/mat/lekcije3.html" href="html/mat/lekcije3.html">Matematika III lessons, part 3: complex analysis from zero (steps 12 to 16)</a></li>
-<li><a data-page="html/mat/lekcije3-1.html" href="html/mat/lekcije3-1.html">Before step 12: the tools</a></li>
-<li><a data-page="html/mat/lekcije3-2.html" href="html/mat/lekcije3-2.html">Step 12: Complex functions and equations</a></li>
-<li><a data-page="html/mat/lekcije3-3.html" href="html/mat/lekcije3-3.html">Step 13: Complex integrals</a></li>
-<li><a data-page="html/mat/lekcije3-4.html" href="html/mat/lekcije3-4.html">Step 14: Laurent series and residues</a></li>
-<li><a data-page="html/mat/lekcije3-5.html" href="html/mat/lekcije3-5.html">Step 15: Real integrals with residues</a></li>
-<li><a data-page="html/mat/lekcije3-6.html" href="html/mat/lekcije3-6.html">Step 16: Mappings</a></li>
-<li><a data-page="html/mat/lekcije2.html" href="html/mat/lekcije2.html">Matematika III from zero, part 2: fields and the three theorems (steps 6 to 11)</a></li>
-<li><a data-page="html/mat/lekcije2-1.html" href="html/mat/lekcije2-1.html">Before you start: what a vector field is</a></li>
-<li><a data-page="html/mat/lekcije2-2.html" href="html/mat/lekcije2-2.html">Step 6: Gradient, divergence, rotor, potential</a></li>
-<li><a data-page="html/mat/lekcije2-3.html" href="html/mat/lekcije2-3.html">Step 7: Line integrals</a></li>
-<li><a data-page="html/mat/lekcije2-4.html" href="html/mat/lekcije2-4.html">Which theorem: Green, Gauss or Stokes?</a></li>
-<li><a data-page="html/mat/lekcije2-5.html" href="html/mat/lekcije2-5.html">Step 8: Green</a></li>
-<li><a data-page="html/mat/lekcije2-6.html" href="html/mat/lekcije2-6.html">Step 9: Surface integrals</a></li>
-<li><a data-page="html/mat/lekcije2-7.html" href="html/mat/lekcije2-7.html">Step 10: Gauss</a></li>
-<li><a data-page="html/mat/lekcije2-8.html" href="html/mat/lekcije2-8.html">Step 11: Stokes</a></li></ol></details><details class="card" data-exam="2027-01-20"><summary><b>Komunikacijski sistemi</b><span>20. 1.</span><span class="left"></span></summary><p><a class="btn main" href="html/ks/nacrt.html">Načrt</a></p><ol><li><a data-page="html/ks/lekcije.html" href="html/ks/lekcije.html">Komunikacijski sistemi from zero: 12 lessons</a></li>
-<li><a data-page="html/ks/lekcije-1.html" href="html/ks/lekcije-1.html">L1 (2 Jan): from a voice to bits</a></li>
-<li><a data-page="html/ks/lekcije-2.html" href="html/ks/lekcije-2.html">L2 (3 Jan): networks, layers and binary</a></li>
-<li><a data-page="html/ks/lekcije-3.html" href="html/ks/lekcije-3.html">L3 (4 Jan): buses and the RS-232 frame</a></li>
-<li><a data-page="html/ks/lekcije-4.html" href="html/ks/lekcije-4.html">L4 (6 Jan): Ethernet and the switch</a></li>
-<li><a data-page="html/ks/lekcije-5.html" href="html/ks/lekcije-5.html">L5 (8 Jan): IP addresses and easy masks</a></li>
-<li><a data-page="html/ks/lekcije-6.html" href="html/ks/lekcije-6.html">L6 (9 Jan): subnets with any mask</a></li>
-<li><a data-page="html/ks/lekcije-7.html" href="html/ks/lekcije-7.html">L7 (10 Jan): ports, TCP, UDP and NAT</a></li>
-<li><a data-page="html/ks/lekcije-8.html" href="html/ks/lekcije-8.html">L8 (11 Jan): dB and dBm without a calculator</a></li>
-<li><a data-page="html/ks/lekcije-9.html" href="html/ks/lekcije-9.html">L9 (13 Jan): Wi-Fi</a></li>
-<li><a data-page="html/ks/lekcije-10.html" href="html/ks/lekcije-10.html">L10 (14 Jan): mobile networks and 5G</a></li>
-<li><a data-page="html/ks/lekcije-11.html" href="html/ks/lekcije-11.html">L11 (16 Jan): applications and DNS</a></li>
-<li><a data-page="html/ks/lekcije-12.html" href="html/ks/lekcije-12.html">L12 (18 Jan): web, IoT, cloud, wired access</a></li></ol></details><details class="card" data-exam="2027-01-27"><summary><b>Osnove elektrotehnike II</b><span>27. 1.</span><span class="left"></span></summary><p><a class="btn main" href="html/oe/nacrt.html">Načrt</a></p><ol><li><a data-page="html/oe/lekcije1.html" href="html/oe/lekcije1.html">Osnove elektrotehnike II from zero, part 1: foundations and magnetics</a></li>
-<li><a data-page="html/oe/lekcije1-1.html" href="html/oe/lekcije1-1.html">F1 (2 Jan): units, current, voltage, power</a></li>
-<li><a data-page="html/oe/lekcije1-2.html" href="html/oe/lekcije1-2.html">F2 (3 Jan): series, parallel, Kirchhoff</a></li>
-<li><a data-page="html/oe/lekcije1-3.html" href="html/oe/lekcije1-3.html">F3 (5 Jan): capacitor, coil and the switch</a></li>
-<li><a data-page="html/oe/lekcije1-4.html" href="html/oe/lekcije1-4.html">F4 (7 Jan): the magnetic field of a wire</a></li>
-<li><a data-page="html/oe/lekcije1-5.html" href="html/oe/lekcije1-5.html">F5 (9 Jan): magnetic flux</a></li>
-<li><a data-page="html/oe/lekcije1-6.html" href="html/oe/lekcije1-6.html">F6 (10 Jan): force and torque</a></li>
-<li><a data-page="html/oe/lekcije1-7.html" href="html/oe/lekcije1-7.html">F7 (12 Jan): complex numbers for AC</a></li>
-<li><a data-page="html/oe/lekcije1-8.html" href="html/oe/lekcije1-8.html">B1: field and flux of conductors</a></li>
-<li><a data-page="html/oe/lekcije1-9.html" href="html/oe/lekcije1-9.html">B2: force, torque, work, magnetisation</a></li>
-<li><a data-page="html/oe/lekcije1-10.html" href="html/oe/lekcije1-10.html">B3: magnetic circuits</a></li>
-<li><a data-page="html/oe/lekcije1-11.html" href="html/oe/lekcije1-11.html">B4: induction, inductance, energy</a></li>
-<li><a data-page="html/oe/lekcije1-12.html" href="html/oe/lekcije1-12.html">Before the mock exams: a check of this half</a></li>
-<li><a data-page="html/oe/lekcije2.html" href="html/oe/lekcije2.html">Osnove elektrotehnike II from zero, part 2: AC circuits and switches</a></li>
-<li><a data-page="html/oe/lekcije2-1.html" href="html/oe/lekcije2-1.html">B5 part 1: phasors and impedance</a></li>
-<li><a data-page="html/oe/lekcije2-2.html" href="html/oe/lekcije2-2.html">B5 part 2: power in AC circuits</a></li>
-<li><a data-page="html/oe/lekcije2-3.html" href="html/oe/lekcije2-3.html">B6: resonance, coupled coils, transformer</a></li>
-<li><a data-page="html/oe/lekcije2-4.html" href="html/oe/lekcije2-4.html">B7: three-phase</a></li>
-<li><a data-page="html/oe/lekcije2-5.html" href="html/oe/lekcije2-5.html">B8 part 1: switch and capacitor</a></li>
-<li><a data-page="html/oe/lekcije2-6.html" href="html/oe/lekcije2-6.html">B8 part 2: switch and coil</a></li>
-<li><a data-page="html/oe/lekcije2-7.html" href="html/oe/lekcije2-7.html">One page to remember</a></li></ol></details><details class="card" data-exam="2027-02-02"><summary><b>Digitalne strukture</b><span>2. 2.</span><span class="left"></span></summary><p><a class="btn main" href="html/ds/nacrt.html">Načrt</a></p><ol><li><a data-page="html/ds/lekcije.html" href="html/ds/lekcije.html">Digitalne strukture: ten lessons from zero</a></li>
-<li><a data-page="html/ds/lekcije-1.html" href="html/ds/lekcije-1.html">L1 · Number systems and Boolean algebra</a></li>
-<li><a data-page="html/ds/lekcije-2.html" href="html/ds/lekcije-2.html">L2 · Gates, truth tables and full forms</a></li>
-<li><a data-page="html/ds/lekcije-3.html" href="html/ds/lekcije-3.html">L3 · Karnaugh maps and minimal forms</a></li>
-<li><a data-page="html/ds/lekcije-4.html" href="html/ds/lekcije-4.html">L4 · Multiplexer, decoder, adder, comparator</a></li>
-<li><a data-page="html/ds/lekcije-5.html" href="html/ds/lekcije-5.html">L5 · Programmable logic and hazards</a></li>
-<li><a data-page="html/ds/lekcije-6.html" href="html/ds/lekcije-6.html">L6 · Latches and flip-flops</a></li>
-<li><a data-page="html/ds/lekcije-7.html" href="html/ds/lekcije-7.html">L7 · Counters, and building a circuit from a state diagram</a></li>
-<li><a data-page="html/ds/lekcije-8.html" href="html/ds/lekcije-8.html">L8 · State machines: Moore, Mealy and fewer states</a></li>
-<li><a data-page="html/ds/lekcije-9.html" href="html/ds/lekcije-9.html">L9 · VHDL: a circuit written as text</a></li>
-<li><a data-page="html/ds/lekcije-10.html" href="html/ds/lekcije-10.html">L10 · Reading a circuit backwards, and choosing the method</a></li></ol></details><details class="card" data-exam="2027-02-11"><summary><b>Meritve</b><span>11. 2.</span><span class="left"></span></summary><p><a class="btn main" href="html/meritve/nacrt.html">Načrt</a></p><ol><li><a data-page="html/meritve/lekcije.html" href="html/meritve/lekcije.html">Meritve: lessons from zero</a></li>
-<li><a data-page="html/meritve/lekcije-1.html" href="html/meritve/lekcije-1.html">Stage 0: maths and circuits</a></li>
-<li><a data-page="html/meritve/lekcije-2.html" href="html/meritve/lekcije-2.html">Stage 1: one instrument, type B</a></li>
-<li><a data-page="html/meritve/lekcije-3.html" href="html/meritve/lekcije-3.html">Stage 2: repeated readings, type A + B</a></li>
-<li><a data-page="html/meritve/lekcije-4.html" href="html/meritve/lekcije-4.html">Stage 3: indirect measurement</a></li>
-<li><a data-page="html/meritve/lekcije-5.html" href="html/meritve/lekcije-5.html">Stage 4: connecting instruments</a></li>
-<li><a data-page="html/meritve/lekcije-6.html" href="html/meritve/lekcije-6.html">Stage 5: calibration and testing</a></li>
-<li><a data-page="html/meritve/lekcije-7.html" href="html/meritve/lekcije-7.html">Stage 6: noise, averaging, ENOD</a></li>
-<li><a data-page="html/meritve/lekcije-8.html" href="html/meritve/lekcije-8.html">Stage 7: measurement methods</a></li>
-<li><a data-page="html/meritve/lekcije-9.html" href="html/meritve/lekcije-9.html">Stage 8: static properties</a></li>
-<li><a data-page="html/meritve/lekcije-10.html" href="html/meritve/lekcije-10.html">Stage 9: bridges</a></li>
-<li><a data-page="html/meritve/lekcije-11.html" href="html/meritve/lekcije-11.html">Stage 10: dynamics, 1st order</a></li>
-<li><a data-page="html/meritve/lekcije-12.html" href="html/meritve/lekcije-12.html">Stage 11: operating conditions</a></li>
-<li><a data-page="html/meritve/lekcije-13.html" href="html/meritve/lekcije-13.html">Stage 12: AC signals</a></li>
-<li><a data-page="html/meritve/lekcije-14.html" href="html/meritve/lekcije-14.html">Stage 13: SI, theory and lecture-only calculations</a></li></ol></details></section>
-</main>
+<a class="skip" href="#view">Na vsebino</a>
+<aside id="side"></aside>
+<div id="shade"></div>
+<div id="page">
+  <header id="top"></header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<dialog id="find"></dialog>
+<div id="toast" role="status"></div>
 <script src="html/assets/katex/katex.min.js"></script>
-<script src="html/assets/page.js"></script>
+<script src="app/data.js"></script>
+<script src="html/assets/app.js"></script>
+<script src="html/data/meta.js"></script>
 </body>
 </html>

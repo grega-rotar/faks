@@ -25,15 +25,20 @@ Read only the part you need: `grep -n '^## '` a guide first, then that range of 
 
 - `originals/<Subject>/`: the untouched files (`0 Info`, `1 Predavanja`, `2 Vaje`, `3 Naloge in izpiti`, `4 Literatura`). New files go here.
 - `<Subject>/`: guides, and `text/` with the copies.
-- `app/`: the practice app. `app/data.js` and `app/img/` are generated.
-- `index.html`, `html/`: **what the user reads.** Generated from the guides, never edit them by hand (only `html/assets/` is hand-written). `Matematika III/PLAN.html` is hand-made.
+- `index.html`, `html/`: **the study app, what the user reads.** One page, hand-written in `html/assets/app.js` and `app.css`. `html/data/` is generated from the guides, never edit it.
+- `slovensko/`: the Slovenian version of every guide, same path. The app shows it by default, the English one behind a switch.
+- `server/server.mjs`: serves the app on localhost and keeps the progress of all devices in `~/.local/state/faks/progress.json`. Runs as the user service `faks` (port 4717). After a change to it: `systemctl --user restart faks`.
+- `app/`: past questions as images. `app/data.js` and `app/img/` are generated, `app/index.html` only leads to the app.
+- `Matematika III/PLAN.html`: an older hand-made page, not part of the app.
 - `tools/`: scripts.
+
+**Look of the app:** like ProcessSpace. White canvas, faint sidebar, one blue (`#0aafff`), Mona Sans, things drawn as steps on a line, one main button per page, light and dark. No 3D, no cards in cards, no second control for the same thing.
 
 ## After a change
 
 | You changed | Run |
 |---|---|
-| any guide (`STUDY.md`, `PLAN.md`, `LESSONS*.md`) | `uv run tools/pages.py` (makes `index.html` and `html/`, 4 s) |
+| any guide (`STUDY.md`, `PLAN.md`, `LESSONS*.md`) | make the same change in `slovensko/`, then `uv run tools/pages.py` (4 s). Headings must match one to one, or the page falls back to English |
 | added a file to `originals/` | `uv run tools/text.py` (only new files are converted) |
 | typed out an exam or scan | `python3 tools/questions.py` |
 | `STUDY.md` or a math step in `PLAN.md` | `uv run app/build.py --plan` (only reads the plans again, a second) |
@@ -48,6 +53,7 @@ A text copy that starts with `<!-- transcribed` was typed from a scan. The tools
 
 - Commit and push finished work to `main`, short message, no attribution lines.
 - The reader starts from zero: short sentences, plain English, Slovenian exam terms in bold, every step shown. Recalculate every number with a script.
-- HTML pages are in Slovenian, self-contained and work offline. No claude.ai artifacts.
+- Everything the user reads is a page of the app, never a link to a `.md` file. Slovenian, works offline from `index.html` too. No claude.ai artifacts.
+- Slovenian text says "ti" and has no gendered forms about the reader.
 - Some files in `originals/*/0 Info` list other students' numbers and scores. Never copy them into text or guides.
 - When the user asks for practice, give one question, wait for the answer, then find the first wrong step.

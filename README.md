@@ -14,7 +14,7 @@
 
 | I want to… | Go to |
 |---|---|
-| **use it as web pages** (today's plan, all lessons) | [download everything](#download), then open `index.html` in a browser |
+| **use the study app** (today's plan, all lessons, past exams, in Slovenian and English) | [download everything](#download), then open `index.html` in a browser |
 | start from zero | [Where do I start?](STUDY.md#i-know-nothing-where-do-i-start) |
 | see past questions sorted by topic, with results | [Matematika III](<Matematika III/text/QUESTIONS.md>) · [Osnove elektrotehnike II](<Osnove elektrotehnike II/text/QUESTIONS.md>) |
 | practise in the app, with the solutions covered | [Practice app](#practice-app) |
@@ -29,7 +29,7 @@
 
 | Subject | Plan and lessons | Where to practise | More |
 |---|---|---|---|
-| [**Matematika III**](<originals/Matematika III>) | [Plan](<Matematika III/PLAN.md>), lessons [1](<Matematika III/LESSONS-1.md>) [2](<Matematika III/LESSONS-2.md>) [3](<Matematika III/LESSONS-3.md>) | [Izpiti](<originals/Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [plan as a web page, in Slovenian](<Matematika III/PLAN.html>) (download the repo and open it in a browser), [rules](<originals/Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
+| [**Matematika III**](<originals/Matematika III>) | [Plan](<Matematika III/PLAN.md>), lessons [1](<Matematika III/LESSONS-1.md>) [2](<Matematika III/LESSONS-2.md>) [3](<Matematika III/LESSONS-3.md>) | [Izpiti](<originals/Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [rules](<originals/Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
 | [**Komunikacijski sistemi**](<originals/Komunikacijski sistemi>) | [Plan](<Komunikacijski sistemi/PLAN.md>), [lessons](<Komunikacijski sistemi/LESSONS.md>) | [IP and dB/dBm problems](<originals/Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<originals/Komunikacijski sistemi/1 Predavanja>) |
 | [**Osnove elektrotehnike II**](<originals/Osnove elektrotehnike II>) | [Plan](<Osnove elektrotehnike II/PLAN.md>), lessons [1](<Osnove elektrotehnike II/LESSONS-1.md>) [2](<Osnove elektrotehnike II/LESSONS-2.md>) | [Izpiti](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<originals/Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<originals/Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<originals/Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
 | [**Digitalne strukture**](<originals/Digitalne strukture>) | [Plan](<Digitalne strukture/PLAN.md>), [lessons](<Digitalne strukture/LESSONS.md>) | [Zbirka rešenih nalog](<originals/Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<originals/Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
@@ -77,7 +77,7 @@ The past exams as a small web page, in [`app`](app): one question at a time, wit
 - **By topic**, in the order of the study plan, or as a **mock exam** with a clock and points
 - Problems you miss come back after 1, 3 and 7 days, with your own notes
 
-**To use it,** [download everything](#download) and open `app/index.html` in a browser. Progress is saved in that browser only, and you can move it to another device with a file.
+**To use it,** [download everything](#download) and open `index.html` in a browser. Progress is saved in that browser. To share it between devices, run `node server/server.mjs` on your own computer and open it over a private network.
 
 <details>
 <summary><b>Add new exams or change the plan</b></summary>

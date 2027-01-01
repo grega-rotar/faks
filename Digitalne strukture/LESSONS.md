@@ -2784,7 +2784,7 @@ It goes 0, 3, 2, 1, 0: it counts **down**. Q2 is right in every row, Q1 is wrong
 - **Using the new Q in the same row.** Both flip-flops change at the same edge. All inputs in a row use the old values Q(n), also for the second cell.
 - **Missing a circle.** A wire from $`\overline{Q}`$ read as Q ruins the whole table. Put a finger on the wire and go back to where it starts.
 - **Using the wrong table for the cell.** In analysis you know J and K and look for the next Q. In synthesis you know both Qs and look for J and K. The table with X in it is for synthesis.
-- **Saying Moore because the next state depends on x.** The next state depends on x in both types. Look only at the equation for y.
+- **Saying Mealy because the next state depends on x.** The next state depends on x in both types. Look only at the equation for y.
 
 ### Done when
 

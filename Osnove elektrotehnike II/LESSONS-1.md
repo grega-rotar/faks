@@ -221,7 +221,7 @@ Where it comes from: the current is $`I=U/(R_1+R_2)`$, and the voltage on $`R_2`
 3. Ohm's law on each resistor: $`U_1=2\cdot2=4\ \mathrm{V}`$, $`U_2=3\cdot2=6\ \mathrm{V}`$.
 4. Check with Kirchhoff 2: $`4+6=10\ \mathrm{V}`$. Good.
 
-**Exam level: the first half of** [2025_01_23 no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf>). The second half is tomorrow's lesson F3.
+**Exam level: the first half of** [2025_01_23 no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf>). The second half is the next lesson, F3.
 
 ![Exam 2025_01_23, question 5](../app/img/oe/2025_01_23/5q.webp)
 

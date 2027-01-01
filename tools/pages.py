@@ -2,23 +2,22 @@
 # requires-python = ">=3.11"
 # dependencies = ["markdown-it-py"]
 # ///
-"""Turn the Markdown guides into web pages:  uv run tools/pages.py
+"""Turn the Markdown guides into the data of the web app:  uv run tools/pages.py
 
-index.html is the start page, html/<subject>/ has the plan and one page for each
-lesson. A Slovenian version in slovensko/<same path> is used when it exists; it
-must have the same headings in the same order, and the link targets of the original.
+index.html with html/assets/ is the app (written by hand), html/data/ comes from here.
+A Slovenian version in slovensko/<same path> is used when it exists; it must have
+the same headings in the same order, and the link targets of the original.
 """
 import html
 import json
 import re
-import shutil
 from pathlib import Path
 from urllib.parse import quote, unquote
 
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "html"
+OUT = ROOT / "html/data"
 SUBJECTS = [   # folder, short address, plan, lessons, exam
     ("Matematika III", "mat", "PLAN.md", ["LESSONS-1.md", "LESSONS-3.md", "LESSONS-2.md"], "2027-01-18"),
     ("Komunikacijski sistemi", "ks", "PLAN.md", ["LESSONS.md"], "2027-01-20"),
@@ -26,7 +25,6 @@ SUBJECTS = [   # folder, short address, plan, lessons, exam
     ("Digitalne strukture", "ds", "PLAN.md", ["LESSONS.md"], "2027-02-02"),
     ("Meritve", "meritve", "STUDY.md", ["LESSONS.md"], "2027-02-11"),
 ]
-MAT_PLAN = "Matematika III/PLAN.html"      # made by hand, in Slovenian
 MONTHS = {"jan": 1, "feb": 2}
 QUESTIONS = set(json.loads((ROOT / "app/data.js").read_text().removeprefix("window.DATA = ").rstrip(";\n"))["questions"])
 md = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
@@ -51,44 +49,36 @@ def headings(text):
 
 
 class Guide:
-    """One Markdown file, cut into pages."""
+    """One Markdown file in one language, cut into pages. Addresses: mat/1-3, mat/nacrt."""
 
-    def __init__(self, name, address, split):
-        self.name, self.dir, self.pages, self.anchors = name, Path(address).parent, [], {}
+    def __init__(self, name, address, split, lang):
+        self.name, self.lang, self.pages, self.anchors = name, lang, [], {}
         source = (ROOT / name).read_text()
         own = ROOT / "slovensko" / name
-        text = own.read_text() if own.exists() else source
-        self.slovenian = own.exists()
+        self.translated = own.exists()
+        text = own.read_text() if lang == "sl" and self.translated else source
         eng, here = headings(source), headings(text)
-        if len(eng) != len(here) or [h[0] for h in eng] != [h[0] for h in here]:
-            raise SystemExit(f"slovensko/{name}: the headings don't match the original")
-        self.slugs, seen = [], {}
+        if [h[0] for h in eng] != [h[0] for h in here]:
+            print(f"slovensko/{name}: the headings don't match the original, so the page stays in English")
+            text, here, self.translated = source, eng, False
+        slugs, seen = [], {}
         for _, h, _ in eng:
             s = slug(h)
-            self.slugs.append(s + (f"-{seen[s]}" if s in seen else ""))
+            slugs.append(s + (f"-{seen[s]}" if s in seen else ""))
             seen[s] = seen.get(s, 0) + 1
-        self.title = here[0][1]
         cuts = [0] + [pos for level, _, pos in here if split and level == 2] + [len(text)]
-        stem = Path(address).name
         for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
-            inside = [(h, s) for h, s in zip(here, self.slugs) if a <= h[2] < b]
-            first = inside[0]
-            page = stem if not split else f"{stem}-{i}" if i else stem
-            english = eng[here.index(first[0])][1]
-            self.pages.append({"english": english, "file": f"{address.rsplit('/', 1)[0]}/{page}.html", "title": first[0][1],
-                               "text": text[a:b], "slugs": [s for _, s in inside]})
-            for _, s in inside:
-                self.anchors[s] = self.pages[-1]["file"]
+            inside = [(h, e, s) for h, e, s in zip(here, eng, slugs) if a <= h[2] < b]
+            self.pages.append({"id": f"{address}-{i}" if split else address, "title": inside[0][0][1], "english": inside[0][1][1],
+                               "intro": split and i == 0, "text": text[a:b], "slugs": [s for *_, s in inside],
+                               "parts": [(s, h[1], e[1]) for h, e, s in inside if h[0] == 3]})
+            for *_, s in inside:
+                self.anchors[s] = self.pages[-1]["id"]
 
 
-def inline(text):
-    """A heading as HTML, with maths."""
-    return render(text, None, None).removeprefix("<p>").strip().removesuffix("</p>")
-
-
-def rel(target, page):
-    """Address of a repo path, seen from a page."""
-    return "../" * page.count("/") + quote(target)
+def inline(text, page=None, guide=None):
+    """One line as HTML, with maths."""
+    return render(text, page, guide).strip().removeprefix("<p>").removesuffix("</p>")
 
 
 def render(text, page, guide):
@@ -108,14 +98,17 @@ def render(text, page, guide):
     parts = re.split(r"(^[ ]*```.*?^[ ]*```)", text, flags=re.S | re.M)
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r"\$`(.+?)`\$", lambda m: hold(m[1]), parts[i])
-        if guide and guide.name.startswith("Meritve/STUDY"):
+        if guide:
             parts[i] = re.sub(r"(?<![\\$`])\$([^$\n`]+?)\$", lambda m: hold(m[1]), parts[i])
     body = md.render("".join(parts))
     if page:
         ids = iter(page["slugs"])
         body = re.sub(r"<h([1-6])>", lambda m: f'<h{m[1]} id="{next(ids)}">', body)
         body = re.sub(r'(href|src)="([^"]+)"', lambda m: f'{m[1]}="{link(html.unescape(m[2]), page, guide)}"', body)
-        body = re.sub(r">(?:<code>)?(PLAN|STUDY|LESSONS|README|QUESTIONS)(?:-(\d))?(?:\.md)?(?:</code>)?</a>", label, body)
+        words = LABELS[guide.lang]
+        body = re.sub(r">(?:<code>)?(PLAN|STUDY|LESSONS|README|QUESTIONS)(?:-(\d))?(?:\.md)?(?:</code>)?</a>",
+                      lambda m: f">{words[m[1]]}{' ' + m[2] if m[2] else ''}</a>", body)
+        body = re.sub(r"<p>(?=<strong>(?:In one sentence|V enem stavku|Z enim stavkom|V eni povedi))", '<p class="lead">', body)
         body = questions(body, page, guide)
     body = re.sub(r"<blockquote>\s*<p>\[!(\w+)\]\s*", r'<blockquote class="\1"><p>', body)
     body = re.sub(r"<table>.*?</table>", lambda m: f'<div class="wide">{m[0]}</div>', body, flags=re.S)
@@ -124,32 +117,28 @@ def render(text, page, guide):
     return re.sub(r"\x02(\d+)\x03", lambda m: keep[int(m[1])], body)
 
 
-def label(m):
-    """A link called PLAN.md or LESSONS-2 gets a name for the reader."""
-    return ">" + {"PLAN": "the plan", "STUDY": "the daily plan", "LESSONS": "the lessons",
-                  "README": "the start page", "QUESTIONS": "the practice app"}[m[1]] + (f", part {m[2]}" if m[2] else "") + "</a>"
+LABELS = {"sl": {"PLAN": "načrt", "STUDY": "vodič", "LESSONS": "lekcije", "README": "začetna stran", "QUESTIONS": "naloge"},
+          "en": {"PLAN": "the plan", "STUDY": "the guide", "LESSONS": "the lessons", "README": "the start page", "QUESTIONS": "the problems"}}
 
 
 def link(url, page, guide):
+    """A path in the repo becomes a page of the app, anything else stays a file."""
     if re.match(r"[a-z]+:", url):
         return html.escape(url)
     name, _, anchor = unquote(url).partition("#")
     target = (ROOT / guide.name).parent / name if name else ROOT / guide.name
     target = str(Path(re.sub(r"[^/]+/\.\./", "", str(target.relative_to(ROOT)))))
-    if target == "Matematika III/PLAN.md":
-        step = re.match(r"step-(\d+)", anchor)
-        return rel(MAT_PLAN, page["file"]) + (f"#k{step[1]}" if step else "")
-    if target in GUIDES:
-        g = GUIDES[target]
-        file = g.anchors.get(anchor, g.pages[0]["file"])
-        if file == page["file"] and anchor:
-            return "#" + quote(anchor)
-        return rel(file, page["file"]) + ("#" + quote(anchor) if anchor else "")
+    if target == "STUDY.md" and anchor == "day-by-day":
+        return "#/koledar"
+    target = target.replace("Matematika III/PLAN.html", "Matematika III/PLAN.md")
+    if target in GUIDES[guide.lang]:
+        g = GUIDES[guide.lang][target]
+        return f"#/{g.anchors.get(anchor, g.pages[0]['id'])}" + (f"/{anchor}" if anchor in g.anchors else "")
     if target == "README.md":
-        return rel("app/index.html" if anchor == "practice-app" else "index.html", page["file"])
-    if target.endswith("text/QUESTIONS.md"):
-        return rel("app/index.html", page["file"]) + "#topics"
-    return rel(target, page["file"]) + ("#" + quote(anchor) if anchor else "")
+        return "#/teme" if anchor == "practice-app" else "#/"
+    if target.endswith("text/QUESTIONS.md") or target == "app/index.html":
+        return "#/teme"
+    return quote(target) + ("#" + quote(anchor) if anchor else "")
 
 
 def questions(body, page, guide):
@@ -162,7 +151,7 @@ def questions(body, page, guide):
         qid = f"oe:{ref}:{number}" if re.fullmatch(r"\d{4}_\d\d_\d\d", ref) else f"mat:{ref}:{number}"
         if qid not in QUESTIONS or ref.startswith("K") and not math or qid.startswith("mat") and oe:
             return m[0]
-        return f'<a class="q" href="{rel("app/index.html", page["file"])}#one/{qid}">{m[0]}</a>'
+        return f'<a class="q" href="#/naloga/{qid}">{m[0]}</a>'
 
     out = []
     for piece in re.split(r"(<a .*?</a>|<pre.*?</pre>)", body, flags=re.S):
@@ -172,36 +161,7 @@ def questions(body, page, guide):
     return "".join(out).replace("  <a", " <a")
 
 
-def shell(title, body, file, scripts="", slovenian=True):
-    up = "../" * file.count("/")
-    return f"""<!DOCTYPE html>
-<html lang="{"sl" if slovenian else "en"}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>{re.sub("<[^>]+>", "", title)}</title>
-<link rel="stylesheet" href="{up}html/assets/katex/katex.min.css">
-<link rel="stylesheet" href="{up}html/assets/style.css">
-</head>
-<body>
-<header class="bar"><a class="brand" href="{up}index.html">faks</a>
-<nav aria-label="Glavni meni"><a href="{up}index.html">Danes</a><a href="{up}html/nacrt.html">Ves načrt</a><a href="{up}app/index.html">Vaja z izpiti</a></nav></header>
-{body}
-<script src="{up}html/assets/katex/katex.min.js"></script>
-{scripts}<script src="{up}html/assets/page.js"></script>
-</body>
-</html>
-"""
-
-
-def write(file, text):
-    path = ROOT / file
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
-
-
-GUIDES = {}
+GUIDES = {"sl": {}, "en": {}}
 
 
 def numbers(spec):
@@ -212,113 +172,124 @@ def numbers(spec):
     return out
 
 
-def buttons(subject, text, original):
-    """Links to the exact lessons of one block, read from the English row."""
-    want = []      # (folder, start of the heading, label)
+def lessons_of(subject, original):
+    """Addresses of the lessons of one block, read from the English row."""
+    want = []      # (folder, start of the heading, part)
     if "Mat III" in subject:
-        for spec in re.findall(r"[Ss]teps? (\d+(?:(?:–| and |, )\d+)*)", original):
-            want += [("Matematika III", rf"Step {n}:", f"Korak {n}") for n in numbers(spec)]
-        if "Lessons 0." in original:
-            want.insert(0, ("Matematika III", r"Step 0:", "Korak 0"))
+        part = re.search(r"[Ll]essons? (0\.\d)", original)
+        if part:
+            want.append(("Matematika III", r"Step 0:", part[1]))
         if "First part of LESSONS-3" in original:
-            want.insert(0, ("Matematika III", r"Before step 12", "Kompleksna števila"))
-    want += [("Komunikacijski sistemi", rf"L{n}\b", f"KS {n}") for n in re.findall(r"KS lesson L(\d+)", original)]
-    want += [("Osnove elektrotehnike II", rf"{n}\b", f"OE {n}") for n in re.findall(r"[Ll]esson ([FB]\d)", original)]
+            want.append(("Matematika III", r"Before step 12", None))
+        for spec in re.findall(r"[Ss]teps? (\d+(?:(?:–| and |, )\d+)*)", original):
+            want += [("Matematika III", rf"Step {n}:", None) for n in numbers(spec)]
+    want += [("Komunikacijski sistemi", rf"L{n}\b", None) for n in re.findall(r"KS lesson L(\d+)", original)]
+    want += [("Osnove elektrotehnike II", rf"{n}\b", None) for n in re.findall(r"[Ll]esson ([FB]\d)", original)]
     if subject == "DS":
-        want += [("Digitalne strukture", rf"L{n}\b", f"Lekcija {n}") for n in re.findall(r"Lesson L(\d+)", original)]
+        want += [("Digitalne strukture", rf"L{n}\b", None) for n in re.findall(r"Lesson L(\d+)", original)]
     if subject == "Meritve":
         for spec in re.findall(r"[Ss]tage (\d+(?:–\d+)?)", original):
-            want += [("Meritve", rf"Stage {n}:", f"Lekcija {n}") for n in numbers(spec)]
-    out, seen = [], set()
-    for folder, start, label in want:
-        for name, g in GUIDES.items():
+            want += [("Meritve", rf"Stage {n}:", None) for n in numbers(spec)]
+    out = []
+    for folder, start, part in want:
+        for name, g in GUIDES["en"].items():
             for p in g.pages if name.startswith(folder + "/LESSONS") else []:
-                if re.match(start, p["english"]) and label not in seen:
-                    seen.add(label)
-                    out.append(f'<a class="btn" data-page="{p["file"]}" href="{quote(p["file"])}">{label}</a>')
-    out += [f'<a class="btn" href="app/index.html#paper/{s}:{p}">Odpri izpit</a>'
-            for p in re.findall(r"Full exam (\d{4}_\d(?:\d_\d\d)?)", original) for s in ["oe" if subject == "OE II" else "mat"]]
-    return f'<p class="go">{"".join(out)}</p>' if out else ""
+                if re.match(start, p["english"]) and p["id"] not in [x[0] for x in out]:
+                    out.append([p["id"], next((s for s, _, e in p["parts"] if part and e.startswith(part)), "")])
+    return out
+
+
+SUBJECT = {"Mat III": "mat", "KS": "ks", "OE II": "oe", "DS": "ds", "Meritve": "meritve"}
+
+
+def days():
+    """The daily plan, in both languages."""
+    def rows(lang):
+        text = GUIDES[lang]["STUDY.md"].pages[0]
+        found = headings(text["text"])
+        start = found[text["slugs"].index("day-by-day")][2]
+        return [x for x in text["text"][start:].splitlines() if x.startswith("|")]
+
+    sl, en, out, date = rows("sl"), rows("en"), {}, None
+    if len(sl) != len(en):
+        raise SystemExit("slovensko/STUDY.md: the daily tables have a different number of rows")
+    for both in zip(sl, en):
+        a, b = ([c.strip() for c in x.strip()[1:-1].split("|")] for x in both)
+        m = re.match(r"\*\*\w+ (\d+) (\w{3})", b[0])
+        if m and m[2].lower() in MONTHS:
+            date = f"2027-{MONTHS[m[2].lower()]:02d}-{int(m[1]):02d}"
+        elif b[0] or not date:
+            continue
+        if len(b) == 3:
+            blocks = [("09:00–12:00", "Meritve", a[1], b[1], "", ""), ("14:00–17:00", "Meritve", a[2], b[2], "", "")]
+        else:
+            blocks = [(b[1], b[2], a[3], b[3], a[4], b[4])]
+        for time, subject, tsl, ten, wsl, wen in blocks:
+            page = {"id": "", "slugs": []}
+            out.setdefault(date, []).append({
+                "time": time, "subjects": [SUBJECT[s] for s in subject.split(" + ") if s in SUBJECT],
+                "sl": [inline(tsl, page, GUIDES["sl"]["STUDY.md"]), inline(wsl, page, GUIDES["sl"]["STUDY.md"])],
+                "en": [inline(ten, page, GUIDES["en"]["STUDY.md"]), inline(wen, page, GUIDES["en"]["STUDY.md"])],
+                "lessons": lessons_of(subject, f"{ten} {wen}"),
+                "papers": [f"{'oe' if subject == 'OE II' else 'mat'}:{p}" for p in re.findall(r"Full exam (\d{4}_\d(?:\d_\d\d)?)", ten + wen)]})
+    return out
+
+
+def plain(body):
+    body = re.sub(r'<(span|div) class="tex">.*?</\1>|<pre class="mermaid">.*?</pre>', " ", body, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
+
+
+def write(name, call, *values):
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / name).write_text(f"FAKS.{call}({','.join(json.dumps(v, ensure_ascii=False, separators=(',', ':')) for v in values)});\n")
 
 
 def main():
-    for old in OUT.glob("*/"):
-        if old.name != "assets":
-            shutil.rmtree(old)
-    study = GUIDES["STUDY.md"] = Guide("STUDY.md", "html/nacrt", False)
-    for folder, short, plan, lessons, _ in SUBJECTS:
-        if short != "mat":
-            GUIDES[f"{folder}/{plan}"] = Guide(f"{folder}/{plan}", f"html/{short}/nacrt", False)
+    for old in OUT.glob("*.js"):
+        old.unlink()
+    for lang in GUIDES:
+        GUIDES[lang]["STUDY.md"] = Guide("STUDY.md", "vodic", False, lang)
+        for folder, short, plan, lessons, _ in SUBJECTS:
+            GUIDES[lang][f"{folder}/{plan}"] = Guide(f"{folder}/{plan}", f"{short}/nacrt", False, lang)
+            for name in lessons:
+                n = re.search(r"\d", name)
+                GUIDES[lang][f"{folder}/{name}"] = Guide(f"{folder}/{name}", f"{short}/{n[0] if n else 1}", True, lang)
+
+    for lang in GUIDES:
+        index = []
+        for g in GUIDES[lang].values():
+            pages = {p["id"]: render(p["text"], p, g) for p in g.pages}
+            write(f"{lang}-{re.sub('[^a-z0-9]', '', next(iter(pages)).rsplit('-', 1)[0] if g.pages[0]['intro'] else next(iter(pages)))}.js", "pages", lang, pages)
+            for id, body in pages.items():
+                for piece in re.split(r"(?=<h[1-4] id=)", body):
+                    m = re.match(r'<h[1-4] id="([^"]+)">(.*?)</h[1-4]>', piece, re.S)
+                    if m:
+                        index.append([id, m[1], plain(m[2]), plain(piece[m.end():])[:1500]])
+        write(f"{lang}-search.js", "search", lang, index)
+
+    plan = days()
+    first = {}     # lesson -> place in the daily plan, so a subject is listed in the order it is learned
+    for blocks in plan.values():
+        for b in blocks:
+            for id, _ in b["lessons"]:
+                first.setdefault(id, len(first))
+    subjects = []
+    for folder, short, _, lessons, exam in SUBJECTS:
+        out = []
         for name in lessons:
-            n = re.search(r"\d", name)
-            GUIDES[f"{folder}/{name}"] = Guide(f"{folder}/{name}", f"html/{short}/lekcije{n[0] if n else ''}", True)
-
-    cards = []
-    for folder, short, plan, lessons, exam in SUBJECTS:
-        guides = [GUIDES[f"{folder}/{n}"] for n in lessons]
-        pages = [(g, p) for g in guides for p in g.pages]
-        plan_file = MAT_PLAN if short == "mat" else f"html/{short}/nacrt.html"
-
-        def menu(here):
-            items = [f'<li><a href="{rel(plan_file, here)}"{" aria-current=page" if plan_file == here else ""}>Načrt</a></li>']
-            for g, p in pages:
-                current = " aria-current=page" if p["file"] == here else ""
-                items.append(f'<li><a data-page="{p["file"]}" href="{rel(p["file"], here)}"{current}>{inline(p["title"])}</a></li>')
-            return "\n".join(items)
-
-        todo = pages if short == "mat" else [(GUIDES[f"{folder}/{plan}"], GUIDES[f"{folder}/{plan}"].pages[0]), *pages]
-        for g, p in todo:
-            body = render(p["text"], p, g)
-            i = next((k for k, (_, x) in enumerate(pages) if x is p), None)
-            foot = ""
-            if i is not None:
-                back = f'<a class="btn" href="{rel(pages[i - 1][1]["file"], p["file"])}">Nazaj</a>' if i else ""
-                on = f'<a class="btn" href="{rel(pages[i + 1][1]["file"], p["file"])}">Naprej</a>' if i + 1 < len(pages) else ""
-                foot = f'<footer class="foot">{back}<button class="btn main" id="done">Končano</button>{on}</footer>'
-            page = (f'<div class="cols"><aside><details class="menu" open><summary>{folder}</summary><ol>{menu(p["file"])}</ol></details></aside>'
-                    f'<main class="text" data-page="{p["file"]}">{body}{foot}</main></div>')
-            up = "../" * p["file"].count("/")
-            write(p["file"], shell(f"{inline(p['title'])}, {folder}", page, p["file"],
-                                   f'<script src="{up}html/assets/mermaid.min.js"></script>\n' if 'class="mermaid"' in body else "", g.slovenian))
-        links = "\n".join(f'<li><a data-page="{p["file"]}" href="{quote(p["file"])}">{inline(p["title"])}</a></li>' for _, p in pages)
-        d = exam.split("-")
-        cards.append(f'<details class="card" data-exam="{exam}"><summary><b>{folder}</b><span>{int(d[2])}. {int(d[1])}.</span>'
-                     f'<span class="left"></span></summary><p><a class="btn main" href="{quote(plan_file)}">Načrt</a></p><ol>{links}</ol></details>')
-
-    page = study.pages[0]
-    body = render(page["text"], page, study)
-    write(page["file"], shell("Ves načrt", f'<main class="text one" data-page="{page["file"]}">{body}</main>', page["file"],
-                              '<script src="../html/assets/mermaid.min.js"></script>\n', study.slovenian))
-
-    # the start page: today's rows of the daily plan
-    start = {"file": "index.html", "slugs": []}
-    days, date = {}, None
-    plan = page["text"][[h[2] for h, s in zip(headings(page["text"]), study.slugs) if s == "day-by-day"][0]:]
-    source = (ROOT / "STUDY.md").read_text().split("\n## Day by day\n", 1)[1]
-    rows_here, rows_source = ([x for x in s.splitlines() if x.startswith("|")] for s in (plan, source))
-    if len(rows_here) != len(rows_source):
-        raise SystemExit("slovensko/STUDY.md: the daily tables have a different number of rows")
-    for line, english in zip(rows_here, rows_source):
-        cells = [c.strip() for c in line.strip()[1:-1].split("|")]
-        m = re.match(r"\*\*\w+\.? (\d+)\.? (\w{3})", cells[0])
-        if m and m[2].lower() in MONTHS:
-            date = f"2027-{MONTHS[m[2].lower()]:02d}-{int(m[1]):02d}"
-        elif cells[0] or not date:
-            continue
-        rows = [("09:00–12:00", "Meritve", cells[1], ""), ("14:00–17:00", "Meritve", cells[2], "")] if len(cells) == 3 else [tuple(cells[1:5])]
-        for k, (time, subject, topic, what) in enumerate(rows):
-            original = english if len(cells) != 3 else english.split("|")[2 + k]
-            text = render(f"**{topic}**\n\n{what}", start, study)
-            days.setdefault(date, []).append(f'<li><time>{time}</time><div><span class="soft">{subject}</span>{text}{buttons(subject, text, original)}</div></li>')
-    day_html = "\n".join(f'<ol class="day" data-day="{d}">{"".join(rows)}</ol>' for d, rows in days.items())
-    write("index.html", shell("faks", f"""<main class="home">
-<h1 id="next">Načrt učenja</h1>
-<section><div class="row"><h2 id="date">Danes</h2><span><button class="btn" id="prev" aria-label="Prejšnji dan">←</button> <button class="btn" id="now">Danes</button> <button class="btn" id="later" aria-label="Naslednji dan">→</button></span></div>
-{day_html}
-<p class="day free" id="free">Ta dan ni učenja po načrtu.</p></section>
-<section><h2>Predmeti</h2>{"".join(cards)}</section>
-</main>""", "index.html"))
-    print(sum(len(g.pages) for g in GUIDES.values()) + 1, "pages,", sum(g.slovenian for g in GUIDES.values()), "of", len(GUIDES), "guides in Slovenian")
+            for p, q in zip(GUIDES["sl"][f"{folder}/{name}"].pages, GUIDES["en"][f"{folder}/{name}"].pages):
+                out.append({"id": p["id"], "intro": p["intro"], "sl": inline(p["title"]), "en": inline(q["title"]), "parts": len(p["parts"])})
+        order = {}
+        for n in {l["id"].rsplit("-", 1)[0] for l in out}:     # a page the plan doesn't name goes before the next one, or to the end
+            place = 1e9
+            for l in reversed([l for l in out if l["id"].rsplit("-", 1)[0] == n]):
+                place = order[l["id"]] = first.get(l["id"], place)
+        out.sort(key=lambda l: (not l["intro"], order[l["id"]]))
+        subjects.append({"id": short, "name": folder, "exam": exam, "lessons": out})
+    write("meta.js", "meta", {"subjects": subjects, "days": plan})
+    done = sum(g.translated for g in GUIDES["sl"].values())
+    print(f"{sum(len(g.pages) for g in GUIDES['sl'].values())} pages in 2 languages, {done} of {len(GUIDES['sl'])} guides in Slovenian")
 
 
 if __name__ == "__main__":
