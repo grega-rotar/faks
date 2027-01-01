@@ -10,17 +10,17 @@ For someone who forgot OE I, or never understood it. Part A is seven short lesso
 | [F4](#f4-7-jan-the-magnetic-field-of-a-wire) | Thu 7 Jan | Field of a wire, right-hand rule, B and H | everything in part B |
 | [F5](#f5-9-jan-magnetic-flux) | Sat 9 Jan | Flux | field questions, work, induction |
 | [F6](#f6-10-jan-force-and-torque) | Sun 10 Jan | Force on a wire, torque on a loop | force questions |
-| [F7](#f7-12-jan-complex-numbers-for-ac) | Tue 12 Jan | Complex numbers, calculator | AC, 8 of the last 8 exams |
-| [B1](#b1-21-jan-field-and-flux-of-conductors) | Thu 21 Jan | Field and flux of conductors | 6 of 8 exams |
-| [B2](#b2-22-jan-force-torque-work-magnetisation) | Fri 22 Jan | Force, torque, work, magnetisation | the last three exams |
-| [B3](#b3-23-jan-morning-magnetic-circuits) | Sat 23 Jan, morning | Iron cores with an air gap | 7 of 8 exams |
-| [B4](#b4-23-jan-afternoon-induction-inductance-energy) | Sat 23 Jan, afternoon | Induction, inductance, energy | mostly the 2025 exams |
+| [F7](#f7-12-jan-complex-numbers-for-ac) | Tue 12 Jan | Complex numbers, calculator | AC, resonance, three-phase: 8 of the last 8 exams |
+| [B1](#b1-field-and-flux-of-conductors) | Sat 23 Jan, morning | Field and flux of conductors | 6 of 8 exams |
+| [B2](#b2-force-torque-work-magnetisation) | Sat 23 Jan, afternoon | Force, torque, work, magnetisation | 4 of 8 exams |
+| [B3](#b3-magnetic-circuits) | Fri 22 Jan, afternoon | Iron cores with an air gap | 7 of 8 exams |
+| [B4](#b4-induction-inductance-energy) | Sun 24 Jan, morning | Induction, inductance, energy | the three exams of summer 2025 |
 
 "8 exams" means the eight from January 2025 to September 2026.
 
-**How to do a lesson (45 min):** read "The idea" once (10 min). Cover the worked examples and copy them line by line (15 min). Do "Your turn" without looking (15 min). Write your mistakes in the error log (5 min). If you have less time, skip the reading, not the exercises.
+**How to do a lesson (45 min):** read "The idea" once (10 min). Cover the worked examples and copy them line by line (15 min). Do "Your turn" without looking (15 min). Write your mistakes in the error log, one notebook for all subjects (5 min). If you have less time, skip the reading, not the exercises.
 
-**What you have at the exam:** the official formula sheet and a calculator. So you don't learn formulas by heart. You learn *which* formula, *what each letter means*, and *how to put numbers in*. Open the sheet now and keep it next to you: [Formule OE II](<../originals/Osnove elektrotehnike II/4 Literatura/Formule in grafi/Formule OE II.pdf>).
+**What you have at the exam:** the official formula sheet and a calculator. Most formulas are on the sheet, so you mainly learn *which* formula, *what each letter means*, and *how to put numbers in*. These important ones are not on it, learn them by heart: $`r=mw/(QB)`$ (F1), the curve after a switch with $`\tau=RC`$ or $`L/R`$ (F3), $`B=\mu_0K/2`$ for a current sheet (B1), $`M=m/V`$ (B2), $`R_m=l/(\mu_0\mu_rA)`$ (B3), $`L=N^2/R_m`$ and $`U_\mathrm{ef}=U_m/\sqrt2`$ (B4). Each one is explained in its lesson. Open the sheet now and keep it next to you: [Formule OE II](<../originals/Osnove elektrotehnike II/4 Literatura/Formule in grafi/Formule OE II.pdf>).
 
 **Short names used below**
 
@@ -104,7 +104,7 @@ Two rules for powers of ten: when you multiply, add the exponents, $`10^{3}\cdot
 
 ![Exam 2026_06_29, question 1](../app/img/oe/2026_06_29/1q.webp)
 
-It says: in a uniform magnetic field $`B=200\ \mathrm{mT}`$ a particle with mass $`m=2\cdot10^{-19}\ \mathrm{kg}`$ and charge $`Q=4\cdot10^{-15}\ \mathrm{As}`$ goes in a circle with speed $`w_0=16\ \mathrm{m/s}`$. Find the radius.
+It says: in a uniform magnetic field $`B=200\ \mathrm{mT}`$ a particle with mass $`m=2\cdot10^{-19}\ \mathrm{kg}`$ and charge $`Q=4\cdot10^{-15}\ \mathrm{As}`$ goes in a circle with speed $`w_0=16\ \mathrm{m/s}`$. Find the radius. (The small 0 in $`w_0`$ is only a label, below I write $`w`$.)
 
 You don't know magnetic fields yet, and you don't need to. The magnetic force on a moving charge is $`F=QwB`$ and it always pushes sideways, so the particle goes around in a circle. To stay on a circle of radius $`r`$ a mass needs the force $`mw^2/r`$.
 
@@ -225,7 +225,7 @@ Where it comes from: the current is $`I=U/(R_1+R_2)`$, and the voltage on $`R_2`
 
 ![Exam 2025_01_23, question 5](../app/img/oe/2025_01_23/5q.webp)
 
-"Ob času 0 odklopimo stikalo" = at time 0 we open the switch. First we need to know what happened *before*: how big were the current and the voltage on the capacitor $`C`$?
+"Ob času 0 odklopimo stikalo" = at time 0 we open the switch. First we need to know what happened *before*: how big were the current and the voltage on the capacitor $`C`$? ($`U_g=12\ \mathrm V`$ is the voltage of the source, $`u_C`$ the voltage on the capacitor.)
 
 One fact for today: when nothing has changed for a long time, no current flows through a capacitor. So I can cover it with my finger.
 
@@ -347,6 +347,8 @@ Official answer: 1.21 A.
 2. A coil of 30 mH is connected to 12 V through 6 Ω, the current was 0. Find the final current, $`\tau`$, the current after one $`\tau`$, and the final energy.
 3. Exam: [2026_06_29 no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf>). Before, the closed switch is a wire across $`R_2`$. At $`t=0`$ it opens. Find $`i_L`$ at 0.3 ms.
 
+   ![Exam 2026_06_29, question 5](../app/img/oe/2026_06_29/5q.webp)
+
 <details>
 <summary>Answers</summary>
 
@@ -365,7 +367,7 @@ Official answer: 1.21 A.
 
 **Done when:** you can say the four questions of the recipe from memory and use them on a new picture.
 
-**Next:** videos [Prehodni pojavi v električnih vezjih](https://www.youtube.com/watch?v=K_9vlGIf2Dw) and [Vklop-izklop RC vezja](https://www.youtube.com/watch?v=R6U0sLVDgVY), then [Zapiski p78](<../originals/Osnove elektrotehnike II/1 Predavanja/Zapiski OE II.pdf#page=78>) to p82. All transient exam questions come back in LESSONS-2.
+**Next:** videos [Prehodni pojavi v električnih vezjih](https://www.youtube.com/watch?v=K_9vlGIf2Dw) and [Vklop-izklop RC vezja](https://www.youtube.com/watch?v=R6U0sLVDgVY), then [Zapiski p78](<../originals/Osnove elektrotehnike II/1 Predavanja/Zapiski OE II.pdf#page=78>) to p82. Careful, p81 and p82 of these notes have L and R swapped in the time constant of a coil: $`\tau=L/R`$ is right, not $`R/L`$. All transient exam questions come back in LESSONS-2.
 
 ---
 
@@ -430,7 +432,7 @@ Twice as far, half the field.
 \oint \mathbf H\cdot d\mathbf l=I_\mathrm{inside}\qquad\text{in air also}\qquad \frac{1}{\mu_0}\oint\mathbf B\cdot d\mathbf l=I_\mathrm{inside}
 ```
 
-The circle on the integral sign only means "all the way around, back to the start". Currents outside the path don't count.
+Here $`d\mathbf l`$ is one tiny step along the path. The dot means: take only the part of the field that points along the step, and multiply. The circle on the integral sign only means "all the way around, back to the start". Currents outside the path don't count.
 
 ### Do it with me
 
@@ -644,9 +646,9 @@ Same direction of current: they attract. Opposite direction: they repel.
 
         F ^
           |
-         (x)------ . ------(.)          M = N I A B sin(alpha)
-                  axis       |
-                             v F
+         (.)------ o ------(x)          M = N I A B sin(alpha)
+                  axis      |
+                            v F
 ```
 
 ```math
@@ -659,6 +661,7 @@ Here $`\alpha`$ is the angle between the **normal** (the axis of the coil) and $
 |---|---|---|
 | Loop faces the field, $`\alpha=0`$ | biggest | 0, it rests there (**stabilna lega**) |
 | Loop edge-on to the field, $`\alpha=90^\circ`$ | 0 | biggest |
+| Loop faces against the field, $`\alpha=180^\circ`$ | biggest, but minus | 0, but the smallest push turns it over (**labilna lega**) |
 
 ### Do it with me
 
@@ -748,7 +751,7 @@ Two ways to write the same arrow:
 z=x+\mathrm jy=\lvert z\rvert\,e^{\mathrm j\alpha}\qquad \lvert z\rvert=\sqrt{x^2+y^2}\qquad \alpha=\arctan\frac yx\ \ (x>0)
 ```
 
-and back: $`x=\lvert z\rvert\cos\alpha`$, $`y=\lvert z\rvert\sin\alpha`$.
+and back: $`x=\lvert z\rvert\cos\alpha`$, $`y=\lvert z\rvert\sin\alpha`$. So $`e^{\mathrm j\alpha}`$ is short for $`\cos\alpha+\mathrm j\sin\alpha`$: an arrow of length 1 at the angle $`\alpha`$. Some books and calculators write $`\lvert z\rvert\angle\alpha`$, for example $`5\angle53.13^\circ`$. It means the same.
 
 | I want to | Use | How |
 |---|---|---|
@@ -792,7 +795,7 @@ $`R=25\ \mathrm{k\Omega}`$ and $`C=100\ \mathrm{nF}`$ in parallel, source curren
 
 Energy needs the voltage at that moment: $`W=\tfrac12Cu^2`$. So the plan is: current arrow → voltage arrow → voltage at 2 ms → energy.
 
-1. Sin to cos: $`\sin(\omega t+45^\circ)=\cos(\omega t+45^\circ-90^\circ)=\cos(\omega t-45^\circ)`$. So $`I_g=5\,e^{-\mathrm j45^\circ}\ \mathrm{mA}`$.
+1. The angle $`\pi/4`$ is in radians. $`\pi`$ radians are 180°, so $`\pi/4=45^\circ`$. Sin to cos: $`\sin(\omega t+45^\circ)=\cos(\omega t+45^\circ-90^\circ)=\cos(\omega t-45^\circ)`$. So $`I_g=5\,e^{-\mathrm j45^\circ}\ \mathrm{mA}`$.
 2. Parallel, so I add admittances: $`\frac1R=\frac1{25000}=40\ \mu\mathrm S`$ and $`\omega C=300\cdot10^{-7}=30\ \mu\mathrm S`$. Together $`Y=(40+30\mathrm j)\ \mu\mathrm S`$.
 3. Size and angle of $`Y`$: $`\sqrt{40^2+30^2}=50\ \mu\mathrm S`$, $`\arctan(30/40)=36.87^\circ`$.
 4. Ohm: $`U=I_g/Y`$. Divide sizes: $`\frac{5\cdot10^{-3}}{50\cdot10^{-6}}=100\ \mathrm V`$. Subtract angles: $`-45^\circ-36.87^\circ=-81.87^\circ`$.
@@ -807,7 +810,7 @@ Official answer: about 228 µJ.
 
 1. Size and angle of $`-3+4\mathrm j`$. Careful with the angle.
 2. Write $`\frac1{3+4\mathrm j}`$ as $`x+\mathrm jy`$, and $`10\,e^{\mathrm j30^\circ}`$ as $`x+\mathrm jy`$.
-3. Exam: [2026_09_03 no. 4](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf>). Each of the three loads $`Z_1=100\ \Omega`$, $`Z_2=30+20\mathrm j\ \Omega`$, $`Z_3=-500\mathrm j\ \Omega`$ gets 230 V (effective value). The complex power of each one is $`S=U^2/Z^*`$. The **delovna moč** $`P`$ is the real part. Find the total $`P`$.
+3. Exam: [2026_09_03 no. 4](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf>). Each of the three loads $`Z_1=100\ \Omega`$, $`Z_2=30+20\mathrm j\ \Omega`$, $`Z_3=-500\mathrm j\ \Omega`$ gets 230 V (effective value, explained in B4. Here you only put it in the formula). The complex power of each one is $`S=U^2/Z^*`$. The **delovna moč** $`P`$ is the real part. Find the total $`P`$.
 
 <details>
 <summary>Answers</summary>
@@ -846,7 +849,7 @@ Now it's 21 January. Each part B lesson goes with a 3-hour block: about one hour
 | something rotates, moves or changes with time | B4 | $`u=-N\,d\Phi/dt`$ |
 | "induktivnost", "energija" | B4 | $`L=N\Phi/I`$, $`W=\tfrac12LI^2`$ |
 
-## B1 (21 Jan): field and flux of conductors
+## B1: field and flux of conductors
 
 **In one sentence:** every strange wire on the exam is built from a few pieces whose field is on the formula sheet, and you add the pieces.
 
@@ -886,6 +889,10 @@ And for the flux over length $`l`$:
 |---|---|
 | outside the wire, from distance $`r_1`$ to $`r_2`$ | $`\dfrac{\mu_0Il}{2\pi}\ln\dfrac{r_2}{r_1}`$ |
 | inside a solid wire, from the axis to the surface | $`\dfrac{\mu_0Il}{4\pi}`$, whatever the radius |
+
+**The angles of a straight piece.** Follow the current. $`\alpha_1`$ is at the start of the piece, $`\alpha_2`$ at its end. Each is the angle between the direction of the current and the line from there to your point (drawn on the formula sheet under "Tokovna daljica"). Infinite wire: $`\alpha_1=0`$, $`\alpha_2=180^\circ`$, the bracket is $`1-(-1)=2`$. Half-line that starts at the height of the point: $`\alpha_1=90^\circ`$, $`\alpha_2=180^\circ`$, the bracket is $`0-(-1)=1`$, so half.
+
+**The flux formula only needs distances.** $`r_1`$ and $`r_2`$ are the distances from the wire to the two edges. The wire doesn't have to lie in the plane of the rectangle.
 
 **Recipe:** cut the wire into pieces → field or flux of each → direction of each with the right hand → add with signs.
 
@@ -941,14 +948,19 @@ Official answer: 10.6 mWb. The difference from F5: there the edges were the oute
 
 1. [2026_06_12 no. 2](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf>): an infinite sheet at $`z=0`$ with $`K_y=200\ \mathrm{A/m}`$, air on both sides. Find $`\mathbf B`$ at $`T(-3,-3,-5)\ \mathrm{cm}`$.
 2. [2025_06_16 no. 1](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf>): the trapezoid below a wire, $`a=4\ \mathrm{dm}`$, $`b=5\ \mathrm{dm}`$, $`c=9\ \mathrm{dm}`$, $`i=12\ \mathrm A`$. Hint: the strip at distance $`r`$ has length $`\frac{c\,r}{a+b}`$.
+
+   ![Exam 2025_06_16, question 1](../app/img/oe/2025_06_16/1q.webp)
+
 3. [2025_01_23 no. 2](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf>): seven wires touching each other, 10 A each, $`l=300\ \mathrm m`$. Find the flux from the axis B to the axis B'. Hint: look for pairs of wires that are mirror images around the middle of B-B'.
+
+   ![Exam 2025_01_23, question 2](../app/img/oe/2025_01_23/2q.webp)
 
 <details>
 <summary>Answers</summary>
 
-1. Size: $`\mu_0K/2=4\pi\cdot10^{-7}\cdot200/2=126\ \mu\mathrm T`$, and the numbers $`-3,-3,-5`$ only tell you that you are below. Direction: current along $`+y`$. Put the thumb along $`+y`$: below the sheet the fingers point to $`-x`$. So $`\mathbf B=(-126,0,0)\ \mu\mathrm T`$.
+1. Size: $`\mu_0K/2=4\pi\cdot10^{-7}\cdot200/2=126\ \mu\mathrm T`$, and the numbers $`-3,-3,-5`$ only tell you that you are below the sheet ($`z`$ is negative). Direction: current along $`+y`$. Put the thumb along $`+y`$: below the sheet the fingers point to $`-x`$. So $`\mathbf B=(-126,0,0)\ \mu\mathrm T`$.
 2. Field of the strip times its area: $`\frac{\mu_0i}{2\pi r}\cdot\frac{c\,r}{a+b}\,dr`$. The $`r`$ cancels! So you integrate a constant from $`a`$ to $`a+b`$: $`\Phi=\frac{\mu_0i\,c\,b}{2\pi(a+b)}=2\cdot10^{-7}\cdot12\cdot\frac{0.9\cdot0.5}{0.9}=1.2\ \mu\mathrm{Wb}`$.
-3. The two wires whose axes are B and B' cancel each other, and so do the two right ones above and below. Three are left. The far left wire is at distances $`2r`$ and $`4r`$ from B and B': $`\ln2`$. The upper left and lower left wires are at $`2r`$ and $`2\sqrt3\,r`$: $`\ln\sqrt3`$ each, together $`\ln3`$. Sum $`\ln3+\ln2=\ln6`$. $`\Phi=2\cdot10^{-7}\cdot10\cdot300\cdot\ln6=1.075\ \mathrm{mWb}`$.
+3. Call the radius of one wire $`r`$. The two wires whose axes are B and B' cancel each other. The upper right and lower right wires are equally far from B and B', so $`\ln1=0`$. Three are left. The far left wire is at distances $`2r`$ and $`4r`$ from B and B': $`\ln2`$. The upper left and lower left wires are at $`2r`$ and $`2\sqrt3\,r`$: $`\ln\sqrt3`$ each, together $`\ln3`$. Sum $`\ln3+\ln2=\ln6`$. $`\Phi=2\cdot10^{-7}\cdot10\cdot300\cdot\ln6=1.075\ \mathrm{mWb}`$.
 
 </details>
 
@@ -963,15 +975,15 @@ Official answer: 10.6 mWb. The difference from F5: there the edges were the oute
 
 ### Next
 
-Videos: [Magnetno polje tokovne daljice](https://www.youtube.com/watch?v=hGO54zBQMkY), [krožne tokovne zanke](https://www.youtube.com/watch?v=msL4Ri7uGaU), [ploščatega (tračnega) vodnika](https://www.youtube.com/watch?v=Loq2AuhPYJg), [v/ob tokovodniku krožnega preseka](https://www.youtube.com/watch?v=zbrOATrmWXc), [Magnetni pretoki pri dvovodu](https://www.youtube.com/watch?v=TlCItaUUV6E). Notes: [Zapiski p6](<../originals/Osnove elektrotehnike II/1 Predavanja/Zapiski OE II.pdf#page=6>) to p9, p11 to p12, p15 to p20.
+Videos: [Magnetno polje tokovne daljice](https://www.youtube.com/watch?v=hGO54zBQMkY), [krožne tokovne zanke](https://www.youtube.com/watch?v=msL4Ri7uGaU), [ploščatega (tračnega) vodnika](https://www.youtube.com/watch?v=Loq2AuhPYJg), [v/ob tokovodniku krožnega preseka](https://www.youtube.com/watch?v=zbrOATrmWXc), [Magnetni pretoki pri dvovodu](https://www.youtube.com/watch?v=TlCItaUUV6E). Notes: [Zapiski p6](<../originals/Osnove elektrotehnike II/1 Predavanja/Zapiski OE II.pdf#page=6>) to p9, p11 to p12, p15 to p20. Careful, on p7 the boxed formula for the long straight wire has lost a 2: $`\mu_0I/(2\pi r)`$ is right.
 
-**Warm-up from the tutorials** (each one is complete without a picture):
+**Warm-up from the tutorials** (each one is complete without a picture). Two of them need the **cross product** (**vektorski produkt**) in numbers: $`\mathbf a\times\mathbf b=(a_yb_z-a_zb_y,\ a_zb_x-a_xb_z,\ a_xb_y-a_yb_x)`$.
 
 | Problem | Result |
 |---|---|
-| [Vaja 01 p2](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=2>), force on a moving charge, $`\mathbf F=Q(\mathbf E+\mathbf w\times\mathbf B)`$ | $`7\ \mu\mathrm N`$ in direction $`+z`$ |
-| [Vaja 01 p11](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=11>), field of a very short piece of wire | $`3.2\ \mathrm{nT}`$ in direction $`-z`$ |
-| [Vaja 01 p12](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=12>), coil, point at its left edge | 30.5 mT |
+| [Vaja 01 p2](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=2>), force on a moving charge, $`\mathbf F=Q(\mathbf E+\mathbf w\times\mathbf B)`$. The unit of E on the slide should be V/m | $`7\ \mu\mathrm N`$ in direction $`+z`$ |
+| [Vaja 01 p11](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=11>), field of a very short piece of wire ("Biot-Savartov zakon" on the sheet, $`\mathbf R`$ = the arrow from the wire to T) | $`3.2\ \mathrm{nT}`$ in direction $`-z`$ |
+| [Vaja 01 p12](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=12>), coil, point at its left edge ("Dolga tuljava" on the sheet, $`\alpha_1=90^\circ`$, $`\cos\alpha_2=-4/\sqrt{17}`$) | 30.5 mT |
 | [Vaja 03 p3](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 03 - OE 2- AS.pdf#page=3>), flux inside a solid wire, 1 km | 1 mWb |
 | [Vaja 03 p4](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 03 - OE 2- AS.pdf#page=4>), solid wire | $`I=2.51\ \mathrm A`$, $`\oint\mathbf B\cdot d\mathbf l=3.16\ \mu\mathrm{T\,m}`$ |
 | [Vaja 03 p5](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 03 - OE 2- AS.pdf#page=5>), tube, 3 cm from the *surface* | $`I=300\ \mathrm A`$, $`J=3.18\cdot10^5\ \mathrm{A/m^2}`$ |
@@ -990,9 +1002,16 @@ Videos: [Magnetno polje tokovne daljice](https://www.youtube.com/watch?v=hGO54zB
 | [2026_06_12 no. 1](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf>) | only count (F4) | 32 A |
 | [2026_06_12 no. 2](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf>) | sheet, distance doesn't matter | $`-126\ \mu\mathrm T`$ |
 
+**How to do the strip, 2025_09_03 no. 2.** The strip has width $`a=20\ \mathrm{cm}`$ and 30 A out of the page, T is 10 cm straight below its right edge.
+
+1. $`K=I/a=30/0.2=150\ \mathrm{A/m}`$, so $`\frac{\mu_0K}{2\pi}=2\cdot10^{-7}\cdot150=30\ \mu\mathrm T`$.
+2. Angles from the strip to T, at the left and at the right edge. T is below, so both are minus: $`\alpha_1=-\arctan\frac{10}{20}=-0.464`$ and $`\alpha_2=-\frac\pi2=-1.571`$, in radians. Difference $`\alpha_1-\alpha_2=1.107`$.
+3. Distances from the edges to T: $`r_1=\sqrt{20^2+10^2}=22.4\ \mathrm{cm}`$, $`r_2=10\ \mathrm{cm}`$, $`\ln\frac{22.4}{10}=0.805`$.
+4. $`B_x=30\cdot1.107=33.2\ \mu\mathrm T`$, $`B_y=30\cdot0.805=24.1\ \mu\mathrm T`$.
+
 ---
 
-## B2 (22 Jan): force, torque, work, magnetisation
+## B2: force, torque, work, magnetisation
 
 **In one sentence:** the work of the magnetic force on a loop is its current times the change of flux, and magnetisation tells you how strongly a material has become a magnet.
 
@@ -1099,7 +1118,7 @@ Videos: [Delo magnetnih sil za premik toge tokovne zanke](https://www.youtube.co
 
 | Problem | Result |
 |---|---|
-| [Vaja 01 p3](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=3>), proton in a field of 2 T, enters at 90° to the edge | $`r=1\ \mathrm{mm}`$, so it leaves 2 mm higher |
+| [Vaja 01 p3](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 01 - OE 2- AS.pdf#page=3>), proton in a field of 2 T, enters at 90° to the edge (charge $`e`$ from the formula sheet) | $`r=1\ \mathrm{mm}`$, half a circle, so it leaves $`2r=2\ \mathrm{mm}`$ from where it came in |
 | [Vaja 02 p2](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 02 - OE 2- AS.pdf#page=2>), force between two wires, 1 A, 1 m | $`0.2\ \mu\mathrm N`$ on each metre, they repel |
 | [Vaja 03 p15](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 03 - OE 2- AS.pdf#page=15>), loop near a wire, move and turn (side $`a`$ along the wire) | sizes 7.13 nJ and 18.3 nJ. The sign depends on the current directions, and the slide doesn't give them. |
 | [Vaja 04 p10](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 04 - OE 2- AS - UNI.pdf#page=10>), bar magnet | $`m=0.0208\ \mathrm{A\,m^2}`$, $`I=265\ \mathrm A`$ |
@@ -1116,11 +1135,11 @@ Videos: [Delo magnetnih sil za premik toge tokovne zanke](https://www.youtube.co
 | [2026_09_03 no. 1](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf>) | $`M=m/V`$ | 40 kA/m |
 | [2026_09_03 no. 2](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf>) | angle to the axis (F6) | 39.6 mN m |
 
-**If you have time: the border between two materials** (**mejna pogoja**). It was on the [1. kolokvij in 2025](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2025_04_22.pdf>) and [in 2026](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2026_04_21.pdf>) (no. 4 both times), but not as its own question on the eight exams. Two rules: the part of $`\mathbf B`$ that goes *through* the border stays the same, and the part of $`\mathbf H`$ *along* the border stays the same (if there is no current sheet). Try [Vaja 05 p2](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 05 - OE 2- AS - UNI.pdf#page=2>): $`\mathbf B=(189,\ 754,\ 189)\ \mu\mathrm T`$, and [Vaja 05 p3](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 05 - OE 2- AS - UNI.pdf#page=3>): $`\mathbf B_2=(500,\ 400,\ 300)\ \mathrm{mT}`$.
+**If you have time: the border between two materials** (**mejna pogoja**). It was on the [1. kolokvij in 2025](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2025_04_22.pdf>) and [in 2026](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2026_04_21.pdf>) (no. 4 both times), but not as its own question on the eight exams. Two rules: the part of $`\mathbf B`$ that goes *through* the border stays the same, and the part of $`\mathbf H`$ *along* the border stays the same (if there is no current sheet). Both kolokvij questions do have a sheet, then $`\mathbf H`$ along the border jumps by $`K`$: use "Mejni pogoji" on the formula sheet. Without a sheet, try [Vaja 05 p2](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 05 - OE 2- AS - UNI.pdf#page=2>): $`\mathbf B=(189,\ 754,\ 189)\ \mu\mathrm T`$, and [Vaja 05 p3](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 05 - OE 2- AS - UNI.pdf#page=3>): $`\mathbf B_2=(500,\ 400,\ 300)\ \mathrm{mT}`$.
 
 ---
 
-## B3 (23 Jan, morning): magnetic circuits
+## B3: magnetic circuits
 
 **In one sentence:** an iron core leads magnetic flux the way a wire leads current, so you solve it like a circuit, and the thin air gap is the big resistor.
 
@@ -1134,8 +1153,8 @@ Videos: [Delo magnetnih sil za premik toge tokovne zanke](https://www.youtube.co
 | air gap | **zračna reža** $`\delta`$ | a thin cut in the iron |
 | mean length | **srednja dolžina** $`l_s`$ | length of the path in the middle of the iron |
 | cross-section | **presek** $`S`$ or $`A`$ | area the flux goes through |
-| magnetic voltage | **magnetna napetost** $`\Theta`$, ampere A | $`H\cdot l`$ on one part, $`NI`$ for the winding |
-| magnetic resistance | **magnetna upornost** $`R_m`$ | |
+| magnetic voltage | **magnetna napetost** $`\Theta`$ (theta), ampere A | $`H\cdot l`$ on one part, $`NI`$ for the winding |
+| magnetic resistance | **magnetna upornost** $`R_m`$, A/Wb | how much a part holds the flux back |
 | linear core | **linearno jedro** | $`\mu_r`$ is one fixed number |
 | magnetisation curve | **magnetilna krivulja** | a graph of $`B`$ against $`H`$, for real iron |
 | ignore the leakage | **stresanje polja zanemarimo** | the field in the gap is the same as in the iron next to it |
@@ -1151,7 +1170,9 @@ Videos: [Delo magnetnih sil za premik toge tokovne zanke](https://www.youtube.co
 | Kirchhoff 1 in a node | flux in = flux out where legs meet |
 | Kirchhoff 2 in a loop | $`NI=H_1l_1+H_2l_2+\dots`$ |
 
-The last line is Ampere's law from F4. It's the only formula you really need:
+($`\gamma`$, gamma, is how well a material conducts current. $`\mu_0\mu_r`$ does the same job for flux.)
+
+The last line is Ampere's law from F4. It's the only formula you really need. The sign $`\sum`$ means "add up all the parts":
 
 ```math
 N\,I=\sum H\,l\qquad H_\mathrm{iron}=\frac{B}{\mu_0\mu_r}\qquad H_\mathrm{gap}=\frac{B}{\mu_0}
@@ -1222,13 +1243,18 @@ Official answer: 1.98 A.
 
 1. [2025_01_23 no. 3](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_01_23.pdf>): $`\mu_r=600`$, $`l_s=40\ \mathrm{cm}`$, $`\delta=1\ \mathrm{mm}`$, $`I=2.5\ \mathrm A`$, $`N=1000`$. How big is the magnetic voltage on the gap?
 2. [2026_06_29 no. 3](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf>): $`\mu_r=250`$, $`N=800`$, the wide part has twice the area of the narrow part, $`l_1=40\ \mathrm{cm}`$ (this is the part with the winding), $`l_2=4\ \mathrm{cm}`$ with the gap of 1 mm in it, $`B=1.3\ \mathrm T`$ in the gap. Find $`I`$. Look at the picture first: which part is thin?
+
+   ![Exam 2026_06_29, question 3](../app/img/oe/2026_06_29/3q.webp)
+
 3. [2025_06_16 no. 2](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf>): three legs, real iron with a curve, $`N=400`$ on the middle leg, $`B_1=1.75\ \mathrm T`$ there, $`l_1=10\ \mathrm{cm}`$, $`l_2=30\ \mathrm{cm}`$. Find $`I`$.
+
+   ![Exam 2025_06_16, question 2](../app/img/oe/2025_06_16/2q.webp)
 
 <details>
 <summary>Answers</summary>
 
 1. Share of the gap: $`\frac{\mu_r\delta}{l_s+\mu_r\delta}=\frac{0.6}{0.4+0.6}=0.6`$. $`\Theta=0.6\cdot1000\cdot2.5=1500\ \mathrm A`$.
-2. The official solution takes $`B_1=2B=2.6\ \mathrm T`$ in the part $`l_1`$ and $`1.3\ \mathrm T`$ in the part $`l_2`$ and in the gap. Then $`H_1l_1=3310\ \mathrm A`$, $`H_2(l_2-\delta)=161\ \mathrm A`$, gap $`1035\ \mathrm A`$. Sum 4506 A, $`I=4506/800=5.63\ \mathrm A`$. See the picture in the PDF: the area next to the gap is the wide one.
+2. The official solution takes $`B_1=2B=2.6\ \mathrm T`$ in the part $`l_1`$ and $`1.3\ \mathrm T`$ in the part $`l_2`$ and in the gap. Then $`H_1l_1=\frac{2.6}{\mu_0\cdot250}\cdot0.4=3310\ \mathrm A`$, $`H_2(l_2-\delta)=\frac{1.3}{\mu_0\cdot250}\cdot0.039=161\ \mathrm A`$, gap $`\frac{1.3}{\mu_0}\cdot0.001=1035\ \mathrm A`$. Sum 4506 A, $`I=4506/800=5.63\ \mathrm A`$. Why: the iron next to the gap is the wide part, the long frame is the narrow part. Half the area, so twice the $`B`$.
 3. The flux splits into two equal legs: $`B_2=0.875\ \mathrm T`$. From the curve: $`H_1\approx6\ \mathrm{kA/m}`$, $`H_2\approx2.5\ \mathrm{kA/m}`$. One loop only: $`NI=6000\cdot0.1+2500\cdot0.3=1350\ \mathrm A`$. $`I\approx3.4\ \mathrm A`$.
 
 </details>
@@ -1264,11 +1290,11 @@ Videos: [Magnetna vezja](https://www.youtube.com/watch?v=wp1crU60bFE), [Analiza 
 | [2026_06_29 no. 3](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf>) | two areas, $`B`$ doubles | 5.63 A |
 | [2026_09_03 no. 3](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf>) | start at the gap, then middle, then left | 1.98 A |
 
-Two more with magnetisation: [1. kolokvij 2025, no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2025_04_22.pdf>) (468 kA/m) and [1. kolokvij 2026, no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2026_04_21.pdf>) ($`\mu_r=105`$).
+Two more with magnetisation: [1. kolokvij 2025, no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2025_04_22.pdf>) (magnetisation of the core, 468 kA/m) and [1. kolokvij 2026, no. 5](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1/Kolokvij_1_OE2_UNI_2026_04_21.pdf>) (susceptibility, $`\chi_m=\mu_r-1=105-1=104`$).
 
 ---
 
-## B4 (23 Jan, afternoon): induction, inductance, energy
+## B4: induction, inductance, energy
 
 **In one sentence:** when the flux through a loop changes, a voltage appears in it, and that is how generators, transformers and coils work.
 
@@ -1277,7 +1303,7 @@ Two more with magnetisation: [1. kolokvij 2025, no. 5](<../originals/Osnove elek
 | English | Slovenian exam term | What it means |
 |---|---|---|
 | induced voltage | **inducirana napetost** $`u_i`$ | the voltage made by changing flux |
-| flux linkage | **magnetni sklep** $`\psi=N\Phi`$ | flux counted once for every turn |
+| flux linkage | **magnetni sklep** $`\psi=N\Phi`$ (psi), Wb | flux counted once for every turn |
 | self-inductance | **lastna induktivnost** $`L`$, henry H | flux linkage per ampere |
 | mutual inductance | **medsebojna induktivnost** $`M`$, H | how much of one coil's flux goes through the other |
 | to rotate | **vrteti se** | |
@@ -1360,7 +1386,7 @@ R_m=\frac{2\delta}{\mu_0S}=\frac{2\cdot0.0023}{4\pi\cdot10^{-7}\cdot3\cdot10^{-4
 2. $`L=\frac{N^2}{R_m}=\frac{62\,500}{1.220\cdot10^{7}}=5.12\cdot10^{-3}\ \mathrm H=5.12\ \mathrm{mH}`$.
 3. $`W_m=\tfrac12LI^2=\tfrac12\cdot5.12\cdot10^{-3}\cdot4^2=0.0410\ \mathrm J=41.0\ \mathrm{mJ}`$.
 
-The official solution has the same formula and the same $`L`$, but prints 40.10 mJ. I recalculated it and get 40.98 mJ, so I think two digits got swapped there.
+The official solution has the same formula and the same $`L`$, but prints 40.10 mJ. I recalculated it and get 40.98 mJ, so the printed number looks like a mistake.
 
 ### Your turn
 
@@ -1373,7 +1399,7 @@ The official solution has the same formula and the same $`L`$, but prints 40.10 
 
 1. $`\lvert u\rvert=3\cdot0.8=2.4\ \mathrm V`$, constant. The winding's own resistance $`0.3\ \Omega`$ is in series: $`I=2.4/1.5=1.6\ \mathrm A`$. $`W=RI^2t=1.2\cdot1.6^2\cdot3=9.22\ \mathrm J`$.
 2. $`U_m=\omega B_mS=2\pi\cdot1500\cdot0.025\cdot0.06=14.1\ \mathrm V`$. The energy is $`\tfrac12Cu^2`$, and the average of $`\sin^2`$ is $`\tfrac12`$: $`W=\tfrac14CU_m^2=\tfrac14\cdot25\cdot10^{-6}\cdot14.14^2=1.25\ \mathrm{mJ}`$.
-3. As in B3: $`B=\frac{\mu_0NI}{l_s/\mu_r+\delta}=1.13\ \mathrm T`$. Gap: $`\frac{B^2}{2\mu_0}S\delta=1.53\ \mathrm J`$. Iron: $`\frac{B^2}{2\mu_0\mu_r}Sl_s=0.509\ \mathrm J`$. The tiny gap holds three times more energy than all the iron.
+3. As in B3, with top and bottom divided by $`\mu_r`$: $`B=\frac{\mu_0NI}{l_s/\mu_r+\delta}=1.13\ \mathrm T`$. Gap: $`\frac{B^2}{2\mu_0}S\delta=1.53\ \mathrm J`$. Iron: $`\frac{B^2}{2\mu_0\mu_r}Sl_s=0.509\ \mathrm J`$. The tiny gap holds three times more energy than all the iron.
 
 </details>
 

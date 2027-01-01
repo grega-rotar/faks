@@ -1,6 +1,6 @@
 # Osnove elektrotehnike II from zero, part 2: AC circuits and switches
 
-Lessons B5 to B8. You need [LESSONS-1](LESSONS-1.md) F1 to F7 first: Ohm, Kirchhoff, capacitor and coil, complex numbers. Nothing else.
+Lessons B5 to B8. You need [LESSONS-1](LESSONS-1.md) F1 to F7 first: Ohm, Kirchhoff, capacitor and coil, complex numbers. The few other words are explained where they come up.
 
 **Start here if you want the safest points.** An exam has five questions. In the 8 exams from January 2025 to September 2026, one question was always an AC circuit, and 7 of 8 had a transient (a switch). That is two of five questions. They repeat a few types:
 
@@ -10,7 +10,7 @@ Lessons B5 to B8. You need [LESSONS-1](LESSONS-1.md) F1 to F7 first: Ohm, Kirchh
 | [2025_06_16](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_06_16.pdf>) | 5: resonance | B6 | 4: heat from a capacitor | B8 part 1 |
 | [2025_06_27](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_06_27.pdf>) | 5: find L so that φ = 0 | B6 | 4: cable discharges | B8 part 1 |
 | [2025_09_03](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2025_09_03.pdf>) | 5: complex power | B5 part 2 | none | |
-| [2026_02_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf>) | 5: impedance from power | B5 part 2 | 4: capacitor charges | B8 part 1 |
+| [2026_02_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf>) | 5: impedance from power; also 1: mean and RMS value | B5 part 2, B5 part 1 | 4: capacitor charges | B8 part 1 |
 | [2026_06_12](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_12.pdf>) | 4: coupled coils, Thévenin | B6 | 5: coil, energy | B8 part 2 |
 | [2026_06_29](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_06_29.pdf>) | 4: phasors, energy | B5 part 1 | 5: coil | B8 part 2 |
 | [2026_09_03](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_09_03.pdf>) | 4: three-phase power | B7 | 5: coil | B8 part 2 |
@@ -46,6 +46,8 @@ The socket gives a voltage that swings up and down 50 times a second, and phasor
 | harmonic | **harmonični** | shaped like a sine or cosine |
 | amplitude | **amplituda**, $`U_m`$ | the highest value of the wave |
 | RMS value | **efektivna vrednost**, $`U_{ef}`$ | amplitude divided by $`\sqrt2`$ (for a harmonic wave only) |
+| mean value | **srednja vrednost**, $`U_{sr}`$ | the average over one period |
+| period | **perioda**, $`T`$ | the time of one full swing, $`T=1/f`$ |
 | frequency | **frekvenca**, $`f`$ | swings per second, in hertz (Hz) |
 | angular frequency | **krožna frekvenca**, $`\omega`$ | $`\omega = 2\pi f`$, in rad/s (also written s⁻¹) |
 | phase | **faza**, **fazni kot** | where in the swing the wave is at $`t=0`$ |
@@ -108,7 +110,7 @@ The size $`\omega L`$ is often called $`X_L`$ and $`1/(\omega C)`$ is $`X_C`$ (*
 |---|---|---|
 | add | real with real, imaginary with imaginary | $`(3+j4)+(1-j1)=4+j3`$ |
 | length | $`\lvert a+jb\rvert=\sqrt{a^2+b^2}`$ | $`\lvert3+j4\rvert=5`$ |
-| angle | $`\arctan(b/a)`$ if $`a>0`$; if $`a<0`$ add or subtract 180° | $`3+j4`$ has 53.13° |
+| angle | $`\arctan(b/a)`$ if $`a>0`$; if $`a<0`$ add or subtract 180°; if $`a=0`$ the angle is +90° ($`b>0`$) or −90° ($`b<0`$) | $`3+j4`$ has 53.13° |
 | multiply or divide in arrow form | lengths multiply or divide, **angles add or subtract** | $`\dfrac{10e^{j50^\circ}}{2e^{j20^\circ}}=5e^{j30^\circ}`$ |
 
 **The recipe for every AC question**
@@ -172,6 +174,27 @@ u(t_0)=100\cos(34.38^\circ-81.87^\circ)=100\cos(-47.49^\circ)=67.6\ \text{V}
 
 7. *Energy.* $`W=\tfrac12\cdot100\cdot10^{-9}\cdot67.6^2=2.28\cdot10^{-4}`$ J = **228 µJ**. This is the official answer too.
 
+### Do it with me, exam level: mean and RMS value
+
+**Exam [2026_02_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2026_02_09.pdf>), question 1.**
+
+![Exam 2026_02_09, question 1](../app/img/oe/2026_02_09/1q.webp)
+
+In English: a voltage goes in a straight line from 0 up to 30 V in 0.5 ms, in a straight line back to 0 in the next 0.5 ms, and so on. Find the mean (**srednja**) and the RMS (**efektivna**) value. This is not a cosine, so you can't divide by $`\sqrt2`$. Use the definitions:
+
+- *mean* = area under one period, divided by $`T`$
+- *RMS* = square the voltage, take the mean, take the root
+
+1. *Period.* One triangle takes $`T=1`$ ms.
+2. *Mean.* The area of a triangle is half of base times height: $`\tfrac12\cdot1\cdot30=15`$ V·ms. Divide by 1 ms: $`U_{sr}=15`$ V.
+3. *RMS.* The way down is the mirror picture of the way up, so the half period $`T_1=0.5`$ ms is enough. There $`u=30\,t/T_1`$. The integral of $`t^2`$ is $`t^3/3`$:
+
+```math
+U_{ef}^2=\frac1{T_1}\int_0^{T_1}\left(\frac{30\,t}{T_1}\right)^2dt=\frac{900}{T_1^3}\cdot\frac{T_1^3}{3}=300\ \text{V}^2\quad\Rightarrow\quad U_{ef}=\sqrt{300}=17.3\ \text{V}
+```
+
+Official answers: 15 V and 17.32 V. Remember: for a straight line from 0 to the top, the RMS value is the top divided by $`\sqrt3`$.
+
 ### Your turn
 
 1. A capacitor C = 10 µF is on $`u(t)=20\cos(500t+30^\circ)`$ V. Find $`i(t)`$.
@@ -183,7 +206,7 @@ u(t_0)=100\cos(34.38^\circ-81.87^\circ)=100\cos(-47.49^\circ)=67.6\ \text{V}
 
 1. $`\omega C=500\cdot10^{-5}=0.005`$ S. $`\underline I=j\omega C\,\underline U`$: length 0.005 · 20 = 0.1 A, angle 30° + 90° = 120°. So $`i(t)=0.1\cos(500t+120^\circ)`$ A.
 2. $`\underline Z=60-j80\ \Omega`$, length 100 Ω, angle −53.13°. $`\underline I=0.5\,e^{+j53.13^\circ}`$ A. The angle is positive, so the current is early, as it must be with a capacitor.
-3. The pair: $`\underline Y=1/50+j10^4\cdot10^{-6}=0.02+j0.01`$ S. Turn it over by multiplying with the conjugate: $`\dfrac{1}{0.02+j0.01}=\dfrac{0.02-j0.01}{0.0004+0.0001}=40-j20\ \Omega`$. Total: $`140-j20\ \Omega`$, length 141.4 Ω, angle −8.13°. $`\underline I=200/(140-j20)=1.41\,e^{j8.1^\circ}`$ A, so $`i(t)=1.41\cos(\omega t+8.1^\circ)`$ A.
+3. The pair: $`\underline Y=1/50+j10^4\cdot10^{-6}=0.02+j0.01`$ S. Turn it over. To get $`j`$ out of the bottom, multiply top and bottom by the conjugate (the same number with the sign of $`j`$ changed, lesson F7), here $`0.02-j0.01`$. The bottom becomes $`0.02^2+0.01^2`$: $`\dfrac{1}{0.02+j0.01}=\dfrac{0.02-j0.01}{0.0004+0.0001}=40-j20\ \Omega`$. Total: $`140-j20\ \Omega`$, length 141.4 Ω, angle −8.13°. $`\underline I=200/(140-j20)=1.41\,e^{j8.1^\circ}`$ A, so $`i(t)=1.41\cos(\omega t+8.1^\circ)`$ A.
 
 </details>
 
@@ -202,7 +225,7 @@ You can do the 2026_06_29 question alone, on empty paper, and land on 228 µJ.
 
 - Notes p87 to p93: the same things as handwritten lecture notes. p92 has the impedance table, p96 the table "time and complex".
 - [Vaja 09](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 09 - OE 2- AS.pdf>) p2: capacitor 8 µF, amplitude 1 V, which frequency gives 2.5 mA? (Answer: $`\omega=312.5`$ s⁻¹, f = 49.7 Hz.)
-- Exam [2024_01_25](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2024_01_25.pdf>) question 4 and [K2 2023_06_07](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2023_06_07.pdf>) question 4. Both are the same RC circuit with a current source, with solutions.
+- Exam [2024_01_25](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2024_01_25.pdf>) question 4 and [K2 2023_06_07](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2023_06_07.pdf>) question 4. Both are the same RC circuit with a current source, with solutions. The first asks for the RMS charge ($`\underline Q=C\,\underline U`$, then divide by $`\sqrt2`$), the second for the heat power at one moment ($`p=Ri_R^2`$).
 - Videos: [Harmonična funkcija in njen kazalec](https://www.youtube.com/watch?v=pNafBVWWUsU), [Kazalci tokov in napetosti na elementih](https://www.youtube.com/watch?v=gI7eLrwtUvU).
 
 ---
@@ -224,6 +247,7 @@ Power in AC has two parts: a part that is really used (heat, motion) and a part 
 | power factor | **faktor delavnosti** | $`\cos\varphi=P/S`$, no unit |
 | compensation | **kompenzacija jalove moči** | adding an element so that $`Q=0`$ |
 | load | **breme** | the thing that uses the power |
+| Thévenin source | **Theveninov nadomestni vir** | one voltage source and one impedance in series that behave, seen from two terminals, like the whole circuit |
 | complex conjugate | **konjugirano** | flip the sign of the imaginary part: $`(a+jb)^*=a-jb`$ |
 
 ### The idea
@@ -247,7 +271,7 @@ $`S=\sqrt{P^2+Q^2}`$ and $`\cos\varphi=P/S`$. The angle $`\varphi`$ (phi) is the
 \underline S=\tfrac12\,\underline U\,\underline I^{*}=\tfrac12\,\underline Z\,\lvert\underline I\rvert^2=\tfrac12\,\underline Y^{*}\,\lvert\underline U\rvert^2
 ```
 
-The star flips the sign of the current angle. That is needed because we want the *difference* of the angles, not the sum. The last two forms follow from the first with Ohm's law. Use the one that fits what you know: current known, use $`\underline Z`$. Voltage known, use $`\underline Y^*`$.
+The star flips the sign of the current angle. That is needed because we want the *difference* of the angles, not the sum. The last two forms follow from the first with Ohm's law. Because $`\underline Y^*=1/\underline Z^*`$, you can also write the last one as $`\tfrac12\lvert\underline U\rvert^2/\underline Z^*`$. Use the one that fits what you know: current known, use $`\underline Z`$. Voltage known, use $`\underline Y^*`$.
 
 **When is there a ½?** This is the most expensive small mistake in the topic.
 
@@ -272,7 +296,7 @@ C=\frac{Q}{\omega U_{ef}^2}
 \underline Z_b=\underline Z_{Th}^{*},\qquad P_{max}=\frac{\lvert\underline U_{Th}\rvert^2}{8R_{Th}}\ \text{(amplitude)}\quad\text{or}\quad\frac{U_{Th,ef}^2}{4R_{Th}}\ \text{(RMS)}
 ```
 
-To find $`\underline Z_{Th}`$, switch the sources off (voltage source becomes a wire, current source becomes a gap) and look into the two open terminals.
+To find $`\underline Z_{Th}`$, switch the sources off (voltage source becomes a wire, current source becomes a gap) and look into the two open terminals. $`\underline U_{Th}`$ is the voltage on the open terminals with the sources on. If the question asks only for the best $`\underline Z_b`$, you don't need it.
 
 ### Do it with me, easy
 
@@ -343,8 +367,8 @@ You can say, before you calculate, whether Q will be positive or negative, and y
 
 ### Next
 
-- Notes p94 (complex power) and p95 to p96 (compensation, with an example). Book p163: compensation.
-- [K2 2025_06_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2025_06_09.pdf>) question 4: maximum power, answer Im = 191.5 Ω. [K2 2026_06_04](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2026_06_04.pdf>) question 4 is the next one, a bit harder.
+- Notes p94 (complex power) and p95 to p96 (compensation, with an example). Book p163: compensation. In the example on p95 the 220 V are RMS, so p96 writes $`Q=\omega CU^2`$ without the ½. The line above it still has the ½ for amplitudes. Don't mix the two.
+- [K2 2025_06_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2025_06_09.pdf>) question 4: maximum power, answer Im = 191.5 Ω. Hint: with the current source off, the load sees R and C in parallel, $`\underline Z_{Th}=1/(1/R+j\omega C)=69.1-j191.5\ \Omega`$. Flip the sign of the imaginary part. [K2 2026_06_04](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2026_06_04.pdf>) question 4 is the next one, a bit harder.
 - Videos: [Moč v kompleksnem](https://www.youtube.com/watch?v=j4vLXtw8NB8), [Kompenzacija jalove moči](https://www.youtube.com/watch?v=te_1A3lC4F8).
 
 ---
@@ -361,6 +385,8 @@ Resonance is the frequency where a coil and a capacitor cancel each other, and c
 |---|---|---|
 | resonance | **resonanca** | coil and capacitor cancel, the circuit looks like a resistor |
 | purely resistive | **povsem ohmski značaj**, **realni značaj** | imaginary part is zero, $`\varphi=0`$ |
+| magnetic flux | **magnetni pretok** | how much magnetic field goes through a coil (lesson F5) |
+| winding, turn | **navitje**, **ovoj** | the whole wound wire, one loop of it; $`N`$ is the number of turns |
 | coupled coils | **sklopljeni tuljavi** | part of the field of one goes through the other |
 | mutual inductance | **medsebojna induktivnost**, $`M`$ | how strongly they feel each other, in henry (H) |
 | coupling factor | **faktor sklopa**, $`k`$ | from 0 (nothing) to 1 (perfect) |
@@ -465,7 +491,7 @@ In English: f = 50 Hz. Find L so that the angle between $`u_g`$ and $`i`$ is zer
 8. *Imaginary part zero.* $`\omega L=0.2474\ \Omega`$.
 9. $`L=0.2474/314.16=7.876\cdot10^{-4}`$ H = **788 µH** (official: 787.6 µH).
 
-R₂ has no effect. With the formula $`1/\sqrt{LC}`$ you would get a wrong answer, because this is not a plain series circuit.
+R₂ has no effect. With the formula $`1/\sqrt{LC}`$ you would get 50.7 mH, which is wrong, because this is not a plain series circuit.
 
 ### Do it with me, exam level: coupled coils
 
@@ -483,7 +509,7 @@ In English: $`u_1=200\cos(\omega t)`$ V is on coil L₁ = 20 mH. Find $`u_2`$ at
 \lvert\underline U_2\rvert=\frac{M}{L_1}\lvert\underline U_1\rvert=\frac{9}{20}\cdot200=90\ \text{V}
 ```
 
-4. *Time.* $`\omega t_1=1000\cdot0.013=13`$ **radians**. $`\cos(13)=0.9074`$ with the calculator in RAD. So $`90\cdot0.9074=81.7`$ V.
+4. *Time.* $`M/L_1`$ is a plain real number, so the angle stays 0 and $`u_2(t)=90\cos(\omega t)`$ V. $`\omega t_1=1000\cdot0.013=13`$ **radians**. $`\cos(13)=0.9074`$ with the calculator in RAD. So $`90\cdot0.9074=81.7`$ V.
 
 Official answer: **81.7 V**. In degree mode you would get 87.7 V. That is the trap here.
 
@@ -520,14 +546,19 @@ j\omega L_1\underline I_1-j\omega M\underline I_2+R(\underline I_1+\underline I_
 ```
 
 8. *Top of the fraction.* $`(12-j14.87)^2=144-221.08-j356.85=-77.08-j356.85`$.
-9. *Divide by* $`12+j15.71`$ *(multiply by the conjugate):* $`-16.71-j7.86`$.
-10. $`\underline Z_{Th}=12+j21.99+16.71+j7.86=`$ **(28.7 + j29.9) Ω**. Official answer: the same.
+9. *Divide by* $`12+j15.71`$. Multiply top and bottom by the conjugate $`12-j15.71`$. The bottom becomes $`12^2+15.71^2=390.7`$:
+
+```math
+\frac{(-77.08-j356.85)(12-j15.71)}{390.7}=\frac{-6530-j3071}{390.7}=-16.71-j7.86
+```
+
+10. *Subtract it* (minus times minus is plus): $`\underline Z_{Th}=12+j21.99+16.71+j7.86=`$ **(28.7 + j29.9) Ω**. Official answer: the same.
 
 ### Your turn
 
 1. R = 10 Ω, L = 50 mH and C = 20 µF are in series on a source with amplitude 20 V. At which frequency is the resonance, and what is the current amplitude there?
 2. [Vaja 10](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 10 - OE 2- AS.pdf>) p2. A coil with $`X_{L1}=10\ \Omega`$ has current $`\underline I_1=10`$ A. It is coupled, k = 0.8, with a coil $`X_{L2}=90\ \Omega`$ that has current $`\underline I_2=(2+j5)`$ A. The fluxes support each other. Find both coil voltages.
-3. [K2 2026_06_04](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2026_06_04.pdf>) question 1. On a core with A = 2 cm², length 0.1 m, $`\mu_r=1000`$ are two windings, N₁ = 100 and N₂ = 300. The first carries a harmonic current, amplitude 2 A, 50 Hz. The second feeds R = 1 Ω. Find the average power on R. You need $`L_2=\mu_r\mu_0AN_2^2/l`$ and $`M=\mu_r\mu_0AN_1N_2/l`$.
+3. [K2 2026_06_04](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2026_06_04.pdf>) question 1. On a core with A = 2 cm², length 0.1 m, $`\mu_r=1000`$ are two windings, N₁ = 100 and N₂ = 300. The first carries a harmonic current, amplitude 2 A, 50 Hz. The second feeds R = 1 Ω. Find the average power on R. You need $`L_2=\mu_r\mu_0AN_2^2/l`$ and $`M=\mu_r\mu_0AN_1N_2/l`$. Here A is the cross-section of the iron, $`l`$ the length of the path in it, $`\mu_r`$ says how many times better than air the iron leads the field, and $`\mu_0=4\pi\cdot10^{-7}`$ H/m.
 
 <details>
 <summary>Answers</summary>
@@ -620,9 +651,9 @@ For one load with voltage U (RMS) and impedance $`\underline Z`$:
 \underline S=\frac{U^2}{\underline Z^{*}},\qquad P=U^2\,\frac{R}{\lvert\underline Z\rvert^2}
 ```
 
-where R is the real part of $`\underline Z`$. A pure coil or capacitor has R = 0, so P = 0.
+where R is the real part of $`\underline Z`$. (Multiply top and bottom of $`\underline S`$ by $`\underline Z`$: the bottom becomes $`\lvert\underline Z\rvert^2`$, the top $`U^2\underline Z`$, and its real part is $`U^2R`$.) A pure coil or capacitor has R = 0, so P = 0.
 
-**Star without neutral.** The star point floats. Kirchhoff's current law in the star point says the three currents add to zero, which gives
+**Star without neutral.** The star point floats. Kirchhoff's current law in the star point says the three currents add to zero: $`\underline Y_1(\underline U_1-\underline V_0)+\underline Y_2(\underline U_2-\underline V_0)+\underline Y_3(\underline U_3-\underline V_0)=0`$. Solve for $`\underline V_0`$:
 
 ```math
 \underline V_0=\frac{\underline Y_1\underline U_1+\underline Y_2\underline U_2+\underline Y_3\underline U_3}{\underline Y_1+\underline Y_2+\underline Y_3}
@@ -684,7 +715,7 @@ The angles of the three voltages were not needed. For power in star with neutral
 
 1. Delta: 400 V on each. I = 400/80 = 5 A, P = 3 · 400 · 5 = 6000 W.
 2. Phases A and B: $`\lvert\underline Z\rvert^2=50^2+50^2=5000`$, P = 52900 · 50/5000 = 529 W each. Phase C: only a coil, 0 W. Total **1058 W**.
-3. The voltmeter carries no current, so C and R are in series between A and B. $`\underline I=\dfrac{\underline U_A-\underline U_B}{23-j23}`$ with $`\underline U_A-\underline U_B=-199.2+j345`$, so $`\underline I=(-11.83+j3.17)`$ A. Common point: $`\underline V=\underline U_B+23\,\underline I=(-72.9-j42.1)`$ V. Minus $`\underline U_C=(-199.2-j115)`$: $`(126.3+j72.9)`$ V, length **145.8 V**.
+3. The voltmeter carries no current, so C and R are in series between A and B. $`\underline I=\dfrac{\underline U_A-\underline U_B}{23-j23}`$ with $`\underline U_A-\underline U_B=-199.2+j345`$, so (top and bottom times $`23+j23`$, bottom $`23^2+23^2=1058`$) $`\underline I=(-11.83+j3.17)`$ A. Common point: $`\underline V=\underline U_B+23\,\underline I=(-72.9-j42.1)`$ V. Minus $`\underline U_C=(-199.2-j115)`$: $`(126.3+j72.9)`$ V, length **145.8 V**.
 
 </details>
 
@@ -703,7 +734,7 @@ You can do the exam question 2026_09_03 no. 4 in under 5 minutes, and you can sa
 
 - Book p181 to p185 (§20): RMS phasors, the arrows, star, delta. The handwritten notes have no three-phase chapter.
 - [Vaja 10](<../originals/Osnove elektrotehnike II/2 Vaje/Avditorne - Andraž Sivec/Vaja 10 - OE 2- AS.pdf>) p6 and p7: the same impedances in star with neutral (1058 W) and in delta (3200 W). p10: a capacitor and two resistors without neutral (about 3.2 kW). These answers are mine, the slides have none.
-- Exam [2024_01_25](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2024_01_25.pdf>) question 5 and [K2 2023_06_07](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2023_06_07.pdf>) question 5: delta, with currents and angles.
+- Exam [2024_01_25](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti/Izpit_OE2_UNI_2024_01_25.pdf>) question 5 and [K2 2023_06_07](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2023_06_07.pdf>) question 5: delta, with currents and angles. Three things you need there. (1) $`\underline U_1`$ has angle 0°, so in the positive sequence $`\underline U_2`$ is at −120° and $`\underline U_3`$ at +120°. (2) The 2024 exam has the **negative** sequence (**negativno fazno zaporedje**): these two angles swap. (3) The load between wires 1 and 2 has $`\underline U_{12}=\underline U_1-\underline U_2`$, and the current in a phase wire is the difference of two load currents, for example $`\underline I_2=\underline I_{23}-\underline I_{12}`$.
 - Videos: [Kazalci v trifaznih sistemih](https://www.youtube.com/watch?v=bFgFRkPFm8U), [Delovna moč v trifaznem sistemu (Y)](https://www.youtube.com/watch?v=1g0Rarn8p_c), [Neuravnoteženo breme v vezavi zvezda](https://www.youtube.com/watch?v=10VBUt9Cjio).
 
 ---
@@ -749,6 +780,8 @@ Think of hot coffee. It cools fast at first, then slower and slower, towards roo
 - $`\tau`$ (tau) is the time constant
 - $`e\approx2.718`$, and $`e^{-t/\tau}`$ is the part of the distance that is *still left*
 
+Lesson F3 writes $`x_0`$ and $`x_\infty`$ for $`x_{start}`$ and $`x_{end}`$, and the official solution of 2026_06_29 writes $`I_0`$ and $`I_\infty`$. It is the same.
+
 Test it: at $`t=0`$, $`e^0=1`$ and you get $`x_{start}`$. For very large $`t`$, $`e^{-t/\tau}\to0`$ and you get $`x_{end}`$. Good.
 
 | After | 1τ | 2τ | 3τ | 4τ | 5τ |
@@ -758,7 +791,7 @@ Test it: at $`t=0`$, $`e^0=1`$ and you get $`x_{start}`$. For very large $`t`$, 
 
 So after 5τ we say it is finished. That is what "dalj časa" in the problem text means.
 
-**Where does it come from?** One line of proof. For a source $`U`$, a resistor and a capacitor in series, Kirchhoff says $`RC\,u_C'+u_C=U`$ ($`u_C'`$ is the derivative). Put in $`u_C=U+Ae^{-t/RC}`$: the derivative is $`-\frac{A}{RC}e^{-t/RC}`$, times RC gives $`-Ae^{-t/RC}`$, plus $`u_C`$ leaves $`U`$. It fits for any A, and the start value fixes $`A=x_{start}-x_{end}`$. The official solutions do this with the differential equation. The formula above is the same thing, and the official solution of 2026_06_29 question 5 uses it directly.
+**Where does it come from?** One line of proof. For a source $`U`$, a resistor and a capacitor in series, Kirchhoff says $`RC\,u_C'+u_C=U`$ ($`u_C'`$ is the derivative). Put in $`u_C=U+Ae^{-t/RC}`$: the derivative is $`-\frac{A}{RC}e^{-t/RC}`$, times RC gives $`-Ae^{-t/RC}`$, plus $`u_C`$ leaves $`U`$. It fits for any A, and the start value fixes it: at $`t=0`$ we have $`x_{start}=U+A`$, so $`A=x_{start}-U=x_{start}-x_{end}`$. The official solutions do this with the differential equation. The formula above is the same thing, and the official solution of 2026_06_29 question 5 uses it directly.
 
 **How to find τ.** For a capacitor:
 
@@ -840,7 +873,7 @@ Official answer: **1.21 A**.
 | $`u_C`$ | 8 V | 8 V | never |
 | $`i_2=u_C/R_2`$ | 2 A | 2 A | no, it hangs on $`u_C`$ |
 | $`i`$ through the source | 2 A | 0 | yes |
-| $`i_C`$ | 0 | −2 A | yes, now it gives current |
+| $`i_C`$ | 0 | −2 A | yes, the minus means it now flows out of the capacitor |
 
 ### Do it with me, exam level: after what time?
 
@@ -852,7 +885,7 @@ In English: the plates of a 2 µF capacitor are 0.1 mm apart. The insulator brea
 
 1. *At which voltage does it break?* Field times distance: $`2\cdot10^6\cdot0.1\cdot10^{-3}=200`$ V.
 2. *Start.* Empty: $`x_{start}=0`$.
-3. *Long after.* C is a gap. The source 1000 V drives a current through 300 Ω and 100 Ω in series, and C is in parallel with the 100 Ω. Voltage divider: $`x_{end}=1000\cdot\dfrac{100}{300+100}=250`$ V.
+3. *Long after.* C is a gap. The source 1000 V drives a current through 300 Ω and 100 Ω in series, and C is in parallel with the 100 Ω. Voltage divider (lesson F2): $`x_{end}=1000\cdot\dfrac{100}{300+100}=250`$ V.
 4. *Time constant.* Source becomes a wire. From the capacitor you now see 300 Ω and 100 Ω **in parallel**: $`\dfrac{300\cdot100}{400}=75\ \Omega`$. $`\tau=75\cdot2\cdot10^{-6}=150`$ µs.
 5. *Formula.* $`u_C(t)=250\,(1-e^{-t/150\,\text{µs}})`$ V.
 6. *When is it 200 V?*
@@ -1001,7 +1034,7 @@ Remember: energy falls with $`e^{-2t/\tau}`$, twice as fast as the current.
 
 1. $`\tau=0.020/4=5`$ ms. 10 ms is 2τ. $`i=3e^{-2}=3\cdot0.135=0.41`$ A.
 2. Before: R₂ is bridged, 15 V/1 kΩ = 15 mA. After: 15 V/6 kΩ = 2.5 mA. $`\tau=0.78/6000=130`$ µs. $`i_L=2.5+12.5\,e^{-300/130}=2.5+12.5\cdot0.0995=`$ **3.74 mA**, as in the official solution.
-3. From the coil, source off: the first two R are in parallel, 3.5 Ω, plus the third, 10.5 Ω. $`\tau=0.15/10.5=14.3`$ ms. End value: without the coil branch the divider gives 5 V, so $`x_{end}=5/10.5=0.476`$ A. (a) Half: $`t=\tau\ln2=9.9`$ ms. (b) Charge is the area under the current:
+3. From the coil, source off: the first two R are in parallel, 3.5 Ω, plus the third, 10.5 Ω. $`\tau=0.15/10.5=14.3`$ ms. End value: without the coil branch the divider gives 5 V, so $`x_{end}=5/10.5=0.476`$ A. (a) Half: $`t=\tau\ln2=9.9`$ ms. (b) Charge is the area under the current. The integral of $`e^{-t/\tau}`$ from 0 to $`\tau`$ is $`\tau(1-e^{-1})`$:
 
 ```math
 q=\int_0^{\tau}x_{end}(1-e^{-t/\tau})\,dt=x_{end}\,(\tau-\tau(1-e^{-1}))=x_{end}\,\tau\,e^{-1}=2.5\ \text{mC}
@@ -1025,7 +1058,7 @@ On empty paper you solve 2026_09_03 question 5 and 2026_06_29 question 5, one af
 ### Next
 
 - Notes p81 to p83 (with the warning about $`\tau`$). p83 to p85 is the circuit with R, L **and** C. None of the 8 exams from 2025 and 2026 asked that, so leave it for the end.
-- [K2 2025_06_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2025_06_09.pdf>) question 3: coil and energy up to 3τ, answer 25.14 mJ. Hint: $`\tfrac12LI^2\,(1-e^{-6})`$.
+- [K2 2025_06_09](<../originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2/Kolokvij_2_OE2_UNI_2025_06_09.pdf>) question 3: coil and energy up to 3τ, answer 25.14 mJ. Hint: before the switch opens the coil is a wire, so R₂ gets nothing and $`I=U_g/R_1=1.2`$ A. After that only R₂ is left, and it gets $`\tfrac12LI^2\,(1-e^{-6})`$, because energy falls with $`e^{-2t/\tau}`$ and $`t=3\tau`$.
 - Then all seven transient questions from the table at the top in one sitting. Aim for 10 minutes each.
 - Video: [Vklop-izklop RL vezja](https://www.youtube.com/watch?v=T2oml7QtKJY).
 
@@ -1041,6 +1074,6 @@ On empty paper you solve 2026_09_03 question 5 and 2026_06_29 question 5, one af
 | Resonance, φ = 0 | imaginary part = 0 |
 | Coupled coils | loop equations, sign of $`j\omega M`$ from the dots |
 | Most power | $`\underline Z_b=\underline Z_{Th}^*`$ |
-| Three-phase | star 230 V, delta 400 V, three small problems, no ½ |
+| Three-phase | star (with neutral, or equal loads) 230 V, delta 400 V, three small problems, no ½ |
 | Transient | before, just after, long after, τ, formula |
 | Can't jump | $`u_C`$ and $`i_L`$ |
