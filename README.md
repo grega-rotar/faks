@@ -14,6 +14,7 @@
 
 | I want to… | Go to |
 |---|---|
+| practise in the app, with the solutions covered | [Practice app](#practice-app) |
 | practise with past exams | [Matematika III](<Matematika III/3 Naloge in izpiti/Izpiti>) · [Osnove elektrotehnike II](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>) |
 | find the materials for one subject | [Subjects](#subjects) |
 | know what the exams usually ask | [What the exams ask](STUDY.md#what-the-exams-ask) |
@@ -62,6 +63,29 @@ git sparse-checkout set "Meritve"
 ```
 
 Replace `Meritve` with the folder name of the subject you want. To get the newest files later, run `git pull`.
+
+</details>
+
+## Practice app
+
+The past exams as a small web page, in [`app`](app): one question at a time, with the solution covered until you drag the cover down.
+
+- **74 papers, 369 questions:** all Matematika III exams and kolokviji that have solutions, and the OE II exams from June 2024 on
+- **By topic**, in the order of the study plan, or as a **mock exam** with a clock and points
+- Problems you miss come back after 1, 3 and 7 days, with your own notes
+
+**To use it,** [download everything](#download) and open `app/index.html` in a browser. Progress is saved in that browser only, and you can move it to another device with a file.
+
+<details>
+<summary><b>Add new exams or change the plan</b></summary>
+
+Put the PDF in the `Izpiti` folder, or edit `Matematika III/PLAN.md` or `STUDY.md`, then run:
+
+```bash
+uv run app/build.py
+```
+
+It cuts the PDFs into images and reads the topics and the daily plan again. No other build step.
 
 </details>
 
