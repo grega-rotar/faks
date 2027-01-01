@@ -2,15 +2,89 @@
 
 # faks
 
-**Notes, labs, assignments and past exams. One folder per subject.**
+**Lectures, exercises, labs and past exams for five subjects at FE, University of Ljubljana (UN, 2026/27).**
 
-[Exam plan](#exam-plan-winter-2027) · [Study plan](#study-plan) · [**How to learn it all**](STUDY.md) · [Checklist](#checklist) · [Subjects](#subjects) · [Matematika III by topic](#matematika-iii-by-topic) · [All exam dates](#all-winter-exam-dates)
+[Subjects](#subjects) · [Download](#download) · [Matematika III by topic](#matematika-iii-by-topic) · [Exam plan](#exam-plan-winter-2027) · [Study plan](#study-plan) · [**How to learn it all**](STUDY.md)
 
 </div>
 
 ---
 
+## Start here
+
+| I want to… | Go to |
+|---|---|
+| practise with past exams | [Matematika III](<Matematika III/3 Naloge in izpiti/Izpiti>) · [Osnove elektrotehnike II](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>) |
+| find the materials for one subject | [Subjects](#subjects) |
+| know what the exams usually ask | [What the exams ask](STUDY.md#what-the-exams-ask) |
+| follow a plan day by day | [Day by day](STUDY.md#day-by-day) |
+| check an exam date | [All winter exam dates](#all-winter-exam-dates) |
+| save it all to my computer | [Download](#download) |
+
+## Subjects
+
+| Subject | Where to practise | More |
+|---|---|---|
+| [**Matematika III**](<Matematika III>) | [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [Rules](<Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
+| [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<Komunikacijski sistemi/1 Predavanja>) |
+| [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
+| [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
+| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [Grading rules](<Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
+
+<details>
+<summary><b>How the folders are organised</b></summary>
+
+Every subject uses the same folders (a folder is left out when there is nothing for it):
+
+| Folder | What is in it |
+|---|---|
+| `0 Info` | rules, schedules, results |
+| `1 Predavanja` | lectures and notes |
+| `2 Vaje` | exercises: avditorne, laboratorijske, repetitorij |
+| `3 Naloge in izpiti` | problems to practise, past exams |
+| `4 Literatura` | textbooks, formulas |
+
+</details>
+
+## Download
+
+**One file:** open it and click the download button at the top right.
+
+**Everything (about 770 MB):** click the green **Code** button, then **Download ZIP**. No account needed.
+
+<details>
+<summary><b>Only one subject, with git</b></summary>
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/grega-rotar/faks.git
+cd faks
+git sparse-checkout set "Meritve"
+```
+
+Replace `Meritve` with the folder name of the subject you want. To get the newest files later, run `git pull`.
+
+</details>
+
+## Matematika III by topic
+
+For each topic: read the lecture, work through the exercises, then do past papers.
+
+| Topic | Predavanja | Avditorne | Repetitorij | Laboratorijske |
+|---|---|---|---|---|
+| 1. Diferencialna geometrija | P01–P03 | Sklop 01, 02 | R1 | Sklop 01 |
+| 2. Mnogoterni integrali | P04–P11 | Sklop 03, 04, 05 | R2, R3 | Sklop 02 |
+| 3. Vektorska analiza | P11–P13 | Sklop 06 | | Sklop 03 |
+| 4. Krivuljni in ploskovni integral | P13–P19 | Sklop 07, 08, 09 | | Sklop 03 |
+| 5. Kompleksna analiza | P19–P27 | | | Sklop 04 |
+
+- Lectures are numbered by the older (2020–2025) slides. The 2026 slides were numbered differently, so they sit next to the older lecture on the same topic, with their own number in brackets.
+- Past papers: [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>), [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>). They include solutions, except `izp_mat3_2016_1.pdf`.
+- Avditorne Sklop 09 is marked "NI ŠE CELOTA" (not complete yet).
+- Laboratorijske vaje are `.nb` files and open in Mathematica.
+
 ## Exam plan, winter 2027
+
+One way to fit all five exams into the winter exam period. Every other date is in [All winter exam dates](#all-winter-exam-dates).
 
 | Date | Exam | Time and room | Backup |
 |---|---|---|---|
@@ -68,48 +142,6 @@ Start with past papers or solved problems. Go back to the lectures only for what
 | Matematika III | pen, photo ID, one A4 formula sheet, maths handbook; **no calculator** |
 | Osnove elektrotehnike II | pen, photo ID, calculator, unmodified formula sheet from eFE |
 
-## Subjects
-
-| Subject | Where to practise | More |
-|---|---|---|
-| [**Matematika III**](<Matematika III>) | [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [Rules](<Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
-| [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<Komunikacijski sistemi/1 Predavanja>) |
-| [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
-| [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
-| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [Grading rules](<Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
-
-<details>
-<summary><b>How the folders are organised</b></summary>
-
-Every subject uses the same folders (a folder is left out when there is nothing for it):
-
-| Folder | What is in it |
-|---|---|
-| `0 Info` | rules, schedules, results |
-| `1 Predavanja` | lectures and notes |
-| `2 Vaje` | exercises: avditorne, laboratorijske, repetitorij |
-| `3 Naloge in izpiti` | problems to practise, past exams |
-| `4 Literatura` | textbooks, formulas |
-
-</details>
-
-## Matematika III by topic
-
-For each topic: read the lecture, work through the exercises, then do past papers.
-
-| Topic | Predavanja | Avditorne | Repetitorij | Laboratorijske |
-|---|---|---|---|---|
-| 1. Diferencialna geometrija | P01–P03 | Sklop 01, 02 | R1 | Sklop 01 |
-| 2. Mnogoterni integrali | P04–P11 | Sklop 03, 04, 05 | R2, R3 | Sklop 02 |
-| 3. Vektorska analiza | P11–P13 | Sklop 06 | | Sklop 03 |
-| 4. Krivuljni in ploskovni integral | P13–P19 | Sklop 07, 08, 09 | | Sklop 03 |
-| 5. Kompleksna analiza | P19–P27 | | | Sklop 04 |
-
-- Lectures are numbered by the older (2020–2025) slides. The 2026 slides were numbered differently, so they sit next to the older lecture on the same topic, with their own number in brackets.
-- Past papers: [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>), [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>). They include solutions, except `izp_mat3_2016_1.pdf`.
-- Avditorne Sklop 09 is marked "NI ŠE CELOTA" (not complete yet).
-- Laboratorijske vaje are `.nb` files and open in Mathematica.
-
 ## All winter exam dates
 
 <details>
@@ -131,3 +163,9 @@ From [IzpitniRokiStudenta.ics](IzpitniRokiStudenta.ics), downloaded 1 January 20
 | Thu 11 Feb | Meritve | |
 
 </details>
+
+## Missing something?
+
+If you have past exams, solutions or better notes, or you find a mistake, [open an issue](https://github.com/grega-rotar/faks/issues) and attach the file. Past exams for Komunikacijski sistemi, Digitalne strukture and Meritve would help the most, because there are none here yet.
+
+The lectures, textbooks and exams belong to their authors and are here only for studying. If something of yours should not be here, open an issue and it will be removed.
