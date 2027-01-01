@@ -205,7 +205,8 @@ def read_days(known):
     """Daily plan from STUDY.md, and the OE II topics, which are defined there."""
     months = {"Jan": 1, "Feb": 2}
     days, topics, date = [], [], None
-    for line in (ROOT / "STUDY.md").read_text().splitlines():
+    plan = (ROOT / "STUDY.md").read_text().split("\n## Day by day\n", 1)[1]
+    for line in plan.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         m = re.match(r"\*\*\w{3} (\d+) (Jan|Feb)\*\*", cells[0]) if line.startswith("|") else None
         if m:
