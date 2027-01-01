@@ -20,6 +20,8 @@ Five questions. This is how often each topic came up in the 19 exams named 2022�
 
 Line and surface integrals plus complex analysis are more than half of a typical exam, so they get the most days. Double integrals still matter, because Green, Gauss and Stokes all end in one.
 
+**[Matematika III/PLAN.md](<Matematika III/PLAN.md>)** has the full math guide: what depends on what, a method and an ordered problem list for each step, mock exams and the theory exam.
+
 ### Osnove elektrotehnike II
 
 Five short questions. In the 8 exams from January 2025 to September 2026:
@@ -53,7 +55,7 @@ For every topic, in this order:
 
 You know a topic when you can solve a new exam question without notes and explain why you chose that method.
 
-**If you fall behind:** skip reading, never skip exam questions. In Matematika III, drop conformal maps before you drop Gauss, Stokes or residues.
+**If you fall behind:** skip reading, never skip exam questions. In Matematika III, follow the cut list in [PLAN.md](<Matematika III/PLAN.md#timetable>). Keep Gauss, Stokes, residues and mappings.
 
 **Ask Claude in this repo**, for example:
 - "Give me one Stokes question like the ones in the exams. Don't show the solution until I answer."
@@ -148,7 +150,7 @@ After each topic, make one A4 page from memory: the name in the middle, then the
 
 ## Day by day
 
-`izp_mat3_` is left out of the Matematika III exam names and `Izpit_OE2_UNI_` out of the OE II ones, so 2026_4 no. 1 means question 1 in `izp_mat3_2026_4.pdf`.
+`izp_mat3_` is left out of the Matematika III exam names and `Izpit_OE2_UNI_` out of the OE II ones, so 2026_4 no. 1 means question 1 in `izp_mat3_2026_4.pdf`. "Step" means a step in [Matematika III/PLAN.md](<Matematika III/PLAN.md#the-17-steps>), where the exam questions for each block are.
 
 On class days there is only an evening block. Move the blocks if they don't fit your timetable, but keep the order. Every evening, spend 15 minutes on the error log.
 
@@ -157,34 +159,34 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 
 | Day | Time | Subject | Topic | What to do |
 |---|---|---|---|---|
-| **Fri 1 Jan** | 18:00–20:30 | Mat III | Curves | P01–P02, Avditorne Sklop 01. First try izp_mat3_2026_1 for 30 min without notes, just to see what an exam looks like. |
-| **Sat 2 Jan** | 09:00–12:00 | Mat III | Surfaces, normal, tangent plane | P03, Sklop 02, repetitorij R1. Exam questions: 2026_4 no. 1, 2023_4 no. 4, 2022_4 no. 1. |
-|  | 14:00–17:00 | Mat III | Integrals with a parameter | P04–P05, Sklop 03, R2. Exam questions: 2026_1 no. 3, 2025_3 no. 1, 2025_1 no. 1. |
+| **Fri 1 Jan** | 18:00–20:30 | Mat III | Warm-up, curves | Steps 0 and 1. Do the 12 warm-up questions first, they show what to repeat from Mat I and II. Then P01–P02, Sklop 01. |
+| **Sat 2 Jan** | 09:00–12:00 | Mat III | Curves, surfaces, tangent plane | Steps 1 and 2. P02–P03, Sklop 01 and 02, R1. Last 30 min: Mathematica Sklop 01. |
+|  | 14:00–17:00 | Mat III | Integrals with a parameter | Step 3. P04, Sklop 03, R2. Only skim P05. |
 |  | 18:00–19:30 | KS + OE II | KS: P1 basics. OE II: Vaja 01 | 45 min each. KS: lecture P1. OE II: Vaja 01 (force on a charge, field of a conductor). |
-| **Sun 3 Jan** | 09:00–12:00 | Mat III | Double integral | P06–P07, Sklop 04, R2. Sketch the region every time, then swap the order. Exam question: 2023_4 no. 1. |
-|  | 14:00–17:00 | Mat III | New variables, uses of the double integral | P08–P09, Sklop 04, R3. Exam questions: 2022_4 no. 4, 2022_1 no. 2. |
+| **Sun 3 Jan** | 09:00–12:00 | Mat III | Double integral | Step 4. P06–P07, Sklop 04, R2. Sketch the region every time, then swap the order. |
+|  | 14:00–17:00 | Mat III | Polar coordinates, start of triple integrals | Steps 4 and 5. P08, P10, Sklop 04 and 05, R3. |
 |  | 18:00–19:30 | KS + OE II | KS: P2 networks. OE II: Vaja 02 | 45 min each. KS: lecture P2. OE II: Vaja 02 (magnetic forces). |
-| **Mon 4 Jan** | 18:30–21:00 | Mat III | Triple integral | P10–P11, Sklop 05, R3. Cylindrical and spherical coordinates. Exam questions: 2025_3 no. 2, 2026_3 no. 5. |
+| **Mon 4 Jan** | 18:30–21:00 | Mat III | Triple integral | Step 5. P10–P11, Sklop 05, R3. Last 30 min: Mathematica Sklop 02. |
 |  | 21:15–22:00 | KS | P3a buses | Lecture P3a, labs Vaja 3 and Vaja 4. |
-| **Tue 5 Jan** | 18:30–21:00 | Mat III | Gradient, divergence, rotor | P11–P13, Sklop 06. Exam question: 2025_3 no. 3. |
+| **Tue 5 Jan** | 18:30–21:00 | Mat III | Gradient, divergence, rotor, potential | Step 6. P11–P13, Sklop 06. |
 |  | 21:15–22:00 | OE II | Vaja 03: magnetic flux | Avditorne Vaja 03. |
-| **Wed 6 Jan** | 18:30–21:00 | Mat III | Line integrals, Green, path independence | P14–P16, Sklop 07. Exam questions: 2025_1 no. 4, 2025_2 no. 4, 2026_3 no. 4. |
+| **Wed 6 Jan** | 18:30–21:00 | Mat III | Line integrals, path independence | Step 7. P14, P16, Sklop 07. |
 |  | 21:15–22:00 | KS | P3b Ethernet | Lecture P3b. |
-| **Thu 7 Jan** | 18:30–21:00 | Mat III | Surface integrals, 1st and 2nd kind | P17, Sklop 08. Exam questions: 2026_1 no. 4, 2023_1 no. 5, 2023_4 no. 5. |
+| **Thu 7 Jan** | 18:30–21:00 | Mat III | Green, surface integrals of a scalar | Steps 8 and 9. P15, P17, end of Sklop 07, Sklop 08. |
 |  | 21:15–22:00 | OE II | Vaja 04: flux and torque | Avditorne Vaja 04. |
-| **Fri 8 Jan** | 18:30–21:00 | Mat III | Gauss and Stokes | P18–P19, Sklop 09. Exam questions: 2026_4 no. 5, 2025_4 no. 5. |
+| **Fri 8 Jan** | 18:30–21:00 | Mat III | Flux, Gauss on closed surfaces | Steps 9 and 10. P17–P18, Sklop 08 and 09. |
 |  | 21:15–22:00 | KS | P4 IP networks | Lecture P4, Vaja 5 (IP settings and calculation). |
-| **Sat 9 Jan** | 09:00–12:00 | Mat III | Integral theorems: exam questions only | 2025_1 no. 5, 2024_1 no. 5, 2024_2 no. 5, 2022_4 no. 5. Say which theorem and why before you calculate. |
-|  | 14:00–17:00 | Mat III | Complex functions, analytic functions | P19–P21. Exam questions: 2025_2 no. 2, 2024_2 no. 2, 2023_1 no. 3. |
+| **Sat 9 Jan** | 09:00–12:00 | Mat III | Gauss with a lid, Stokes | Steps 10 and 11. P18–P19, Sklop 09. Last 30 min: Mathematica Sklop 03. |
+|  | 14:00–17:00 | Mat III | Complex functions, equations | Step 12. P19–P21. |
 |  | 18:00–19:30 | KS + OE II | KS: IP subnet problems. OE II: Vaja 05 | 45 min each. KS: Vadnica – Naloge IP računanje. OE II: Vaja 05 (boundary conditions). |
-| **Sun 10 Jan** | 09:00–12:00 | Mat III | Complex integral | P22–P23. Exam questions: 2026_4 no. 2, 2025_4 no. 2, 2024_1 no. 2. |
-|  | 14:00–17:00 | Mat III | Laurent series and residues | P24–P25. Exam questions: 2026_3 no. 2, 2025_3 no. 5, 2025_1 no. 2, 2023_2 no. 5. |
+| **Sun 10 Jan** | 09:00–12:00 | Mat III | Complex integrals | Step 13. P22–P23. |
+|  | 14:00–17:00 | Mat III | Laurent series and residues | Step 14. P24–P25. |
 |  | 18:00–19:30 | KS + OE II | KS: P5 transport. OE II: Vaja 06 | 45 min each. KS: lecture P5. OE II: Vaja 06 (magnetic circuits). |
-| **Mon 11 Jan** | 18:30–21:00 | Mat III | Real integrals with residues, conformal maps | P26–P27. Exam questions: 2026_4 no. 3, 2025_4 no. 3, 2026_3 no. 3, 2025_1 no. 3. |
+| **Mon 11 Jan** | 18:30–21:00 | Mat III | Real integrals with residues, mappings | Steps 15 and 16. P26–P27. |
 |  | 21:15–22:00 | KS | P6a wireless, dB and dBm | Lecture P6a, Vaja 8 – Primeri nalog dB in dBm. |
-| **Tue 12 Jan** | 18:30–21:00 | Mat III | Mathematica labs 1 and 2 (lab test) | Laboratorijske Sklop 01 and Sklop 02. Redo them without looking. |
+| **Tue 12 Jan** | 18:30–21:00 | Mat III | Mathematica Sklop 04, mixed complex questions | First the lab, then the problems from steps 12–16 you got wrong. |
 |  | 21:15–22:00 | OE II | Vaja 07: inductance | Avditorne Vaja 07. |
-| **Wed 13 Jan** | 18:30–21:00 | Mat III | Mathematica labs 3 and 4, A4 formula sheet | Laboratorijske Sklop 03 and Sklop 04. Write the first version of your A4 sheet. |
+| **Wed 13 Jan** | 18:30–21:00 | Mat III | Lab test practice, A4 formula sheet | Redo the labs without looking. If your lab test is earlier, do this two days before it. Write the first version of your A4 sheet. |
 |  | 21:15–22:00 | KS | P6b Wi-Fi | Lecture P6b, Vaja 7. |
 | **Thu 14 Jan** | 18:30–21:00 | Mat III | Full exam 2023_3, then correct it | Only the A4 sheet and handbook, no calculator. Write every mistake in the error log. |
 |  | 21:15–22:00 | KS | P7 mobile | Lecture P7, Vaja 8. |

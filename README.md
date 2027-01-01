@@ -25,7 +25,7 @@
 
 | Subject | Where to practise | More |
 |---|---|---|
-| [**Matematika III**](<Matematika III>) | [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [Rules](<Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
+| [**Matematika III**](<Matematika III>) | [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [**Plan**](<Matematika III/PLAN.md>), [rules](<Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
 | [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<Komunikacijski sistemi/1 Predavanja>) |
 | [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
 | [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
@@ -106,7 +106,7 @@ Start with past papers or solved problems. Go back to the lectures only for what
 | 1–4 Jan | **Matematika III:** curves, surfaces, integrals with a parameter, double and triple integrals | KS and OE II, 45 min each on free days |
 | 5–9 Jan | **Matematika III:** vector fields, line and surface integrals, Green, Gauss, Stokes | KS or OE II, 45 min a day |
 | 9–11 Jan | **Matematika III:** complex analysis | KS or OE II, 45 min a day |
-| 12–13 Jan | **Matematika III:** Mathematica labs, A4 formula sheet | KS or OE II, 45 min a day |
+| 12–13 Jan | **Matematika III:** mixed complex questions, lab test practice, A4 formula sheet | KS or OE II, 45 min a day |
 | 14–17 Jan | **Matematika III:** full past exams | KS, DS exam prep on 15 Jan |
 | 18–19 Jan | **Komunikacijski sistemi** (from the afternoon of the 18th) | |
 | 21–26 Jan | **Osnove elektrotehnike II:** by topic, then full past exams | |
@@ -114,7 +114,7 @@ Start with past papers or solved problems. Go back to the lectures only for what
 | 3–10 Feb | **Meritve:** Zbirka, in the order of the [guide](Meritve/STUDY.md) | |
 
 > [!TIP]
-> **[STUDY.md](STUDY.md)** has the details: what each exam asks, how to study, how to picture every topic, and the exact exercises for each day.
+> **[STUDY.md](STUDY.md)** has the details: what each exam asks, how to study, how to picture every topic, and the exact exercises for each day. **[Matematika III/PLAN.md](<Matematika III/PLAN.md>)** is the full math guide.
 
 ## Checklist
 
