@@ -49,10 +49,11 @@ async function fakePictures() {
 }
 
 export async function startServer() {
+  const port = await portFrom("PORT"), publicPort = await portFrom("PUBLIC_PORT");
   const folder = mkdtempSync(join(realpathSync(tmpdir()), "faks-robot-state-"));
   const flags = sandbox(folder);
   if (canWrite(flags, join(REAL_STATE, "progress.json")) || !canWrite(flags, join(folder, "progress.json"))) throw new Error("the test copy is not isolated");
-  const pictures = await fakePictures(), port = await portFrom("PORT"), publicPort = await portFrom("PUBLIC_PORT");
+  const pictures = await fakePictures();
   const child = spawn(process.execPath, [...flags, join(ROOT, "server/server.mjs")], {
     env: {
       PATH: process.env.PATH, HOME: folder, PORT: port, PUBLIC_PORT: publicPort, PUBLIC_URL: "https://faks.test",
