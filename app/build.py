@@ -23,8 +23,8 @@ from PIL import Image, ImageChops
 APP = Path(__file__).resolve().parent
 ROOT = APP.parent
 IMG = APP / "img"
-MAT = ROOT / "Matematika III" / "3 Naloge in izpiti"
-OE = ROOT / "Osnove elektrotehnike II" / "3 Naloge in izpiti" / "Izpiti"
+MAT = ROOT / "originals" / "Matematika III" / "3 Naloge in izpiti"
+OE = ROOT / "originals" / "Osnove elektrotehnike II" / "3 Naloge in izpiti" / "Izpiti"
 OE_YEARS = ("2024_06", "2024_09", "2025", "2026")
 SCALE = 2.2
 MOCKS = {

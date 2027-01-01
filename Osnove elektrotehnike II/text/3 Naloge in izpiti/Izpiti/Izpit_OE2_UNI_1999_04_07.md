@@ -1,0 +1,562 @@
+## p1
+IZPIT OE II
+ 7.4.1999
+1) Baterijo U=10 V priklju~imo na (uporovni) vodnik v obliki zanke
+tako, da je med priklju~nima sponkama kot ϕ=30o. Kolik{na je jakost
+magnetnega polja v sredi{~u zanke?
+2) Izra~unajte silo na enoto dol`ine v to~ki T za sistem vodnikov
+(vezje) na sliki! a=1cm
+ Φ
+3) V tuljavi s 150 ovoji je magnetni pretok narisane oblike.
+Kolika je efektivna vrednost v tuljavi inducirane napetosti? 0.02 Vs
+ 1 2 3 4 5 6 ms t
+4) Dolo~ite Xc tako, da bo vezje ~isto ohmsko! j2
+ 12Ω j6Ω j6Ω
+ 12Ω
+ − j X c
+ t=0 Ω
+5) Dolo~ite ~asovni potek toka i1(t), ~e narisano i 20
+ 1
+vezje priklopimo na enosmerno napetost 10 V!
+ +
+ 10V 50 µ F Ω
+ 5
+## p2
+,=3,7 2(,,
+5(>,79(
+8SRUDELPR % 6 ]DNRQ LQ L]HQDaLPR SDGFD QDSHWRVWL PHG
+SULNOMXaQLPD VSRQNDPD *
+0
+)
+2
+.(
+.
+.
+4
+)
+2
+.(
+.
+1
+.
+4
+.
+.
+.
+.
+1
+.
+4
+.
+.
+1
+.
+4
+.
+.
+.
+.
+1
+.
+.
+1
+.
+.
+1
+.
+.
+1
+4
+.
+2
+1
+2
+2
+1
+1
+0
+1
+2
+2
+0
+3
+0
+0
+0
+2
+2
+0
+1
+1
+0
+3
+0
+0
+0
+1
+1
+0
+2
+0
+1
+3
+1
+1
+*
+*
+*
+1 *
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+=
++
+=
+−
+=
+−
+−
+=
+−
+=
+=
+=
+−
+=
+=
+=
+×
+=
+∫
+∫
+−
+H
+H
+H
+I
+I
+r
+I
+r
+r
+d
+r
+I
+H
+r
+I
+r
+r
+d
+r
+I
+H
+d
+r
+ld
+d
+r
+d
+r
+ld
+r
+r
+ld
+i
+H
+d
+z
+z
+z
+z
+* ϕ
+π
+. 1 ϕ
+π
+1 ϕ
+π
+π
+. ϕ
+π
+. ϕ
+π
+. ϕ
+ϕ
+ϕ
+ϕ
+π
+1 ϕ
+π
+1 ϕ
+ϕ
+ϕ
+ϕ
+1DSL^HPR HQDaER ]D GLIHUHQFLDO VLOH GRORaLPR WRN VNR]L
+WRaNR 7 GRORaLPR GO WHU JRVWRWR PDJQHWQHJD SUHWRND Y WRaNL
+7 LQ L]UDaXQDPR VLOR * *
+(
+)
+N/m
+10
+.2.
+1
+)
+2
+1(
+4
+10
+.
+.
+1
+.
+1
+.
+20
+4
+20
+.
+.
+1
+4
+10
+.
+.
+1
+.
+1
+.
+3
+0
+0
+0
+2
+1
+−
+−
+=
+−
+×
+−
+=
+−
+=
++
+=
+−
+=
+×
+=
+y
+z
+x
+z
+z
+x
+dx
+F
+d
+a
+dx
+F
+d
+a
+a
+B
+B
+B
+dx
+ld
+B
+ld
+I
+F *
+d
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+π
+µ
+π
+µ
+π
+µ
+,]UDaXQDPR RGYRG IOXNVD SRPQRCLPR V ^WHYLORP RYRMHY LQ
+SR IRUPXOL L]UDaXQDPR HIHNWLYQR YUHGQRVW
+V
+2121
+)
+3000
+(
+)
+1500
+(
+3
+1
+ms
+3
+t
+ms
+2 ;
+V
+3000
+10
+02
+,0
+.
+150
+ms
+2
+t
+0 ;
+V
+1500
+10
+.2
+02
+,0
+.
+150
+3
+2
+2
+2
+0
+2
+3
+3
+=
+  
+
+
+  
+
+
++
+−
+=
+
+
+
+
+
+
+
+
+
+
+<
+<
+=
+−
+−
+<
+<
+−
+=
+−
+=
+Φ
+−
+=
+∫
+∫
+−
+−
+dt
+dt
+u
+dt
+d
+N
+u
+ef
+i
+1DSL^HPR GYH ]DQLaQL HQDaEL L]UD]LPR WRN GUXJH ]DQNH V
+WRNRP SUYH WHU UH^LPR VLVWHP HQDaE
+[ ] Z
+Ω
+=
+⇒
+=
+=
+−
++
++
+−
+=
++
+−
+−
++
++
+=
++
+−
+−
++
++
+=
+11
+0
+Im
+Z
+doloci
+in
+1
+en.
+v
+vstavi
+6
+12
+)
+2
+(
+.
+2
+.
+)
+).(
+(
+)
+6
+12
+.(
+0
+2
+.
+)
+).(
+(
+)
+6
+12
+.(
+1
+1
+2
+1
+1
+2
+2
+2
+2
+1
+1
+Xc
+Z
+I
+U
+Z
+jXc
+j
+Xc
+j
+I
+I
+j
+I
+jXc
+I
+I
+j
+I
+j
+I
+jXc
+I
+I
+j
+I
+U
+'RORaLPR ]DaHWQL WRN VNR]L YH]MH NRQGHQ]DWRU QDGRPHVWLPR
+V NUDWNLP VWLNRP LQ NRQaQL WRN NRQGH]DWRU QDGRPHVWLPR ]
+RGSUWLPL VSRQNDPL 0HG WHPD YUHGQRVWLPD WRND WRN SDGD
+HNVSRQHQWQR V aDVRYQR NRQVWDQWR NL MR GRORaD Y]SRUHGQD
+YH]DYD XSRUQRVWL LQ Ω LQ NDSDFLWLYQRVWL
+τ
+τ
+/
+1
+4
+6
+1
+1
+.1,0
+4,0
+)
+(
+10
+.2
+10
+.
+50
+.
+5
+20
+20.5
+R.C
+A
+4,0
+5
+20
+10
+)
+(
+A
+5,0
+20
+10
+)
+0
+(
+t
+e
+t
+i
+s
+t
+i
+t
+i
+−
+−
+−
++
+=
+=
++
+=
+=
+=
++
+=
+∞
+=
+=
+=
+=
+## p3
+

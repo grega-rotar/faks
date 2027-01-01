@@ -10,11 +10,11 @@ This comes from going through all 42 past exams, all 22 kolokviji, the lectures,
 
 | Short | File |
 |---|---|
-| `2026_4 no. 1` | question 1 in [Izpiti](<3 Naloge in izpiti/Izpiti>)`/izp_mat3_2026_4.pdf` |
-| `K1 2026 no. 3` | question 3 in [Kolokvij 1](<3 Naloge in izpiti/Kolokvij 1>)`/kol_mat3_2026_1.pdf` |
-| `K2 2025 no. 5` | question 5 in [Kolokvij 2](<3 Naloge in izpiti/Kolokvij 2>)`/kol_mat3_2025_2.pdf` |
-| `P17` | lecture in [1 Predavanja](<1 Predavanja>) |
-| `Sklop 07` | sheet in [Avditorne](<2 Vaje/Avditorne (as. Cafuta)>) |
+| `2026_4 no. 1` | question 1 in [Izpiti](<../originals/Matematika III/3 Naloge in izpiti/Izpiti>)`/izp_mat3_2026_4.pdf` |
+| `K1 2026 no. 3` | question 3 in [Kolokvij 1](<../originals/Matematika III/3 Naloge in izpiti/Kolokvij 1>)`/kol_mat3_2026_1.pdf` |
+| `K2 2025 no. 5` | question 5 in [Kolokvij 2](<../originals/Matematika III/3 Naloge in izpiti/Kolokvij 2>)`/kol_mat3_2025_2.pdf` |
+| `P17` | lecture in [1 Predavanja](<../originals/Matematika III/1 Predavanja>) |
+| `Sklop 07` | sheet in [Avditorne](<../originals/Matematika III/2 Vaje/Avditorne (as. Cafuta)>) |
 
 Kolokviji are labelled by the year the course started: `K2 2025` was written in January 2026.
 

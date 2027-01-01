@@ -2,7 +2,7 @@
 
 Exam: **Thu 11 February 2027**. Main study block: **3–10 February**.
 
-[Zbirka](<3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) · [Map](#the-map) · [Daily plan](#daily-plan) · [The rules](#the-7-rules-behind-almost-everything) · [Stages](#the-stages) · [Mock exams](#mock-exams) · [Theory](#theory-questions) · [Mistakes in the materials](#mistakes-in-the-materials)
+[Zbirka](<../originals/Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) · [Map](#the-map) · [Daily plan](#daily-plan) · [The rules](#the-7-rules-behind-almost-everything) · [Stages](#the-stages) · [Mock exams](#mock-exams) · [Theory](#theory-questions) · [Mistakes in the materials](#mistakes-in-the-materials)
 
 ## What the analysis shows
 
@@ -180,7 +180,7 @@ Do this test without notes. Fix only what you get wrong.
 
 ### Stage 3: indirect measurement
 
-**Needs:** stage 2, partial derivatives. **Read:** L04 p14–18, p56–73, and [the 2-page summary](<4 Literatura/Najbolj enostaven način izračunavanja negotovosti (2025).pdf>).
+**Needs:** stage 2, partial derivatives. **Read:** L04 p14–18, p56–73, and [the 2-page summary](<../originals/Meritve/4 Literatura/Najbolj enostaven način izračunavanja negotovosti (2025).pdf>).
 
 **The idea:** the sensitivity c says how much the result moves when one input moves a little.
 

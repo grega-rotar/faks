@@ -15,7 +15,7 @@
 | I want to… | Go to |
 |---|---|
 | practise in the app, with the solutions covered | [Practice app](#practice-app) |
-| practise with past exams | [Matematika III](<Matematika III/3 Naloge in izpiti/Izpiti>) · [Osnove elektrotehnike II](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>) |
+| practise with past exams | [Matematika III](<originals/Matematika III/3 Naloge in izpiti/Izpiti>) · [Osnove elektrotehnike II](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>) |
 | find the materials for one subject | [Subjects](#subjects) |
 | know what the exams usually ask | [What the exams ask](STUDY.md#what-the-exams-ask) |
 | follow a plan day by day | [Day by day](STUDY.md#day-by-day) |
@@ -26,11 +26,11 @@
 
 | Subject | Where to practise | More |
 |---|---|---|
-| [**Matematika III**](<Matematika III>) | [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [**Plan**](<Matematika III/PLAN.md>), [plan as a web page, in Slovenian](<Matematika III/PLAN.html>) (download the repo and open it in a browser), [rules](<Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
-| [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<Komunikacijski sistemi/1 Predavanja>) |
-| [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
-| [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
-| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [**Study guide**](Meritve/STUDY.md), [grading rules](<Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
+| [**Matematika III**](<Matematika III>) | [Izpiti](<originals/Matematika III/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 2>) | [**Plan**](<Matematika III/PLAN.md>), [plan as a web page, in Slovenian](<Matematika III/PLAN.html>) (download the repo and open it in a browser), [rules](<originals/Matematika III/0 Info/Pravila in obveznosti.html>), [by topic](#matematika-iii-by-topic) |
+| [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<originals/Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<originals/Komunikacijski sistemi/1 Predavanja>) |
+| [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<originals/Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<originals/Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<originals/Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<originals/Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
+| [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<originals/Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<originals/Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
+| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<originals/Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [**Study guide**](Meritve/STUDY.md), [grading rules](<originals/Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
 
 <details>
 <summary><b>How the folders are organised</b></summary>
@@ -102,7 +102,7 @@ For each topic: read the lecture, work through the exercises, then do past paper
 | 5. Kompleksna analiza | P19–P27 | | | Sklop 04 |
 
 - Lectures are numbered by the older (2020–2025) slides. The 2026 slides were numbered differently, so they sit next to the older lecture on the same topic, with their own number in brackets.
-- Past papers: [Kolokvij 1](<Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Matematika III/3 Naloge in izpiti/Kolokvij 2>), [Izpiti](<Matematika III/3 Naloge in izpiti/Izpiti>). They include solutions, except `izp_mat3_2016_1.pdf`.
+- Past papers: [Kolokvij 1](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<originals/Matematika III/3 Naloge in izpiti/Kolokvij 2>), [Izpiti](<originals/Matematika III/3 Naloge in izpiti/Izpiti>). They include solutions, except `izp_mat3_2016_1.pdf`.
 - Avditorne Sklop 09 is marked "NI ŠE CELOTA" (not complete yet).
 - Laboratorijske vaje are `.nb` files and open in Mathematica.
 
