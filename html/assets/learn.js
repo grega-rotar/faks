@@ -136,13 +136,13 @@ function taskContext() {
     s ? `Zdaj je pri koraku ${at + 1}: ${plain(s.say)}` : "Naloga je rešena.", $(".dock input")?.value && !over() ? `V polju ima zdaj: ${$(".dock input").value}` : ""].filter(Boolean).join("\n\n");
 }
 
-/* ---------- the figure: flat or in space, drag to turn ---------- */
+/* ---------- the figure: flat or in space. Turn, zoom, move, let the slider run, open it over the whole screen ---------- */
 const nameOf = (s) => String(s).replace(/\$|\\vec|\\dot|\\mathrm|\\,|[{}\\]/g, "").replace(/_(\d)/g, (_, d) => "₀₁₂₃₄₅₆₇₈₉"[d]);
 function figure(f, el) {
-  const b = f.box, space = b.length === 6, mid = (i) => (b[2 * i] + b[2 * i + 1]) / 2, half = (i) => (b[2 * i + 1] - b[2 * i]) / 2, W_ = 480, one = MATHS.at, slide = f.slide;
-  let yaw = -0.95, pitch = 0.42, done = 0, s = slide ? one(String(slide.start ?? slide.from))({})[0] : 0;
+  const b = f.box, space = b.length === 6, mid = (i) => (b[2 * i] + b[2 * i + 1]) / 2, half = (i) => (b[2 * i + 1] - b[2 * i]) / 2, one = MATHS.at, slide = f.slide;
+  let yaw = -0.95, pitch = 0.42, zoom = 1, move = [0, 0], big = null, due = 0, turning = 0, done = 0, s = slide ? one(String(slide.start ?? slide.from))({})[0] : 0;
   const flat = (p) => space ? [-Math.sin(yaw) * (p[0] - mid(0)) + Math.cos(yaw) * (p[1] - mid(1)), (p[2] - mid(2)) * Math.cos(pitch) - Math.sin(pitch) * (Math.cos(yaw) * (p[0] - mid(0)) + Math.sin(yaw) * (p[1] - mid(1)))] : [p[0] - mid(0), p[1] - mid(1)];
-  let k = 1, H = 300, off = [0, 0]; const zero = (i) => Math.min(b[2 * i + 1], Math.max(b[2 * i], 0)), at = (p) => { const [x, y] = flat(p); return [W_ / 2 + k * (x - off[0]), H / 2 - k * (y - off[1])]; };
+  let k = 1, W_ = 480, H = 300; const zero = (i) => Math.min(b[2 * i + 1], Math.max(b[2 * i], 0)), at = (p) => { const [x, y] = flat(p); return [W_ / 2 + move[0] + zoom * k * (x - off[0]), H / 2 + move[1] - zoom * k * (y - off[1])]; };
   const line = (ps) => { let d = "", pen = false; for (const p of ps) { if (p.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e4)) { pen = false; continue; } const [x, y] = at(p); d += `${pen ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; pen = true; } return d; };
   const run = (e, env, v, [from, to], n) => Array.from({ length: n + 1 }, (_, i) => e({ ...env, [v]: from + ((to - from) * i) / n }));
   const items = (f.items || []).map((x) => { const kind = ["surface", "area", "curve", "arrow", "point"].find((q) => q in x), ends = (q) => x[q]?.map((e) => one(String(e))); return { ...x, kind, f: one(String(x[kind])), from: x.at ? one(String(x.at)) : null, u: ends("u"), v: ends("v"), t: ends("t") }; });
@@ -152,30 +152,89 @@ function figure(f, el) {
   for (const x of items) for (const env of far) { const val = (es) => es.map((e) => e(env)[0]); if (x.kind === "surface") { const u = val(x.u), v = val(x.v); for (let i = 0; i <= 8; i++) seen.push(...run(x.f, { ...env, u: u[0] + ((u[1] - u[0]) * i) / 8 }, "v", v, 8)); } else if (x.t) seen.push(...run(x.f, env, "t", val(x.t), 40)); else { const p = x.f(env), o = x.from?.(env); seen.push(...(o ? [o, p.map((v, i) => v + o[i])] : [p])); } }
   const inside = seen.filter((p) => p.every(Number.isFinite)).map((p) => p.map((v, i) => Math.min(b[2 * i + 1], Math.max(b[2 * i], v)))); inside.push(space ? [0, 1, 2].map(zero) : [0, 1].map(zero));
   const spots = inside.map(flat), lo = [0, 1].map((i) => Math.min(...spots.map((q) => q[i]))), hi = [0, 1].map((i) => Math.max(...spots.map((q) => q[i])));
-  k = Math.min((W_ - 84) / (hi[0] - lo[0] || 1), 300 / (hi[1] - lo[1] || 1)); H = Math.max(200, k * (hi[1] - lo[1]) + 76); off = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2];
+  const off = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2], wide = hi[0] - lo[0] || 1, high = hi[1] - lo[1] || 1;
+  /* on the page the height follows the figure, over the whole screen the figure follows the screen */
+  function fitTo(w, h) { W_ = w; k = Math.min((w - 84) / wide, (h ? h - 84 : 300) / high); H = h || Math.max(200, k * high + 76); pic.setAttribute("viewBox", `0 0 ${W_.toFixed(0)} ${H.toFixed(0)}`); }
   const names = f.axes || (space ? ["x", "y", "z"] : ["x", "y"]);
-  function paint() {
+  const paint = () => { cancelAnimationFrame(due); due = requestAnimationFrame(now); };
+  function now() {
+    const seenAt = (x, y, by) => zoom === 1 || (x > -by && x < W_ + by && y > -by && y < H + by); // a name goes away together with its point
+    const fine = Math.min(4, Math.max(1, zoom));
     const env = slide ? { [slide.name]: s } : {}, val = (es) => es.map((e) => e(env)[0]); let out = "", words = "";
-    for (let i = 0; i < (space ? 3 : 2); i++) { const a = names.map((_, j) => zero(j)).slice(0, space ? 3 : 2), z = [...a]; a[i] = b[2 * i]; z[i] = b[2 * i + 1]; const [x, y] = at(z); out += `<path class="axis" d="${line([a, z])}"/>`; words += `<text class="name" x="${Math.min(W_ - 14, Math.max(10, x + 6)).toFixed(1)}" y="${Math.min(H - 6, Math.max(14, y - 6)).toFixed(1)}">${esc(nameOf(names[i]))}</text>`; }
+    for (let i = 0; i < (space ? 3 : 2); i++) { const a = names.map((_, j) => zero(j)).slice(0, space ? 3 : 2), z = [...a]; a[i] = b[2 * i]; z[i] = b[2 * i + 1]; const [x, y] = at(z); out += `<path class="axis" d="${line([a, z])}"/>`; if (seenAt(x, y, 40)) words += `<text class="name" x="${Math.min(W_ - 14, Math.max(10, x + 6)).toFixed(1)}" y="${Math.min(H - 6, Math.max(14, y - 6)).toFixed(1)}">${esc(nameOf(names[i]))}</text>`; }
     for (const x of items) {
       if ((x.after || 0) > done) continue; const cls = `${x.look || ""} ${x.after === done && done ? "fresh" : ""}`;
-      if (x.kind === "surface") { const u = val(x.u), v = val(x.v); let d = ""; for (let i = 0; i <= 12; i++) { d += line(run(x.f, { ...env, u: u[0] + ((u[1] - u[0]) * i) / 12 }, "v", v, 30)); d += line(run(x.f, { ...env, v: v[0] + ((v[1] - v[0]) * i) / 12 }, "u", u, 30)); } out += `<path class="net ${cls}" d="${d}"/>`; }
-      else if (x.kind === "curve") out += `<path class="curve ${x.look ? cls : `main ${cls}`}" d="${line(run(x.f, env, "t", val(x.t), 160))}"/>`;
-      else if (x.kind === "area") out += `<path class="area ${cls}" d="${line(run(x.f, env, "t", val(x.t), 160))}Z"/>`;
+      if (x.kind === "surface") { const u = val(x.u), v = val(x.v); let d = ""; for (let i = 0; i <= 12; i++) { d += line(run(x.f, { ...env, u: u[0] + ((u[1] - u[0]) * i) / 12 }, "v", v, Math.round(30 * fine))); d += line(run(x.f, { ...env, v: v[0] + ((v[1] - v[0]) * i) / 12 }, "u", u, Math.round(30 * fine))); } out += `<path class="net ${cls}" d="${d}"/>`; }
+      else if (x.kind === "curve") out += `<path class="curve ${x.look ? cls : `main ${cls}`}" d="${line(run(x.f, env, "t", val(x.t), Math.round(160 * fine)))}"/>`;
+      else if (x.kind === "area") out += `<path class="area ${cls}" d="${line(run(x.f, env, "t", val(x.t), Math.round(160 * fine)))}Z"/>`;
       else {
         const p = x.f(env), o = x.kind === "arrow" ? x.from(env) : p, tip = x.kind === "arrow" ? p.map((v, i) => v + o[i]) : p, [X, Y] = at(tip); if (![X, Y].every(Number.isFinite)) continue;
         if (x.kind === "arrow") { const [A, B] = at(o), n = Math.hypot(X - A, Y - B) || 1, ux = (X - A) / n, uy = (Y - B) / n; out += n < 3 ? "" : `<path class="arrow ${cls}" d="M${A.toFixed(1)} ${B.toFixed(1)}L${(X - 9 * ux).toFixed(1)} ${(Y - 9 * uy).toFixed(1)}"/><path class="tip ${cls}" d="M${X.toFixed(1)} ${Y.toFixed(1)}L${(X - 13 * ux - 5.5 * uy).toFixed(1)} ${(Y - 13 * uy + 5.5 * ux).toFixed(1)}L${(X - 13 * ux + 5.5 * uy).toFixed(1)} ${(Y - 13 * uy - 5.5 * ux).toFixed(1)}Z"/>`; }
         else out += `<circle class="dot ${cls}" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="6"/>`;
-        if (x.label) words += `<text x="${Math.min(W_ - 30, X + 10).toFixed(1)}" y="${Math.max(16, Y - 9).toFixed(1)}">${esc(nameOf(x.label))}</text>`;
+        if (x.label && seenAt(X, Y, 10)) words += `<text x="${Math.min(W_ - 30, X + 10).toFixed(1)}" y="${Math.max(16, Y - 9).toFixed(1)}">${esc(nameOf(x.label))}</text>`;
       }
     }
-    pic.innerHTML = out + words;
+    pic.innerHTML = out + words; const free = zoom !== 1 || move[0] || move[1]; pic.classList.toggle("free", !!(big || free)); back.hidden = !free && yaw === -0.95 && pitch === 0.42;
   }
-  el.innerHTML = `<svg class="fig" viewBox="0 0 ${W_} ${H.toFixed(0)}" role="img" aria-label="${L("Slika k nalogi", "Figure for the problem")}"></svg>${slide ? `<label class="drag"><span>${slide.label || slide.name}</span><input class="slide" type="range" step="any"></label>` : ""}${f.note || space ? `<p class="cap">${f.note || ""}${space ? `${f.note ? " " : ""}${L("Povleci sliko, da jo obrneš.", "Drag the figure to turn it.")}` : ""}</p>` : ""}`; draw(el);
-  const pic = $("svg", el), bar = $(".slide", el);
-  if (bar) { bar.min = one(String(slide.from))({})[0]; bar.max = one(String(slide.to))({})[0]; bar.value = s; bar.oninput = () => { s = +bar.value; paint(); }; }
-  if (space) { let from = null; pic.classList.add("turns"); pic.onpointerdown = (e) => { from = [e.clientX, e.clientY, yaw, pitch]; pic.setPointerCapture(e.pointerId); }; pic.onpointermove = (e) => { if (!from) return; yaw = from[2] - (e.clientX - from[0]) / 120; pitch = Math.min(1.5, Math.max(-0.2, from[3] + (e.clientY - from[1]) / 150)); paint(); }; pic.onpointerup = pic.onpointercancel = () => { from = null; }; }
-  el.show = (n) => { done = n; paint(); }; paint();
+  const button = (name, sign, text) => `<button type="button" data-z="${name}" aria-label="${text}" title="${text}">${icon(sign)}</button>`;
+  el.innerHTML = `<svg class="fig" role="img" aria-label="${L("Slika k nalogi", "Figure for the problem")}"></svg>${slide ? `<div class="drag"><button type="button" class="play" aria-label="${L("Predvajaj", "Play")}">${icon("play")}</button><label><span>${slide.label || slide.name}</span><input class="slide" type="range" step="any"></label></div>` : ""}
+    <div class="figbar"><p class="cap">${f.note || ""}${space ? `${f.note ? " " : ""}${L("Povleci sliko, da jo obrneš.", "Drag the figure to turn it.")}` : ""}</p>${space ? `<div class="views">${[["top", L("Od zgoraj", "From above")], ["front", L("Od spredaj", "From the front")], ["side", L("Od strani", "From the side")]].map(([a, b]) => `<button type="button" data-z="${a}">${b}</button>`).join("")}</div>` : ""}<div class="zoomer">${button("reset", "reset", L("Začetni pogled", "First view"))}${button("out", "minus", L("Pomanjšaj", "Zoom out"))}${button("in", "plus", L("Povečaj", "Zoom in"))}${button("full", "full", L("Čez cel zaslon", "Full screen"))}</div></div>`; draw(el);
+  const pic = $("svg", el), bar = $(".slide", el), play = $(".play", el), back = $("[data-z=reset]", el), full = $("[data-z=full]", el), tools = $(".figbar", el);
+
+  /* the slider, by hand or on its own */
+  let running = 0;
+  const halt = () => { if (!running) return; cancelAnimationFrame(running); running = 0; play.innerHTML = icon("play"); play.setAttribute("aria-label", L("Predvajaj", "Play")); };
+  if (bar) {
+    bar.min = one(String(slide.from))({})[0]; bar.max = one(String(slide.to))({})[0]; bar.value = s; bar.oninput = () => { halt(); s = +bar.value; paint(); };
+    play.onclick = () => {
+      if (running) return halt(); const a = +bar.min, c = +bar.max, half_ = 3500; let t0 = null, at0 = ((s - a) / (c - a || 1)) * half_;
+      play.innerHTML = icon("pause"); play.setAttribute("aria-label", L("Ustavi", "Stop"));
+      const tick = (time) => { if (!pic.isConnected) return halt(); t0 ??= time - at0; const q = ((time - t0) / half_) % 2; s = a + (c - a) * (q < 1 ? q : 2 - q); bar.value = s; now(); running = requestAnimationFrame(tick); }; running = requestAnimationFrame(tick);
+    };
+  }
+
+  /* zoom keeps the spot under the finger or pointer where it is */
+  const spot = (x, y) => { const r = pic.getBoundingClientRect(), q = Math.min(r.width / W_, r.height / H) || 1; return [(x - r.left - r.width / 2) / q, (y - r.top - r.height / 2) / q, q]; };
+  const keepNear = () => { const m = Math.max(1, zoom); move = [Math.max(-W_ * m / 2, Math.min(W_ * m / 2, move[0])), Math.max(-H * m / 2, Math.min(H * m / 2, move[1]))]; };
+  const zoomBy = (by, [x, y] = [0, 0]) => { const z = Math.min(25, Math.max(0.4, zoom * by)), r = z / zoom; zoom = Math.abs(z - 1) < 0.02 ? 1 : z; move = [x - (x - move[0]) * r, y - (y - move[1]) * r]; if (zoom === 1 && !big) move = [0, 0]; keepNear(); paint(); };
+  const glide = (to, ms = 380) => { // from the present view to another one
+    cancelAnimationFrame(turning); const from = [yaw, pitch, zoom, ...move], goal = to.map((v, i) => v ?? from[i]); goal[0] = from[0] + Math.atan2(Math.sin(goal[0] - from[0]), Math.cos(goal[0] - from[0])); let t0 = null;
+    const step = (time) => { t0 ??= time; const q = calmly() ? 1 : Math.min(1, (time - t0) / ms), e = 1 - (1 - q) ** 3, v = from.map((a, i) => a + (goal[i] - a) * e); yaw = v[0]; pitch = v[1]; zoom = v[2]; move = [v[3], v[4]]; if (q === 1) { yaw = to[0] ?? yaw; zoom = goal[2]; } now(); if (q < 1) turning = requestAnimationFrame(step); }; turning = requestAnimationFrame(step);
+  };
+  const first = () => glide([-0.95, 0.42, 1, 0, 0]), turn = (x, y) => { yaw -= x; pitch = Math.min(Math.PI / 2, Math.max(-Math.PI / 2, pitch + y)); };
+  const act = { in: () => glide([null, null, Math.min(25, zoom * 1.6), ...move.map((v) => v * Math.min(25 / zoom, 1.6))], 200), out: () => glide([null, null, Math.max(0.4, zoom / 1.6), ...move.map((v) => v * Math.max(0.4 / zoom, 1 / 1.6))], 200), reset: first, top: () => glide([-Math.PI / 2, Math.PI / 2, 1, 0, 0]), front: () => glide([-Math.PI / 2, 0, 1, 0, 0]), side: () => glide([0, 0, 1, 0, 0]), full: () => (big ? big.close() : open()) };
+  tools.onclick = (e) => act[e.target.closest("[data-z]")?.dataset.z]?.();
+
+  /* one finger turns (or moves a flat figure), two fingers zoom and move, a double tap zooms in and back */
+  const hands = new Map(); let speed = [0, 0, 0], tapped = 0, far_ = 0;
+  if (space) pic.classList.add("turns");
+  const middle = () => { const [a, c] = [...hands.values()]; return { at: spot((a[0] + c[0]) / 2, (a[1] + c[1]) / 2), d: Math.hypot(a[0] - c[0], a[1] - c[1]) || 1 }; };
+  pic.onpointerdown = (e) => { if (e.pointerType === "mouse" && e.button > 1) return; cancelAnimationFrame(turning); if (hands.size > 1) return; hands.set(e.pointerId, [e.clientX, e.clientY]); far_ = hands.size > 1 ? 99 : 0; speed = [0, 0, 0]; try { pic.setPointerCapture(e.pointerId); } catch {} };
+  pic.onpointermove = (e) => {
+    const was = hands.get(e.pointerId); if (!was) return; const dx = e.clientX - was[0], dy = e.clientY - was[1]; far_ += Math.abs(dx) + Math.abs(dy);
+    if (hands.size === 2) { const a = middle(); hands.set(e.pointerId, [e.clientX, e.clientY]); const c = middle(); move = [move[0] + c.at[0] - a.at[0], move[1] + c.at[1] - a.at[1]]; return zoomBy(c.d / a.d, c.at); }
+    hands.set(e.pointerId, [e.clientX, e.clientY]);
+    if (space && !e.shiftKey) { turn(dx / 120, dy / 150); speed = [dx / 120, dy / 150, e.timeStamp]; } else if (big || zoom !== 1) { const q = spot(0, 0)[2]; move = [move[0] + dx / q, move[1] + dy / q]; keepNear(); } else return;
+    paint();
+  };
+  pic.onpointerup = pic.onpointercancel = (e) => {
+    if (!hands.delete(e.pointerId) || e.type === "pointercancel") return;
+    if (far_ < 8) { if (e.timeStamp - tapped < 320) { tapped = 0; if (zoom > 1.05) glide([null, null, 1, 0, 0]); else { const [x, y] = spot(e.clientX, e.clientY); glide([null, null, zoom * 2.5, x - (x - move[0]) * 2.5, y - (y - move[1]) * 2.5], 260); } } else tapped = e.timeStamp; return; }
+    if (space && !hands.size && e.timeStamp - speed[2] < 60 && !calmly()) { let [x, y] = speed.map((v) => Math.max(-0.12, Math.min(0.12, v))); const roll = () => { x *= 0.93; y *= 0.93; turn(x, y); now(); if (Math.abs(x) + Math.abs(y) > 0.0015 && pic.isConnected) turning = requestAnimationFrame(roll); }; turning = requestAnimationFrame(roll); }
+  };
+  for (const kind of ["touchstart", "touchmove"]) pic.addEventListener(kind, (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); // two fingers belong to the figure, not to the page
+  pic.addEventListener("wheel", (e) => { if (!big && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); cancelAnimationFrame(turning); zoomBy(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * (e.ctrlKey ? 0.012 : 0.004)), spot(e.clientX, e.clientY)); }, { passive: false }); // on the page a plain wheel still scrolls
+
+  /* the whole screen: the same figure moves into a dialog and back */
+  function open() {
+    const parts = [...el.childNodes]; el.style.minHeight = `${el.offsetHeight}px`; big = document.createElement("dialog"); big.className = "figfull"; big.setAttribute("aria-label", L("Slika čez cel zaslon", "Figure in full screen")); big.append(...parts); document.body.append(big);
+    const size = () => { const r = pic.getBoundingClientRect(), q = r.width > 900 ? 1.25 : 1; if (r.width && big) { fitTo(r.width / q, r.height / q); keepNear(); paint(); } }, watch = new ResizeObserver(size), away = () => big?.close();
+    const label = (name, text) => { full.innerHTML = icon(name); full.setAttribute("aria-label", text); full.title = text; };
+    big.onkeydown = (e) => { e.stopPropagation(); if (e.target === bar || e.ctrlKey || e.metaKey || e.altKey) return; const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (way) { e.preventDefault(); if (space) turn(way[0] * 0.12, way[1] * 0.12); else { move = [move[0] - way[0] * 40, move[1] - way[1] * 40]; keepNear(); } paint(); } else if (e.key === "+" || e.key === "=") act.in(); else if (e.key === "-") act.out(); else if (e.key === "0") first(); };
+    big.onclose = () => { const old = big; watch.disconnect(); removeEventListener("hashchange", away); hands.clear(); cancelAnimationFrame(turning); big = null; el.append(...parts); el.style.minHeight = ""; old.remove(); label("full", L("Čez cel zaslon", "Full screen")); zoom = 1; move = [0, 0]; fitTo(480); paint(); if (full.isConnected) full.focus({ preventScroll: true }); };
+    addEventListener("hashchange", away); label("close", L("Zapri", "Close")); zoom = 1; move = [0, 0]; big.showModal(); watch.observe(pic); size();
+  }
+  fitTo(480); el.show = (n) => { done = n; now(); }; now();
 }
 /* keep the answer row above the phone's keyboard */
 if (window.visualViewport) { const fit_ = () => document.documentElement.style.setProperty("--kb", `${Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop))}px`); visualViewport.addEventListener("resize", fit_); visualViewport.addEventListener("scroll", fit_); }

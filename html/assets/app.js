@@ -126,7 +126,7 @@ async function sync() {
     if (JSON.stringify([S, P]) !== before) { side(); if (!typing()) render(true); else W.refresh(); }
   } catch { if (!offline) { offline = true; side(); } }
 }
-const typing = () => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName) || here.page === "naloga" || here.page === "vaja" || here.page === "poskus" || here.page === "r" || !!document.querySelector(".ex") || document.body.classList.contains("chat");
+const typing = () => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName) || here.page === "naloga" || here.page === "vaja" || here.page === "poskus" || here.page === "r" || !!document.querySelector(".ex") || document.body.classList.contains("chat") || !!document.querySelector(".figfull");
 function keep() { if (!(store("faks-v1", JSON.stringify(S)) && store("faks-pages", JSON.stringify(P)))) toast(L("Brskalnik ne shranjuje napredka.", "This browser does not save progress.")); }
 function save() { keep(); if (SERVER) { clearTimeout(sending); sending = setTimeout(sync, 800); } }
 const saveS = () => { S.t = Date.now(); save(); };
@@ -159,6 +159,7 @@ const ICON = {
   list: '<path d="M9 6h11.500M9 12h11.500M9 18h11.500M4 6h.01M4 12h.01M4 18h.01"/>', paper: '<path d="M6 3.500h8l4.500 4.500v12.500H6zM14 3.500V8h4.500M9 13h6M9 16.500h6"/>',
   again: '<path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/>', find: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
   photo: '<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20v10.500H4z"/><circle cx="12" cy="13.500" r="3.200"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', spark: '<path d="M12 4l1.800 5.200L19 11l-5.200 1.800L12 18l-1.800-5.200L5 11l5.200-1.800z"/>', eye: '<path d="M3 12s3.300-6 9-6 9 6 9 6-3.300 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>',
+  plus: '<path d="M12 5.500v13M5.500 12h13"/>', minus: '<path d="M5.500 12h13"/>', full: '<path d="M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15"/>', reset: '<path d="M5 12a7 7 0 1 0 2.300-5.200L5 9M5 4.500V9h4.500"/>', play: '<path d="M8 5.500v13l10.500-6.500z"/>', pause: '<path d="M8.500 6v12M15.500 6v12"/>',
   pic: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="m5 17 4.500-4 3 2.500L16 12l4 4"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>', hintmark: '<path d="M9.500 18.500h5M10.500 21h3M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.100 1 1.800h5c0-.7.4-1.300 1-1.800A6 6 0 0 0 12 3z"/>',
   check: '<path d="m5.500 12.500 4.500 4.500 8.500-10"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>', left: '<path d="M19 12H5M11 6l-6 6 6 6"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', light: '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>',
@@ -361,7 +362,7 @@ function pageDo() {
     <div class="marks" role="group" aria-label="${L("Kako je šlo?", "How did it go?")}">${MARKS.map((k) => `<button class="btn ${k}" data-mark="${k}" aria-pressed="false">${markName(k)}</button>`).join("")}</div>
     <div class="stack" id="after" hidden><p id="when"></p><label for="note">${L("Kaj je šlo narobe in kakšno je pravilo za naslednjič?", "What went wrong, and what is the rule for next time?")}</label><textarea id="note"></textarea></div>
     <div class="row between"><button class="btn" id="prev" ${s.i ? "" : "disabled"}>${L("Prejšnja", "Previous")}</button><button class="btn" id="next">${L("Preskoči", "Skip")}</button></div>
-    <p class="soft small">${L("»Znam« velja samo, če rešiš brez pomoči.", "\"Solved it\" counts only if you did it alone.")}${t ? ` ${L("Tema", "Topic")}: ${topicName(t)}.` : ""}<span class="keys"> ${L("Tipke: ↓ odkrije vrstico, 1, 2, 3 oceni, → naprej.", "Keys: ↓ one line, 1, 2, 3 to mark, → next.")}</span><span class="touch"> ${L("Tapni list, da ga povečaš.", "Tap a page to enlarge it.")}</span></p></article>`;
+    <p class="soft small">${L("»Znam« velja samo, če rešiš brez pomoči.", "\"Solved it\" counts only if you did it alone.")}${t ? ` ${L("Tema", "Topic")}: ${topicName(t)}.` : ""}<span class="key-tips"> ${L("Tipke: ↓ odkrije vrstico, 1, 2, 3 oceni, → naprej.", "Keys: ↓ one line, 1, 2, 3 to mark, → next.")}</span><span class="touch"> ${L("Tapni list, da ga povečaš.", "Tap a page to enlarge it.")}</span></p></article>`;
   const el = (x) => document.getElementById(x), cover = el("cover"), edge = el("edge"), box = el("solution"); let open = 0;
   const uncover = (px, ease) => { const max = box.clientHeight; open = Math.max(0, Math.min(max, px)); cover.classList.toggle("ease", !!ease); cover.style.setProperty("--open", `${open}px`); const gone = open > max - 30; cover.classList.toggle("gone", gone); el("line").disabled = el("all").disabled = gone; if (open > 0) edge.textContent = L("Povleci dol", "Drag down"); };
   const sheets = $$(".scroll", view), more = () => uncover(open + 32 * 2.2 * $("img", box).clientWidth / q.s.w, true); // about two lines of print
