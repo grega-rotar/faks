@@ -14,7 +14,7 @@ window.ROBOT = (() => {
   const api = {
     all, shown, first, sleep, until, painted, screenWidth,
     SELECTORS: {
-      field: ".dock input", check: ".dock form .btn.main", mathKey: '.keys button[data-k="^"]', start: ".hero .start", burger: ".burger", askButton: ".ask-btn",
+      field: ".dock input", begin: ".begin", check: ".dock form .btn.main", mathKey: '.keys button[data-k="^"]', start: ".hero .start", burger: ".burger", askButton: ".ask-btn",
       zoomIn: "[data-z=in]", zoomOut: "[data-z=out]", zoomReset: "[data-z=reset]", fullScreen: "[data-z=full]", play: ".play",
       views: { top: "[data-z=top]", front: "[data-z=front]", side: "[data-z=side]" },
     },
@@ -72,16 +72,17 @@ window.ROBOT = (() => {
     },
 
     /* ---- solving a problem ---- */
-    async openProblem(id, n) { await api.goTo(`#/r/${id}/${n + 1}`); if (!(await until(() => W.id === id && W.n === n))) throw new Error(`${id}/${n + 1} did not open`); },
+    async openProblem(id, n) { const page = n === "start" ? n : n + 1; await api.goTo(`#/r/${id}/${page}`); if (!(await until(() => W.id === id && W.n === n))) throw new Error(`${id}/${page} did not open`); },
+    begin: () => first(".begin")?.click(), // a fresh problem shows one button until its first question is on the screen
     async start(id, n, solved = 0) { // with the first steps already solved
-      const steps = TOPICS_[id].tasks[n].steps;
+      const steps = api.problem(id, n).steps;
       P.at[key(id, n)] = JSON.stringify({ t: Date.now(), v: steps.slice(0, solved).map((s) => (s.pick ? String(s.pick.findIndex((o) => o.ok)) : s.answer ?? "-")) });
       await api.openProblem(id, n);
     },
-    problem: (id, n) => TOPICS_[id].tasks[n],
+    problem: (id, n) => (n === "start" ? TOPICS_[id].start : TOPICS_[id].tasks[n]),
     stepsDone: () => W.v.length, answers: () => [...W.v], isSolved: (id, n) => taskDone(id, n) && !!first(".won"), topicIsDone: (id) => !TOPICS_[id].page || isDone(TOPICS_[id].page),
     field: () => first(".dock input"),
-    async answer(text) { set(api.field(), text); document.querySelector(".dock form").requestSubmit(); await sleep(0); },
+    async answer(text) { api.begin(); set(api.field(), text); document.querySelector(".dock form").requestSubmit(); await sleep(0); },
     options: () => all(".lines .opt"), goOn: () => document.querySelector("[data-go]").click(),
     saidWrong: () => shown(document.querySelector(".note.bad")), saidHint: () => shown(document.querySelector(".note.tip")), noteText: () => document.querySelector(".note")?.textContent || "",
     help: (name) => document.querySelector(`[data-h=${name}]`)?.click(), // hint, show, final, again

@@ -54,6 +54,11 @@ function keepWork() {
 }
 /* another device went further in the same problem */
 W.refresh = () => { const s = saved(W.id, W.n); if (here.page === "r" && JSON.stringify(s.v) !== JSON.stringify(W.v) && !$(".dock input")?.value) { W.v = s.v; lines(); } };
+/* it went further while something was being written here: its steps win, an answer here must not overwrite them */
+function behind() {
+  const s = saved(W.id, W.n); if (s.v.length <= W.v.length) return false;
+  W.v = s.v; W.final = false; W.draft = ""; store("faks-draft", null); lines(); toast(L("Ta korak je že rešen na drugi napravi.", "This step is already solved on your other device.")); return true;
+}
 
 const filled = (s, mine, cls) => s.line.replace("@", () => `\\htmlClass{${cls}}{${mine}}`);
 const pretty = (text) => { try { return MATHS.tex(text, true); } catch { return `\\text{${String(text).replace(/[\\{}$&#^_%~]/g, " ")}}`; } };
@@ -105,7 +110,7 @@ function dock(s, li) {
     <div class="helps">${W.final ? `<button type="button" data-h="steps">${L("Raje po korakih", "Step by step instead")}</button>` : `${s.hint || s.pick ? `<button type="button" data-h="hint">${L("Namig", "Hint")}</button>` : ""}${s.answer !== undefined || s.pick ? `<button type="button" data-h="show">${L("Pokaži korak", "Show the step")}</button>` : ""}${W.t.final && !W.v.length ? `<button type="button" data-h="final">${L("Vem rezultat", "I know the result")}</button>` : ""}`}<button type="button" data-h="ask" class="ai" ${AI.on ? "" : "hidden"}>${icon("spark")}${L("Vprašaj", "Ask")}</button></div>`;
   const note = (kind, text) => { const n = $(".note", box); n.className = `note ${kind}`; n.innerHTML = text; draw(n); requestAnimationFrame(() => into(li)); };
   const live = $(".live", li), input = $("input", box);
-  const next = (mine) => { W.v.push(mine); keepWork(); lines(true); };
+  const next = (mine) => { if (behind()) return; W.v.push(mine); keepWork(); lines(true); };
   const preview = () => {
     if (!live) return; const text = input?.value.trim(); let inner = "{\\,\\phantom{xxx}\\,}", cls = "slot"; // in braces, or the "=" before it loses its space
     if (text) try { inner = MATHS.tex(text, !vector); } catch { inner = `\\text{${text.replace(/[\\{}$&#^_%~]/g, " ")}}`; cls = "slot rough"; }
@@ -114,14 +119,14 @@ function dock(s, li) {
   if (live) preview();
   if (input) {
     input.value = W.draft; if (W.draft) preview();
-    input.oninput = () => { preview(); $(".note", box).className = "note"; store("faks-draft", input.value ? JSON.stringify({ k: key(W.id, W.n), text: input.value }) : null); };
+    input.oninput = () => { preview(); $(".note", box).className = "note"; store("faks-draft", input.value ? JSON.stringify({ k: key(W.id, W.n), text: input.value }) : null); if (!input.value) W.refresh(); };
     for (const b of $$(".keys button", box)) { b.onpointerdown = (e) => e.preventDefault(); b.onclick = () => { const [, text, back] = KEYS[b.dataset.k], a = input.selectionStart, z = input.selectionEnd, in_ = input.value.slice(a, z), put = back ? text.slice(0, back) + in_ + text.slice(back) : text; input.setRangeText(put, a, z, "end"); if (back && !in_) input.setSelectionRange(input.selectionStart + back, input.selectionStart + back); input.focus(); input.oninput(); }; }
     if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
     $("form", box).onsubmit = (e) => {
       e.preventDefault(); const text = input.value.trim(); if (!text) return input.focus();
       let ok; const o = { scale: goal.scale, set: goal.set };
       try { MATHS.parse(text, !vector); ok = [goal.answer, ...(goal.also || [])].some((a) => MATHS.same(text, a, o)); } catch (err) { return note("tip", `${esc(err.message)} ${L("Poglej, kako se izpiše zgoraj.", "See how it is drawn above.")}`); }
-      if (ok) { if (W.final) { W.final = false; W.v = W.t.steps.map(() => "="); keepWork(); return lines(true); } return next(text); }
+      if (ok) { if (W.final) { if (behind()) return; W.final = false; W.v = W.t.steps.map(() => "="); keepWork(); return lines(true); } return next(text); }
       W.miss++; W.last = text; box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
       const near = Object.entries(goal.wrong || {}).find(([k]) => { try { return MATHS.same(text, k, o); } catch { return false; } });
       const unlike = vector && !/,/.test(text) ? L("Tu rabiš več števil, ločenih z vejico: (a, b, c).", "You need several numbers here, separated by commas: (a, b, c).") : /=/.test(goal.answer) && !/=/.test(text) ? L("Zapiši celo enačbo, z znakom =.", "Write the whole equation, with =.") : "";

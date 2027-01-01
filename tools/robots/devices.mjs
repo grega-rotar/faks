@@ -16,7 +16,7 @@ const solveStep = async (page) => {
 
 await phone.openApp(server.url);
 await phone.tap(await phone.run(() => ROBOT.SELECTORS.start));
-test.ok("the button on the home page opens a problem", await phone.until(() => /^#\/r\/[a-z]+-\d+\/\d+$/.test(location.hash) && !!document.querySelector(ROBOT.SELECTORS.field)), await phone.run(() => location.hash));
+test.ok("the button on the home page opens a problem", await phone.until(() => /^#\/r\/[a-z]+-\d+\/(\d+|start)$/.test(location.hash) && (ROBOT.begin(), !!document.querySelector(ROBOT.SELECTORS.field))), await phone.run(() => location.hash));
 await phone.goTo("#/r/mat-1/1");
 test.ok("phone solves two steps", (await solveStep(phone)) && (await solveStep(phone)));
 await phone.tap(await phone.run(() => ROBOT.SELECTORS.field));
@@ -54,5 +54,11 @@ await computer.run(() => ROBOT.help("hint"));
 test.ok("hint opens", await computer.until(() => ROBOT.saidHint(), 2000));
 await computer.run(() => ROBOT.help("show"));
 test.ok("shown step is marked as shown", await computer.until(() => ROBOT.stepShown() && ROBOT.answers()[4] === "?", 2000), await computer.run(() => ROBOT.answers()));
+/* the phone is in the middle of writing step 2 while the computer solves two more */
+const second = topics["mat-1"].tasks[1].steps, give = (page, i) => page.run((a) => ROBOT.answer(a), second[i].answer);
+await phone.goTo("#/r/mat-1/2"); await give(phone, 0); await phone.until(() => ROBOT.stepsDone() === 1, 2000); await sync(phone); await phone.tap(await phone.run(() => ROBOT.SELECTORS.field)); await phone.typeText("(1");
+await sync(computer); await computer.goTo("#/r/mat-1/2"); for (const i of [1, 2, 3]) { await give(computer, i); await computer.until((n) => ROBOT.stepsDone() === n, 2000, i + 1); } await sync(computer);
+await sync(phone); await give(phone, 1); await sync(phone);
+test.ok("an answer on the phone does not overwrite longer work from the computer", (await done(phone)) === 4 && JSON.parse((await server.progress()).p.at["n/mat-1/1"]).v.length === 4, [await done(phone), (await server.progress()).p.at["n/mat-1/1"]]);
 test.ok("no script errors", !phone.errors.length && !computer.errors.length, [...phone.errors, ...computer.errors]);
 test.end();

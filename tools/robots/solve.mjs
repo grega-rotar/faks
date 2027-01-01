@@ -55,10 +55,10 @@ async function play(id, n) {
 }
 
 const sum = { typed: 0, wrong: 0 };
-for (const { id, n } of problems.filter((p) => ids.includes(p.id))) {
+for (const { id, n, page: at } of problems.filter((p) => ids.includes(p.id))) {
   const { faults, count } = await page.run(play, id, n).catch((e) => ({ faults: [e.message], count: { typed: 0, wrong: 0 } }));
   sum.typed += count.typed; sum.wrong += count.wrong;
-  test.ok(`${id}/${n + 1}: ${count.typed} typed, ${count.wrong} wrong tried`, !faults.length, faults.slice(0, 8));
+  test.ok(`${id}/${at}: ${count.typed} typed, ${count.wrong} wrong tried`, !faults.length, faults.slice(0, 8));
 }
 for (const id of ids) test.ok(`${id} is marked as done`, await page.run((x) => ROBOT.topicIsDone(x), id));
 test.ok("no script errors", !page.errors.length, page.errors);

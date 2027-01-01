@@ -17,7 +17,7 @@ for (const width of o.widths.split(",").map(Number)) {
   };
   await page.openApp(server.url);
   for (const route of pages) { await page.goTo(route); await look(route); }
-  for (const { id, n, steps } of tasks) for (const solved of [0, steps - 1, steps]) { await page.run((...a) => ROBOT.start(...a), id, n, solved); await look(`#/r/${id}/${n + 1} after ${solved} steps`); }
+  for (const { id, n, page: at, steps } of tasks) for (const solved of [0, steps - 1, steps]) { await page.run((...a) => ROBOT.start(...a), id, n, solved); await look(`#/r/${id}/${at} after ${solved} steps`); }
   for (const id of partOf(Object.keys(questions), o.part).slice(0, 6)) if (filter.test("#/naloga")) { await page.goTo(`#/naloga/${id}`); await look(`#/naloga/${id}`); }
   const list = Object.entries(found);
   test.ok(`${width} px: ${views} views, nothing sticks out`, !list.length);

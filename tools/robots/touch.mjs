@@ -77,6 +77,7 @@ await run(() => history.back()); test.ok("going back closes full screen", await 
 // writing an answer: real taps, text and the key Enter
 await page.goTo("#/r/mat-2/1"); const at = topics["mat-2"].tasks[0].steps.findIndex((s) => s.answer !== undefined), { answer } = topics["mat-2"].tasks[0].steps[at];
 await run((n) => ROBOT.start("mat-2", 0, n), at);
+if (await run(() => !!ROBOT.first(ROBOT.SELECTORS.begin))) await page.tap(await names("begin")); // a fresh problem on a small screen
 await page.tap(await names("field")); test.ok("a tap puts the caret into the field", await run(() => document.activeElement === ROBOT.field()));
 await page.typeText("x"); await page.tap(await names("mathKey"));
 test.ok("a maths key writes and keeps the caret", await run(() => ROBOT.field().value === "x^" && document.activeElement === ROBOT.field()), await run(() => ROBOT.field().value));

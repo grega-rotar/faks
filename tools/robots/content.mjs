@@ -11,7 +11,8 @@ for (const file of ["html/data/tasks.js", "html/data/meta.js", "app/data.js"]) v
 export const { topics, meta } = got;
 export const { papers, questions, topics: questionTopics } = sandbox.DATA;
 export const topicIds = Object.keys(topics);
-export const problems = topicIds.flatMap((id) => topics[id].tasks.map((task, n) => ({ id, n, steps: task.steps.length, figure: task.figure })));
+const problem = (id, n, task) => ({ id, n, page: n === "start" ? n : n + 1, steps: task.steps.length, figure: task.figure });
+export const problems = topicIds.flatMap((id) => [...(topics[id].start ? [problem(id, "start", topics[id].start)] : []), ...topics[id].tasks.map((task, n) => problem(id, n, task))]); // the gentle start of a topic is played like a problem
 
 /* every address of the app */
 export const routes = [
@@ -19,7 +20,7 @@ export const routes = [
   ...meta.subjects.flatMap((s) => [`#/${s.id}`, `#/${s.id}/naloge`, `#/${s.id}/nacrt`, ...s.lessons.map((l) => `#/${l.id}`)]),
   ...questionTopics.map((t) => `#/tema/${t.id}`),
   ...papers.map((p) => `#/izpit/${p.id}`),
-  ...problems.map(({ id, n }) => `#/r/${id}/${n + 1}`),
+  ...problems.map(({ id, page }) => `#/r/${id}/${page}`),
 ];
 
 export function usedProgress(date = "2027-01-05T17:00:00") {
