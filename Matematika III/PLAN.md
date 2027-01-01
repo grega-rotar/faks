@@ -4,7 +4,7 @@ Written exam: **Mon 18 Jan 2027, 8:00** (P1, P2, P4). Second try: 28 Jan, 9:00.
 
 This comes from going through all 42 past exams, all 22 kolokviji, the lectures, Cafuta's sheets and the rules page. The timetable for all subjects is in [STUDY.md](../STUDY.md#day-by-day). This page is the math part in detail.
 
-[Do today](#do-today) · [What the exam asks](#what-the-exam-asks) · [What depends on what](#what-depends-on-what) · [Timetable](#timetable) · [How to study one topic](#how-to-study-one-topic) · [The 17 steps](#the-17-steps) · [Mock exams](#mock-exams) · [A4 sheet](#a4-sheet) · [Theory exam](#theory-exam) · [If you can take the kolokvij](#if-you-can-take-the-kolokvij-on-11-january)
+[Do today](#do-today) · [What the exam asks](#what-the-exam-asks) · [What depends on what](#what-depends-on-what) · [Timetable](#timetable) · [How to study one topic](#how-to-study-one-topic) · [The 17 steps](#the-17-steps) · [Mock exams](#mock-exams) · [A4 sheet](#a4-sheet) · [Theory exam](#theory-exam)
 
 **Short names used below**
 
@@ -23,7 +23,6 @@ Kolokviji are labelled by the year the course started: `K2 2025` was written in 
 - [ ] **Find out when your Mathematica lab test is.** You can't sit the exam without passing it, and it is usually in the last week of the semester, so probably before 16 January.
 - [ ] Check that you have 9 attendances and that Matematika II is passed.
 - [ ] Sign up in STUDIS for the written exam **and** separately for the theory exam.
-- [ ] Look up your first kolokvij result. With 30% or more you can write the second one on 11 January, see [below](#if-you-can-take-the-kolokvij-on-11-january).
 - [ ] Get the maths handbook (Bronštejn). You may use it in the exam, so practise with it from day one.
 
 ## What the exam asks
@@ -744,25 +743,3 @@ Practise answering these out loud, one per day from now on:
 13. Why can one function have different Laurent series around the same point?
 14. What are a removable singularity, a pole and an essential singularity?
 15. Why does only the coefficient of 1/z matter in the residue theorem?
-
-## If you can take the kolokvij on 11 January
-
-You can, if you got at least 30% on the first one. With at least 30% on each and a 50% average, the written part is done and you don't need the exam on the 18th.
-
-The second kolokvij is fields, line and surface integrals, the theorems and complex analysis. So go faster through the start:
-
-| Day | Steps |
-|---|---|
-| Fri 1 Jan | 0, and the intersection method from 1 |
-| Sat 2 Jan | 4 and 5, plus normals from 2 |
-| Sun 3 Jan | 6 and 7 |
-| Mon 4 – Tue 5 Jan | 8, then 9 |
-| Wed 6 – Thu 7 Jan | 10, mostly with a lid |
-| Fri 8 Jan | 11 |
-| Sat 9 Jan | 12 and 13 |
-| Sun 10 Jan | 14 and 15, then `K2 2024` as a mock |
-| Mon 11 Jan, 18:00 | kolokvij |
-
-Leave `K2 2024` out of the problem lists if you do this. Afterwards, do steps 3 and 16 and the rest of 1 and 2, and keep going towards the 18th until you know the result.
-
-If you aren't sure you'll pass, write it anyway: it's the best practice you can get. Just check in STUDIS how it works with the sign-up for the 18th, because signing up for the written exam can cancel your kolokvij result.
