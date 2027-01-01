@@ -2,7 +2,211 @@ id: mat-12
 title: Kompleksne funkcije in enačbe
 goal: Ugotoviš, kje je kompleksna funkcija odvedljiva, določiš jo iz pogoja analitičnosti in rešiš enačbo s sin z.
 page: mat/3-2
-keys: [i, pi, ln, ^]
+keys: [i, pi, ln, sin, ^]
+start:
+  about: "Na izpitu dobiš funkcijo, v kateri je poleg $x$ in $y$ še število $i$. Vprašajo te, v katerih točkah ima **odvod**. Poskusi najprej z lažjo nalogo z izpita 2019, po en majhen korak naenkrat."
+  figure:
+    box: [-2, 3, -2.8, 2]
+    axes: [Re, Im]
+    items:
+    - {point: "(2, 1)", label: A}
+    - {point: "(1, 0)", label: "1", side: left, after: 5}
+    - {arrow: "(0.9, 0)", at: "(1, 0)", label: desno, after: 5}
+    - {arrow: "(0, 0.9)", at: "(1, 0)", label: gor, side: left, after: 6}
+    - {curve: "(0, t)", t: [-2.8, 2], look: main, after: 8}
+    - {curve: "(t, -2)", t: [-2, 3], look: main, after: 9}
+    - {point: "(0, -2)", label: "−2i", after: 9}
+  steps:
+  - say: |-
+      Število $i$ je novo število, za katero velja $i\cdot i=-1$. Z njim pišemo točke: $3+2i$ je točka, ki je 3 desno in 2 gor.
+
+      Katero število $z$ je točka $A$ na sliki? Je 2 desno in 1 gor.
+    line: "z=@"
+    answer: "2+i"
+    hint: "Korake desno napiši brez $i$, korake gor pa ob $i$. Namesto $1i$ piši samo $i$."
+    wrong: {"1+2i": "Zamenjano: desno je 2, gor je 1. Ob $i$ stoji tisto, kar je gor.", "(2, 1)": "Točka je prava. Zapiši jo še kot eno število, s plusom in $i$."}
+    why: "Splošno je $z=x+iy$: $x$ desno, $y$ gor. Takemu številu se reče **kompleksno število**. Osi na sliki sta Re (del brez $i$) in Im (del ob $i$)."
+    more: |-
+      Navadna števila ležijo na premici. Kompleksna ležijo v ravnini, zato vsako opišeš z dvema koordinatama:
+      $$z=x+iy$$
+      $x$ pove, koliko greš desno. Če je negativen, greš levo.
+
+      $y$ pove, koliko greš gor. Če je negativen, greš dol.
+
+      Točka na sliki je 2 desno in 1 gor:
+      $$x=2,\qquad y=1$$
+      $$z=2+1\cdot i=2+i$$
+      Zakaj $i\cdot i=-1$? Nobeno navadno število, pomnoženo samo s sabo, ne da $-1$. Zato so za to uvedli novo črko. Drugače z njo računaš kot z vsako drugo črko.
+    check: "2+I"
+  - say: |-
+      Naloga z izpita ima funkcijo $f(z)=2x^2+y+i\,(2xy+3x)$. Vzame točko $z=x+iy$ in vrne novo kompleksno število.
+
+      Kaj vrne v $z=2+i$? Tam je $x=2$ in $y=1$.
+    line: "f(2+i)=@"
+    answer: "9+10i"
+    hint: "Brez $i$: $2\\cdot2^2+1$. Ob $i$: $2\\cdot2\\cdot1+3\\cdot2$."
+    wrong: {"19": "Delov ne seštej v eno število. Drugi del, 10, ostane ob $i$.", "17+10i": "Najprej potenca: $2\\cdot2^2=2\\cdot4=8$."}
+    why: "Delu brez $i$ rečemo $u=2x^2+y$, delu ob $i$ pa $v=2xy+3x$. Skupaj je $f=u+iv$."
+    more: |-
+      $f$ je stroj: daš mu točko, vrne ti število. Povsod, kjer piše $x$, vstavi 2. Povsod, kjer piše $y$, vstavi 1.
+
+      Del brez $i$:
+      $$2x^2+y=2\cdot4+1=9$$
+      Del ob $i$:
+      $$2xy+3x=2\cdot2\cdot1+3\cdot2=4+6=10$$
+      Sestavi:
+      $$f(2+i)=9+10i$$
+      Od tu naprej ta dela opazujemo vsak posebej. $u$ se imenuje **realni del**, $v$ pa **imaginarni del**. Oba sta navadni formuli z $x$ in $y$, brez $i$.
+    check: |-
+      p, q = 2, 1
+      2*p**2+q + I*(2*p*q+3*p)
+  - say: |-
+      Odvod pove, kako hitro se $f$ spreminja. Iz točke lahko greš desno, takrat raste samo $x$. Lahko greš gor, takrat raste samo $y$.
+
+      Začni s korakom desno in delom $u=2x^2+y$. Ker $y$ miruje, je zdaj navadno število. Če je na primer $y=5$, odvajaš $2x^2+5$. Odvod pri koraku desno označimo z $u_x$.
+    line: "u_x=@"
+    answer: "4x"
+    hint: "$(2x^2)'=2\\cdot2x$. Odvod števila je 0."
+    wrong: {"4x+y": "$y$ zdaj miruje, zato je njegov odvod 0, kot odvod petice.", "4x+1": "1 bi bil odvod $y$, če bi se spreminjal $y$. Zdaj se spreminja samo $x$.", "2x": "Število spredaj ostane: $2\\cdot2x$."}
+    why: "Mali $x$ pove, katera črka se spreminja. Temu se reče **parcialni odvod**."
+    more: |-
+      Zapis $u_x$ pomeni: odvajaj $u$, pri tem se spreminja samo $x$. Vse druge črke obravnavaj kot števila.
+
+      $$u=2x^2+y$$
+      Prvi člen:
+      $$(2x^2)'=2\cdot2x=4x$$
+      Drugi člen je brez $x$, zato se pri koraku desno ne spremeni. Njegov odvod je 0:
+      $$u_x=4x+0=4x$$
+    check: "diff(2*x**2+y, x)"
+  - say: |-
+      Še drugi del, $v=2xy+3x$, prav tako pri koraku desno. Spet miruje $y$.
+
+      Če bi bil $y=5$, bi bil $2xy=10x$ in odvod 10. Torej ostane vse, kar stoji ob $x$.
+    line: "v_x=@"
+    answer: "2y+3"
+    hint: "Odvod od $2xy$ je $2y$. Odvod od $3x$ je 3."
+    wrong: {"2x": "To je odvod, ko se spreminja $y$. Tu se spreminja $x$.", "2+3": "$y$ ne izgine: množi $x$, zato ostane kot število pred njim.", "2y": "Manjka še odvod od $3x$."}
+    more: |-
+      Zapis $v_x$ pomeni: odvajaj $v$, pri tem se spreminja samo $x$.
+
+      V členu $2xy$ je $2y$ število pred $x$:
+      $$(2y\cdot x)'=2y$$
+      Pri drugem členu je pred $x$ število 3:
+      $$(3x)'=3$$
+      Seštej:
+      $$v_x=2y+3$$
+      Prej je $y$ izginil, tu pa je ostal. V $u$ je stal posebej, torej kot $+5$. Tu množi $x$, torej je kot 5 v $5x$.
+    check: "diff(2*x*y+3*x, x)"
+  - say: |-
+      Zdaj pa korak gor: spreminja se $y$, miruje $x$. Odvajaj $u=2x^2+y$ in $v=2xy+3x$.
+
+      Odvoda napiši v oklepaj, vmes daj vejico.
+    line: "(u_y,\\;v_y)=@"
+    answer: "(1, 2x)"
+    hint: "V $u$ je $2x^2$ zdaj navadno število. V $v$ je $y$ samo v prvem členu."
+    wrong: {"(4x, 2y+3)": "To sta odvoda po $x$. Zdaj se spreminja $y$.", "(1, 2x+3)": "V $3x$ ni $y$, zato je njegov odvod 0.", "(2x, 1)": "Vrstni red: najprej $u$, potem $v$."}
+    why: "Vse štiri odvode imaš. Zdaj poiščeš odvod cele funkcije $f$, in to v preprostejši točki $z=1$, ker je tam $y=0$. Na sliki je nova, iz nje gre korak desno."
+    more: |-
+      Zdaj je $y$ edina črka, ki se spreminja.
+
+      V $u=2x^2+y$ je prvi člen brez $y$, zato je njegov odvod 0:
+      $$u_y=0+1=1$$
+      V $v=2xy+3x$ je pred $y$ število $2x$, drugi člen pa je brez $y$:
+      $$v_y=2x+0=2x$$
+    check: "(diff(2*x**2+y, y), diff(2*x*y+3*x, y))"
+  - say: |-
+      Odvod je sprememba $f$, deljena s korakom. Pojdi iz točke $z=1$ za majhen $h$ desno. $u$ se spremeni približno za $u_x\cdot h$, $v$ pa za $v_x\cdot h$. Manjši kot je $h$, bolj to drži. Ko deliš s $h$, ostane $u_x+i\,v_x$.
+
+      V točki $z=1$ je $x=1$ in $y=0$. Vstavi v $u_x=4x$ in $v_x=2y+3$.
+    line: "\\text{desno: }\\;u_x+i\\,v_x=@"
+    answer: "4+3i"
+    hint: "$4\\cdot1$ in $2\\cdot0+3$, drugo stoji ob $i$."
+    wrong: {"7": "Delov ne seštej, drugi ostane ob $i$.", "4+5i": "To bi bilo pri $y=1$. V točki $z=1$ je $y=0$.", "3+4i": "Zamenjano: $u_x$ je brez $i$, $v_x$ stoji ob $i$."}
+    why: "Ko greš desno, je odvod $4+3i$. Na sliki je zdaj še korak gor. Bo odvod isti?"
+    more: |-
+      Preveri s pravimi števili. V točki $z=1$ je
+      $$f(1)=2+3i.$$
+      Pojdi za $h=0{,}01$ desno, torej v $x=1{,}01$ in $y=0$:
+      $$f(1{,}01)=2{,}0402+3{,}03i$$
+      Sprememba:
+      $$0{,}0402+0{,}03i$$
+      Deli s korakom $0{,}01$:
+      $$4{,}02+3i$$
+      To je skoraj $4+3i$. Manjši kot je korak, bolj se ujema.
+
+      S formulo gre hitreje:
+      $$u_x+i\,v_x=4x+i\,(2y+3)=4\cdot1+i\,(0+3)=4+3i$$
+    check: "(diff(2*x**2+y, x)+I*diff(2*x*y+3*x, x)).subs({x:1, y:0})"
+  - say: |-
+      Še korak gor iz iste točke. Zdaj se $f$ spremeni približno za $(u_y+i\,v_y)\cdot h$, korak pa je $ih$, ker greš v smeri $i$. Ostane $\frac{u_y+i\,v_y}{i}$. Pri $x=1$ je $u_y=1$ in $v_y=2$.
+
+      Kako deliš z $i$? Velja $i\cdot(-i)=1$, zato je deljenje z $i$ isto kot množenje z $-i$.
+    line: "\\text{gor: }\\;\\frac{1+2i}{i}=(1+2i)\\cdot(-i)=@"
+    answer: "2-i"
+    hint: "$1\\cdot(-i)=-i$ in $2i\\cdot(-i)=-2\\,i\\cdot i=+2$"
+    wrong: {"-i-2": "$2i\\cdot(-i)=-2\\,i\\cdot i$. Ker je $i\\cdot i=-1$, je to $+2$.", "2+i": "Drugi člen je pravi, poglej prvega: $1\\cdot(-i)=-i$.", "-i+2i": "$2i\\cdot(-i)$ nima več $i$, ker je $i\\cdot i=-1$."}
+    why: "Desno dobiš $4+3i$, gor pa $2-i$. Dve različni števili, zato $f$ v točki $z=1$ **nima odvoda**."
+    more: |-
+      Zakaj je korak $ih$? Iz $z=1$ greš v točko, ki je za $h$ višje. To je $1+ih$, razlika pa je $ih$.
+
+      $h$ se pokrajša, $i$ ostane spodaj:
+      $$\frac{(1+2i)\cdot h}{i\cdot h}=\frac{1+2i}{i}$$
+      Zakaj je deljenje z $i$ isto kot množenje z $-i$? Poglej zmnožek:
+      $$i\cdot(-i)=-(i\cdot i)=-(-1)=1$$
+      Zmnoži oba člena z $-i$:
+      $$1\cdot(-i)=-i$$
+      $$2i\cdot(-i)=-2\,(i\cdot i)=-2\cdot(-1)=2$$
+      Seštej:
+      $$2-i$$
+    check: "((diff(2*x**2+y, y)+I*diff(2*x*y+3*x, y))/I).subs({x:1, y:0})"
+  - say: |-
+      Odvod obstaja samo tam, kjer obe smeri dasta isto število. Desno je to $u_x+i\,v_x$. Gor je $(u_y+i\,v_y)\cdot(-i)=v_y-i\,u_y$, enako kot prej $(1+2i)\cdot(-i)=2-i$.
+
+      Ujemati se morata dela brez $i$, torej $u_x=v_y$, in dela ob $i$, torej $v_x=-u_y$. Začni s prvo enačbo: $u_x=4x$, $v_y=2x$.
+    line: "4x=2x\\;\\Rightarrow\\;x=@"
+    answer: "0"
+    hint: "Na obeh straneh odštej $2x$. Ostane $2x=0$."
+    wrong: {"2": "Preveri: $4\\cdot2=8$ in $2\\cdot2=4$ nista enaka.", "1": "Preveri: $4\\cdot1=4$ in $2\\cdot1=2$ nista enaka."}
+    why: "Na sliki je to navpična premica $x=0$. Enačbama $u_x=v_y$ in $u_y=-v_x$ se reče **Cauchy-Riemannovi enačbi**. Druga je ista kot $v_x=-u_y$, samo drugače napisana."
+    more: |-
+      Od kod $v_y-i\,u_y$? Deljenje z $i$ je množenje z $-i$:
+      $$(u_y+i\,v_y)\cdot(-i)=-i\,u_y-i\cdot i\,v_y$$
+      Ker je $i\cdot i=-1$, je drugi člen $+v_y$:
+      $$v_y-i\,u_y$$
+      Dve kompleksni števili sta enaki, če sta enako daleč desno in enako visoko. Zato iz enega pogoja nastaneta dve enačbi:
+      $$u_x=v_y$$
+      $$v_x=-u_y$$
+      Prva za našo funkcijo:
+      $$4x=2x$$
+      $$2x=0$$
+      $$x=0$$
+      Kaj pa poševne smeri? Poševen korak je sestavljen iz koraka desno in koraka gor. Če se ta dva ujemata, pri gladkih formulah, kot je naša, da isto število tudi poševni.
+    check: |-
+      r = Symbol("r")
+      solve(diff(2*r**2+y, r)-diff(2*r*y+3*r, y), r)[0]
+  - say: |-
+      Še druga enačba, $u_y=-v_x$. Imaš $u_y=1$ in $v_x=2y+3$. Minus velja za oba člena.
+    line: "1=-2y-3\\;\\Rightarrow\\;y=@"
+    answer: "-2"
+    hint: "Prištej 3: $4=-2y$."
+    wrong: {"2": "Iz $4=-2y$ sledi $y=\\frac{4}{-2}$. Poglej predznak.", "-1": "To dobiš iz $1=2y+3$. Pred $v_x$ je minus.", "1": "Ko $-3$ prestaviš na levo, postane $+3$."}
+    why: "Obe enačbi veljata le v $x=0$, $y=-2$, torej v točki $z=-2i$. Samo tam ima $f$ odvod. Prva naloga gre po istem vrstnem redu: $u$ in $v$, štirje odvodi, dve enačbi."
+    more: |-
+      Vstavi odvoda v drugo enačbo:
+      $$u_y=-v_x$$
+      $$1=-(2y+3)$$
+      $$1=-2y-3$$
+      Prištej 3:
+      $$4=-2y$$
+      Deli z $-2$:
+      $$y=-2$$
+      Preveri, da se smeri v $z=-2i$ res ujemata. Tam je $x=0$ in $y=-2$:
+      $$\text{desno: }\;u_x+i\,v_x=0+i\,(-4+3)=-i$$
+      $$\text{gor: }\;v_y-i\,u_y=0-i=-i$$
+      Obakrat $-i$. To je odvod funkcije $f$ v tej točki.
+    check: |-
+      r = Symbol("r")
+      solve(diff(2*x**2+r, r)+diff(2*x*r+3*x, x), r)[0]
 tasks:
 - paper: "2022_2 no. 3"
   pts: 10
@@ -11,84 +215,193 @@ tasks:
     Kaj lahko poveš o zveznosti, kaj o odvedljivosti in kaj o analitičnosti funkcije
     $$f(z)=xy+y+i\left(2y^2+x-3y\right)$$
     kompleksne spremenljivke $z=x+iy$? Odgovor utemelji.
-  idea: "Funkcijo razdeli na $f=u+iv$ in preveri dve enačbi s parcialnimi odvodi. Tu vsaka od njiju da eno premico, odgovor pa je njuno presečišče."
+  plain: "Zanimajo jih tri stvari: kje $f$ nima skokov (**zvezna**), kje ima odvod (**odvedljiva**) in kje ima odvod v točki in še povsod tik okrog nje (**analitična**). Pri vsaki povej, kje to velja in zakaj."
+  idea: "Funkcijo razdeli na $f=u+iv$. Vsaka od **Cauchy-Riemannovih enačb** velja na neki črti v ravnini. Odvod obstaja samo tam, kjer veljata obe."
   figure:
     box: [-4.5, 1.5, -1.5, 3]
     axes: [Re, Im]
+    slide: {name: s, from: -3.2, to: -0.6, start: -0.7, label: "premik točke z"}
     items:
+    - {point: "(s, s/2+2)", label: z, side: left}
     - {curve: "(t, 1)", t: [-4.5, 1.5], look: soft, after: 3}
     - {curve: "(-2, t)", t: [-1.5, 3], look: soft, after: 5}
-    - {point: "(-2, 1)", label: "z₀", after: 6}
+    - {point: "(-2, 1)", after: 6}
+    - {arrow: "(0, 0.001)", at: "(-1.98, 0.5)", label: "z₀", after: 6}   # too short to be drawn, only the name below the point, where z and its arrows never cover it
     - {curve: "(-2+0.7cos t, 1+0.7sin t)", t: [0, 2pi], look: dash, after: 6}
-  final: {answer: "-2+i", line: "f\\text{ je odvedljiva samo v }z=@"}
+    - {arrow: "(0.4(s/2+2), 0.4)", at: "(s, s/2+2)", label: desno, after: 6}
+    - {arrow: "(0.4(2s+5), -0.4(s+1))", at: "(s, s/2+2)", after: 6}
+    - {arrow: "(0, 0.001)", at: "(s+0.4(2s+5)+0.33(s+2)-0.07(s+2)^2-0.1, s/2+1.55-0.4(s+1))", label: gor, after: 6}   # again only the name
+  final:
+    answer: "-2+i"
+    line: "f\\text{ je odvedljiva samo v }z=@"
+    wrong: {"(-2, 1)": "Točka je prava. Zapiši jo še kot eno število, s plusom in i.", "1-2i": "Zamenjani koordinati: x stoji brez i, y pa ob i."}   # here $…$ is not drawn
   steps:
-  - say: "Najprej funkcijo razdeli: $u=xy+y$ je realni del, $v=2y^2+x-3y$ pa stoji ob $i$. Kje je $f$ **zvezna**, torej brez skokov?"
+  - say: |-
+      Najprej razdeli funkcijo: $u=xy+y$ je del brez $i$, $v=2y^2+x-3y$ pa del ob $i$. Oba sta **polinoma**, to pomeni, da $x$, $y$ in števila samo množiš in seštevaš.
+
+      **Zvezna** pomeni brez skokov: če $z$ malo premakneš, se tudi $f$ spremeni malo. Kje je to res?
     pick:
     - {a: "Povsod, ker sta $u$ in $v$ polinoma", ok: true}
-    - {a: "Samo tam, kjer je odvedljiva", why: "Obratno: odvedljiva funkcija je zvezna, zvezna pa ni nujno odvedljiva."}
-    - {a: "Povsod razen v $z=0$", why: "Nikjer ne deliš, zato tudi pri $z=0$ ni težav."}
-  - say: "$f$ je **odvedljiva** tam, kjer veljata obe **Cauchy-Riemannovi enačbi**: $u_x=v_y$ in $u_y=-v_x$. Indeks pove, po čem odvajaš, druga črka je takrat konstanta. Izračunaj oba odvoda za prvo."
+    - {a: "Samo tam, kjer je odvedljiva", why: "Obratno: odvedljiva funkcija je zvezna, zvezna pa ni nujno odvedljiva. Taka je že $|x|$ pri 0: ima kot, a nima skoka."}
+    - {a: "Povsod razen v $z=0$", why: "Skok bi lahko nastal pri deljenju z 0. Tu nikjer ne deliš, zato tudi pri $z=0$ ni težav."}
+    why: "Prvi del odgovora že imaš. Na list napiši tudi razlog, da sta $u$ in $v$ polinoma."
+    more: |-
+      $f$ je sestavljena iz dveh navadnih formul:
+      $$f=u+iv$$
+      $$u=xy+y,\qquad v=2y^2+x-3y$$
+      Kdaj nastane skok? Na primer pri $\frac1x$: levo od 0 je zelo negativen, desno zelo pozitiven. Kriv je imenovalec, ki postane 0.
+
+      V $u$ in $v$ imenovalca ni. Če $x$ in $y$ malo spremeniš, se malo spremenijo tudi zmnožki in vsote. Zato sta $u$ in $v$ zvezna povsod.
+
+      Če nimata skoka $u$ in $v$, ga nima niti $u+iv$.
+  - say: |-
+      Zdaj odvod. $f$ je **odvedljiva** tam, kjer korak desno in korak gor dasta isti odvod. To se zgodi, kadar veljata obe Cauchy-Riemannovi enačbi, $u_x=v_y$ in $u_y=-v_x$.
+
+      Začni s prvo. Pri $u_x$ se spreminja samo $x$, pri $v_y$ samo $y$, druga črka je navadno število. Izračunaj oba iz $u=xy+y$ in $v=2y^2+x-3y$.
     line: "(u_x,\\;v_y)=@"
     answer: "(y, 4y-3)"
-    hint: "Pri $u_x$ je $y$ konstanta, pri $v_y$ je konstanta $x$."
+    hint: "Pri $u_x$ je $y$ kot 5: odvajaš $5x+5$. Pri $v_y$ je $x$ navadno število, zato odpade."
     wrong:
       "(x+1, 1)": "To sta $u_y$ in $v_x$. Poglej indeks: $u$ odvajaš po $x$, $v$ pa po $y$."
       "(y+1, 4y-3)": "Člen $y$ v $u$ nima $x$, zato je njegov odvod po $x$ enak 0."
       "(y, 4y)": "V $v$ je še člen $-3y$."
+      "(y, 4y-2)": "V $v$ je $x$ zdaj navadno število. Njegov odvod je 0, ne 1."
+    more: |-
+      Mali $x$ v $u_x$ pove: spreminja se samo $x$. Zato je $y$ kot število 5:
+      $$u=xy+y\quad\longrightarrow\quad5x+5$$
+      Odvod od $5x+5$ je 5, torej tisto, kar stoji ob $x$:
+      $$u_x=y$$
+      Mali $y$ v $v_y$ pove: spreminja se samo $y$.
+      $$v=2y^2+x-3y$$
+      $$(2y^2)'=4y,\qquad(x)'=0,\qquad(-3y)'=-3$$
+      $$v_y=4y-3$$
+      Pri polinomih sta ti dve enačbi dovolj: kjer veljata obe, odvod res obstaja.
     check: |-
       u = x*y+y
       v = 2*y**2+x-3*y
       (diff(u,x), diff(v,y))
-  - say: "Izenači ju."
+  - say: "Prva enačba pravi, da sta ta odvoda enaka. Izenači ju in izrazi $y$."
     line: "y=4y-3\\;\\Rightarrow\\;y=@"
     answer: "1"
-    hint: "$3y=3$"
-    wrong: {"-1": "Ko $4y$ prestaviš na levo, dobiš $-3y=-3$. Oba minusa se pokrajšata."}
-    why: "Prva enačba velja samo na vodoravni premici $y=1$."
+    hint: "Odštej $y$ in prištej 3: $3=3y$."
+    wrong: {"-1": "Ko $4y$ prestaviš na levo, dobiš $-3y=-3$. Oba minusa se pokrajšata.", "3": "Deli še s 3: $3y=3$."}
+    why: "O $x$ enačba ne pove nič, zato je lahko karkoli. Točke z $y=1$ so vodoravna premica. Zdaj je na sliki."
+    more: |-
+      V enačbo $u_x=v_y$ vstavi odvoda iz prejšnjega koraka:
+      $$y=4y-3$$
+      Na obeh straneh odštej $y$:
+      $$0=3y-3$$
+      Prištej 3:
+      $$3=3y$$
+      Deli s 3:
+      $$y=1$$
+      Preveri: na levi je 1, na desni $4\cdot1-3=1$.
     check: |-
       u = x*y+y
       v = 2*y**2+x-3*y
       solve(diff(u,x)-diff(v,y), y)[0]
-  - say: "Še druga enačba. Pazi na minus pred $v_x$."
+  - say: |-
+      Na tej premici velja prva enačba. Zdaj poišči, kje velja druga, $u_y=-v_x$.
+
+      Pri $u_y$ se spreminja $y$, pri $v_x$ pa $x$. Še enkrat: $u=xy+y$ in $v=2y^2+x-3y$. Pazi na minus pred $v_x$.
     line: "(u_y,\\;-v_x)=@"
     answer: "(x+1, -1)"
-    hint: "$v_x$ je odvod od $2y^2+x-3y$ po $x$. Nato mu obrni predznak."
+    hint: "V $v$ je $x$ samo v enem členu. Odvajaj ga in rezultatu obrni predznak."
     wrong:
       "(x+1, 1)": "To je $v_x$. Enačba ima $-v_x$."
       "(x, -1)": "V $u$ je še člen $+y$, njegov odvod po $y$ je 1."
+      "(y, -1)": "To je $u_x$. Zdaj se v $u$ spreminja $y$."
+    why: "Vsi štirje odvodi so polinomi, torej zvezni. To napiši tudi na list: zato je $f$ res odvedljiva povsod, kjer veljata obe enačbi."
+    more: |-
+      V $u_y$ se spreminja $y$, $x$ je navadno število. Če je $x=5$, je $u=5y+y$ in odvod $5+1$. Splošno:
+      $$u=xy+y$$
+      $$u_y=x+1$$
+      V $v_x$ se spreminja $x$. Člena $2y^2$ in $-3y$ sta brez $x$, zato odpadeta:
+      $$v=2y^2+x-3y$$
+      $$v_x=0+1-0=1$$
+      V enačbi je pred njim minus:
+      $$-v_x=-1$$
     check: |-
       u = x*y+y
       v = 2*y**2+x-3*y
       (diff(u,y), -diff(v,x))
-  - say: "Kaj pove o $x$?"
+  - say: "Tudi ta dva odvoda izenači. Zdaj dobiš $x$."
     line: "x+1=-1\\;\\Rightarrow\\;x=@"
     answer: "-2"
     hint: "Na obeh straneh odštej 1."
-    wrong: {"0": "To dobiš iz $x+1=1$. Na desni je $-1$."}
+    wrong: {"0": "To dobiš iz $x+1=1$. Na desni je $-1$.", "2": "$2+1=3$, rabiš pa $-1$."}
+    why: "Druga enačba velja na navpični premici $x=-2$. Tudi ta je zdaj na sliki."
+    more: |-
+      V enačbo $u_y=-v_x$ vstavi odvoda:
+      $$x+1=-1$$
+      Na obeh straneh odštej 1:
+      $$x=-2$$
+      Zdaj v enačbi ni $y$, zato je $y$ lahko karkoli. Take točke so navpična premica, 2 levo od izhodišča.
     check: |-
       r = Symbol("r")
       u = r*y+y
       v = 2*y**2+r-3*y
       solve(diff(u,y)+diff(v,r), r)[0]
-  - say: "Veljati morata obe hkrati, torej presečišče premic. Zapiši ga kot kompleksno število."
-    line: "z_0=x+iy=@"
+  - say: "Veljati morata obe enačbi hkrati, zato rabiš točko, ki leži na obeh premicah. Imenujmo jo $z_0$. Zapiši jo kot kompleksno število $x+iy$."
+    line: "z_0=@"
     answer: "-2+i"
-    hint: "$x=-2$, $y=1$"
+    hint: "$x=-2$ in $y=1$. Ob $i$ stoji $y$."
     wrong:
-      "1-2i": "Zamenjani koordinati: $x$ je realni del, $y$ stoji ob $i$."
+      "1-2i": "Zamenjani koordinati: $x$ stoji brez $i$, $y$ pa ob $i$."
       "(-2, 1)": "Točka je prava, zapiši jo še kot $x+iy$."
+    why: "Samo tu ima $f$ odvod: $u_x+i\\,v_x=1+i$. Puščici na sliki sta zdaj odvoda, »desno« pri koraku desno, »gor« pri koraku gor. Število $1+i$ je puščica 1 desno in 1 gor, narisana krajše. Povleci drsnik: puščici se ujameta samo v $z_0$."
+    more: |-
+      Prva enačba velja na premici $y=1$, druga na premici $x=-2$. Sekata se v eni točki:
+      $$x=-2,\qquad y=1$$
+      Kot kompleksno število:
+      $$z_0=x+iy=-2+1\cdot i=-2+i$$
+      Preveri, da smeri res dasta isto. Odvodi v tej točki so:
+      $$u_x=1,\quad v_y=4-3=1$$
+      $$u_y=-2+1=-1,\quad v_x=1$$
+      Korak desno:
+      $$u_x+i\,v_x=1+i$$
+      Korak gor:
+      $$v_y-i\,u_y=1+i$$
+      Obakrat isto, torej odvod obstaja in je $1+i$.
+
+      Kompleksno število lahko narišeš kot puščico: $1+i$ kaže 1 desno in 1 gor. Na sliki so puščice pomnožene z 0,4, da niso predolge.
     check: |-
       p, q = symbols("p q")
       u = p*q+q
       v = 2*q**2+p-3*q
       s = solve([diff(u,p)-diff(v,q), diff(u,q)+diff(v,p)], [p,q], dict=True)[0]
       s[p]+I*s[q]
-  - say: "**Analitična** v točki pomeni: odvedljiva v njej in še v nekem krogu okrog nje. Poglej črtkani krog na sliki. Kakšen je sklep?"
+  - say: |-
+      Ostane še tretje vprašanje. **Analitična** v točki pomeni: odvod ima v njej in v vseh točkah nekega kroga okrog nje. Krog je lahko zelo majhen, a le ena točka ni dovolj.
+
+      Poglej črtkani krog na sliki. Kakšen je sklep?
     pick:
     - {a: "Odvedljiva samo v $-2+i$, analitična nikjer", ok: true}
     - {a: "Odvedljiva in analitična samo v $-2+i$", why: "V krogu okrog $-2+i$ enačbi v drugih točkah ne veljata hkrati. Za analitičnost ena točka ni dovolj."}
     - {a: "Odvedljiva na obeh premicah, analitična v presečišču", why: "Na vsaki premici velja samo ena enačba. Za odvedljivost rabiš obe."}
-    why: "Na list napiši tudi razlog: »enačbi veljata samo v eni točki, zato v nobeni okolici«."
+    why: "Na list napiši tudi razlog: »enačbi veljata samo v eni točki, zato v nobeni okolici«. **Okolica** je tak majhen krog."
+    more: |-
+      Nariši okrog $-2+i$ krog, še tako majhen. V njem so poleg središča tudi druge točke, na primer malo bolj desno. Tam $x$ ni več $-2$, zato druga enačba ne velja in odvoda ni.
+
+      Torej v nobenem krogu $f$ nima odvoda povsod. Zato ni analitična v $-2+i$.
+
+      V drugih točkah nima niti odvoda, zato tudi tam ni analitična. Sklep je: **nikjer**.
+
+      Tako je pri vseh podobnih nalogah. Če enačbi veljata samo v točki ali samo na premici, je funkcija tam odvedljiva, analitična pa nikjer. Če veljata povsod, je povsod analitična.
+  written: |-
+    Označim $f=u+iv$:
+    $$u=xy+y,\qquad v=2y^2+x-3y$$
+    **Zveznost.** $u$ in $v$ sta polinoma, zato sta zvezna povsod. Torej je tudi $f$ **zvezna povsod**.
+
+    **Odvedljivost.** Veljati morata Cauchy-Riemannovi enačbi.
+
+    Prva, $u_x=v_y$:
+    $$y=4y-3\;\Rightarrow\;y=1$$
+    Druga, $u_y=-v_x$:
+    $$x+1=-1\;\Rightarrow\;x=-2$$
+    Obe veljata samo v točki $z_0=-2+i$. Parcialni odvodi so polinomi, torej zvezni, zato je $f$ tam res odvedljiva. Torej je $f$ **odvedljiva samo v $z_0=-2+i$**.
+
+    **Analitičnost.** $f$ je odvedljiva samo v eni točki, torej v nobeni okolici te točke. Zato $f$ **ni analitična nikjer**.
 - paper: "2025_2 no. 2"
   pts: 15
   name: Določi konstante in f(z)
@@ -98,96 +411,214 @@ tasks:
     določi realne konstante $a,b,c$ tako, da bo funkcija $f=u+iv$ analitična.
 
     Nato funkcijo $f=f(z)$ kompleksne spremenljivke $z=x+iy$ tudi poišči.
-  idea: "Zdaj morata Cauchy-Riemannovi enačbi veljati **za vse** $x$ in $y$. To gre samo, če se na obeh straneh ujemajo koeficienti pri enakih členih."
+  plain: "Manjkajo tri navadna števila (**realne konstante**) $a$, $b$ in $c$. Izberi jih tako, da ima $f$ odvod povsod, torej da je **analitična**. Potem $f$ zapiši na kratko, samo s črko $z$, brez $x$ in $y$."
+  idea: "Cauchy-Riemannovi enačbi morata zdaj veljati **za vse** $x$ in $y$. To gre samo, če so števila pred enakimi členi na obeh straneh enaka."
   final: {answer: "i z^4", line: "f(z)=@"}
   steps:
-  - say: "Prva enačba je $u_x=v_y$. Začni z levo stranjo, $u=axy^3+bx^3y$."
+  - say: |-
+      $f$ ima odvod povsod, če povsod veljata enačbi $u_x=v_y$ in $u_y=-v_x$. Izračunaš torej štiri odvode in jih primerjaš. Začni z levo stranjo prve.
+
+      V $u=axy^3+bx^3y$ se spreminja samo $x$. Črke $a$, $b$ in $y$ so zdaj navadna števila.
     line: "u_x=@"
     answer: "ay^3+3bx^2y"
-    hint: "Črke $a$, $b$ in $y$ so tu konstante. Odvod od $x^3$ je $3x^2$."
+    hint: "V prvem členu ostane vse, kar stoji ob $x$. V drugem je odvod od $x^3$ enak $3x^2$."
     wrong:
       "3axy^2+bx^3": "To je odvod po $y$. Odvajaj po $x$."
       "ay^3+bx^2y": "Pri odvodu od $x^3$ pride spredaj 3."
+      "y^3+3x^2y": "$a$ in $b$ sta števili pred členoma in pri odvodu ostaneta."
+    more: |-
+      Prvi člen je $ay^3$ krat $x$. Če bi bilo spredaj 5, bi bil odvod od $5x$ enak 5. Tu ostane:
+      $$(ay^3\cdot x)'=ay^3$$
+      Drugi člen je $by$ krat $x^3$. Odvajaj potenco, ostalo prepiši:
+      $$(by\cdot x^3)'=by\cdot3x^2=3bx^2y$$
+      Seštej:
+      $$u_x=ay^3+3bx^2y$$
     check: "diff(a*x*y**3+b*x**3*y, x)"
-  - say: "Še desna stran, $v=x^4+cx^2y^2+y^4$."
+  - say: "Še desna stran, $v_y$. V $v=x^4+cx^2y^2+y^4$ se spreminja samo $y$, zato je $x^4$ navadno število."
     line: "v_y=@"
     answer: "2cx^2y+4y^3"
-    hint: "Člen $x^4$ nima $y$, zato odpade."
+    hint: "Člen $x^4$ odpade. Odvod od $y^2$ je $2y$, odvod od $y^4$ je $4y^3$."
     wrong:
       "4x^3+2cxy^2": "To je $v_x$. Zdaj rabiš odvod po $y$."
-      "4x^3+2cx^2y+4y^3": "$x^4$ je pri odvodu po $y$ konstanta, torej 0."
+      "4x^3+2cx^2y+4y^3": "$x^4$ je pri odvodu po $y$ navadno število, torej je odvod 0."
+      "2x^2y+4y^3": "$c$ je število pred členom in ostane."
+    more: |-
+      Pojdi člen za členom. V prvem ni $y$:
+      $$(x^4)'=0$$
+      V drugem je $cx^2$ število pred $y^2$:
+      $$(cx^2\cdot y^2)'=cx^2\cdot2y=2cx^2y$$
+      Tretji je navadna potenca:
+      $$(y^4)'=4y^3$$
+      Seštej:
+      $$v_y=2cx^2y+4y^3$$
     check: "diff(x**4+c*x**2*y**2+y**4, y)"
-  - say: "Primerjaj člena z $y^3$ na levi in desni."
-    line: "ay^3+3bx^2y=4y^3+2cx^2y\\;\\Rightarrow\\;a=@"
+  - say: |-
+      Prva enačba $u_x=v_y$ je zdaj ${ay^3+3bx^2y}={4y^3+2cx^2y}$.
+
+      Držati mora za **vsak** $x$ in $y$, torej tudi za $x=0$. Takrat člena z $x^2$ odpadeta in ostane $ay^3=4y^3$.
+    line: "ay^3=4y^3\\;\\Rightarrow\\;a=@"
     answer: "4"
-    hint: "Na levi je pred $y^3$ število $a$. Kaj je na desni?"
-    wrong: {"2c": "To je koeficient pri $x^2y$. Poglej $y^3$.", "2c/3": "To dobiš pri $x^2y$ in velja za $b$."}
-    why: "Člena z $x^2y$ dasta še $3b=2c$. To prihrani za preizkus."
+    hint: "Vzemi še $y=1$."
+    wrong: {"2c": "To je število pred $x^2y$. Poglej $y^3$.", "2c/3": "To dobiš pri $x^2y$ in velja za $b$.", "4y^3": "To je cela desna stran. Deli obe strani z $y^3$."}
+    why: "Števili pred $y^3$ morata biti torej enaki. Enako velja za števili pred $x^2y$: $3b=2c$. To prihrani za preizkus."
+    more: |-
+      Zakaj smeš vzeti $x=0$? Ker mora enačba držati povsod, tudi na premici $x=0$.
+
+      Člena z $x^2$ sta tam 0:
+      $$ay^3+0=4y^3+0$$
+      Vzemi $y=1$:
+      $$a=4$$
+      Odštej ta člena še v celi enačbi. Ostane:
+      $$3bx^2y=2cx^2y$$
+      Vzemi $x=1$ in $y=1$:
+      $$3b=2c$$
+      Zato lahko kar prebereš: pri enakih potencah morajo biti na obeh straneh enaka števila. Takemu številu pred členom se reče **koeficient**, postopku pa primerjava koeficientov.
     check: |-
       p, q, r = symbols("p q r")
       u = p*x*y**3+q*x**3*y
       v = x**4+r*x**2*y**2+y**4
       solve(Poly(diff(u,x)-diff(v,y), x, y).coeffs()+Poly(diff(u,y)+diff(v,x), x, y).coeffs(), [p,q,r])[p]
-  - say: "Druga enačba je $u_y=-v_x$. Levo stran že imaš, izračunaj desno."
-    line: "3axy^2+bx^3=-v_x=@"
+  - say: |-
+      $a$ imaš, za $b$ in $c$ vzemi drugo enačbo, $u_y=-v_x$. Leva stran gre enako kot prej, le da se spreminja $y$: $u_y=3axy^2+bx^3$.
+
+      Izračunaj desno. V $v=x^4+cx^2y^2+y^4$ se spreminja $x$, na koncu obrni predznak.
+    line: "-v_x=@"
     answer: "-4x^3-2cxy^2"
     hint: "Najprej $v_x=4x^3+2cxy^2$, nato obrni predznak obema členoma."
     wrong:
       "4x^3+2cxy^2": "To je $v_x$. V enačbi je pred njim minus."
       "-4x^3+2cxy^2": "Minus velja za oba člena."
+      "-2cx^2y-4y^3": "To je $-v_y$. Zdaj se spreminja $x$."
+    more: |-
+      Leva stran. V $u=axy^3+bx^3y$ se spreminja $y$:
+      $$(ax\cdot y^3)'=ax\cdot3y^2=3axy^2$$
+      $$(bx^3\cdot y)'=bx^3$$
+      $$u_y=3axy^2+bx^3$$
+      Desna stran. V $v=x^4+cx^2y^2+y^4$ se spreminja $x$:
+      $$(x^4)'=4x^3$$
+      $$(cy^2\cdot x^2)'=cy^2\cdot2x=2cxy^2$$
+      $$(y^4)'=0$$
+      $$v_x=4x^3+2cxy^2$$
+      Minus obrne predznak vsakemu členu:
+      $$-v_x=-4x^3-2cxy^2$$
     check: "-diff(x**4+c*x**2*y**2+y**4, x)"
-  - say: "Spet primerjaj: pri $x^3$ dobiš $b$, pri $xy^2$ pa $c$. Uporabi $a=4$."
+  - say: |-
+      Druga enačba je torej ${bx^3+3axy^2}={-4x^3-2cxy^2}$.
+
+      Spet morata biti enaki števili pred $x^3$ in števili pred $xy^2$. Iz prvih dobiš $b$, iz drugih $c$. Uporabi $a=4$.
     line: "(b,\\;c)=@"
     answer: "(-4, -6)"
-    hint: "Pri $xy^2$: $3a=-2c$, torej $12=-2c$."
+    hint: "Pri $x^3$: $b=-4$. Pri $xy^2$: $3a=-2c$, torej $12=-2c$."
     wrong:
       "(-4, 6)": "$12=-2c$. Poglej predznak pri $c$."
       "(4, -6)": "Na desni je $-4x^3$."
       "(-6, -4)": "Vrstni red je $b$, nato $c$."
-    why: "Preizkus s prihranjeno enačbo $3b=2c$: $-12=-12$. Drži."
+      "(-4, -2)": "Pri $xy^2$ je na levi $3a$, torej 12, ne 4."
+    why: "Preizkus s prihranjeno enačbo $3b=2c$: na levi je $3\\cdot(-4)=-12$, na desni $2\\cdot(-6)=-12$. Drži."
+    more: |-
+      Števili pred $x^3$:
+      $$b=-4$$
+      Števili pred $xy^2$:
+      $$3a=-2c$$
+      Vstavi $a=4$:
+      $$12=-2c$$
+      Deli z $-2$:
+      $$c=-6$$
+      Iz prve enačbe je ostal še pogoj $3b=2c$. Preveri ga:
+      $$3\cdot(-4)=-12,\qquad2\cdot(-6)=-12$$
+      Drži, zato so $a=4$, $b=-4$ in $c=-6$ pravi. Če se tu ne bi ujemalo, bi bila napaka v odvodih.
     check: |-
       p, q, r = symbols("p q r")
       u = p*x*y**3+q*x**3*y
       v = x**4+r*x**2*y**2+y**4
       s = solve(Poly(diff(u,x)-diff(v,y), x, y).coeffs()+Poly(diff(u,y)+diff(v,x), x, y).coeffs(), [p,q,r])
       (s[q], s[r])
-  - say: "Imaš $u=4xy^3-4x^3y$ in $v=x^4-6x^2y^2+y^4$, iščeš pa zapis z $z$. Trik: postavi $y=0$, ker je tam $z=x$."
-    line: "f(x)=u(x,0)+i\\,v(x,0)=@"
+  - say: |-
+      Prvi del je končan. Zdaj je $u=4xy^3-4x^3y$ in $v=x^4-6x^2y^2+y^4$, iščeš pa zapis samo z $z$.
+
+      Pomagaj si s točkami na vodoravni osi. Tam je $y=0$, zato je $z=x+i\cdot0=x$: tam $x$ in $z$ pomenita isto. V $u+iv$ vstavi $y=0$.
+    line: "f(x)=u+iv=@"
     answer: "i x^4"
-    hint: "V $u$ ima vsak člen $y$, zato ostane 0. V $v$ preživi samo en člen."
+    hint: "V $u$ ima vsak člen $y$, zato ostane 0. V $v$ ostane samo $x^4$."
     wrong:
-      "x^4": "$v$ je imaginarni del, zato ga pomnoži z $i$."
-      "0": "To je samo $u(x,0)$. Dodaj še $i\\,v(x,0)$."
+      "x^4": "$v$ stoji ob $i$, zato ga pomnoži z $i$."
+      "0": "To je samo $u$. Dodaj še $iv$."
+    more: |-
+      V $u$ je v obeh členih $y$. Ko je $y=0$, sta oba 0:
+      $$u=4x\cdot0-4x^3\cdot0=0$$
+      V $v$ je brez $y$ samo prvi člen:
+      $$v=x^4-6x^2\cdot0+0=x^4$$
+      Sestavi:
+      $$f=u+iv=0+i\,x^4=i\,x^4$$
+      To še ni odgovor za vse točke. Je pa vzorec, iz katerega ga prebereš.
     check: |-
       u = 4*x*y**3-4*x**3*y
       v = x**4-6*x**2*y**2+y**4
       (u+I*v).subs(y,0)
-  - say: "Vrednosti na realni osi analitično funkcijo že povsem določijo. Zato samo zamenjaj $x$ z $z$."
+  - say: |-
+      Na osi je $f=i\,x^4$. Kaj pa drugje? Analitična funkcija je z vrednostmi na osi že povsem določena: dve, ki se ujemata tam, se ujemata povsod. Zato smeš $x$ zamenjati z $z$.
     line: "f(z)=@"
     answer: "i z^4"
-    hint: "$i$ ostane, spremeni se samo $x$."
+    hint: "$i$ ostane, spremeni se samo črka $x$."
     wrong:
       "z^4": "Manjka $i$ iz prejšnjega koraka."
-      "i x^4": "To velja samo na realni osi. Napiši z $z$."
-    why: "Preizkus v $z=1+i$: iz $u$ in $v$ dobiš $0+i(1-6+1)=-4i$, iz formule pa $i(1+i)^4=-4i$."
+      "i x^4": "To velja samo na vodoravni osi. Napiši s črko $z$."
+    why: "Preveri v $z=1+i$, kjer je $x=1$ in $y=1$. Iz $u$ in $v$ dobiš $0+i\\,(1-6+1)=-4i$. Iz formule: $(1+i)^2=1+2i+i\\cdot i=2i$ in $(2i)^2=4\\,i\\cdot i=-4$, torej $i\\cdot(-4)=-4i$. Enako."
+    more: |-
+      Zakaj to deluje? Odvod analitične funkcije je iz vseh smeri enak. Zato se ne more na osi obnašati po eni formuli, tik nad njo pa po drugi. To je izrek s predavanj, na izpitu ga samo uporabiš.
+
+      Zamenjaj črko:
+      $$i\,x^4\;\longrightarrow\;i\,z^4$$
+      Ne verjameš? Izračunaj $(x+iy)^4$. Najprej kvadrat, pri čemer je $i\cdot i=-1$:
+      $$(x+iy)^2=x^2-y^2+2xyi$$
+      Še enkrat kvadriraj. Del brez $i$:
+      $$(x^2-y^2)^2-(2xy)^2=x^4-6x^2y^2+y^4$$
+      Del ob $i$:
+      $$2\,(x^2-y^2)\cdot2xy=4x^3y-4xy^3$$
+      Pomnoži vse z $i$. Prvi del dobi $i$, drugi pa $i\cdot i=-1$:
+      $$i\,z^4=4xy^3-4x^3y+i\,(x^4-6x^2y^2+y^4)$$
+      To sta ravno $u$ in $v$.
     check: |-
       p, q = symbols("p q")
       f = 4*p*q**3-4*p**3*q+I*(p**4-6*p**2*q**2+q**4)
       expand(f.subs({p: (z+w)/2, q: (z-w)/(2*I)}, simultaneous=True))
+  written: |-
+    $f$ je analitična, če Cauchy-Riemannovi enačbi veljata za vse $x$ in $y$.
+
+    Prva, $u_x=v_y$:
+    $$ay^3+3bx^2y=4y^3+2cx^2y$$
+    Primerjam koeficiente:
+    $$a=4,\qquad3b=2c$$
+    Druga, $u_y=-v_x$:
+    $$3axy^2+bx^3=-4x^3-2cxy^2$$
+    Primerjam koeficiente:
+    $$b=-4,\qquad3a=-2c\;\Rightarrow\;c=-6$$
+    Preizkus: $3b=-12=2c$, torej se vsi pogoji ujemajo.
+    $$a=4,\qquad b=-4,\qquad c=-6$$
+    Funkcija je
+    $$f=4xy^3-4x^3y+i\,(x^4-6x^2y^2+y^4).$$
+    Na realni osi je $y=0$ in $z=x$:
+    $$f(x)=i\,x^4$$
+    Analitična funkcija je z vrednostmi na realni osi določena, zato je
+    $$f(z)=i\,z^4.$$
 - paper: "2026_1 no. 5"
+  pts: 30
   name: Enačba s sin z
   ask: |-
     Reši kompleksno enačbo
     $$\sin z=\frac{8i}{15}.$$
     To je del (a) naloge. Del (b) je integral, ki uporabi te rešitve.
-  idea: "Sinus zapiši z $e^{iz}$ in označi $w=e^{iz}$. Ostane **kvadratna enačba** za $w$. Skoraj enaka naloga je bila na kolokvijih ali izpitih v letih 2022, 2023, 2025 in 2026."
+  plain: "Poišči vsa kompleksna števila $z$, katerih sinus je $\\frac{8i}{15}$. Rešitev je neskončno, ker se sinus ponavlja, zapišeš pa jih v dveh vrsticah. Točke so za celo nalogo. Tu rešiš del (a), del (b) najdeš v rešitvi na koncu."
+  idea: "Sinus zapiši s potencami števila $e$ in za eno od njih vpelji novo črko $w$. Ostane navadna **kvadratna enačba**. Skoraj enaka naloga je bila na kolokvijih ali izpitih v letih 2022, 2023, 2025 in 2026."
   figure:
     box: [-2.4, 2.4, -2, 2]
     axes: [Re, Im]
     slide: {name: s, from: 0, to: 4pi, start: 0.8, label: "kot x"}
-    note: "Ravnina števil w = e^(iz). Črtkani žarek ima kot x."
+    note: Slika kaže potence števila e, ne števila z.
     items:
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: soft}
     - {curve: "(1.95t cos(s), 1.95t sin(s))", t: [0, 1], look: dash}
+    - {point: "(cos(s), sin(s))"}
     - {point: "(3/5, 0)", label: "w₁", after: 4}
     - {point: "(-5/3, 0)", label: "w₂", after: 4}
     - {curve: "(3/5 cos t, 3/5 sin t)", t: [0, 2pi], look: soft, after: 5}
@@ -195,75 +626,223 @@ tasks:
     - {curve: "(5/3 cos t, 5/3 sin t)", t: [0, 2pi], look: soft, after: 7}
     - {arrow: "(5/3 cos(s), 5/3 sin(s))", at: "(0, 0)", after: 7}
   steps:
-  - say: "Velja $\\sin z=\\frac{e^{iz}-e^{-iz}}{2i}$. Označi $w=e^{iz}$. Kaj je potem $e^{-iz}$?"
-    line: "\\sin z=\\frac{1}{2i}\\left(w-@\\right)"
-    answer: "1/w"
-    hint: "Minus v eksponentu pomeni obratno vrednost: $e^{-iz}=\\frac{1}{e^{iz}}$."
+  - say: |-
+      Pri potenci $e^{ix}$ števila $e\approx2{,}72$ ne množiš več samega s sabo. Dogovor je, da $e^{ix}$ pomeni točko na krožnici s polmerom 1 pri **kotu** $x$ (pika na sliki): $e^{ix}=\cos x+i\sin x$. Pri $x=0$ je to točka 1, enako kot $e^0=1$. Zakaj ravno krožnica, pove »Razloži počasi«.
+
+      Pri kotu $-x$ je točka zrcalno pod osjo: $e^{-ix}=\cos x-i\sin x$. Rabiš samo sinus, zato ju odštej.
+    line: "e^{ix}-e^{-ix}=@"
+    answer: "2i sin x"
+    hint: "$\\cos x-\\cos x=0$. Pri drugem členu je minus pred minusom."
     wrong:
-      "-w": "Minus je v eksponentu, ne pred potenco. $e^{-2}$ ni $-e^2$."
-      "e^(-iz)": "Res je, a zapiši s črko $w$, da je v enačbi samo ena neznanka."
-    check: "simplify(exp(-I*z)).subs(z, log(w)/I)"
-  - say: "Znebi se ulomka: obe strani pomnoži z $2i$."
+      "2cos x": "To je vsota. Pri odštevanju kosinusa izgineta."
+      "2sin x": "Ob sinusu stoji še $i$."
+      "0": "$i\\sin x-(-i\\sin x)$ ni 0. Dva minusa dasta plus."
+    why: "Deli z $2i$ in dobiš $\\sin x=\\dfrac{e^{ix}-e^{-ix}}{2i}$. To formulo si zapomni, z njo se začne vsaka taka naloga."
+    more: |-
+      Točka na krožnici s polmerom 1 pri kotu $x$ je $\cos x$ desno in $\sin x$ gor. Zato je zapisana kot $\cos x+i\sin x$.
+
+      Zakaj je to ravno $e^{ix}$? Primerjaj obe strani enačbe $e^{ix}=\cos x+i\sin x$.
+
+      Pri $x=0$ sta enaki: $e^0=1$ in $\cos0+i\sin0=1$.
+
+      Rasteta pa tudi enako. Odvod od $e^{ix}$ je $i\,e^{ix}$, ker je odvod od $e^x$ spet $e^x$, odvod notranjosti $ix$ pa je $i$. Na desni dobiš:
+      $$-\sin x+i\cos x=i\,(\cos x+i\sin x)$$
+      Obakrat se odvod dobi tako, da množiš z $i$. Enak začetek in enako pravilo, torej sta ves čas enaki. Temu se reče **Eulerjeva formula**.
+
+      Pri $-x$ kosinus ostane, sinus obrne predznak:
+      $$e^{-ix}=\cos x-i\sin x$$
+      Odštej:
+      $$e^{ix}-e^{-ix}=\cos x+i\sin x-\cos x+i\sin x=2i\sin x$$
+    check: "expand((exp(I*x)-exp(-I*x)).rewrite(cos))"
+  - say: |-
+      Kompleksno število ni kot, zato njegov sinus kar določimo z isto formulo: $\sin z=\frac{e^{iz}-e^{-iz}}{2i}$. Tak sinus je lahko tudi $\frac{8i}{15}$.
+
+      Pravila za potence veljajo tudi tu: minus v eksponentu pomeni »ena deljeno z«, kot $2^{-3}=\frac1{2^3}$. Označi $w=e^{iz}$, potem je $e^{-iz}=\frac1w$.
+
+      Naša enačba je zdaj $\dfrac{w-\frac1w}{2i}=\dfrac{8i}{15}$. Ulomka na levi se znebiš, če obe strani pomnožiš z $2i$.
     line: "w-\\frac1w=2i\\cdot\\frac{8i}{15}=@"
     answer: "-16/15"
-    hint: "$i\\cdot i=-1$"
+    hint: "$2\\cdot8=16$ in $i\\cdot i=-1$."
     wrong:
       "16/15": "$i\\cdot i=-1$, zato se predznak obrne."
-      "16i/15": "Množiš dva $i$, ne enega. $i^2=-1$."
+      "16i/15": "Množiš dva $i$, ne enega. $i\\cdot i=-1$."
       "4/15": "Z $2i$ množiš, ne deliš."
-    why: "$i$ je izginil. Od tu naprej je enačba za $w$ čisto realna."
+    why: "$i$ je izginil. Enačba za $w$ ima samo še navadna števila."
+    more: |-
+      Zakaj nova črka? V enačbi se $z$ skriva na dveh mestih, v $e^{iz}$ in v $e^{-iz}$. Z $w$ postane obakrat ista neznanka:
+      $$e^{iz}=w$$
+      $$e^{-iz}=\frac1{e^{iz}}=\frac1w$$
+      Smeš pravilo za minus res uporabiti? Preveri pri kotu $x$. Zmnoži obe točki, srednja člena se izničita:
+      $$(\cos x+i\sin x)(\cos x-i\sin x)$$
+      $$=\cos^2x-i\cdot i\,\sin^2x=\cos^2x+\sin^2x=1$$
+      Zmnožek $e^{ix}\cdot e^{-ix}$ je 1, zato je $e^{-ix}$ res ena deljeno z $e^{ix}$.
+
+      Vstavi v formulo za sinus:
+      $$\frac{w-\frac1w}{2i}=\frac{8i}{15}$$
+      Pomnoži obe strani z $2i$. Na levi se $2i$ pokrajša:
+      $$w-\frac1w=\frac{2i\cdot8i}{15}$$
+      Na desni je $2\cdot8=16$ in $i\cdot i=-1$:
+      $$w-\frac1w=-\frac{16}{15}$$
+      Sinus navadnega kota je vedno med $-1$ in 1 in nikoli nima $i$. Pri kompleksnem $z$ pa je lahko karkoli, tudi $\frac{8i}{15}$.
     check: "2*I*8*I/15"
-  - say: "Pomnoži z $15w$ in vse prestavi na levo. Zapiši celo enačbo."
+  - say: |-
+      $w$ je tudi v imenovalcu, zato obe strani pomnoži z $w$. Hkrati ju pomnoži še s 15, da na desni ni ulomka.
+
+      Potem vse prestavi na levo, da dobiš kvadratno enačbo oblike »nekaj $=0$«. Zapiši jo celo.
     line: "@"
     answer: "15w^2+16w-15=0"
-    hint: "$w\\cdot w=w^2$, $\\frac1w\\cdot w=1$, na desni pa nastane $-16w$."
+    hint: "$w\\cdot15w=15w^2$ in $\\frac1w\\cdot15w=15$, na desni pa nastane $-16w$."
     wrong:
       "15w^2-16w-15=0": "Na desni je $-16w$. Na levi dobi plus."
       "15w^2+1=0": "Z $w$ pomnoži tudi desno stran."
       "15w^2+16w=0": "$\\frac1w\\cdot 15w=15$, ta člen ne izgine."
+      "15w^2+16w+15=0": "Pred $\\frac1w$ je minus, zato je tudi pred 15 minus."
+    more: |-
+      Začni z:
+      $$w-\frac1w=-\frac{16}{15}$$
+      Pomnoži vsak člen s $15w$:
+      $$w\cdot15w=15w^2$$
+      $$\frac1w\cdot15w=15$$
+      $$-\frac{16}{15}\cdot15w=-16w$$
+      Dobiš:
+      $$15w^2-15=-16w$$
+      Na obeh straneh prištej $16w$:
+      $$15w^2+16w-15=0$$
     check: "expand(15*w*(w-1/w-2*I*8*I/15))"
-  - say: "Reši kvadratno enačbo. Koren se lepo izide. Napiši obe rešitvi z vejico vmes."
+  - say: |-
+      Reši jo s formulo za kvadratno enačbo. Pred $w^2$ je 15, pred $w$ je 16, zadnje število je $-15$.
+
+      Koren se lepo izide. Napiši obe rešitvi, vmes daj vejico.
     line: "w_{1,2}=@"
     answer: "3/5, -5/3"
     set: true
     hint: "$w=\\frac{-16\\pm\\sqrt{256+900}}{30}$ in $\\sqrt{1156}=34$."
     wrong:
-      "-3/5, 5/3": "Predznaka sta obrnjena. V formuli je $-b=-16$."
-      "6/5, -10/3": "Deliš z $2a=30$, ne s 15."
-    why: "Hiter preizkus: produkt rešitev je $\\frac{-15}{15}=-1$."
+      "-3/5, 5/3": "Predznaka sta obrnjena. V formuli je spredaj $-16$."
+      "6/5, -10/3": "Deliš z $2\\cdot15=30$, ne s 15."
+    why: "Na sliki sta to točki $w_1=\\frac35$ in $w_2=-\\frac53$. Hiter preizkus: njun zmnožek je $-1$, enako kot $\\frac{-15}{15}$ iz enačbe."
+    more: |-
+      Kvadratna enačba $aw^2+bw+c=0$ ima rešitvi
+      $$w=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$
+      Tu je $a=15$, $b=16$ in $c=-15$. Najprej pod korenom:
+      $$16^2-4\cdot15\cdot(-15)=256+900=1156$$
+      $$\sqrt{1156}=34$$
+      S plusom:
+      $$w_1=\frac{-16+34}{30}=\frac{18}{30}=\frac35$$
+      Z minusom:
+      $$w_2=\frac{-16-34}{30}=\frac{-50}{30}=-\frac53$$
+      Zmnožek rešitev je pri vsaki kvadratni enačbi $\frac ca$:
+      $$\frac35\cdot\left(-\frac53\right)=-1=\frac{-15}{15}$$
     check: "solve(15*w**2+16*w-15, w)"
-  - say: "Zdaj nazaj k $z=x+iy$: $w=e^{i(x+iy)}=e^{-y}\\,e^{ix}$. Število $e^{ix}$ leži na krožnici s polmerom 1 pri kotu $x$, zato je $e^{-y}$ velikost števila $w$, $x$ pa njegov kot. Vzemi $w_1=\\frac35$ in najprej velikost."
-    line: "e^{-y}=\\tfrac35\\;\\Rightarrow\\;y=@"
-    answer: "ln(5/3)"
-    hint: "Logaritmiraj: $-y=\\ln\\frac35$. Minus obrne ulomek."
+  - say: |-
+      Imaš $w$, naloga pa sprašuje po $z$. Povezuje ju $w=e^{iz}$.
+
+      $z$ je kompleksno število, zato ga zapiši kot $x+iy$. Kaj je potem v eksponentu? Odpravi oklepaj.
+    line: "iz=i\\,(x+iy)=@"
+    answer: "ix-y"
+    hint: "$i\\cdot x=ix$ in $i\\cdot iy=-y$"
     wrong:
-      "ln(3/5)": "To je $-y$. Obrni še predznak."
+      "ix+y": "$i\\cdot i=-1$, zato je drugi člen negativen."
+      "ix+iy": "Drugi člen je $i\\cdot iy$, torej dva $i$."
+      "ix": "Z $i$ pomnoži tudi drugi člen, $iy$."
+    why: "Eksponenta se seštejeta, kot $2^{3+4}=2^3\\cdot2^4$, zato je $w=e^{-y}\\cdot e^{ix}$. Na sliki je $w$, ne $z$. Nova krožnica s polmerom $\\frac35$ gre skozi $w_1$, ki pride zdaj na vrsto."
+    more: |-
+      Iščeš dve navadni števili, $x$ in $y$. Ko ju imaš, imaš tudi $z$.
+
+      Pomnoži vsak člen z $i$:
+      $$i\cdot x=ix$$
+      $$i\cdot iy=(i\cdot i)\,y=-y$$
+      Skupaj:
+      $$iz=ix-y$$
+      To ločevanje je koristno: v delu brez $i$ je samo $y$, v delu z $i$ samo $x$. Zato ju lahko najdeš vsakega posebej.
+    check: "expand(I*(x+I*y))"
+  - say: |-
+      Točka $e^{ix}$ je od 0 oddaljena 1. Ko jo pomnožiš z $e^{-y}$, je oddaljena $e^{-y}$. To je **velikost** števila $w$, $x$ pa je njegov **kot**.
+
+      Točka $w_1$ je od 0 oddaljena $\frac35$, zato je $e^{-y}=\frac35$. Ena deljeno z obema stranema da $e^{y}=\frac53$. Na katero potenco moraš dati $e$, pove **logaritem** ln. Na primer: $e^2\approx7{,}39$, zato je $\ln7{,}39\approx2$.
+    line: "e^{y}=\\tfrac53\\;\\Rightarrow\\;y=@"
+    answer: "ln(5/3)"
+    hint: "Iz $e^2\\approx7{,}39$ je sledilo $2\\approx\\ln7{,}39$. Tu je namesto 2 črka $y$, namesto $7{,}39$ pa $\\frac53$."
+    wrong:
+      "ln(3/5)": "To je $-y$, ker je $e^{-y}=\\frac35$. Za $y$ vzemi $e^{y}=\\frac53$."
       "ln(5)/3": "Cel ulomek daj v oklepaj: ln(5/3)."
-    why: "Velja $-\\ln\\frac35=\\ln\\frac53$. V uradnih rešitvah piše $\\log$, to je isti logaritem."
+      "5/3": "To je $e^{y}$, ne $y$. Rabiš še logaritem."
+    why: "To je približno 0,51. V uradnih rešitvah piše $\\log$, kar je tu isti logaritem."
+    more: |-
+      Primer velikosti in kota: $2e^{ix}$ je točka pri kotu $x$, ki je 2 stran od izhodišča. Število spredaj je velikost.
+
+      Pri nas je spredaj $e^{-y}$. Točka $w_1=\frac35$ je od 0 oddaljena $\frac35$:
+      $$e^{-y}=\frac35$$
+      Minus v eksponentu pomeni »ena deljeno z«:
+      $$e^{-y}=\frac1{e^{y}}=\frac35$$
+      Obrni ulomka na obeh straneh:
+      $$e^{y}=\frac53$$
+      Logaritem $\ln$ odgovori na vprašanje »na katero potenco dam $e$?«. Dva primera:
+      $$e^0=1\;\Rightarrow\;\ln1=0$$
+      $$e^2\approx7{,}39\;\Rightarrow\;\ln7{,}39\approx2$$
+      Pri nas:
+      $$y=\ln\frac53\approx0{,}51$$
+      Preveri: $\frac53\approx1{,}67$ je med $e^0=1$ in $e^1\approx2{,}72$, zato mora biti $y$ med 0 in 1.
+
+      Lahko greš tudi brez obračanja. Iz $e^{-y}=\frac35$ dobiš $-y=\ln\frac35$, torej $y=-\ln\frac35$. To je isto število, minus pred logaritmom obrne ulomek v njem.
     check: |-
       r = Symbol("r", real=True)
       solve(exp(-r)-Rational(3,5), r)[0]
-  - say: "Še kot. $w_1=\\frac35$ leži na desni strani realne osi, kot je 0. Zavrti žarek na sliki: po vsakem polnem krogu kaže spet tja. Zapiši **vse** $z=x+iy$."
+  - say: |-
+      Manjka še kot $x$. $w_1=\frac35$ leži desno od 0, zato je kot 0. Po polnem krogu, torej po $2\pi$, kaže puščica spet tja. Poskusi z drsnikom.
+
+      Zato so dobri vsi koti $0$, $2\pi$, $4\pi$, $-2\pi$ … Na kratko: $x=2k\pi$. Zapis $k\in\mathbb Z$ pomeni, da je $k$ celo število. Sestavi $z=x+iy$.
     line: "z_1=@,\\quad k\\in\\mathbb Z"
     answer: "2k pi + i ln(5/3)"
     also: ["-2k pi + i ln(5/3)"]
-    hint: "$x=0+2k\\pi$, $y$ iz prejšnjega koraka stoji ob $i$."
+    hint: "$x=2k\\pi$, ob $i$ pa stoji $y=\\ln\\frac53$."
     wrong:
       "i ln(5/3)": "To je le ena rešitev. Kotu dodaj $2k\\pi$."
       "2k pi + ln(5/3)": "Logaritem je $y$, torej stoji ob $i$."
-      "k pi + i ln(5/3)": "Po pol kroga žarek kaže v levo. Rabiš cele kroge."
-      "2k pi - i ln(5/3)": "$y=\\ln\\frac53$ je pozitiven, zato je pred $i$ plus."
+      "k pi + i ln(5/3)": "Po pol kroga puščica kaže v levo. Rabiš cele kroge."
+      "2k pi - i ln(5/3)": "Predznak pri $y$ je obrnjen: $y=\\ln\\frac53$ je pozitiven. Pazi, $\\ln\\frac35=-\\ln\\frac53$."
+    why: "Prva vrsta rešitev je končana. Na sliki je zdaj še krožnica s polmerom $\\frac53$ za $w_2$."
+    more: |-
+      Kot merimo od desne strani vodoravne osi. $w_1=\frac35$ leži točno tam:
+      $$x=0$$
+      Če se zavrtiš za cel krog, si v isti točki. Cel krog je $2\pi$, $k$ pove, kolikokrat se zavrtiš:
+      $$x=0+2k\pi=2k\pi$$
+      Negativen $k$ pomeni vrtenje v drugo smer.
+
+      Iz prejšnjega koraka imaš $y=\ln\frac53$. Sestavi:
+      $$z_1=x+iy=2k\pi+i\ln\tfrac53$$
+      Preveri eno, $k=0$. Takrat je $w=\frac35$ in $\frac1w=\frac53$:
+      $$\sin z=\frac{\frac35-\frac53}{2i}=\frac{-\frac{16}{15}}{2i}=-\frac{8}{15i}=\frac{8i}{15}$$
+      Na koncu je $\frac1i=-i$. Prišlo je ravno to, kar piše v nalogi.
     check: "expand((log(Rational(3,5))+I*(0+2*k*pi))/I)"
-  - say: "Enako za $w_2=-\\frac53$. Kakšna sta velikost in kot med $0$ in $2\\pi$?"
+  - say: |-
+      Isto naredi še za $w_2=-\frac53$. Najprej velikost in kot, pišemo ju $|w_2|$ in $\arg w_2$.
+
+      Velikost je razdalja do 0, zato je vedno pozitivna. Kot preberi s slike, med $0$ in $2\pi$: $w_2$ leži levo od 0, pol kroga stran.
     line: "\\left(|w_2|,\\;\\arg w_2\\right)=@"
     answer: "(5/3, pi)"
     also: ["(5/3, -pi)"]
-    hint: "Velikost je razdalja do izhodišča, torej pozitivna. Kje leži $w_2$ na sliki?"
+    hint: "Razdalja od $-\\frac53$ do 0 je $\\frac53$. Cel krog je $2\\pi$, koliko je pol kroga?"
     wrong:
       "(-5/3, 0)": "Velikost ni nikoli negativna. Minus se skrije v kot."
       "(5/3, 0)": "Kot 0 bi imelo število $+\\frac53$. $w_2$ leži na levi."
+      "(-5/3, pi)": "Kot je pravi. Velikost pa je razdalja, zato je pozitivna."
+      "(5/3, 2pi)": "$2\\pi$ je cel krog in kaže spet desno. Rabiš pol kroga."
+    more: |-
+      Povleci drsnik na polovico prvega kroga in poglej, kdaj dolga puščica zadene $w_2$.
+
+      Velikost je dolžina puščice od 0 do $w_2$:
+      $$|w_2|=\frac53$$
+      Kot. Začneš na desni in greš v nasprotni smeri urinega kazalca. Na levi strani si po pol kroga:
+      $$\arg w_2=\pi$$
+      Preveri: $\cos\pi=-1$ in $\sin\pi=0$, zato je
+      $$\frac53\,(\cos\pi+i\sin\pi)=\frac53\cdot(-1)=-\frac53.$$
+      Negativno število ima torej vedno kot $\pi$.
     check: "(Abs(-Rational(5,3)), arg(-Rational(5,3)))"
-  - say: "Zapiši še drugo družino rešitev. Pazi: $e^{-y}=\\frac53$."
+  - say: |-
+      Zdaj kot prej. Kotu $\pi$ dodaj cele kroge in dobiš $x$. Drugo število, $y$, dobiš iz velikosti: $e^{-y}=\frac53$, torej $-y=\ln\frac53$.
+
+      Zapiši še drugo vrsto rešitev.
     line: "z_2=@,\\quad k\\in\\mathbb Z"
     answer: "pi + 2k pi - i ln(5/3)"
     also: ["-pi + 2k pi - i ln(5/3)", "pi - 2k pi - i ln(5/3)", "-pi - 2k pi - i ln(5/3)"]
@@ -272,5 +851,47 @@ tasks:
       "2k pi - i ln(5/3)": "Manjka kot števila $w_2$, torej $\\pi$."
       "pi + 2k pi + i ln(5/3)": "$e^{-y}=\\frac53$ je več kot 1, zato je $y$ negativen."
       "pi - i ln(5/3)": "Dodaj še $2k\\pi$, tudi pri drugi rešitvi."
-    why: "Odgovor sta obe družini skupaj. Pri $\\cos z$ gre enako, le začneš s $\\frac12\\left(w+\\frac1w\\right)$."
+      "k pi - i ln(5/3)": "Pri sodem $k$ bi puščica kazala v desno. Začni pri $\\pi$ in dodajaj cele kroge."
+    why: "Odgovor sta obe vrsti skupaj. Pri $\\cos z$ gre enako, le da se začne s formulo $\\cos z=\\frac{e^{iz}+e^{-iz}}2$."
+    more: |-
+      Kot je $\pi$, dodaš pa poljubno celih krogov:
+      $$x=\pi+2k\pi$$
+      Velikost je $\frac53$:
+      $$e^{-y}=\frac53$$
+      $$-y=\ln\frac53$$
+      $$y=-\ln\frac53$$
+      Tu ulomka ni treba obračati, samo minus prestaviš. Sestavi:
+      $$z_2=x+iy=\pi+2k\pi-i\ln\tfrac53$$
+      Hitra kontrola: pri $w_1$ (velikost manj kot 1) je $y$ pozitiven, pri $w_2$ (velikost več kot 1) pa negativen.
     check: "expand((log(Rational(5,3))+I*(pi+2*k*pi))/I)"
+  written: |-
+    **Del (a).** Sinus zapišem z eksponentno funkcijo:
+    $$\sin z=\frac{e^{iz}-e^{-iz}}{2i}=\frac{8i}{15}$$
+    Nova spremenljivka $w=e^{iz}$:
+    $$w-\frac1w=2i\cdot\frac{8i}{15}=-\frac{16}{15}$$
+    Pomnožim s $15w$:
+    $$15w^2+16w-15=0$$
+    $$w_{1,2}=\frac{-16\pm\sqrt{1156}}{30}=\frac{-16\pm34}{30}$$
+    $$w_1=\frac35,\qquad w_2=-\frac53$$
+    Naj bo $z=x+iy$. Potem je $w=e^{-y}e^{ix}$, torej $|w|=e^{-y}$ in $\arg w=x$.
+
+    Za $w_1=\frac35$ je $e^{y}=\frac53$, torej $y=\ln\frac53$, in $x=2k\pi$:
+    $$z_1=2k\pi+i\ln\tfrac53$$
+    Za $w_2=-\frac53$ je $e^{-y}=\frac53$, torej $y=-\ln\frac53$, in $x=\pi+2k\pi$:
+    $$z_2=\pi+2k\pi-i\ln\tfrac53$$
+    Rešitve so vsa števila $z_1$ in $z_2$, kjer je $k\in\mathbb Z$.
+
+    **Del (b).** V pozitivni smeri (nasproti urinemu kazalcu) je treba izračunati
+    $$\int_{|z-i|=1}\frac{17}{\sin z-\frac{8i}{15}}\,dz.$$
+    Pri takem integralu štejejo samo točke znotraj krožnice, v katerih je imenovalec 0. Vsaka prispeva svoj **residuum**, več o tem je v temi Laurentova vrsta in residui.
+
+    Imenovalec je 0 v rešitvah iz dela (a). Krožnica ima središče $i$ in polmer 1. Ker je $\ln\frac53\approx0{,}51$, je znotraj samo
+    $$z_0=i\ln\tfrac53.$$
+    Vse druge rešitve so od navpične osi oddaljene vsaj $\pi$.
+
+    Odvod imenovalca je $\cos z$. V $z_0$ je $w=\frac35$:
+    $$\cos z_0=\tfrac12\left(w+\tfrac1w\right)=\tfrac12\left(\tfrac35+\tfrac53\right)=\tfrac{17}{15}$$
+    To ni 0, zato je $z_0$ pol prve stopnje in
+    $$\operatorname{res}_{z_0}=\frac{17}{\cos z_0}=15.$$
+    Po izreku o residuih:
+    $$\int_{|z-i|=1}\frac{17}{\sin z-\frac{8i}{15}}\,dz=2\pi i\cdot15=30\pi i$$
