@@ -36,7 +36,7 @@ Five short questions. In the 8 exams from January 2025 to September 2026:
 
 There are no past exams for these in the repo. If older students have some, add them.
 
-- **Meritve:** the Zbirka has 140 solved exam problems. This is the best source you have.
+- **Meritve:** the Zbirka has 140 solved exam problems. This is the best source you have. Follow the [Meritve guide](Meritve/STUDY.md).
 - **Digitalne strukture:** the Zbirka, chapter by chapter, and the exam prep on 15 January.
 - **Komunikacijski sistemi:** IP calculation, dB and dBm, and the lectures. Repeat what you missed in the sprotni testi.
 
@@ -257,24 +257,18 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 <details>
 <summary><b>3–10 February: Meritve</b></summary>
 
-| Day | Time | Subject | Topic | What to do |
-|---|---|---|---|---|
-| **Wed 3 Feb** | 09:00–12:00 | Meritve | Lectures 01–04: units, errors, uncertainty | Read quickly, mark what you don't understand. |
-|  | 14:00–17:00 | Meritve | Units, type B uncertainty | Zbirka pages 2–15. |
-| **Thu 4 Feb** | 09:00–12:00 | Meritve | Standard uncertainty and the measurement result | Zbirka pages 16–30. |
-|  | 14:00–17:00 | Meritve | Testing and calibration | Zbirka pages 31–42, lecture 05. |
-| **Fri 5 Feb** | 09:00–12:00 | Meritve | Connecting instruments, systematic error | Zbirka pages 43–59, lecture 06. |
-|  | 14:00–17:00 | Meritve | Operating properties | Zbirka pages 60–66, lecture 08. |
-| **Sat 6 Feb** | 09:00–12:00 | Meritve | Static properties | Zbirka pages 67–80, lecture 08. |
-|  | 14:00–17:00 | Meritve | Dynamic properties | Zbirka pages 81–91, lectures 07 and 08. |
-| **Sun 7 Feb** | 09:00–12:00 | Meritve | Parameters of time-varying signals | Zbirka pages 92–102, lecture 09. |
-|  | 14:00–17:00 | Meritve | Statistics of measured values | Zbirka pages 103–114, lecture 03. |
-| **Mon 8 Feb** | 09:00–12:00 | Meritve | Measurement methods | Zbirka pages 115–133, lecture 06. |
-|  | 14:00–17:00 | Meritve | Signal conditioning, bridges | Zbirka pages 134–141, lecture 10. |
-| **Tue 9 Feb** | 09:00–12:00 | Meritve | Redo every problem you got wrong | Use the error log. |
-|  | 14:00–17:00 | Meritve | Mixed set 1 | One problem from each of the 13 chapters, without notes. |
-| **Wed 10 Feb** | 09:00–12:00 | Meritve | Mixed set 2 | A different problem from each chapter, without notes. |
-|  | 14:00–17:00 | Meritve | Error log, oral exam basics | Definitions from lectures 02–08. Stop by 17:00 and sleep. |
+The order follows what depends on what, not the page order of the Zbirka. Exact problems, formulas and traps for each stage: **[Meritve/STUDY.md](Meritve/STUDY.md)**.
+
+| Day | 09:00–12:00 | 14:00–17:00 |
+|---|---|---|
+| **Wed 3 Feb** | Stage 0–1: maths check, one instrument (type B) | Stage 2: repeated readings (type A + B) |
+| **Thu 4 Feb** | Stage 3: indirect measurement | Stage 4 a–d: connecting voltmeters and ammeters |
+| **Fri 5 Feb** | Stage 4 e–h: shunt, wattmeter, UI method | Stage 5: calibration and testing |
+| **Sat 6 Feb** | Stage 6: noise, averaging, ENOD | Stage 7 a–d: comparison methods |
+| **Sun 7 Feb** | Stage 7 e–g: differential, compensation. Mock exam 1 | Stage 8: static properties |
+| **Mon 8 Feb** | Stage 9: bridges | Stage 10 a–d: dynamics |
+| **Tue 9 Feb** | Stage 10 e–g, stage 11: operating conditions | Stage 12: AC signals |
+| **Wed 10 Feb** | Stage 13: SI, lecture-only calculations, error log | Mock exam 2, formulas. Stop by 17:00 and sleep |
 
 </details>
 

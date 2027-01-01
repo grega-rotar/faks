@@ -29,7 +29,7 @@
 | [**Komunikacijski sistemi**](<Komunikacijski sistemi>) | [IP and dB/dBm problems](<Komunikacijski sistemi/3 Naloge in izpiti>) | [Lectures](<Komunikacijski sistemi/1 Predavanja>) |
 | [**Osnove elektrotehnike II**](<Osnove elektrotehnike II>) | [Izpiti](<Osnove elektrotehnike II/3 Naloge in izpiti/Izpiti>), [Kolokvij 1](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 1>), [Kolokvij 2](<Osnove elektrotehnike II/3 Naloge in izpiti/Kolokvij 2>), [homework, solved problems, oral questions](<Osnove elektrotehnike II/3 Naloge in izpiti>) | [Formulas](<Osnove elektrotehnike II/4 Literatura/Formule in grafi>), [video lectures](<Osnove elektrotehnike II/1 Predavanja/Video predavanja in povezave.html>) |
 | [**Digitalne strukture**](<Digitalne strukture>) | [Zbirka rešenih nalog](<Digitalne strukture/3 Naloge in izpiti/Zbirka rešenih nalog 2022.pdf>) | [Lab and exercise plan](<Digitalne strukture/0 Info/Plan vaj 2026-27.pdf>) |
-| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [Grading rules](<Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
+| [**Meritve**](<Meritve>) | [Zbirka rešenih izpitnih nalog](<Meritve/3 Naloge in izpiti/Zbirka rešenih izpitnih nalog v3 (december 2026).pdf>) | [**Study guide**](Meritve/STUDY.md), [grading rules](<Meritve/0 Info/Pravila in kriteriji ocenjevanja.pdf>) |
 
 <details>
 <summary><b>How the folders are organised</b></summary>
@@ -111,7 +111,7 @@ Start with past papers or solved problems. Go back to the lectures only for what
 | 18–19 Jan | **Komunikacijski sistemi** (from the afternoon of the 18th) | |
 | 21–26 Jan | **Osnove elektrotehnike II:** by topic, then full past exams | |
 | 28 Jan–1 Feb | **Digitalne strukture:** Zbirka | |
-| 3–10 Feb | **Meritve:** Zbirka | |
+| 3–10 Feb | **Meritve:** Zbirka, in the order of the [guide](Meritve/STUDY.md) | |
 
 > [!TIP]
 > **[STUDY.md](STUDY.md)** has the details: what each exam asks, how to study, how to picture every topic, and the exact exercises for each day.
