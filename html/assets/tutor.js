@@ -123,7 +123,7 @@ function popAt(x, y, after, what, mark) {
   POP.onclick = (e) => { const how = e.target.closest("[data-p]")?.dataset.p; if (!how) return; getSelection().removeAllRanges(); closePop(); store("faks-tapped", "1"); $(".tip-tap")?.remove(); explain(after, what, how); };
 }
 /* where the explanation opens: below the whole sentence, never inside a table or a list number */
-const blockOf = (n) => { const el = n.nodeType === 1 ? n : n.parentElement, b = el?.closest(".ask, .idea, .lines p, .lines div.tex, .told-term, .text p, .text li, .text .wide, .text blockquote, .text h2, .text h3, .text h4"); return b && view.contains(b) && !b.closest(".ex, .dock, .end, .to-task, .tip-tap") ? b : null; };
+const blockOf = (n) => { const el = n.nodeType === 1 ? n : n.parentElement, b = el?.closest(".ask, .idea, .lines p, .lines div.tex, .written p, .written div.tex, .told-term, .text p, .text li, .text .wide, .text blockquote, .text h2, .text h3, .text h4"); return b && view.contains(b) && !b.closest(".ex, .dock, .end, .to-task, .tip-tap") ? b : null; };
 document.addEventListener("click", (e) => {
   if (e.target.closest(".pop")) return;
   const was = !POP.hidden; closePop();
@@ -183,14 +183,14 @@ async function ask(text) {
 }
 ACT.chat = (on) => { const open = on === true || (!T.classList.contains("in-desk") && !document.body.classList.contains("chat")); if (T.classList.contains("in-desk")) { $("textarea", T).focus({ preventScroll: true }); return; } thread(); if (open) talk(); document.body.classList.toggle("chat", open); if (open && matchMedia("(pointer: fine)").matches) $("textarea", T).focus({ preventScroll: true }); else if (!open && !ASK.hidden) ASK.focus({ preventScroll: true }); };
 /* the panel stands below the figure in a problem, else it slides in */
-AI.home = () => { closePop(); document.body.append(T); T.classList.remove("in-desk"); };
+AI.home = () => { AI.placed = false; closePop(); document.body.append(T); T.classList.remove("in-desk"); };
 AI.place = () => AI.ready.then(() => {
   const exam = here.page === "poskus"; T.hidden = !AI.on || exam; ASK.hidden = !AI.on || exam || here.page === "r"; if (!AI.on || exam) { document.body.classList.remove("chat"); return; }
   if (T.lang !== lang) { T.lang = lang; build_(); TALK.id = ""; } for (const b of $$(".dock .ai")) b.hidden = false;
   const desk = $(".desk"), wide = matchMedia("(min-width: 1021px)").matches; if (desk && wide) { document.body.classList.remove("chat"); desk.append(T); } else if (T.parentElement !== document.body) document.body.append(T); T.classList.toggle("in-desk", !!desk && wide);
   const spot = $(".work .ask") || $(".text .lead") || $(".text > h1"); if (spot && !json("faks-tapped") && !$(".tip-tap")) spot.insertAdjacentHTML("afterend", `<p class="tip-tap">${icon("spark")}${L("Ni jasno? Tapni stavek, besedo ali formulo.", "Not clear? Tap a sentence, a word or a formula.")}</p>`);
   const was = TALK.id; thread(); if (was !== TALK.id || !$(".talk", T).children.length) talk();
-});
+}).then(() => { AI.placed = true; W.look?.(); });
 matchMedia("(min-width: 1021px)").addEventListener("change", () => AI.place());
 document.addEventListener("click", (e) => { if (e.target.classList?.contains("veil")) ACT.chat(); });
 const veil = document.createElement("div"); veil.className = "veil"; document.body.append(veil);

@@ -3,6 +3,164 @@ title: Krivulje
 goal: Poiščeš dolžino krivulje, tangento in presek dveh ploskev.
 page: mat/1-2
 keys: [sin, cos, sqrt, pi]
+start:
+  about: "Na izpitu dobiš tri formule za točko, ki se premika. Vprašajo te, **kako dolgo pot** naredi in **v katero smer** gre. Poskusi najprej z muho s kolokvija 2016, po en majhen korak naenkrat."
+  figure:
+    box: [0, 6, 0, 13, 0, 20]
+    slide: {name: s, from: 0, to: 2, start: 1, label: "čas t"}
+    items:
+    - {curve: "(3t, 3t^2, 2t^3)", t: [0, 2], look: soft}
+    - {curve: "(3t, 3t^2, 2t^3)", t: [0, s], look: main}
+    - {point: "(3s, 3s^2, 2s^3)"}
+    - {point: "(6, 12, 16)", label: potica, side: left, after: 1}
+    - {arrow: "(3/4, 6s/4, 6s^2/4)", at: "(3s, 3s^2, 2s^3)", after: 3}
+  steps:
+  - say: |-
+      Muha (modra pika na sliki) leti po kuhinji. Ob času $t$ je v točki $(3t,\;3t^2,\;2t^3)$. Prvi dve števili, $x$ in $y$, povesta, nad katerim delom mize je, tretje, $z$, pa kako visoko.
+
+      Ob $t=0$ je v $(0,0,0)$. Kje je ob $t=1$?
+    line: "(3\\cdot1,\\;\\;3\\cdot1^2,\\;\\;2\\cdot1^3)=@"
+    answer: "(3, 3, 2)"
+    hint: "Namesto $t$ povsod piše 1. Zmnoži in napiši tri števila v oklepaj, ločena z vejico."
+    wrong: {"(3, 9, 8)": "Najprej potenca, šele potem množenje: $3\\cdot1^2=3\\cdot1$.", "(3, 6, 6)": "$1^2$ in $1^3$ sta 1, ker je $1\\cdot1\\cdot1=1$."}
+    why: "Na izpitu to zapišejo kot $\\vec r(t)=(3t,\\,3t^2,\\,2t^3)$. Beri: »kje je muha ob času $t$«. Pot, ki jo nariše, je **krivulja**."
+    more: |-
+      Muha ima štoparico. Črka $t$ je čas na njej.
+
+      Vsako od števil $x$, $y$ in $z$ ima svojo formulo. Namesto $t$ vstavi 1:
+      $$x=3t=3\cdot1=3$$
+      $$y=3t^2=3\cdot1^2=3\cdot1=3$$
+      $$z=2t^3=2\cdot1^3=2\cdot1=2$$
+      Muha je v točki $(3,3,2)$.
+
+      Zapis $\vec r(t)$ je samo krajše ime za vse tri formule skupaj. Puščica nad $r$ pove, da gre za več števil hkrati. Takemu zapisu se reče **vektor**.
+    check: "tuple(c.subs(t,1) for c in (3*t, 3*t**2, 2*t**3))"
+  - say: "Zdaj obratno. Potica čaka v točki $(6,12,16)$. Ob katerem času je muha tam? Dovolj je prva koordinata, $x=3t$."
+    line: "3t=6\\;\\Rightarrow\\;t=@"
+    answer: "2"
+    hint: "Obe strani deli s 3."
+    wrong: {"6": "6 je koordinata $x$. Čas $t$ dobiš, ko deliš s 3.", "18": "Deli s 3, ne množi."}
+    why: "Preveri še drugi dve: $3\\cdot2^2=12$ in $2\\cdot2^3=16$. Drži."
+    more: |-
+      Na izpitu običajno dobiš točko, ne časa. Zato je to prvi korak skoraj vsake take naloge.
+
+      V točki $(6,12,16)$ je $x$ enak 6. Hkrati je $x$ vedno enak $3t$. Zato mora veljati:
+      $$3t=6$$
+      Obe strani deli s 3:
+      $$t=\frac63=2$$
+      Zakaj ravno $x$? Ker v njem ni potence in $t$ najhitreje izraziš. Vzameš lahko katerokoli koordinato.
+
+      Čas je za vse tri isti, zato ga preveri še v drugih dveh:
+      $$y=3\cdot2^2=3\cdot4=12$$
+      $$z=2\cdot2^3=2\cdot8=16$$
+    check: "[q for q in solve(3*t-6, t) if (3*q**2, 2*q**3) == (12, 16)][0]"
+  - say: "Zanima nas, kako dolga je pot. Pot je hitrost krat čas, zato najprej poišči hitrost. Kako hitro se koordinata spreminja, pove njen odvod: odvajaj vsako posebej."
+    line: "\\left(3t,\\;3t^2,\\;2t^3\\right)'=@"
+    answer: "(3, 6t, 6t^2)"
+    hint: "$(t^2)'=2t$ in $(t^3)'=3t^2$. Število spredaj samo prepišeš in zmnožiš."
+    wrong: {"(3t, 6t, 6t^2)": "Odvod od $3t$ je samo 3, brez $t$.", "(3, 3t, 2t^2)": "Manjka eksponent, ki pride dol kot faktor: $(3t^2)'=3\\cdot2t$.", "(0, 6t, 6t^2)": "$3t$ ni konstanta. Njen odvod je 3."}
+    why: "Ta tri števila so puščica: toliko v smeri $x$, toliko v smeri $y$ in toliko navzgor. Kaže, kam muha ta trenutek leti. Reče se ji **vektor hitrosti**. Na sliki je narisana štirikrat krajša, da ni prevelika. Odvod po času označimo s piko: $\\dot{\\vec r}(t)=(3,\\,6t,\\,6t^2)$."
+    more: |-
+      Koordinata $x=3t$ vsako sekundo zraste za 3. Zato je njena hitrost 3, in to je tudi njen odvod:
+      $$(3t)'=3$$
+      Pri potenci pride eksponent dol kot faktor, potenca pa se zmanjša za 1:
+      $$(t^2)'=2t,\qquad(t^3)'=3t^2$$
+      Število spredaj ostane:
+      $$(3t^2)'=3\cdot2t=6t$$
+      $$(2t^3)'=2\cdot3t^2=6t^2$$
+      Te tri hitrosti skupaj so puščica $(3,6t,6t^2)$. Hitreje ko muha leti, daljša je. Povleci drsnik pod sliko in poglej, kako raste.
+
+      Črtica $'$ in pika nad črko pomenita isto, odvod. Piko uporabljamo, kadar odvajamo po času.
+    check: "tuple(diff(c,t) for c in (3*t, 3*t**2, 2*t**3))"
+  - say: |-
+      Če bi muha od zdaj letela naravnost in enako hitro, bi v eni sekundi naredila ravno puščico hitrosti. Njena dolžina je torej pot v eni sekundi, to pa je hitrost.
+
+      V $(3,6t,6t^2)$ vstavi $t=1$ in dobiš puščico $(3,6,6)$. Kako dolga je? Kot pri Pitagorovem izreku, le s tremi števili: kvadriraj, seštej, koren.
+    line: "\\sqrt{3^2+6^2+6^2}=@"
+    answer: "9"
+    hint: "$9+36+36=81$"
+    wrong: {"81": "To je še pod korenom.", "15": "Ne seštevaš števil, ampak njihove kvadrate."}
+    why: "Ob $t=1$ leti s hitrostjo 9. Temu se reče **velikost hitrosti**. Zapišemo jo z navpičnima črtama: $|\\dot{\\vec r}(1)|=9$."
+    more: |-
+      Od kod $(3,6,6)$? V vektor hitrosti $(3,6t,6t^2)$ vstavi $t=1$:
+      $$(3,\;6\cdot1,\;6\cdot1^2)=(3,6,6)$$
+      Zakaj smeš sešteti tri kvadrate? Ker Pitagorov izrek uporabiš dvakrat.
+
+      Najprej na tleh. Greš 3 v eno smer in 6 pravokotno nanjo. Kvadrat poševne poti je:
+      $$3^2+6^2=45$$
+      Ta poševna pot in višina 6 sta spet pravokotni. Kvadrat cele puščice je:
+      $$45+6^2=81$$
+      $$\sqrt{81}=9$$
+      V zapisu $|\dot{\vec r}(1)|$ navpični črti pomenita »dolžina«, pika pomeni odvod, 1 v oklepaju pa je čas.
+    check: "sqrt(sum(diff(c,t).subs(t,1)**2 for c in (3*t, 3*t**2, 2*t**3)))"
+  - say: "Recimo, da bi muha ves čas letela s hitrostjo 9. Kako dolgo pot naredi v 2 sekundah?"
+    line: "\\text{hitrost}\\cdot\\text{čas}=@"
+    answer: "18"
+    hint: "V vsaki sekundi naredi 9."
+    wrong: {"9/2": "Hitrost s časom množiš, ne deliš."}
+    why: "Naša muha pa pospešuje: na začetku ima hitrost 3, ob $t=1$ že 9. Zato rabiš hitrost ob vsakem $t$."
+    check: "integrate(9, (t,0,2))"
+  - say: |-
+      Isti Pitagorov izrek, le da vzameš $(3,6t,6t^2)$. Pod korenom dobiš $9+36t^2+36t^4$.
+
+      Spomni se: $(a+b)^2=a^2+2ab+b^2$. Tu je ${a=3}$ in ${b=6t^2}$, srednji člen pa $2\cdot3\cdot6t^2=36t^2$. Skupaj je to ravno $(3+6t^2)^2$.
+    line: "|\\dot{\\vec r}(t)|=\\sqrt{(3+6t^2)^2}=@"
+    answer: "3+6t^2"
+    hint: "Koren in kvadrat se izničita. Ostane tisto, kar je v oklepaju."
+    wrong: {"3+6t+6t^2": "Korena ne smeš vzeti vsakemu členu posebej. Vzemi ga celemu kvadratu $(3+6t^2)^2$.", "(3+6t^2)^2": "Kvadrat izgine skupaj s korenom."}
+    why: "Preveri pri $t=1$: $3+6=9$, enako kot prej."
+    more: |-
+      Kvadriraj vsako število posebej:
+      $$3^2=9,\qquad(6t)^2=36t^2,\qquad(6t^2)^2=36t^4$$
+      Pod korenom je torej:
+      $$9+36t^2+36t^4$$
+      Spomni se na $(a+b)^2=a^2+2ab+b^2$. Prvi člen je $3^2$, zato poskusi $a=3$. Zadnji je $(6t^2)^2$, zato $b=6t^2$. Srednji mora biti $2ab$:
+      $$2\cdot3\cdot6t^2=36t^2$$
+      Ujema se, zato:
+      $$9+36t^2+36t^4=(3+6t^2)^2$$
+      Koren iz kvadrata da nazaj $3+6t^2$, ker to število nikoli ni negativno:
+      $$\sqrt{(3+6t^2)^2}=3+6t^2$$
+      Na izpitu se koren običajno tako lepo izide. Če se ne, najprej preveri odvode.
+    check: "sqrt(factor(sum(diff(c,t)**2 for c in (3*t, 3*t**2, 2*t**3))))"
+  - say: "Hitrost se spreminja, zato pot razrežeš na drobne koščke. Vsak je hitrost krat kratek čas $dt$. Vse sešteje **integral**, od odhoda $t=0$ do prihoda $t=2$."
+    line: "\\ell=\\int_0^2(3+6t^2)\\,dt=@"
+    answer: "22"
+    hint: "Integral od $3+6t^2$ je $3t+2t^3$. Vstavi 2, pri 0 je vse 0."
+    wrong: {"24": "Meji vstavi šele v integral $3t+2t^3$, ne v samo hitrost $3+6t^2$ in ne v njen odvod.", "18": "To velja samo, če je hitrost ves čas 9.", "54": "Preveri integral: $6t^2$ da $6\\cdot\\frac{t^3}3=2t^3$, ne $6t^3$. Enako dobiš, če končno hitrost 27 množiš z 2, a muha je prej letela počasneje."}
+    why: "$\\ell$ je **dolžina loka**, torej dolžina poti. To je bil del prave naloge in uradni rezultat je tudi 22."
+    more: |-
+      V zelo kratkem času $dt$ se hitrost skoraj ne spremeni. Tam še velja »hitrost krat čas«:
+      $$(3+6t^2)\cdot dt$$
+      Znak $\int_0^2$ pomeni: seštej vse te koščke od $t=0$ do $t=2$. Črka $\ell$ je samo ime za dolžino.
+
+      Integral je obratno od odvoda. Pri potenci eksponent povečaš za 1 in z njim deliš:
+      $$\int3\,dt=3t$$
+      $$\int6t^2\,dt=6\cdot\frac{t^3}3=2t^3$$
+      Vstavi zgornjo mejo $t=2$:
+      $$3\cdot2+2\cdot2^3=6+16=22$$
+      Vstavi spodnjo mejo $t=0$:
+      $$3\cdot0+2\cdot0^3=0$$
+      Odštej:
+      $$\ell=22-0=22$$
+    check: "integrate(sqrt(factor(sum(diff(c,t)**2 for c in (3*t, 3*t**2, 2*t**3)))), (t,0,2))"
+  - say: "Še zadnja stvar. V prvi nalogi je v sinusu več kot samo $t$. Takrat odvajaš sinus in množiš z odvodom tega, kar je v njem."
+    line: "\\left(4\\sin(3t)\\right)'=@"
+    answer: "12cos(3t)"
+    hint: "Sinus postane kosinus: $4\\cos(3t)$. Odvod od $3t$ je 3. Zmnoži."
+    wrong: {"4cos(3t)": "Manjka še odvod notranjosti, torej krat 3.", "12cos(t)": "V kosinusu ostane $3t$, enako kot prej v sinusu.", "-12cos(3t)": "Minus se pojavi pri odvodu kosinusa. Odvod sinusa je kosinus s plusom."}
+    why: "Pri kosinusu narediš enako, le da pride še minus: $(4\\cos(3t))'=-12\\sin(3t)$. To je vse. Prva naloga gre po istem vrstnem redu: čas, odvod, dolžina puščice, integral."
+    more: |-
+      $4\sin(3t)$ je funkcija v funkciji. Najprej izračunaš $3t$, šele potem sinus.
+
+      Odvajaj zunanjo, notranjost pusti pri miru:
+      $$4\sin(3t)\;\longrightarrow\;4\cos(3t)$$
+      Notranjost se spreminja trikrat hitreje kot $t$:
+      $$(3t)'=3$$
+      Zato množi s 3:
+      $$4\cos(3t)\cdot3=12\cos(3t)$$
+      Temu se reče **verižno pravilo**. Pri kosinusu narediš enako, le da dobiš še minus:
+      $$\left(4\cos(3t)\right)'=-4\sin(3t)\cdot3=-12\sin(3t)$$
+    check: "diff(4*sin(3*t), t)"
 tasks:
 - paper: "2025_2 no. 1"
   pts: 15
@@ -10,52 +168,124 @@ tasks:
   ask: |-
     Podana je krivulja
     $$\vec r(t)=\left(4\sin\tfrac{3t}{13},\;4\cos\tfrac{3t}{13},\;\tfrac{5t}{13}+1\right).$$
-    Izračunaj dolžino loka od $A(0,4,1)$ do $B\left(2\sqrt3,\,2,\,1+\tfrac{5\pi}{9}\right)$. Ali je krivulja podana z naravno parametrizacijo?
-  idea: "Misli si, da je $t$ čas in $\\vec r(t)$ lega muhe. **Dolžina = hitrost krat čas**, torej integral hitrosti. Rabiš samo dvoje: od kdaj do kdaj in kako hitro."
+    Izračunaj dolžino loka od $A(0,4,1)$ do $B\left(2\sqrt3,\,2,\,1+\tfrac{5\pi}{9}\right)$. Ali je krivulja podana z naravno parametrizacijo? Odgovor utemelji.
+  plain: "Formula pove, kje je muha ob času $t$. Kako dolgo pot naredi od $A$ do $B$? In ali leti ves čas s hitrostjo 1? Temu se reče **naravna parametrizacija**."
+  idea: "Dolžina je **integral hitrosti**. Ugotoviti moraš torej, od kdaj do kdaj leti in kako hitro."
   figure:
-    box: [-5, 5, -5, 5, 0, 4]
+    box: [0, 4, 0, 5, 0, 3.5]
+    turn: -1.8
     slide: {name: s, from: 0, to: "13pi/9", start: 1.2, label: "čas t"}
     items:
-    - {curve: "(4sin(3t/13), 4cos(3t/13), 5t/13+1)", t: [-7, 14], look: soft}
+    - {curve: "(4sin(3t/13), 4cos(3t/13), 5t/13+1)", t: [0, "13pi/9"], look: soft}
     - {curve: "(4sin(3t/13), 4cos(3t/13), 5t/13+1)", t: [0, s], look: main, after: 2}
-    - {point: "(0, 4, 1)", label: A}
+    - {point: "(0, 4, 1)", label: A, side: left}
     - {point: "(2sqrt(3), 2, 1+5pi/9)", label: B}
     - {point: "(4sin(3s/13), 4cos(3s/13), 5s/13+1)"}
-    - {arrow: "(36cos(3s/13)/13, -36sin(3s/13)/13, 15/13)", at: "(4sin(3s/13), 4cos(3s/13), 5s/13+1)", label: v, after: 3}
+    - {arrow: "(36cos(3s/13)/13, -36sin(3s/13)/13, 15/13)", at: "(4sin(3s/13), 4cos(3s/13), 5s/13+1)", after: 3}
   final: {answer: "13pi/9", line: "\\ell=@"}
   steps:
-  - say: "Kdaj je muha v točki $A(0,4,1)$? Vzemi najlažjo koordinato, to je $z$."
+  - say: "Kdaj je muha v točki $A(0,4,1)$? Vzemi $z$: v njem ni sinusa ne kosinusa, zato $t$ najlažje izraziš."
     line: "\\tfrac{5t}{13}+1=1\\;\\Rightarrow\\;t_A=@"
     answer: "0"
     hint: Na obeh straneh odštej 1.
     wrong: {"13/5": "To bi bilo, če bi bil $z=2$. V točki $A$ je $z=1$."}
+    more: |-
+      $A(0,4,1)$ pomeni: $x=0$, $y=4$ in $z=1$. Oznaka $t_A$ je »čas v točki $A$«.
+
+      V $x$ in $y$ se $t$ skriva v sinusu in kosinusu. V $z$ je prost, zato začni tam.
+
+      Formula za $z$ mora dati 1:
+      $$\tfrac{5t}{13}+1=1$$
+      Odštej 1:
+      $$\tfrac{5t}{13}=0$$
+      Množi s 13 in deli s 5. Nič ostane nič:
+      $$t=0$$
+      Preveri še drugi dve koordinati:
+      $$4\sin0=4\cdot0=0$$
+      $$4\cos0=4\cdot1=4$$
+      To je res točka $A$.
     check: "solve(5*t/13+1-1, t, dict=False, positive=None) or 0"
   - say: "In kdaj je v $B$? Spet iz $z$."
     line: "\\tfrac{5t}{13}+1=1+\\tfrac{5\\pi}{9}\\;\\Rightarrow\\;t_B=@"
     answer: "13pi/9"
     hint: "Ostane $\\frac{5t}{13}=\\frac{5\\pi}{9}$. Množi s 13 in deli s 5."
     wrong: {"5pi/9": "To je še $\\frac{5t}{13}$. Izrazi $t$.", "25pi/117": "Ulomek je obrnjen: množiš s $\\frac{13}{5}$."}
-    why: "Preveri še $x$: kot je $\\frac{3}{13}\\cdot\\frac{13\\pi}{9}=\\frac\\pi3$ in $4\\sin\\frac\\pi3=2\\sqrt3$. Drži."
+    why: "Preveri še $x$: kot je $\\frac{3}{13}\\cdot\\frac{13\\pi}{9}=\\frac\\pi3$ in $4\\sin\\frac\\pi3=2\\sqrt3$. Drži. Povleci drsnik na sliki in muha gre od $A$ do $B$."
+    more: |-
+      Tretja koordinata točke $B$ je $1+\frac{5\pi}9$. Formula za $z$ mora dati isto:
+      $$\tfrac{5t}{13}+1=1+\tfrac{5\pi}9$$
+      Odštej 1:
+      $$\tfrac{5t}{13}=\tfrac{5\pi}9$$
+      Množi s 13:
+      $$5t=\tfrac{5\pi\cdot13}9$$
+      Deli s 5:
+      $$t=\tfrac{13\pi}9$$
+      Število $\pi$ je tu zato, ker kote v sinusu merimo v radianih. Pol kroga je $\pi$, približno 3,14.
+
+      Preveri kot v sinusu in kosinusu. Trinajstici se pokrajšata:
+      $$\tfrac3{13}\cdot\tfrac{13\pi}9=\tfrac{3\pi}9=\tfrac\pi3$$
+      To je 60°, zato:
+      $$x=4\sin\tfrac\pi3=4\cdot\tfrac{\sqrt3}2=2\sqrt3$$
+      $$y=4\cos\tfrac\pi3=4\cdot\tfrac12=2$$
+      To je res točka $B$.
     check: "solve(5*t/13+1-(1+5*pi/9), t)[0]"
-  - say: "Zdaj hitrost. Odvajaj vsako koordinato po $t$. Ne pozabi na odvod notranje funkcije $\\frac{3t}{13}$."
+  - say: |-
+      Zdaj hitrost. Odvajaj vsako koordinato po $t$. V sinusu in kosinusu je $\frac{3t}{13}$, zato množiš še z odvodom notranjosti. Pri kosinusu pride še minus.
+
+      Števil ti ni treba zmnožiti, »*3/13« lahko pustiš na koncu.
     line: "\\dot{\\vec r}(t)=@"
     answer: "(12/13 cos(3t/13), -12/13 sin(3t/13), 5/13)"
     hint: "Prva: $4\\cos\\frac{3t}{13}\\cdot\\frac{3}{13}$. Napiši kot vektor: (prva, druga, tretja)."
     wrong:
       "(4cos(3t/13), -4sin(3t/13), 5/13)": "Manjka odvod notranje funkcije, torej faktor $\\frac{3}{13}$."
       "(12/13 cos(3t/13), 12/13 sin(3t/13), 5/13)": "Odvod kosinusa ima minus."
+      "(12/13 cos(3t)/13, -12/13 sin(3t)/13, 5/13)": "Odvod je lahko prav, manjka pa oklepaj: napiši cos(3t/13) in sin(3t/13), da gre v kot cel ulomek."
+    why: "To je puščica na sliki. Da jo bolje vidiš, je narisana trikrat daljša."
+    more: |-
+      Zapis $\dot{\vec r}(t)$ pomeni: odvajaj vse tri koordinate po času. Dobiš puščico hitrosti.
+
+      Notranjost je povsod ista. Njen odvod je število pred $t$:
+      $$\left(\tfrac{3t}{13}\right)'=\tfrac3{13}$$
+      Prva koordinata. Sinus postane kosinus, množi z odvodom notranjosti:
+      $$4\cos\tfrac{3t}{13}\cdot\tfrac3{13}=\tfrac{12}{13}\cos\tfrac{3t}{13}$$
+      Druga koordinata. Kosinus postane minus sinus:
+      $$-4\sin\tfrac{3t}{13}\cdot\tfrac3{13}=-\tfrac{12}{13}\sin\tfrac{3t}{13}$$
+      Tretja koordinata. Ostane število pred $t$, odvod enke je 0:
+      $$\left(\tfrac{5t}{13}+1\right)'=\tfrac5{13}$$
+      Vpišeš lahko tudi 12cos(3t/13)/13, pomeni isto.
     check: "tuple(diff(c,t) for c in (4*sin(3*t/13), 4*cos(3*t/13), 5*t/13+1))"
-  - say: "To je puščica na sliki. Kako hitra je muha, pove njena dolžina: kvadriraj, seštej, koren. Velja $\\sin^2+\\cos^2=1$."
+  - say: "Kako hitra je muha, pove dolžina te puščice. Njena tri števila so $\\dot x$, $\\dot y$, $\\dot z$: kvadriraj, seštej, koren. Pri tem uporabi $\\sin^2+\\cos^2=1$."
     line: "|\\dot{\\vec r}(t)|=\\sqrt{\\dot x^2+\\dot y^2+\\dot z^2}=@"
     answer: "1"
     hint: "$\\frac{144}{169}(\\cos^2+\\sin^2)+\\frac{25}{169}$"
     wrong: {"17/13": "Dolžin ne seštevaš. Najprej kvadrati, na koncu en koren."}
     why: "$\\sqrt{\\frac{144+25}{169}}=\\sqrt{\\frac{169}{169}}=1$"
+    more: |-
+      $\dot x$, $\dot y$ in $\dot z$ so tri koordinate hitrosti iz prejšnjega koraka. Kot $\frac{3t}{13}$ tu krajše pišem $\alpha$.
+
+      Kvadriraj vsako posebej. Minus pri kvadratu izgine:
+      $$\left(\tfrac{12}{13}\cos\alpha\right)^2=\tfrac{144}{169}\cos^2\alpha$$
+      $$\left(-\tfrac{12}{13}\sin\alpha\right)^2=\tfrac{144}{169}\sin^2\alpha$$
+      $$\left(\tfrac5{13}\right)^2=\tfrac{25}{169}$$
+      Seštej in pri prvih dveh izpostavi skupni ulomek:
+      $$\tfrac{144}{169}(\cos^2\alpha+\sin^2\alpha)+\tfrac{25}{169}$$
+      Za vsak kot velja $\cos^2\alpha+\sin^2\alpha=1$. To je Pitagorov izrek na krožnici s polmerom 1. Zato $t$ izgine:
+      $$\tfrac{144}{169}+\tfrac{25}{169}=\tfrac{169}{169}=1$$
+      Ostane še koren:
+      $$\sqrt1=1$$
+      Ta trik s $\sin^2+\cos^2$ rabiš skoraj pri vsaki krivulji s sinusom in kosinusom.
     check: "simplify(sqrt(sum(diff(c,t)**2 for c in (4*sin(3*t/13), 4*cos(3*t/13), 5*t/13+1))))"
   - say: Dolžina je integral hitrosti od prvega do drugega časa.
     line: "\\ell=\\int_0^{13\\pi/9}1\\,dt=@"
     answer: "13pi/9"
     hint: Integral od 1 je kar dolžina intervala.
+    more: |-
+      Meji integrala sta časa, ki ju že imaš: $t_A=0$ in $t_B=\frac{13\pi}9$. Pod integralom je hitrost, torej 1.
+
+      Hitrost je stalna, zato velja kar »hitrost krat čas«:
+      $$1\cdot\tfrac{13\pi}9=\tfrac{13\pi}9$$
+      Z integralom je isto. Integral od 1 je $t$, vstavi zgornjo mejo in odštej spodnjo:
+      $$\int_0^{13\pi/9}1\,dt=\tfrac{13\pi}9-0=\tfrac{13\pi}9$$
     check: "integrate(1,(t,0,13*pi/9))"
   - say: "Še drugo vprašanje. **Naravna parametrizacija** pomeni, da gre točka ves čas s hitrostjo 1. Jo imaš?"
     pick:
@@ -63,119 +293,342 @@ tasks:
     - {a: "Ne, ker se smer hitrosti spreminja", why: "Smer se sme spreminjati. Šteje samo, kako velika je hitrost."}
     - {a: "Da, ker je $t_A=0$", why: "Kje začneš, ni pomembno. Šteje velikost hitrosti."}
     why: Na izpitu ta razlog tudi zapiši, drugače izgubiš točke.
+    more: |-
+      Po isti poti lahko greš hitro ali počasi. Vsak tak način ima svoje tri formule, torej svojo **parametrizacijo**.
+
+      **Naravna** je tista, pri kateri je hitrost ves čas 1. Potem v času $t$ narediš pot, ki je dolga natanko $t$. Čas in dolžina sta isto število, kot se je zgodilo tukaj.
+
+      Na to vprašanje zato vedno odgovoriš enako: izračunaj $|\dot{\vec r}(t)|$ in poglej, ali je 1 za vsak $t$. To že imaš iz četrtega koraka.
+  written: |-
+    Čas v točki $A$, iz tretje koordinate:
+    $$\tfrac{5t}{13}+1=1\;\Rightarrow\;t_A=0$$
+    Čas v točki $B$:
+    $$\tfrac{5t}{13}+1=1+\tfrac{5\pi}9\;\Rightarrow\;t_B=\tfrac{13\pi}9$$
+    Ustrezata tudi prvi dve koordinati: $4\sin\frac\pi3=2\sqrt3$ in $4\cos\frac\pi3=2$.
+
+    Vektor hitrosti:
+    $$\dot{\vec r}(t)=\left(\tfrac{12}{13}\cos\tfrac{3t}{13},\;-\tfrac{12}{13}\sin\tfrac{3t}{13},\;\tfrac5{13}\right)$$
+    Velikost hitrosti:
+    $$|\dot{\vec r}(t)|=\sqrt{\tfrac{144}{169}\left(\cos^2\tfrac{3t}{13}+\sin^2\tfrac{3t}{13}\right)+\tfrac{25}{169}}=\sqrt{\tfrac{169}{169}}=1$$
+    Dolžina loka:
+    $$\ell=\int_{t_A}^{t_B}|\dot{\vec r}(t)|\,dt=\int_0^{13\pi/9}1\,dt=\tfrac{13\pi}9$$
+    **Da, parametrizacija je naravna**, ker je $|\dot{\vec r}(t)|=1$ za vsak $t$.
 - paper: "K1_2023 no. 5"
+  pts: 30
   name: Tangenta in normalna ravnina
   ask: |-
     Podana je krivulja
     $$\vec r(t)=(\cos t-\sin t,\;-\cos t-\sin t,\;-t).$$
     Izračunaj dolžino loka med $T_1(1,-1,0)$ in $T_2(-1,1,\pi)$. Nato določi tangentno premico in normalno ravnino v točki $T_3\left(-1,-1,-\tfrac\pi2\right)$.
-  idea: "Hitrost ti da vse naenkrat: njena velikost da dolžino, njena smer pa **tangento** in **normalo ravnine**."
+  plain: "Prvi del že znaš. Nov je drugi: po kateri premici bi muha letela naprej, če bi v $T_3$ nehala zavijati (**tangentna premica**), in katera ravnina tam stoji pravokotno na pot (**normalna ravnina**). Na kolokviju je bil še del c), naravna parametrizacija. Najdeš ga v rešitvi na koncu."
+  idea: "Hitrost ti da vse naenkrat. Njena velikost da dolžino, njena smer pa premico in ravnino."
   figure:
-    box: [-3, 3, -3, 3, -4, 4]
-    slide: {name: s, from: "-pi", to: pi, start: 0, label: "čas t"}
+    box: [-2, 2, -2, 2, -4, 4]
+    turn: -2
+    slide: {name: s, from: "-pi", to: pi, start: -1.6, label: "čas t"}
     items:
     - {curve: "(cos t-sin t, -cos t-sin t, -t)", t: ["-pi", pi], look: soft}
     - {curve: "(cos t-sin t, -cos t-sin t, -t)", t: ["-pi", 0], look: main, after: 1}
     - {point: "(1, -1, 0)", label: T₁}
-    - {point: "(-1, 1, pi)", label: T₂}
-    - {point: "(-1, -1, -pi/2)", label: T₃, after: 4}
+    - {point: "(-1, 1, pi)", label: T₂, side: left}
+    - {point: "(-1, -1, -pi/2)", label: T₃, side: left, after: 4}
     - {curve: "(-1-t, -1+t, -pi/2-t)", t: [-1.6, 1.6], look: dark, after: 6}
     - {point: "(cos(s)-sin(s), -cos(s)-sin(s), -s)"}
-    - {arrow: "(-sin(s)-cos(s), sin(s)-cos(s), -1)", at: "(cos(s)-sin(s), -cos(s)-sin(s), -s)", label: v, after: 2}
+    - {arrow: "(-sin(s)-cos(s), sin(s)-cos(s), -1)", at: "(cos(s)-sin(s), -cos(s)-sin(s), -s)", after: 2}
+    - {arrow: "(-1, 1, -1)", at: "(-1, -1, -pi/2)", after: 5}
+    - {surface: "(-1+u+v, -1+u-v, -pi/2-2v)", u: [-0.7, 0.7], v: [-0.3, 0.3], after: 6}
   steps:
-  - say: "Najprej časa. $T_1$ je pri $t=0$, ker je tam $z=0$. Kaj pa $T_2(-1,1,\\pi)$?"
+  - say: "Najprej poišči oba časa. $T_1$ je pri $t=0$, ker je tam $z=0$. Kaj pa $T_2(-1,1,\\pi)$?"
     line: "-t=\\pi\\;\\Rightarrow\\;t_2=@"
     answer: "-pi"
     wrong: {"pi": "Tretja koordinata je $-t$, ne $t$."}
     hint: "Poglej $z$: $-t=\\pi$."
-    why: "Preveri: $\\cos(-\\pi)-\\sin(-\\pi)=-1$. Drži. Čas je negativen, a to nič ne moti."
+    why: "Preveri $x$: $\\cos(-\\pi)-\\sin(-\\pi)=-1$. Drži. Čas je negativen, a to nič ne moti."
+    more: |-
+      Najlažja koordinata je spet $z$, ker v njej ni sinusa. Formula zanjo je $z=-t$.
+
+      V $T_1(1,-1,0)$ je $z=0$:
+      $$-t=0\;\Rightarrow\;t_1=0$$
+      V $T_2(-1,1,\pi)$ je $z=\pi$:
+      $$-t=\pi$$
+      Obema stranema zamenjaj predznak:
+      $$t_2=-\pi$$
+      Negativen čas pomeni samo, da je muha tam, preden štoparica pokaže 0.
+
+      Preveri še prvi dve koordinati. Velja $\cos(-\pi)=-1$ in $\sin(-\pi)=0$:
+      $$x=-1-0=-1$$
+      $$y=-(-1)-0=1$$
     check: "-pi if (cos(-pi)-sin(-pi), -cos(-pi)-sin(-pi), pi) == (-1, 1, pi) else nan"
-  - say: Odvajaj vse tri koordinate.
+  - say: "Hitrost: odvajaj vse tri koordinate."
     line: "\\dot{\\vec r}(t)=@"
     answer: "(-sin t-cos t, sin t-cos t, -1)"
     hint: "$(\\cos t)'=-\\sin t$ in $(\\sin t)'=\\cos t$. Pazi na minuse v drugi."
     wrong:
       "(-sin t-cos t, -sin t-cos t, -1)": "Druga: odvod od $-\\cos t$ je $+\\sin t$."
       "(sin t-cos t, sin t-cos t, -1)": "Prva: odvod od $\\cos t$ je $-\\sin t$."
+    why: "Ta puščica je zdaj tudi na sliki. Povleci drsnik in poglej, kako se obrača."
+    more: |-
+      Rabiš samo dva odvoda:
+      $$(\cos t)'=-\sin t,\qquad(\sin t)'=\cos t$$
+      Prva koordinata je $\cos t-\sin t$. Vsak člen odvajaj posebej:
+      $$-\sin t-\cos t$$
+      Druga je $-\cos t-\sin t$. Minus pred kosinusom in minus iz odvoda se izničita:
+      $$-(-\sin t)-\cos t=\sin t-\cos t$$
+      Tretja je $-t$:
+      $$(-t)'=-1$$
     check: "tuple(diff(c,t) for c in (cos(t)-sin(t), -cos(t)-sin(t), -t))"
-  - say: "Kvadriraj in seštej. Mešana člena $2\\sin t\\cos t$ se odštejeta."
+  - say: |-
+      Velikost hitrosti kot prej: kvadriraj, seštej, koren. V prvi koordinati sta oba člena negativna. Minus krat minus je plus, zato je njen kvadrat isti kot $(\sin t+\cos t)^2$.
+
+      Kvadriraj po $(a+b)^2=a^2+2ab+b^2$. Srednja člena, $+2\sin t\cos t$ in $-2\sin t\cos t$, se pri seštevanju izničita.
     line: "|\\dot{\\vec r}(t)|=@"
     answer: "sqrt(3)"
     hint: "$(\\sin t+\\cos t)^2+(\\sin t-\\cos t)^2=2$. Prištej še $(-1)^2$."
     wrong: {"3": "To je še pod korenom.", "sqrt(2)": "Manjka tretja koordinata: $(-1)^2=1$."}
+    more: |-
+      Uporabi $(a+b)^2=a^2+2ab+b^2$. Pri prvi koordinati skupni minus izgine, ker kvadriraš:
+      $$(-\sin t-\cos t)^2=\sin^2t+2\sin t\cos t+\cos^2t$$
+      $$(\sin t-\cos t)^2=\sin^2t-2\sin t\cos t+\cos^2t$$
+      $$(-1)^2=1$$
+      Seštej. Srednja člena se izničita, ostane:
+      $$2\sin^2t+2\cos^2t+1$$
+      Ker je $\sin^2t+\cos^2t=1$, je to:
+      $$2\cdot1+1=3$$
+      Na koncu koren:
+      $$|\dot{\vec r}(t)|=\sqrt3$$
+      Hitrost je spet ves čas enaka, a ni 1.
     check: "simplify(sqrt(sum(diff(c,t)**2 for c in (cos(t)-sin(t), -cos(t)-sin(t), -t))))"
-  - say: "Integriraj od manjšega do večjega časa, torej od $-\\pi$ do $0$."
+  - say: "Muha je najprej v $T_2$ (ob $-\\pi$), potem v $T_1$ (ob $0$). Pot je v obe smeri enako dolga, zato integriraj hitrost od manjšega do večjega časa."
     line: "\\ell=\\int_{-\\pi}^{0}\\sqrt3\\,dt=@"
     answer: "sqrt(3) pi"
-    wrong: {"-sqrt(3) pi": "Dolžina ne more biti negativna. Spodnja meja je manjši čas."}
+    wrong: {"-sqrt(3) pi": "Dolžina ne more biti negativna. Spodnja meja je manjši čas.", "sqrt(3pi)": "Tu je pod korenom tudi $\\pi$. Pod koren sodi samo 3, napiši sqrt(3) pi."}
     hint: Hitrost je stalna, zato samo množi z dolžino intervala.
+    why: "Na sliki je zdaj še $T_3$. Tam nadaljuješ."
+    more: |-
+      Časa sta $0$ in $-\pi$. Manjši je $-\pi$, zato gre na spodnjo mejo. V nalogi je $T_1$ napisana prva, a to na dolžino ne vpliva.
+
+      Hitrost $\sqrt3$ je navadno število, zato je pot hitrost krat čas. Koliko časa mine od $-\pi$ do 0?
+      $$0-(-\pi)=\pi$$
+      Zmnoži:
+      $$\ell=\sqrt3\cdot\pi$$
     check: "integrate(sqrt(3),(t,-pi,0))"
-  - say: "Zdaj $T_3\\left(-1,-1,-\\frac\\pi2\\right)$. Kateri čas je to in kakšna je tam hitrost?"
-    line: "t_3=\\tfrac\\pi2,\\qquad\\dot{\\vec r}\\left(\\tfrac\\pi2\\right)=@"
+  - say: |-
+      Dolžina je končana, zdaj tangentna premica v $T_3\left(-1,-1,-\frac\pi2\right)$. Zanjo rabiš smer, to pa je hitrost v tej točki.
+
+      Iz $-t=-\frac\pi2$ vidiš, da je tam $t=\frac\pi2$. Kakšna je hitrost v tem trenutku?
+    line: "\\dot{\\vec r}\\left(\\tfrac\\pi2\\right)=@"
     answer: "(-1, 1, -1)"
     hint: "Vstavi $\\sin\\frac\\pi2=1$ in $\\cos\\frac\\pi2=0$."
     wrong: {"(-1, -1, -pi/2)": "To je točka, rabiš pa hitrost. Vstavi v odvod."}
+    why: "Na sliki je to puščica, ki se začne v $T_3$."
+    more: |-
+      Premica in ravnina sta v eni sami točki, zato rabiš hitrost samo v tistem trenutku.
+
+      Najprej čas. V $T_3$ je $z=-\frac\pi2$, formula pa je $z=-t$:
+      $$-t=-\tfrac\pi2\;\Rightarrow\;t_3=\tfrac\pi2$$
+      Kot $\frac\pi2$ je 90°, zato:
+      $$\sin\tfrac\pi2=1,\qquad\cos\tfrac\pi2=0$$
+      Vstavi v hitrost $(-\sin t-\cos t,\;\sin t-\cos t,\;-1)$:
+      $$(-1-0,\;1-0,\;-1)=(-1,1,-1)$$
+      Pazi, da vstaviš v odvod. Če vstaviš v $\vec r(t)$, dobiš nazaj točko $T_3$.
     check: "tuple(diff(c,t).subs(t,pi/2) for c in (cos(t)-sin(t), -cos(t)-sin(t), -t))"
-  - say: "**Tangentna premica** gre skozi $T_3$ v smeri hitrosti. Parameter na premici naj bo $u$."
-    line: "\\vec r_T(u)=@"
+  - say: |-
+      **Tangentna premica** gre skozi $T_3$ v smeri hitrosti $(-1,1,-1)$. En korak iz $T_3$ te pripelje v $\left(-1-1,\;-1+1,\;-\frac\pi2-1\right)$.
+
+      Če narediš $u$ korakov, vsako število smeri pomnoži z $u$. Črka je nova, ker je $t$ že čas na krivulji. Kje si takrat? To je $\vec r_T$, mali $T$ pomeni tangento.
+    line: "\\vec r_T=@"
     answer: "(-1-u, -1+u, -pi/2-u)"
-    also: ["(-1+u, -1-u, -pi/2+u)"]
+    also: ["(-1+u, -1-u, -pi/2+u)", "(-1-t, -1+t, -pi/2-t)", "(-1+t, -1-t, -pi/2+t)", "(-1-lambda, -1+lambda, -pi/2-lambda)", "(-1+lambda, -1-lambda, -pi/2+lambda)", "(-1-s, -1+s, -pi/2-s)", "(-1+s, -1-s, -pi/2+s)"]
     hint: "Točka plus $u$ krat smer: prva koordinata je $-1+u\\cdot(-1)$."
-    wrong: {"(-1, 1, -1)": "To je samo smer. Dodaj še točko $T_3$."}
+    wrong: {"(-1, 1, -1)": "To je samo smer. Dodaj še točko $T_3$.", "(-2, 0, -pi/2-1)": "To je en korak. Zapiši za $u$ korakov."}
+    why: "Na sliki je to črna premica skozi $T_3$. Mreža ob njej je ravnina, ki pride na vrsto zdaj."
+    more: |-
+      Za premico rabiš dvoje: točko, kjer začneš, in smer, v katero greš.
+
+      Točka je $T_3\left(-1,-1,-\frac\pi2\right)$, smer pa hitrost $(-1,1,-1)$:
+      $$\vec r_T(u)=\left(-1,-1,-\tfrac\pi2\right)+u\,(-1,1,-1)$$
+      Črka $u$ pove, koliko korakov narediš. Pri $u=0$ stojiš v $T_3$, pri $u=1$ si en korak naprej, pri $u=-1$ en korak nazaj.
+
+      Zapiši vsako koordinato posebej:
+      $$x=-1+u\cdot(-1)=-1-u$$
+      $$y=-1+u\cdot1=-1+u$$
+      $$z=-\tfrac\pi2+u\cdot(-1)=-\tfrac\pi2-u$$
     check: "tuple(p+u*d for p,d in zip((-1,-1,-pi/2),(-1,1,-1)))"
-  - say: "**Normalna ravnina** stoji pravokotno na krivuljo, zato je hitrost kar njena normala: $-x+y-z=d$. Vstavi $T_3$ in zapiši celo enačbo."
-    line: "@"
+  - say: |-
+      Tla na višini 2 imajo enačbo $z=2$, torej $0x+0y+1z=2$. Števila pred $x$, $y$, $z$ so puščica $(0,0,1)$, ki stoji pravokotno na tla. Na papirju je enako: premica $x+y=2$ gre skozi $(2,0)$ in $(0,2)$, puščica $(1,1)$ pa stoji pravokotno nanjo.
+
+      **Normalna ravnina** (mreža na sliki) stoji pravokotno na hitrost $(-1,1,-1)$, zato je $-x+y-z=d$. Tu je $d$ še neznano število, kot 2 pri tleh. $T_3$ leži na ravnini: vstavi jo na levo in dobiš $d$. Zapiši celo enačbo.
+    line: "\\text{Ravnina: }\\;@"
     answer: "-x+y-z=pi/2"
     hint: "$d=-(-1)+(-1)-\\left(-\\frac\\pi2\\right)$"
     wrong: {"-x+y-z=0": "Izračunaj še desno stran: v levo vstavi koordinate $T_3$.", "-x+y-z=-pi/2": "$z=-\\frac\\pi2$ in pred njim je minus, skupaj plus."}
+    more: |-
+      Nariši premico $x+y=2$. Od $(2,0)$ do $(0,2)$ greš 2 v levo in 2 gor, torej pod kotom 45° v levo. Puščica $(1,1)$ gre 1 v desno in 1 gor, torej pod kotom 45° v desno. Med njima ostane pravi kot:
+      $$180°-45°-45°=90°$$
+      V prostoru so števila tri in namesto premice dobiš ravnino:
+      $$ax+by+cz=d$$
+      Puščica $(a,b,c)$ je pravokotna nanjo. Reče se ji **normala**. Tu je normala kar hitrost, $a=-1$, $b=1$, $c=-1$.
+
+      Preveri, da je kot res pravi. Premakni se po ravnini za $(1,1,0)$: $-x+y-z$ se spremeni za $-1+1-0=0$, torej ostaneš na njej. Puščici $(-1,1,-1)$ in $(1,1,0)$ imata kvadrata dolžin 3 in 2. Od konca prve do konca druge je $(2,0,1)$, kvadrat dolžine je 5:
+      $$3+2=5$$
+      Pitagorov izrek drži, zato je med njima pravi kot.
+
+      Zdaj enačba:
+      $$-x+y-z=d$$
+      Točka $T_3$ leži na ravnini, zato mora enačba zanjo držati. Vstavi $x=-1$, $y=-1$, $z=-\frac\pi2$:
+      $$d=-(-1)+(-1)-\left(-\tfrac\pi2\right)$$
+      $$d=1-1+\tfrac\pi2=\tfrac\pi2$$
+      Rezultat:
+      $$-x+y-z=\tfrac\pi2$$
     check: "-(x+1)+(y+1)-(z+pi/2)"
+  written: |-
+    Časa iz tretje koordinate: pri $T_1$ je $-t=0$, zato $t_1=0$. Pri $T_2$ je $-t=\pi$, zato $t_2=-\pi$.
+
+    Vektor hitrosti:
+    $$\dot{\vec r}(t)=(-\sin t-\cos t,\;\sin t-\cos t,\;-1)$$
+    Kvadrati koordinat, ker je $\sin^2t+\cos^2t=1$:
+    $$(-\sin t-\cos t)^2=1+2\sin t\cos t$$
+    $$(\sin t-\cos t)^2=1-2\sin t\cos t$$
+    $$(-1)^2=1$$
+    Srednja člena se izničita:
+    $$|\dot{\vec r}(t)|=\sqrt{1+1+1}=\sqrt3$$
+    Dolžina loka:
+    $$\ell=\int_{-\pi}^0\sqrt3\,dt=\sqrt3\,\pi$$
+    V točki $T_3$ je $-t=-\frac\pi2$, zato $t_3=\frac\pi2$. Smer v tej točki:
+    $$\dot{\vec r}\left(\tfrac\pi2\right)=(-1,1,-1)$$
+    Tangentna premica:
+    $$\vec r_T(u)=\left(-1,-1,-\tfrac\pi2\right)+u\,(-1,1,-1)$$
+    Normalna ravnina ima normalo $(-1,1,-1)$:
+    $$-x+y-z=d$$
+    Vstavim $T_3$:
+    $$d=1-1+\tfrac\pi2=\tfrac\pi2$$
+    $$-x+y-z=\tfrac\pi2$$
+    **Del c).** Pri naravni parametrizaciji je namesto časa $t$ v formulah prepotovana pot $s$, zato je hitrost 1. Tu je hitrost ves čas $\sqrt3$, zato je pot od $t=0$ naprej $s=\sqrt3\,t$. Izrazim čas:
+    $$t=\tfrac{s}{\sqrt3}$$
+    Vstavim ga v $\vec r(t)$. Naravna parametrizacija je $\vec r(s)=(x,y,z)$, kjer je:
+    $$x=\cos\tfrac{s}{\sqrt3}-\sin\tfrac{s}{\sqrt3}$$
+    $$y=-\cos\tfrac{s}{\sqrt3}-\sin\tfrac{s}{\sqrt3}$$
+    $$z=-\tfrac{s}{\sqrt3}$$
 - paper: "K1_2026 no. 1"
   pts: 15
   name: Presek dveh ploskev
   ask: "Poišči parametrizacijo presečišča paraboloida $z=x^2+y^2$ in ravnine $z=2x$."
-  idea: "Ravnina odreže skledo in rob reza je krivulja. Poglej jo od zgoraj: tam je **krožnica**, to pa znaš obhoditi s $\\cos$ in $\\sin$. Isti trik rabiš pozneje pri Stokesu."
+  plain: "Skledo ${z=x^2+y^2}$ (**paraboloid**) poševno prereže ravnina ${z=2x}$. Rob reza je **presečišče**. Zapiši ga kot pot muhe, s tremi formulami za $(x,y,z)$: to je **parametrizacija**."
+  idea: "Od zgoraj je rob reza **krožnica**. Najprej pojdi po njej naokrog, višino dodaj na koncu."
   figure:
     box: [-1.5, 2.5, -2, 2, 0, 5]
-    slide: {name: s, from: 0, to: 2pi, start: 0.8, label: "parameter t"}
+    slide: {name: s, from: 0, to: 2pi, start: 0.8, label: "kot t"}
     items:
     - {surface: "(u cos(v), u sin(v), u^2)", u: [0, 2.1], v: [0, 2pi]}
-    - {surface: "(u, v, 2u)", u: [0, 2.3], v: [-1.5, 1.5]}
+    - {surface: "(u, v, 2u)", u: [0, 2.3], v: [-1.5, 1.5], look: main}
+    - {curve: "(1+cos t, sin t, 2+2cos t)", t: [0, 2pi], look: soft}
     - {curve: "(1+cos t, sin t, 0)", t: [0, 2pi], look: dash, after: 2}
+    - {point: "(1+cos(s), sin(s), 0)", after: 2}
     - {curve: "(1+cos t, sin t, 2+2cos t)", t: [0, 2pi], look: main, after: 4}
     - {point: "(1+cos(s), sin(s), 2+2cos(s))", after: 4}
-  final: {answer: "(1+cos t, sin t, 2+2cos t)", line: "\\vec r(t)=@"}
+  final: {answer: "(1+cos t, sin t, 2+2cos t)", also: ["(1+sin t, cos t, 2+2sin t)", "(1+cos t, -sin t, 2+2cos t)", "(1+cos phi, sin phi, 2+2cos phi)"], line: "\\vec r(t)=@"}
   steps:
-  - say: "Na preseku sta oba $z$ enaka. Izenači ju in se znebiš $z$."
+  - say: |-
+      Enačba pove višino nad točko $(x,y)$. Nad $(1,1)$ je skleda visoka $1^2+1^2=2$, ravnina pa $2\cdot1=2$. Enako visoko, torej se tam sekata.
+
+      Tako je povsod na robu reza: oba $z$ sta enaka. Izenači ju in $z$ izgine.
     line: "x^2+y^2=@"
     answer: "2x"
     hint: "Desna stran druge enačbe $z=2x$."
     wrong: {"z": "Ravno $z$ želiš odstraniti. Zamenjaj ga z $2x$."}
+    more: |-
+      Nad točko $(x,y)$ je skleda visoka $x^2+y^2$, ravnina pa $2x$. Nad $(0,1)$ na primer nista enako visoko: skleda je na višini $0^2+1^2=1$, ravnina na $2\cdot0=0$. Tam se ne sekata.
+
+      Na preseku velja oboje hkrati:
+      $$z=x^2+y^2\quad\text{in}\quad z=2x$$
+      Oba $z$ sta isto število, zato sta enaki tudi desni strani:
+      $$x^2+y^2=2x$$
+      Ostala sta samo $x$ in $y$. To je tisto, kar vidiš, če krivuljo gledaš naravnost od zgoraj.
     check: "2*x"
-  - say: "To je krožnica, le da ji ni videti. Prestavi $2x$ na levo in dopolni do popolnega kvadrata."
+  - say: |-
+      Krožnica s središčem $(a,b)$ in polmerom $R$ ima enačbo $(x-a)^2+(y-b)^2=R^2$. Spravi svojo v to obliko.
+
+      Prestavi $2x$ na levo: $x^2-2x+y^2=0$. V oklepaj gre polovica števila pred $x$. Polovica od $-2$ je $-1$, zato uporabi $(x-1)^2=x^2-2x+1$.
     line: "(x-1)^2+y^2=@"
     answer: "1"
     hint: "$x^2-2x=(x-1)^2-1$"
     wrong: {"0": "$(x-1)^2$ vsebuje še $+1$, ki ga moraš prišteti tudi na desni.", "-1": "Ko $-1$ prestaviš na desno, postane $+1$."}
     why: "Krožnica s središčem $(1,0)$ in polmerom 1. To je črtkana krivulja na sliki."
+    more: |-
+      Iz oblike s kvadratoma takoj prebereš središče in polmer, zato jo želiš. Najprej vse z $x$ na levo:
+      $$x^2-2x+y^2=0$$
+      Poglej, kaj da kvadrat:
+      $$(x-1)^2=x^2-2x+1$$
+      Prva dva člena že imaš, manjka samo $+1$. Prištej ga na obeh straneh, da enačba še velja:
+      $$x^2-2x+1+y^2=1$$
+      $$(x-1)^2+y^2=1$$
+      Zakaj polovica? Pri kvadriranju se število iz oklepaja podvoji:
+      $$(x-a)^2=x^2-2ax+a^2$$
+      Če imaš $x^2-6x$, gre v oklepaj $-3$ in na obeh straneh prišteješ $3^2=9$.
+
+      Primerjaj z $(x-a)^2+(y-b)^2=R^2$: $a=1$, $b=0$ in $R=1$. Temu postopku se reče **dopolnitev do popolnega kvadrata**.
     check: "expand((x-1)**2+y**2-(x**2+y**2-2*x))"
-  - say: "Obhodi jo. Točka na krožnici je središče plus polmer krat $(\\cos t,\\sin t)$."
+  - say: |-
+      Zdaj pojdi po njej naokrog. Črka $t$ je tu kot. Na krožnici s polmerom 1 okoli $(0,0)$ je točka pri kotu $t$ v $(\cos t,\,\sin t)$.
+
+      Tvoja krožnica je enaka, le premaknjena za 1 v desno.
     line: "(x,\\,y)=@"
     answer: "(1+cos t, sin t)"
-    also: ["(1+sin t, cos t)", "(1+cos t, -sin t)"]
+    also: ["(1+sin t, cos t)", "(1+cos t, -sin t)", "(1+cos phi, sin phi)"]
     hint: "Središče je $(1,0)$, polmer 1."
     wrong: {"(cos t, sin t)": "To je krožnica okoli izhodišča. Prištej še središče.", "(cos t-1, sin t)": "Središče je pri $x=+1$."}
+    more: |-
+      Začni s krožnico s polmerom 1 okoli točke $(0,0)$. Točka pri kotu $t$ ima koordinati
+      $$(\cos t,\;\sin t).$$
+      Tako sta kosinus in sinus sploh določena. Ko gre kot $t$ od 0 do $2\pi$, gre točka enkrat naokrog.
+
+      Naša krožnica ima isti polmer, le središče je v $(1,0)$. Zato vsako točko premakneš za 1 v desno:
+      $$(1+\cos t,\;0+\sin t)=(1+\cos t,\;\sin t)$$
+      Preveri v enačbi krožnice:
+      $$(x-1)^2+y^2=\cos^2t+\sin^2t=1$$
+      Kot ima tu isto vlogo kot prej čas: ko ga spreminjaš, se točka premika po krivulji.
     check: "(1+1*cos(t), 0+1*sin(t))"
-  - say: "Manjka še višina. Vzemi preprostejšo ploskev, torej ravnino $z=2x$, in $x=1+\\cos t$."
+  - say: "Manjka še višina. Vzemi preprostejšo ploskev, torej ravnino $z=2x$, in vstavi svoj $x$ iz prejšnjega koraka."
     line: "z=@"
     answer: "2+2cos t"
-    also: ["2+2sin t"]
+    also: ["2+2sin t", "2+2cos phi"]
     hint: "Vstavi $x$ v $2x$."
     wrong: {"1+2cos t": "Z 2 pomnoži oba člena."}
+    why: "Vsaka točka na krožnici ima zdaj svojo višino. To je modra krivulja na sliki."
+    more: |-
+      Zaenkrat imaš krivuljo samo od zgoraj, torej $x$ in $y$. Kako visoko je, pove katerakoli od obeh ploskev, ker krivulja leži na obeh.
+
+      Ravnina je lažja, ker v njej ni kvadratov:
+      $$z=2x$$
+      Vstavi $x=1+\cos t$. Oklepaj je pomemben:
+      $$z=2(1+\cos t)=2+2\cos t$$
     check: "2*(1+cos(t))"
-  - say: Zloži vse tri koordinate skupaj. To je odgovor.
-    line: "\\vec r(t)=@,\\quad 0\\le t<2\\pi"
+  - say: "Na izpitu šteje ena vrstica z vsemi tremi koordinatami in mejama za $t$. Kot gre enkrat naokrog, od 0 do $2\\pi$. Brez mej odgovor ni popoln. Zapiši vse tri koordinate."
+    line: "\\vec r(t)=@,\\;0\\le t<2\\pi"
     answer: "(1+cos t, sin t, 2+2cos t)"
-    also: ["(1+sin t, cos t, 2+2sin t)", "(1+cos t, -sin t, 2+2cos t)"]
+    also: ["(1+sin t, cos t, 2+2sin t)", "(1+cos t, -sin t, 2+2cos t)", "(1+cos phi, sin phi, 2+2cos phi)"]
     hint: "$(x,\\,y,\\,z)$ iz zadnjih dveh korakov."
+    wrong: {"(1+cos t, sin t, 2+2sin t)": "Višina je $2x$. Tvoj $x$ je $1+\\cos t$, zato je $z=2+2\\cos t$.", "(1+sin t, cos t, 2+2cos t)": "Višina je $2x$. Tvoj $x$ je $1+\\sin t$, zato je $z=2+2\\sin t$."}
     why: "Preveri v skledi: $(1+\\cos t)^2+\\sin^2t=2+2\\cos t$. To je res $z$."
+    more: |-
+      Parametrizacija so tri formule v enem oklepaju. Prvi dve sta iz tretjega koraka, zadnja iz četrtega:
+      $$x=1+\cos t,\qquad y=\sin t,\qquad z=2+2\cos t$$
+      Meje $0\le t<2\pi$ povedo, da gre točka natanko enkrat naokrog.
+
+      Preveri še v enačbi sklede, ki je v četrtem koraku ni bilo:
+      $$x^2+y^2=(1+\cos t)^2+\sin^2t$$
+      $$=1+2\cos t+\cos^2t+\sin^2t$$
+      $$=1+2\cos t+1=2+2\cos t$$
+      To je isti $z$, zato krivulja res leži na obeh ploskvah.
     check: "(1+cos(t), sin(t), simplify((1+cos(t))**2+sin(t)**2))"
+  written: |-
+    Na preseku sta $z$ enaka:
+    $$x^2+y^2=2x$$
+    Dopolnim do popolnega kvadrata:
+    $$x^2-2x+1+y^2=1\;\Rightarrow\;(x-1)^2+y^2=1$$
+    Pogled od zgoraj (projekcija na ravnino $xy$) je krožnica s središčem $(1,0)$ in polmerom 1, zato
+    $$x=1+\cos t,\qquad y=\sin t,\qquad0\le t<2\pi.$$
+    Višina iz enačbe ravnine:
+    $$z=2x=2+2\cos t$$
+    Parametrizacija presečišča:
+    $$\vec r(t)=(1+\cos t,\;\sin t,\;2+2\cos t),\quad0\le t<2\pi$$

@@ -253,7 +253,11 @@ def rich(text):
 
     out = html.escape(re.sub(r"\$\$(.+?)\$\$|\$(.+?)\$", keep, str(text).strip(), flags=re.S))
     out = re.sub(r"\n[ \t]*\n", "<br><br>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", out, flags=re.S))
-    out = re.sub("\x00(\\d+)\x00", lambda m: kept[int(m[1])], out)
+    def put(m):   # a short formula keeps the full stop behind it on its line
+        x = kept[int(m[2])]
+        return f'<span class="nb">{m[1]}{x}{m[3]}</span>' if (m[1] or m[3]) and x.startswith("<span") and len(x) < 60 else f"{m[1]}{x}{m[3]}"
+
+    out = re.sub("([(»]?)\x00(\\d+)\x00([.,:;?!)«]*)", put, out)
     return re.sub(r"(<br><br>)?\s*(<div.*?</div>)\s*(<br><br>)?", r"\2", out, flags=re.S)
 
 
@@ -269,6 +273,36 @@ def source(paper):
     return f"Izpit {m[1]}, {m[2]}. rok, naloga {m[3]}" if m else html.escape(paper)
 
 
+def long(text):
+    """Longer text of a guided problem: every paragraph and every formula stands on its own, so that each can be tapped."""
+    parts = re.split(r"<br><br>|(?=<div)|(?<=</div>)", rich(text))
+    return "".join(x if x.startswith("<div") else f"<p>{x.strip()}</p>" for x in parts if x.strip())
+
+
+def one_step(s):
+    s = {k: v for k, v in s.items() if k != "check"}
+    s |= {k: rich(s[k]) for k in ("say", "hint", "why") if k in s} | {k: long(s[k]) for k in ("more",) if k in s}
+    if "answer" in s:
+        s["answer"] = str(s["answer"])
+    if "also" in s:
+        s["also"] = [str(a) for a in s["also"]]
+    if "wrong" in s:
+        s["wrong"] = {str(k): rich(v) for k, v in s["wrong"].items()}
+    if "pick" in s:
+        s["pick"] = [{**o, "a": rich(o["a"]), **({"why": rich(o["why"])} if o.get("why") else {})} for o in s["pick"]]
+    return s
+
+
+def work(x):
+    """What a problem and the start of a topic share: steps and a figure."""
+    fig = x.get("figure")
+    if fig:
+        fig = {**fig, **({"note": rich(fig["note"])} if fig.get("note") else {})}
+        if fig.get("slide"):
+            fig["slide"] = {**fig["slide"], "label": rich(fig["slide"].get("label", fig["slide"]["name"]))}
+    return {"steps": [one_step(s) for s in x["steps"]], **({"figure": fig} if fig else {})}
+
+
 def topics():
     """Guided problems from naloge/."""
     out = {}
@@ -277,28 +311,13 @@ def topics():
             topic = yaml.safe_load(file.read_text())
             tasks = []
             for x in topic["tasks"]:
-                steps = []
-                for s in x["steps"]:
-                    s.pop("check", None)
-                    s = {**s, **{k: rich(s[k]) for k in ("say", "hint", "why") if k in s}}
-                    if "answer" in s:
-                        s["answer"] = str(s["answer"])
-                    if "also" in s:
-                        s["also"] = [str(a) for a in s["also"]]
-                    if "wrong" in s:
-                        s["wrong"] = {str(k): rich(v) for k, v in s["wrong"].items()}
-                    if "pick" in s:
-                        s["pick"] = [{**o, "a": rich(o["a"]), **({"why": rich(o["why"])} if o.get("why") else {})} for o in s["pick"]]
-                    steps.append(s)
-                fig = x.get("figure")
-                if fig:
-                    fig = {**fig, **({"note": rich(fig["note"])} if fig.get("note") else {})}
-                    if fig.get("slide"):
-                        fig["slide"] = {**fig["slide"], "label": rich(fig["slide"].get("label", fig["slide"]["name"]))}
                 final = {**x["final"], "answer": str(x["final"]["answer"])} if x.get("final") else None
-                tasks.append({"name": rich(x["name"]), "source": source(str(x["paper"])), "ask": rich(x["ask"]), "idea": rich(x["idea"]), "steps": steps,
-                              **({"pts": x["pts"]} if x.get("pts") else {}), **({"figure": fig} if fig else {}), **({"final": final} if final else {})})
-            out[topic["id"]] = {"id": topic["id"], "title": rich(topic["title"]), "goal": rich(topic["goal"]), "page": topic["page"], "keys": topic.get("keys", []), "tasks": tasks}
+                tasks.append({"name": rich(x["name"]), "source": source(str(x["paper"])), "ask": rich(x["ask"]), "idea": rich(x["idea"]), **work(x),
+                              **({"pts": x["pts"]} if x.get("pts") else {}), **({"final": final} if final else {}),
+                              **({"plain": rich(x["plain"])} if x.get("plain") else {}), **({"written": long(x["written"])} if x.get("written") else {})})
+            start = topic.get("start")
+            out[topic["id"]] = {"id": topic["id"], "title": rich(topic["title"]), "goal": rich(topic["goal"]), "page": topic["page"], "keys": topic.get("keys", []),
+                                **({"start": {"about": rich(start["about"]), **work(start)}} if start else {}), "tasks": tasks}
         except Exception as e:  # noqa: BLE001
             print(f"left out {file.relative_to(ROOT)}: {type(e).__name__} {e}")
     return out

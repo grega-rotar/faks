@@ -204,8 +204,8 @@ function pageToday() {
   const day = today(), blocks = META.days[day] || [], exam = META.subjects.find((s) => s.exam === day), next = nextExam(), due = dueNow();
   const at = blocks.findIndex((b, i) => !blockDone(day, i, b)), b = blocks[at], later = Object.keys(META.days).find((d) => d > day);
   top_([[L("Danes", "Today"), ""]]);
-  const all = b ? groupsOf(b) : [], now = all.find((x) => !x.done), task = now?.items?.find((x) => !x.done), rest = all.filter((x) => x !== now && !x.done);
-  const big = now ? `<p class="over">${subjectNames(b)}</p><h1>${now.title}</h1><p class="goal">${now.goal || (now.title === b[lang][0] ? "" : b[lang][0])}</p><a class="btn main start" href="${task?.href || now.href}">${task && (task.going || now.items[0].done) ? L("Nadaljuj", "Continue") : L("Začni", "Start")}${icon("right")}</a>${now.items ? trail(now.items, true) : ""}${rest.length ? `<p class="soft then">${L("Potem", "Then")}: ${rest.map((x) => x.title).join(", ")}</p>` : ""}`
+  const all = b ? groupsOf(b) : [], now = all.find((x) => !x.done), task = now?.items && (upNext(now.items) || now.items.find((x) => !x.done)), rest = all.filter((x) => x !== now && !x.done);
+  const big = now ? `<p class="over">${subjectNames(b)}</p><h1>${now.title}</h1><p class="goal">${now.goal || (now.title === b[lang][0] ? "" : b[lang][0])}</p><a class="btn main start" href="${task?.href || now.href}">${task && (task.going || now.items.some((x) => x.done)) ? L("Nadaljuj", "Continue") : L("Začni", "Start")}${icon("right")}</a>${now.items ? trail(now.items, true) : ""}${rest.length ? `<p class="soft then">${L("Potem", "Then")}: ${rest.map((x) => x.title).join(", ")}</p>` : ""}`
     : b ? `<p class="over">${subjectNames(b)}</p><h1>${b[lang][0]}</h1><p class="goal">${b[lang][1] || ""}</p><button class="btn main start" data-act="block" data-day="${day}" data-i="${at}">${L("Opravljeno", "Done")}</button>`
     : `<p class="over">${long(day)}</p><h1>${exam ? `${L("Danes je izpit", "Exam day")}: ${exam.name}` : blocks.length ? L("Za danes je to vse", "That's all for today") : L("Danes je prosto", "Nothing planned today")}</h1>${later ? `<p class="goal">${between(day, later) === 1 ? L("Jutri", "Tomorrow") : long(later)}, ${META.days[later][0].time.split("–")[0]}: ${META.days[later][0][lang][0]}.</p>` : ""}`;
   view.innerHTML = `<div class="glow"></div><div class="today">
@@ -469,7 +469,7 @@ function render(same) {
   const y = scrollY, { page, arg } = r;
   let wait;
   if (r.text) wait = r.page === "vodic" || BY[r.page] || r.page.endsWith("nacrt") ? pageText(page, same ? "" : r.anchor) : lost();
-  else if (page === "r") pageTask(arg, +r.more); else if (page === "") pageToday(); else if (page === "koledar") pageCalendar();
+  else if (page === "r") pageTask(arg, r.more); else if (page === "") pageToday(); else if (page === "koledar") pageCalendar();
   else if (r.subject) arg === "naloge" ? pageProblems(SUB[page]) : arg ? lost() : pageSubject(SUB[page]);
   else if (page === "teme") pageTopics(); else if (page === "tema") pageTopic(arg); else if (page === "izpiti") pagePapers(); else if (page === "izpit") pagePaper(arg);
   else if (page === "napake") pageMistakes(); else if (page === "poskus") pageMock(arg);
