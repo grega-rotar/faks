@@ -1,0 +1,1452 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 6.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[     53022,       1444]
+NotebookOptionsPosition[     47483,       1370]
+NotebookOutlinePosition[     48226,       1395]
+CellTagsIndexPosition[     48183,       1392]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Analiti\[CHacek]na geometrija", "Title",
+ CellChangeTimes->{{3.8126445644183483`*^9, 3.8126445795859623`*^9}},
+ TextAlignment->Center,
+ FontSize->48,
+ FontWeight->"Normal",
+ FontTracking->"Plain",ExpressionUUID->"7a79f9d3-40a8-4907-9312-b50793fe85b8"],
+
+Cell["Krivulje", "Title",
+ CellChangeTimes->{{3.4950134537238784`*^9, 3.495013468835608*^9}, {
+  3.495013966671461*^9, 3.495013975193715*^9}, {3.4950141072836514`*^9, 
+  3.4950141182794623`*^9}, {3.8757604300075035`*^9, 
+  3.8757604400723505`*^9}},ExpressionUUID->"8987336b-5483-49d1-9e8e-\
+5e12d5a14ea9"],
+
+Cell[TextData[StyleBox["Krivulje v ravnini - ponovitev", "Section"]], \
+"Subtitle",
+ CellChangeTimes->{{3.8757605145632324`*^9, 3.8757605145677757`*^9}, 
+   3.8757605462877893`*^9, {3.9057748555141735`*^9, 
+   3.9057748596397*^9}},ExpressionUUID->"df4d272d-1c71-423a-b2a7-\
+6c98b34164a9"],
+
+Cell[TextData[{
+ "Za risanje ",
+ StyleBox["ravninskih",
+  FontWeight->"Bold",
+  FontSlant->"Italic"],
+ " krivulj uporabljamo naslednje ukaze:\n\nKrivuljo podano v ",
+ StyleBox["eksplicitni",
+  FontWeight->"Bold",
+  FontSlant->"Italic"],
+ " obliki nari\[SHacek]emo z ukazom ",
+ StyleBox["Plot",
+  FontFamily->"Consolas",
+  FontSize->14,
+  FontWeight->"Bold"],
+ ".\nKrivuljo podano v ",
+ StyleBox["implicitni",
+  FontWeight->"Bold",
+  FontSlant->"Italic"],
+ " obliki nari\[SHacek]emo z ukazom ",
+ StyleBox["ContourPlot",
+  FontFamily->"Consolas",
+  FontSize->14,
+  FontWeight->"Bold"],
+ ".\nKrivuljo podano v ",
+ StyleBox["parametri\[CHacek]ni",
+  FontWeight->"Bold",
+  FontSlant->"Italic"],
+ " obliki nari\[SHacek]emo z ukazom ",
+ StyleBox["ParametricPlot",
+  FontFamily->"Consolas",
+  FontSize->14,
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.4950145364307346`*^9, 3.4950146514060607`*^9}, {
+  3.495014757067995*^9, 3.495014777186925*^9}, {3.495014807961176*^9, 
+  3.4950148126278863`*^9}, {3.6221616277223606`*^9, 3.6221616554729476`*^9}, {
+  3.8126214494869976`*^9, 3.812621455471262*^9}},
+ FontWeight->"Normal",
+ Background->GrayLevel[
+  0.900008],ExpressionUUID->"69e15707-7eba-4d38-a7b2-5868885929cd"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "Primeri", " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"Sin", "[", "x", "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "0", ",", 
+       RowBox[{"2", "Pi"}]}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"ContourPlot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"x", "^", "2"}], "+", 
+       RowBox[{"y", "^", "2"}]}], "\[Equal]", "1"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+   
+   RowBox[{"ParametricPlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"t", "-", 
+        RowBox[{"Sin", "[", "t", "]"}]}], ",", 
+       RowBox[{"1", "-", 
+        RowBox[{"Cos", "[", "t", "]"}]}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"t", ",", "0", ",", 
+       RowBox[{"6", "Pi"}]}], "}"}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.495014876609888*^9, 3.495014951457514*^9}, {
+  3.495015136583712*^9, 3.495015231640397*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"7df2cd87-490c-48a1-b2a2-742897ae75d5"],
+
+Cell[BoxData[{
+ RowBox[{"?", "Plot"}], "\[IndentingNewLine]", 
+ RowBox[{"?", "ContourPlot"}], "\[IndentingNewLine]", 
+ RowBox[{"?", "ParametricPlot"}]}], "Input",
+ CellChangeTimes->{{3.495014839726853*^9, 3.495014854077488*^9}, {
+  3.4950151486911216`*^9, 3.4950151561318207`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"f3cc2092-20eb-4ec1-975c-45ec5a239c07"],
+
+Cell[TextData[{
+ "Slika v ",
+ StyleBox["Mathematici",
+  FontWeight->"Bold",
+  FontSlant->"Italic"],
+ " je objekt, ki ga lahko poimenujemo.\nObliko krivulje (barva, debelina ...) \
+opi\[SHacek]emo z opcijo ",
+ StyleBox["PlotStyle",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.4950175333400784`*^9, 3.4950175855952177`*^9}, {
+   3.495017640684432*^9, 3.4950176980369005`*^9}, {3.4950177483792896`*^9, 
+   3.495017802416992*^9}, 3.4950178374173203`*^9, 3.495017940094963*^9, {
+   3.6221616658575416`*^9, 3.6221616740570107`*^9}, {3.8126213226625853`*^9, 
+   3.8126213237505703`*^9}},
+ FontWeight->"Normal",
+ Background->GrayLevel[
+  0.900008],ExpressionUUID->"a5c654dd-3cce-46b6-8983-9808c66c20a1"],
+
+Cell[BoxData[
+ RowBox[{"?", "PlotStyle"}]], "Input",
+ CellChangeTimes->{{3.622161688271824*^9, 3.622161694141159*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"85fe24e7-5894-4621-bce4-5fa0ffdab44f"],
+
+Cell[TextData[{
+ "1.a) Nari\[SHacek]ite krivuljo, dano v parametri\[CHacek]ni obliki: ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     RowBox[{
+      RowBox[{"x", "(", "t", ")"}], "=", 
+      RowBox[{"4", 
+       RowBox[{"cos", "(", 
+        SuperscriptBox["t", "1.5"], ")"}]}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"y", "(", "t", ")"}], "=", 
+      RowBox[{"sin", "(", "t", ")"}]}]}],
+    FontFamily->"Consolas",
+    FontWeight->"Bold"], TraditionalForm]],ExpressionUUID->
+  "58eaeb4e-1475-465a-bd86-8caf965dba03"],
+ ".\n         Krivulja naj bo modre barve. Slika naj ima ime ",
+ StyleBox["slika1",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.495015299437885*^9, 3.495015299648187*^9}, {
+  3.4950153767991247`*^9, 3.495015380264107*^9}, {3.6221617500253553`*^9, 
+  3.6221617728896637`*^9}, {3.8126213705019913`*^9, 3.812621372949957*^9}, {
+  3.8126351671699*^9, 3.8126351720577517`*^9}, {3.8126462955214863`*^9, 
+  3.8126463016254015`*^9}},
+ FontWeight->"Normal",
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"514a7258-9182-4946-a4be-b287b21bd2e2"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.6221617353295155`*^9, 
+  3.62216173559353*^9}},ExpressionUUID->"73e5bb7e-0ddc-4c8b-a69e-\
+e530bb40cef6"],
+
+Cell[TextData[{
+ "1.b) Nari\[SHacek]ite krivuljo ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     RowBox[{"y", "(", "x", ")"}], "=", 
+     RowBox[{
+      RowBox[{"x", "/", "4"}], " ", 
+      RowBox[{"sin", "(", 
+       RowBox[{"5", "x"}], ")"}]}]}],
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Consolas",ExpressionUUID->
+  "988d0f49-3c67-4a31-b598-67cb3420bb9c"],
+ ".\n         Krivulja naj bo rde\[CHacek]e barve. Slika naj ima ime ",
+ StyleBox["slika2",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.495015301991557*^9, 3.495015302191845*^9}, {
+  3.495015392531747*^9, 3.4950153930024242`*^9}, {3.6221617787159967`*^9, 
+  3.622161783897293*^9}, {3.8126213774058647`*^9, 3.812621377582902*^9}, {
+  3.812635177433982*^9, 3.8126351789529657`*^9}, {3.8126463462361145`*^9, 
+  3.81264635863243*^9}},
+ FontWeight->"Normal",
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"7ee9c2b0-d475-4d2e-8c5b-5936af24a7c3"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.6221617376496477`*^9, 
+  3.622161737945665*^9}},ExpressionUUID->"bfeed242-4d74-41a0-86a8-\
+2d774393fc2f"],
+
+Cell[TextData[{
+ "1.c) S pomo\[CHacek]jo ukaza ",
+ StyleBox["Show",
+  FontFamily->"Consolas",
+  FontSize->14,
+  FontWeight->"Bold"],
+ " nari\[SHacek]ite obe krivulji na isto sliko."
+}], "Text",
+ CellChangeTimes->{{3.4950153042748404`*^9, 3.4950153044651136`*^9}, {
+  3.4950154010039296`*^9, 3.495015409275824*^9}, {3.8126213828069344`*^9, 
+  3.8126213934861717`*^9}},
+ FontWeight->"Normal",
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"5f6f8309-6ab6-4e1b-95f0-22b8fc595e68"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.622161740255797*^9, 
+  3.622161740521812*^9}},ExpressionUUID->"7d2461cb-da32-467e-a92f-\
+3f54353d4295"],
+
+Cell[TextData[{
+ "2) Doma\[CHacek]a naloga:\[LineSeparator]     Epicikloida je krivulja, ki \
+jo opi\[SHacek]e to\[CHacek]ka kro\[ZHacek]nice, ki se kotali po drugi kro\
+\[ZHacek]nici zunaj nje.\n     Njena parametri\[CHacek]na ena\[CHacek]ba je \n\
+     ",
+ StyleBox["x = (R+r)cos(\[CurlyPhi]) - r cos(",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    FractionBox[
+     RowBox[{"R", "+", "r"}], "r"],
+    FontSize->16], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontWeight->"Bold",ExpressionUUID->"2fd91782-ba7b-4e5e-92c0-80f7e5b131c4"],
+ StyleBox["\[CurlyPhi])",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ StyleBox[",\n",
+  FontFamily->"Consolas"],
+ "     ",
+ StyleBox["y = (R+r)sin(\[CurlyPhi]) - r sin(",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    FractionBox[
+     RowBox[{"R", "+", "r"}], "r"],
+    FontSize->16], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontWeight->"Bold",ExpressionUUID->"22a8a242-6e04-45e8-8324-faa2706eba34"],
+ StyleBox["\[CurlyPhi])",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ ",\n     kjer je:\n     ",
+ StyleBox["R",
+  FontFamily->"Consolas",
+  FontSlant->"Italic"],
+ StyleBox[" ",
+  FontSlant->"Italic"],
+ "polmer mirujo\[CHacek]e kro\[ZHacek]nice,\n     ",
+ StyleBox["r",
+  FontFamily->"Consolas",
+  FontSlant->"Italic"],
+ StyleBox[" ",
+  FontSlant->"Italic"],
+ "polmer kotale\[CHacek]e kro\[ZHacek]nice in\n     ",
+ StyleBox["\[CurlyPhi]",
+  FontFamily->"Consolas"],
+ " polarni kot.\n     \n     Nari\[SHacek]ite epicikloido s pomo\[CHacek]jo \
+ukaza ",
+ StyleBox["ParametricPlot",
+  FontFamily->"Consolas",
+  FontSize->14,
+  FontWeight->"Bold"],
+ "!\n     Razmerje polmerov ",
+ StyleBox["R/r",
+  FontFamily->"Consolas",
+  FontSlant->"Italic"],
+ " naj bo celo \[SHacek]tevilo.\n     Opomba: Merilo v koordinatah x in y se \
+uravnava z opcijo ",
+ StyleBox["AspectRatio",
+  FontFamily->"Consolas",
+  FontSize->14,
+  FontWeight->"Bold"],
+ " (glejte \"Help\")."
+}], "Text",
+ CellChangeTimes->{{3.4950153441822243`*^9, 3.495015362819022*^9}, {
+  3.52717797128125*^9, 3.527178025828125*^9}, {3.6221617993061743`*^9, 
+  3.622161849771061*^9}, {3.8126214686697655`*^9, 3.812621473013709*^9}, {
+  3.812635804458168*^9, 3.812635826293403*^9}, {3.812644632583126*^9, 
+  3.8126446867535295`*^9}, {3.8126447212453413`*^9, 3.8126447363248425`*^9}, {
+  3.812644829260764*^9, 3.8126448308361254`*^9}, {3.8757607009334664`*^9, 
+  3.8757607275086207`*^9}, {3.905774870296542*^9, 3.905774886394573*^9}},
+ FontWeight->"Normal",
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"74ce6a11-51f7-4ab1-a49e-0845b800d2c6"],
+
+Cell[BoxData[
+ RowBox[{"?", 
+  StyleBox["AspectRatio",
+   FontSize->14,
+   FontWeight->"Bold"]}]], "Input",
+ CellChangeTimes->{{3.6221618607766905`*^9, 3.6221618617567463`*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"57c347e0-7bcb-429d-9d4e-7ef41decd0ae"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"R", "=", "6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"r", "=", "2"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"epi", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"R", "+", "r"}], ")"}], " ", 
+       RowBox[{"Cos", "[", "t", "]"}]}], " ", "-", " ", 
+      RowBox[{"r", " ", 
+       RowBox[{"Cos", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"R", "+", "r"}], ")"}], "/", "r"}], " ", "t"}], "]"}]}]}], 
+     ",", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"R", "+", "r"}], ")"}], " ", 
+       RowBox[{"Sin", "[", "t", "]"}]}], " ", "-", " ", 
+      RowBox[{"r", " ", 
+       RowBox[{"Sin", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"R", "+", "r"}], ")"}], "/", "r"}], " ", "t"}], 
+        "]"}]}]}]}], "}"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.622161868167113*^9, 3.622161868538134*^9}, {
+  3.7801932971658554`*^9, 3.780193347413548*^9}, {3.7801933833506145`*^9, 
+  3.7801933944572344`*^9}, {3.905774896943225*^9, 3.9057749091201496`*^9}, {
+  4.0010555557215853`*^9, 
+  4.0010555588521676`*^9}},ExpressionUUID->"5c2483c5-af2f-40f0-b24c-\
+b2b2f19c63d0"],
+
+Cell[TextData[StyleBox["Krivulje v prostoru", "Section"]], "Title",
+ CellChangeTimes->{{3.4950134537238784`*^9, 3.495013468835608*^9}, 
+   3.4950139587901278`*^9, {3.49501414510804*^9, 3.495014153640309*^9}, 
+   3.8126353893825045`*^9},ExpressionUUID->"92fdcf52-8ae1-4567-93d6-\
+41b29566aedd"],
+
+Cell[TextData[{
+ StyleBox["Za risanje (parametri\[CHacek]no podanih) krivulj v prostoru \
+uporabljamo ukaz ",
+  FontFamily->"Source Sans Pro",
+  FontVariations->{"CompatibilityType"->0}],
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Source Sans Pro",
+  FontSize->14,
+  FontWeight->"Bold",
+  FontVariations->{"CompatibilityType"->0}],
+ StyleBox[".",
+  FontFamily->"Source Sans Pro",
+  FontVariations->{"CompatibilityType"->0}]
+}], "Text",
+ CellChangeTimes->{{3.8126354118640356`*^9, 3.8126354432057343`*^9}},
+ FontFamily->"Source Sans Pro ExtraLight",
+ Background->GrayLevel[
+  0.900008],ExpressionUUID->"b4cd73d9-2d9f-48b6-8ff9-fe16b1389d93"],
+
+Cell[BoxData[
+ RowBox[{"?", "ParametricPlot3D"}]], "Input",
+ CellChangeTimes->{{3.495015516860523*^9, 3.4950155181623955`*^9}, {
+  3.81263562894835*^9, 3.812635629668344*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"e9e55f88-2978-4b09-a86d-f3dfa92f63a6"],
+
+Cell[TextData[{
+ "3. a) Z zeleno barvo nari\[SHacek]ite krivuljo ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["r", "\[RightVector]"], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontWeight->"Bold",ExpressionUUID->"128421f7-e8a1-49dc-9b1a-c9f2ad8f9ee5"],
+ StyleBox["(t)=(t cos(t), t sin(t), t)",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ ". (Pomo\[CHacek]: ukaz ",
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ ".)\n     b) Izra\[CHacek]unajte ena\[CHacek]bo tangente na to krivuljo v to\
+\[CHacek]ki ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{
+     FractionBox[
+      RowBox[{"\[Pi]", " ", 
+       SqrtBox["2"]}], "8"], ",", 
+     FractionBox[
+      RowBox[{"\[Pi]", " ", 
+       SqrtBox["2"]}], "8"], ",", 
+     FractionBox["\[Pi]", "4"]}], ")"}], TraditionalForm]], "Input",
+  FontFamily->"Consolas",
+  FontWeight->"Bold",ExpressionUUID->"8c44b974-0b55-491a-abf5-e05fddf28b13"],
+ ".\n     c) Tan",
+ StyleBox["ge",
+  FontWeight->"Normal"],
+ "nto tudi nari\[SHacek]ite z rde\[CHacek]o barvo in prika\[ZHacek]ite oba \
+objekta v isti sliki.\n   \n     ",
+ StyleBox["Rezultat",
+  FontWeight->"Bold"],
+ " (ena\[CHacek]ba tangente):",
+ StyleBox[" ",
+  FontFamily->"Consolas"],
+ Cell[BoxData[
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     FractionBox["\[Pi]", 
+      RowBox[{"4", " ", 
+       SqrtBox["2"]}]], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        FractionBox["1", 
+         SqrtBox["2"]], "-", 
+        FractionBox["\[Pi]", 
+         RowBox[{"4", " ", 
+          SqrtBox["2"]}]]}], ")"}], " ", "t"}]}], ",", 
+    RowBox[{
+     FractionBox["\[Pi]", 
+      RowBox[{"4", " ", 
+       SqrtBox["2"]}]], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        FractionBox["1", 
+         SqrtBox["2"]], "+", 
+        FractionBox["\[Pi]", 
+         RowBox[{"4", " ", 
+          SqrtBox["2"]}]]}], ")"}], " ", "t"}]}], ",", 
+    RowBox[{
+     FractionBox["\[Pi]", "4"], "+", "t"}]}], "}"}]], "Input",
+  FontFamily->"Consolas",
+  FontSize->15,
+  FontWeight->"Plain",ExpressionUUID->"a1882363-134e-4021-a0a9-8fdf3498d57b"]
+}], "Text",
+ CellChangeTimes->{{3.495015659335392*^9, 3.4950157000639567`*^9}, {
+  3.4950157689129567`*^9, 3.4950160173902493`*^9}, {3.52717821434375*^9, 
+  3.527178247546875*^9}, {3.527178713625*^9, 3.527178746390625*^9}, {
+  3.622161895625684*^9, 3.6221619059532743`*^9}, {3.812621510730596*^9, 
+  3.8126215344689465`*^9}, {3.8126358761403337`*^9, 3.812635878704241*^9}, {
+  3.8126360457741404`*^9, 3.812636172709196*^9}, {3.812636344327923*^9, 
+  3.812636349931368*^9}, {3.8126448804101233`*^9, 3.812644886107055*^9}, {
+  3.9066081996994953`*^9, 3.9066082040777903`*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"36c6058f-39da-4f8e-a1d5-4597001479f7"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"r", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"t", " ", 
+       RowBox[{"Cos", "[", "t", "]"}]}], ",", 
+      RowBox[{"t", " ", 
+       RowBox[{"Sin", "[", "t", "]"}]}], ",", "t"}], "}"}]}], ";"}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{3.622161931298724*^9, 3.622161931441732*^9}, {
+  3.9071620236345606`*^9, 
+  3.9071620419996767`*^9}},ExpressionUUID->"9c5ee840-c4ce-453c-b88e-\
+cc22a38cf96f"],
+
+Cell[TextData[{
+ StyleBox["4. Izra\[CHacek]unajte dol\[ZHacek]ino krivulje iz 3. naloge od to\
+\[CHacek]ke ",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["t=0",
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold"],
+ StyleBox[" do to\[CHacek]ke ",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["t=",
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold"],
+ Cell[BoxData[
+  FractionBox[
+   RowBox[{"7", "\[Pi]"}], "11"]],
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold",ExpressionUUID->"df2fb9dc-c19d-4dc4-824c-6a7bcf3c8655"],
+ StyleBox[".\n     \n     ",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["Rezultat",
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold"],
+ StyleBox[": 3.59373",
+  FontFamily->"Source Sans Pro"]
+}], "Text",
+ CellChangeTimes->{{3.4950162101974926`*^9, 3.4950162237770195`*^9}, 
+   3.52717874871875*^9, {3.8126215896279364`*^9, 3.8126215897232466`*^9}, {
+   3.81263637470605*^9, 3.812636406312558*^9}, {3.812636443601709*^9, 
+   3.81263644808208*^9}},
+ FontFamily->"Source Sans Pro ExtraLight",
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"2820f305-58bd-4815-907e-20418a4b05e0"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"r", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"t", " ", 
+       RowBox[{"Cos", "[", "t", "]"}]}], ",", 
+      RowBox[{"t", " ", 
+       RowBox[{"Sin", "[", "t", "]"}]}], ",", "t"}], "}"}]}], ";"}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{3.6221619334818487`*^9, 3.6221619337058616`*^9}, {
+  3.9071620394395394`*^9, 
+  3.907162040912321*^9}},ExpressionUUID->"bc08538d-73cd-4711-8275-\
+a9abdc878e78"],
+
+Cell[TextData[{
+ "5. Doma\[CHacek]a naloga:\n     Izra\[CHacek]unajte dol\[ZHacek]ino loka \
+krivulje\n         ",
+ StyleBox[" ",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["r", "\[RightVector]"], TraditionalForm]],ExpressionUUID->
+  "d2a8a37b-ba4a-4dee-9af1-5d87fa4b7452"],
+ StyleBox["(t) = 1/130(2t-11, 6+log(t), t^2-7)",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "\n     od to\[CHacek]ke ",
+ StyleBox["A(-7/130, 1/130(6+log(2)), -3/130)",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ " do to\[CHacek]ke ",
+ StyleBox["B(3/26, 1/130(6+log(13)), 81/65).",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "\n     \n     ",
+ StyleBox["Rezultat",
+  FontWeight->"Bold"],
+ ": 1.28363"
+}], "Text",
+ CellChangeTimes->{{3.9066081257629175`*^9, 3.9066081615506268`*^9}, {
+  3.906608253112189*^9, 3.9066084614951725`*^9}, {3.9066085224494686`*^9, 
+  3.906608555279058*^9}, {3.906608586909275*^9, 3.9066086491357656`*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"6f198d41-5459-4d88-b34d-903d2895d477"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"r", "=", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"2", "t"}], "-", "11"}], ",", 
+       RowBox[{"6", "+", 
+        RowBox[{"Log", "[", "t", "]"}]}], ",", 
+       RowBox[{
+        RowBox[{"t", "^", "2"}], "-", "7"}]}], "}"}], "/", "130"}]}], ";"}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{4.0010555721173162`*^9, 
+  4.0010555959869566`*^9}},ExpressionUUID->"fc84da71-866d-4121-b5b5-\
+68c766c96394"],
+
+Cell["Ploskve", "Title",
+ CellChangeTimes->{{3.49611954065625*^9, 3.496119550375*^9}, {
+  3.8126445521522093`*^9, 
+  3.8126445526150923`*^9}},ExpressionUUID->"5444eff6-7c3f-4c4e-ae98-\
+d225f929b34c"],
+
+Cell[TextData[{
+ "Osnovna ukaza za risanje ploskev v prostoru sta:\n                          \
+                  \[CHacek]e je ena\[CHacek]ba ploskve ...\n",
+ StyleBox["Plot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "                                       eksplicitna           ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{"z", "=", 
+     RowBox[{"f", "(", 
+      RowBox[{"x", ",", "y"}], ")"}]}],
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Consolas",ExpressionUUID->
+  "02cef6ad-debd-46a8-903c-e60682d90d2f"],
+ "\n",
+ StyleBox["ContourPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "                      implicitna           ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     RowBox[{"F", "(", 
+      RowBox[{"x", ",", "y", ",", "z"}], ")"}], "=", "0"}],
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Consolas",ExpressionUUID->
+  "55d461f7-c13f-4e70-9e1b-58438bcb1ca3"],
+ "\n",
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "         parametri\[CHacek]na      ",
+ StyleBox[" ",
+  FontFamily->"Consolas"],
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     OverscriptBox["r", "\[RightVector]"], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"x", "(", 
+        RowBox[{"u", ",", "v"}], ")"}], ",", 
+       RowBox[{"y", "(", 
+        RowBox[{"u", ",", "v"}], ")"}], ",", 
+       RowBox[{"z", "(", 
+        RowBox[{"u", ",", "v"}], ")"}]}], "}"}]}],
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Consolas",ExpressionUUID->
+  "3b708679-69ae-4e7d-80ad-e24a9e9271bc"]
+}], "Text",
+ CellChangeTimes->{{3.812640876606744*^9, 3.812640908045432*^9}, 
+   3.8126409697016*^9, {3.8126410620057163`*^9, 3.812641062007715*^9}, {
+   3.8126410921481333`*^9, 3.8126411826113653`*^9}, {3.812641214962611*^9, 
+   3.8126412385297623`*^9}, {3.812644905322147*^9, 3.8126449058270483`*^9}, {
+   3.812647160210809*^9, 3.8126472348399467`*^9}, {3.812647280632208*^9, 
+   3.8126473006329527`*^9}, 3.938674339235857*^9},
+ Background->RGBColor[
+  0.9019607843137255, 0.9019607843137255, 
+   0.9019607843137255],ExpressionUUID->"9d475cd9-0b3e-4ba6-99f5-86b6b995fbf9"],
+
+Cell[BoxData[{
+ RowBox[{"?", "Plot3D"}], "\[IndentingNewLine]", 
+ RowBox[{"?", "ContourPlot3D"}], "\[IndentingNewLine]", 
+ RowBox[{"?", "ParametricPlot3D"}]}], "Input",
+ CellChangeTimes->{{3.49612229275*^9, 3.496122331765625*^9}, {
+   3.496122362015625*^9, 3.49612238303125*^9}, 3.9386743296871357`*^9, {
+   3.970113482721706*^9, 
+   3.970113484411211*^9}},ExpressionUUID->"1be6d5be-f1a5-4daa-97e2-\
+e7ea69f6098f"],
+
+Cell[TextData[{
+ "1. a) Nari\[SHacek]ite sto\[ZHacek]ec ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"z", "(", 
+     RowBox[{"x", ",", "y"}], ")"}], "=", 
+    SqrtBox[
+     RowBox[{
+      SuperscriptBox["x", "2"], "+", 
+      SuperscriptBox["y", "2"]}]]}], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontSize->15,
+  FontWeight->"Bold",ExpressionUUID->"faaedc4c-8dd0-4b53-a323-e938327cc667"],
+ " s pomo\[CHacek]jo ukaza ",
+ StyleBox["Plot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ ".\n     b) Lep\[SHacek]a slika sto\[ZHacek]ca nastane z ukazom ",
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ ", \[CHacek]e izberemo za parametra polarne koordinate, zato uporabite \
+\[SHacek]e omenjeni ukaz."
+}], "Text",
+ CellChangeTimes->{{3.4950164012321873`*^9, 3.4950164537877584`*^9}, {
+  3.812621600367123*^9, 3.8126216049260583`*^9}, {3.8126365847034364`*^9, 
+  3.81263659381533*^9}, {3.8126366385687666`*^9, 3.8126366681262665`*^9}, {
+  3.8126367525816374`*^9, 3.812636753477338*^9}, {3.812637082120764*^9, 
+  3.812637096017064*^9}, {3.8126375979717607`*^9, 3.8126375980585246`*^9}, {
+  3.812644954530197*^9, 3.8126449734342203`*^9}, {3.8126461425883904`*^9, 
+  3.8126462011866655`*^9}, {3.906607174616815*^9, 3.9066071762527037`*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"0d8dca24-f93b-4c8d-8343-d5390a1f06a4"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.622161939046167*^9, 
+  3.622161939218177*^9}},ExpressionUUID->"370dfd4b-a3a9-4cb6-9a18-\
+363cf0cff380"],
+
+Cell[TextData[{
+ "2. Nari\[SHacek]ite valj  ",
+ Cell[BoxData[
+  StyleBox[
+   RowBox[{
+    FormBox[
+     SuperscriptBox["x", "2"],
+     TraditionalForm], "+", 
+    FormBox[
+     RowBox[{
+      RowBox[{
+       SuperscriptBox["y", "2"], "=", "1"}], ",", " ", 
+      RowBox[{
+       RowBox[{"-", "3"}], "<", "z", "<", "3"}]}],
+     TraditionalForm]}],
+   FontWeight->"Bold"]],ExpressionUUID->
+  "5a16f68b-6196-41a7-b133-3aa66749bf65"],
+ "  z ukazom ",
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.4950166122255807`*^9, 3.495016634377434*^9}, {
+   3.495017449990227*^9, 3.4950174643208337`*^9}, {3.495018040789755*^9, 
+   3.495018043984349*^9}, {3.495018530704218*^9, 3.495018538545493*^9}, {
+   3.49501863322163*^9, 3.495018655623843*^9}, 3.6221619535379963`*^9, {
+   3.7801924772940855`*^9, 3.780192483552696*^9}, {3.812621630939975*^9, 
+   3.812621631050917*^9}, {3.8126371847925773`*^9, 3.812637249622653*^9}, {
+   3.8126376006030087`*^9, 3.812637600698715*^9}, {3.8126460654884825`*^9, 
+   3.8126460890670605`*^9}, {3.9071620937384872`*^9, 3.9071620954899435`*^9}},
+ 
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"ebcbbba4-4945-4f68-b5c3-28e51fb350de"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.622161951198862*^9, 3.62216195151388*^9}, {
+  3.812637155360955*^9, 
+  3.812637179618091*^9}},ExpressionUUID->"8ff68bc5-a343-4a3f-9d27-\
+be21ebe80279"],
+
+Cell[TextData[{
+ "Primeri osnovnih geometrijskih oblik:\n",
+ StyleBox["ravnina, paraboloid, valj, sfera ",
+  FontWeight->"Bold"]
+}], "Text",
+ CellChangeTimes->{{3.496119651328125*^9, 3.496119654125*^9}, {
+   3.496119954296875*^9, 3.49611995990625*^9}, {3.496120004078125*^9, 
+   3.496120004078125*^9}, {3.496120128359375*^9, 3.4961201648125*^9}, {
+   3.496120249125*^9, 3.496120340890625*^9}, {3.496120398328125*^9, 
+   3.496120573375*^9}, {3.4961206074375*^9, 3.4961207386875*^9}, {
+   3.496120802265625*^9, 3.4961208115625*^9}, {3.496121019*^9, 
+   3.496121019375*^9}, {3.496121059390625*^9, 3.496121086625*^9}, {
+   3.496121117171875*^9, 3.49612114971875*^9}, {3.4961211836875*^9, 
+   3.4961211963125*^9}, {3.496121230875*^9, 3.496121267234375*^9}, {
+   3.496121313734375*^9, 3.496121318171875*^9}, {3.496121403640625*^9, 
+   3.49612142403125*^9}, {3.4961215383125*^9, 3.496121626640625*^9}, {
+   3.496121657125*^9, 3.49612177784375*^9}, {3.496121839609375*^9, 
+   3.496121882015625*^9}, {3.496122173375*^9, 3.496122179484375*^9}, {
+   3.496133834515625*^9, 3.4961338625625*^9}, {3.4961346798125*^9, 
+   3.496134686890625*^9}, 3.49613475265625*^9, 3.780192748900655*^9, {
+   3.8126413876000643`*^9, 3.8126414212066636`*^9}},
+ Background->RGBColor[
+  0.9019607843137255, 0.9019607843137255, 
+   0.9019607843137255],ExpressionUUID->"27c77a0e-cf3c-4b37-8582-e6932bb3dfd1"],
+
+Cell[BoxData[{
+ RowBox[{"ravnina", "=", 
+  RowBox[{"Plot3D", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"4", "x"}], "+", 
+     RowBox[{"7", "y"}]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "3"}], ",", "3"}], "}"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"paraboloid", "=", 
+  RowBox[{"Plot3D", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"x", "^", "2"}], "+", 
+     RowBox[{"y", "^", "2"}]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "3"}], ",", "3"}], "}"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"paraboloid", "=", 
+  RowBox[{"ParametricPlot3D", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"\[Rho]", " ", 
+       RowBox[{"Cos", "[", "\[CurlyPhi]", "]"}]}], ",", 
+      RowBox[{"\[Rho]", " ", 
+       RowBox[{"Sin", "  ", "[", "\[CurlyPhi]", "]"}]}], ",", 
+      RowBox[{"\[Rho]", "^", "2"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"\[CurlyPhi]", ",", "0", ",", 
+      RowBox[{"2", "\[Pi]"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"\[Rho]", ",", "0", ",", "3"}], "}"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"valj", "=", 
+  RowBox[{"ParametricPlot3D", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"2", " ", 
+       RowBox[{"Cos", "[", "\[CurlyPhi]", "]"}]}], ",", 
+      RowBox[{"2", " ", 
+       RowBox[{"Sin", "  ", "[", "\[CurlyPhi]", "]"}]}], ",", "z"}], "}"}], 
+    ",", 
+    RowBox[{"{", 
+     RowBox[{"\[CurlyPhi]", ",", "0", ",", 
+      RowBox[{"2", "\[Pi]"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"z", ",", "0", ",", "9"}], "}"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"sfera", "=", 
+  RowBox[{"ParametricPlot3D", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"3", 
+       RowBox[{"Cos", "[", "\[Theta]", "]"}], 
+       RowBox[{"Cos", "[", "\[CurlyPhi]", "]"}]}], ",", 
+      RowBox[{"3", 
+       RowBox[{"Cos", "[", "\[Theta]", "]"}], 
+       RowBox[{"Sin", "[", "\[CurlyPhi]", "]"}]}], ",", 
+      RowBox[{"3", 
+       RowBox[{"Sin", "[", "\[Theta]", "]"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"\[CurlyPhi]", ",", "0", ",", 
+      RowBox[{"2", "\[Pi]"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"\[Theta]", ",", 
+      RowBox[{
+       RowBox[{"-", "\[Pi]"}], "/", "2"}], ",", 
+      RowBox[{"\[Pi]", "/", "2"}]}], "}"}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.496122789046875*^9, 3.49612306771875*^9}, {
+  3.496123100734375*^9, 3.496123109828125*^9}, {3.4961231543125*^9, 
+  3.496123228046875*^9}, {3.496123282046875*^9, 3.49612332121875*^9}, {
+  3.496123358046875*^9, 3.4961233804375*^9}, {3.496134260296875*^9, 
+  3.496134581625*^9}, {3.49613479546875*^9, 3.496134797453125*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"baa6c120-c4a9-4f06-b39d-3571f38f0103"],
+
+Cell[TextData[{
+ StyleBox["Dodatno (neobvezno):\n",
+  FontWeight->"Bold"],
+ "Veliko ploskev se najbolj naravno parametrizira, \[CHacek]e za parametra \
+izberemo cilindri\[CHacek]ni koordinati ",
+ StyleBox["(\[Rho], \[CurlyPhi])",
+  FontFamily->"Consolas",
+  FontWeight->"Normal"],
+ ", oziroma sferi\[CHacek]ni ",
+ StyleBox["(\[CurlyPhi], \[Theta])",
+  FontFamily->"Consolas",
+  FontWeight->"Normal"],
+ " in uporabimo ukaz ",
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ ".\nZa risanje takih ploskev pa lahko uporabimo tudi ukaza:\n",
+ StyleBox["RevolutionPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "     vrtenina okrog z - osi     ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     RowBox[{"z", "=", 
+      RowBox[{"f", 
+       RowBox[{"(", "\[Rho]", ")"}]}]}], ",", " ", 
+     RowBox[{"0", "<", "\[CurlyPhi]", "<", 
+      RowBox[{"2", "\[Pi]"}]}]}],
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Consolas",ExpressionUUID->
+  "0c663786-3767-4812-80fa-9df41480cf03"],
+ "\n",
+ StyleBox["SphericalPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "           sredi\[SHacek]\[CHacek]na ploskev        ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{"r", "=", 
+     RowBox[{"f", "(", 
+      RowBox[{"\[CurlyPhi]", ",", "\[Theta]"}], ")"}]}],
+    FontFamily->"Consolas",
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontWeight->"Bold",ExpressionUUID->"cf15e650-9f4d-4eab-9b7e-d608f3e71af8"]
+}], "Text",
+ CellChangeTimes->{{3.812641607830305*^9, 3.8126416333243046`*^9}, {
+   3.8126416716439123`*^9, 3.812641677003848*^9}, {3.812641785451769*^9, 
+   3.812641834665883*^9}, 3.812641881034305*^9, {3.812647255797514*^9, 
+   3.8126472676293716`*^9}, {3.8126473457998834`*^9, 3.812647431267332*^9}},
+ Background->RGBColor[
+  0.9019607843137255, 0.9019607843137255, 
+   0.9019607843137255],ExpressionUUID->"3161d97a-1c21-4f0a-9894-632bd1a1f17b"],
+
+Cell[BoxData[{
+ RowBox[{"?", 
+  StyleBox["RevolutionPlot3D",
+   FontFamily->"Courier New",
+   FontSize->14,
+   FontWeight->"Bold"]}], "\[IndentingNewLine]", 
+ StyleBox[
+  RowBox[{
+   StyleBox["?",
+    FontFamily->"Courier New",
+    FontSize->14], "SphericalPlot3D"}],
+  FontWeight->"Bold"]}], "Input",
+ CellChangeTimes->{{3.49612229275*^9, 3.496122331765625*^9}, {
+  3.496122362015625*^9, 3.49612238303125*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"bfa7f386-7fde-4f46-a388-ed439b1f3389"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", "Primeri", " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"polsfera", "=", 
+    RowBox[{"RevolutionPlot3D", "[", 
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"9", "-", 
+        RowBox[{"\[Rho]", "^", "2"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Rho]", ",", "0", ",", "3"}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"sfera", "=", 
+    RowBox[{"SphericalPlot3D", "[", 
+     RowBox[{"3", ",", 
+      RowBox[{"{", 
+       RowBox[{"\[CurlyPhi]", ",", "0", ",", 
+        RowBox[{"2", "\[Pi]"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Theta]", ",", 
+        RowBox[{
+         RowBox[{"-", "\[Pi]"}], "/", "2"}], ",", 
+        RowBox[{"\[Pi]", "/", "2"}]}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"RevolutionPlot3D", "[", 
+    RowBox[{
+     RowBox[{"Sin", "[", "\[Rho]", "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"\[Rho]", ",", "0", ",", 
+       RowBox[{"4", "\[Pi]"}]}], "}"}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.496134807171875*^9, 3.496134807546875*^9}, {
+  3.49613487853125*^9, 3.496135039796875*^9}, {3.496135551265625*^9, 
+  3.496135609640625*^9}, {3.49613567246875*^9, 3.496135678890625*^9}, {
+  3.496135763484375*^9, 
+  3.496135764046875*^9}},ExpressionUUID->"14dcce86-af41-4400-a4db-\
+abd8b14ccec7"],
+
+Cell[TextData[{
+ StyleBox["3. Zgolj predstavitev:\n     a) Zapi\[SHacek]ite \
+parametri\[CHacek]no ena\[CHacek]bo sto\[ZHacek]ca ",
+  FontFamily->"Source Sans Pro"],
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"z", "=", 
+     SqrtBox[
+      RowBox[{
+       SuperscriptBox["x", "2"], "+", 
+       SuperscriptBox["y", "2"]}]]}], ",", " ", 
+    RowBox[{"0", "<", "z", "<", "3"}]}], TraditionalForm]],
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold",ExpressionUUID->"229cc3bc-b805-461d-9e2b-79c1c1c07a95"],
+ StyleBox[". Parametra naj bosta polarni koordinati ",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["(\[Rho],\[CurlyPhi])",
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold"],
+ StyleBox[".\n     b) Nari\[SHacek]ite sto\[ZHacek]ec z ukazom ",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold"],
+ StyleBox[".",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["\n     ",
+  FontFamily->"Source Sans Pro",
+  FontWeight->"Bold"],
+ StyleBox["c) Nari\[SHacek]ite naslednje ",
+  FontFamily->"Source Sans Pro"],
+ StyleBox["koordinatne krivulje",
+  FontFamily->"Source Sans Pro",
+  FontSlant->"Italic"],
+ StyleBox[": ",
+  FontFamily->"Source Sans Pro"],
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     RowBox[{"\[Rho]", "=", "1"}], ",", 
+     StyleBox["2",
+      FontSlant->"Plain"], ",", 
+     RowBox[{
+      StyleBox["3",
+       FontWeight->"Bold"], 
+      StyleBox[";",
+       FontWeight->"Normal"], 
+      StyleBox[" ",
+       FontWeight->"Normal"], 
+      StyleBox[
+       RowBox[{"\[CurlyPhi]", "=", "0"}],
+       FontWeight->"Bold"]}], ",", 
+     FormBox[
+      RowBox[{
+       FractionBox["\[Pi]", "4"], ",", 
+       FractionBox["\[Pi]", "2"]}],
+      TraditionalForm]}],
+    FontWeight->"Bold"], TraditionalForm]],
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "708cf9aa-9ae0-43fe-9677-0fe26b69d22d"],
+ StyleBox[".\n     Sto\[ZHacek]ec in koordinatne krivulje prika\[ZHacek]ite \
+na isti sliki!",
+  FontFamily->"Source Sans Pro"]
+}], "Text",
+ CellChangeTimes->{{3.496119300203125*^9, 3.496119312546875*^9}, {
+   3.496119361875*^9, 3.49611947121875*^9}, {3.49613576890625*^9, 
+   3.49613576921875*^9}, {3.49613587434375*^9, 3.496135874546875*^9}, {
+   3.496136983015625*^9, 3.49613698321875*^9}, {3.496137044296875*^9, 
+   3.49613720084375*^9}, {3.49613726609375*^9, 3.496137272734375*^9}, {
+   3.496213898546875*^9, 3.4962142489375*^9}, 3.7801931801093054`*^9, {
+   3.8126376035067453`*^9, 3.8126376036271524`*^9}, {3.8126420551921387`*^9, 
+   3.8126420634719753`*^9}, {3.812645013329464*^9, 3.812645032424782*^9}, {
+   3.812645136381857*^9, 3.8126451429437017`*^9}, {3.812645195919195*^9, 
+   3.8126452274068017`*^9}, {3.812646040791662*^9, 3.8126460516685266`*^9}, {
+   3.8126464860061173`*^9, 3.8126464866068215`*^9}, 3.812647459801888*^9, {
+   3.8126475019156237`*^9, 3.8126475171042624`*^9}, {3.812647547809876*^9, 
+   3.8126475533869123`*^9}, {3.906607488170579*^9, 3.9066075290797577`*^9}},
+ FontFamily->"Source Sans Pro ExtraLight",
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"2841a7ab-29ee-4e4f-b7ed-ca184a4705ee"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"stozec", "=", 
+   RowBox[{"ParametricPlot3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"r", " ", 
+        RowBox[{"Cos", "[", "fi", "]"}]}], ",", 
+       RowBox[{"r", " ", 
+        RowBox[{"Sin", "[", "fi", "]"}]}], ",", "r"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"fi", ",", "0", ",", 
+       RowBox[{"2", "Pi"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", "0", ",", "3"}], "}"}]}], "]"}]}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"koordinatne", " ", "krivulje"}], ",", " ", 
+    RowBox[{
+     RowBox[{"kjer", " ", "je", " ", "r"}], "=", "konstanta"}]}], " ", 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"r1", "=", 
+   RowBox[{"ParametricPlot3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", " ", 
+        RowBox[{"Cos", "[", "fi", "]"}]}], ",", 
+       RowBox[{"1", " ", 
+        RowBox[{"Sin", "[", "fi", "]"}]}], ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"fi", ",", "0", ",", 
+       RowBox[{"2", "Pi"}]}], "}"}], ",", 
+     RowBox[{"PlotStyle", "->", "Red"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"r2", "=", 
+   RowBox[{"ParametricPlot3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"2", " ", 
+        RowBox[{"Cos", "[", "fi", "]"}]}], ",", 
+       RowBox[{"2", " ", 
+        RowBox[{"Sin", "[", "fi", "]"}]}], ",", "2"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"fi", ",", "0", ",", 
+       RowBox[{"2", "Pi"}]}], "}"}], ",", 
+     RowBox[{"PlotStyle", "->", "Red"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"r3", "=", 
+    RowBox[{"ParametricPlot3D", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"3", " ", 
+         RowBox[{"Cos", "[", "fi", "]"}]}], ",", 
+        RowBox[{"3", " ", 
+         RowBox[{"Sin", "[", "fi", "]"}]}], ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"fi", ",", "0", ",", 
+        RowBox[{"2", "Pi"}]}], "}"}], ",", 
+      RowBox[{"PlotStyle", "->", "Red"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"koordinatne", " ", "krivulje"}], ",", " ", 
+    RowBox[{
+     RowBox[{"kjer", " ", "je", " ", "fi"}], "=", "konstanta"}]}], " ", 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fi1", "=", 
+   RowBox[{"ParametricPlot3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"r", " ", 
+        RowBox[{"Cos", "[", "0", "]"}]}], ",", 
+       RowBox[{"r", " ", 
+        RowBox[{"Sin", "[", "0", "]"}]}], ",", "r"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", "0", ",", "3"}], "}"}], ",", 
+     RowBox[{"PlotStyle", "->", "Green"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fi2", "=", 
+   RowBox[{"ParametricPlot3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"r", " ", 
+        RowBox[{"Cos", "[", 
+         RowBox[{"Pi", "/", "4"}], "]"}]}], ",", 
+       RowBox[{"r", " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"Pi", "/", "4"}], "]"}]}], ",", "r"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", "0", ",", "3"}], "}"}], ",", 
+     RowBox[{"PlotStyle", "->", "Green"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"fi3", "=", 
+    RowBox[{"ParametricPlot3D", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"r", " ", 
+         RowBox[{"Cos", "[", 
+          RowBox[{"Pi", "/", "2"}], "]"}]}], ",", 
+        RowBox[{"r", " ", 
+         RowBox[{"Sin", "[", 
+          RowBox[{"Pi", "/", "2"}], "]"}]}], ",", "r"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"r", ",", "0", ",", "3"}], "}"}], ",", 
+      RowBox[{"PlotStyle", "->", "Green"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Show", "[", 
+  RowBox[{
+  "stozec", ",", "r1", ",", "r2", ",", "r3", ",", "fi1", ",", "fi2", ",", 
+   "fi3"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Show", "[", 
+  RowBox[{"r1", ",", "r2", ",", "r3", ",", "fi1", ",", "fi2", ",", "fi3", ",", 
+   RowBox[{"PlotRange", "->", "All"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.65501362068006*^9, 3.655013620813068*^9}, {
+  3.906607531671669*^9, 
+  3.9066075690930977`*^9}},ExpressionUUID->"862a41e1-06af-476f-8be4-\
+da6e3118ceb2"],
+
+Cell[TextData[{
+ "4. Hiperboli\[CHacek]ni paraboloid  ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"z", "=", 
+     RowBox[{"x", " ", "y"}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"-", "2"}], "<", "x", "<", "2"}], ",", " ", 
+    RowBox[{
+     RowBox[{"-", "2"}], "<", "y", "<", "2"}]}], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontSize->15,
+  FontWeight->"Bold",ExpressionUUID->"3da2005d-0e65-428c-a8c3-7cb17f4278ee"],
+ "  ima obliko sedla.\n     Nari\[SHacek]ite ploskev. Poglejte si tudi opcijo \
+",
+ StyleBox["BoxRatios",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.81264540625971*^9, 3.8126454123051786`*^9}, {
+   3.8126454538434377`*^9, 3.8126455216821327`*^9}, {3.812645552730378*^9, 
+   3.812645595931203*^9}, 3.8126456961544485`*^9, {3.812645960681658*^9, 
+   3.812646019472765*^9}, {3.812646505046879*^9, 3.812646506070865*^9}, {
+   3.812647032975723*^9, 3.812647040040208*^9}, {3.905775023588286*^9, 
+   3.905775028268933*^9}, {3.9066076091742897`*^9, 3.906607664424864*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"216ca253-669e-4551-b396-b333d4fb23b0"],
+
+Cell[BoxData[
+ RowBox[{"?", "BoxRatios"}]], "Input",
+ CellChangeTimes->{{3.496119502890625*^9, 3.49611951084375*^9}, 
+   3.496135798375*^9, {3.9057750350684366`*^9, 3.905775036957446*^9}, {
+   3.906607638119859*^9, 3.9066076394458227`*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"87fb878d-7e34-4c32-8935-39b001581286"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.8126377987883086`*^9, 
+  3.8126377990007524`*^9}},ExpressionUUID->"6bcf0f7d-5222-489c-bd31-\
+74390b19a50a"],
+
+Cell[TextData[{
+ "5. Dan je valj ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      SuperscriptBox["x", "2"], "+", 
+      SuperscriptBox["y", "2"]}], "=", "1"}], ",", " ", 
+    RowBox[{
+     RowBox[{"-", "5"}], "<", "z", "<", "5"}]}], TraditionalForm]],
+  FontFamily->"Consolas",
+  FontSize->15,
+  FontWeight->"Bold",ExpressionUUID->"c728313c-352b-4448-a162-fdec6bc77fac"],
+ ". Nari\[SHacek]ite ga."
+}], "Text",
+ CellChangeTimes->{{3.81264578136477*^9, 3.8126458065358067`*^9}, {
+  3.8126458441981134`*^9, 3.812645846270087*^9}, {3.8126458858985453`*^9, 
+  3.8126459324380145`*^9}, {3.8126469745845966`*^9, 3.812646988152359*^9}, {
+  3.9066076780987988`*^9, 3.906607679364835*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"f5539703-2f92-432a-9220-dfb33a414409"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.655013623454219*^9, 
+  3.6550136235882263`*^9}},ExpressionUUID->"635c7c37-5814-47aa-8d50-\
+bf70905e5106"],
+
+Cell[TextData[{
+ "6. Z ukazom ",
+ StyleBox["ParametricPlot3D",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ " nari\[SHacek]ite krivuljo, ki je prese\[CHacek]i\[SHacek]\[CHacek]e zgoraj \
+omenjenega hiperboli\[CHacek]nega paraboloida in valja.\n     Krivuljo \
+poudarite z debelino in rde\[CHacek]o barvo."
+}], "Text",
+ CellChangeTimes->{{3.8126465373953733`*^9, 3.812646581012932*^9}, 
+   4.001055545061584*^9},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"82d17aa5-69ea-499f-8884-1ee27e8cb071"],
+
+Cell[BoxData[{
+ RowBox[{"?", "Thickness"}], "\[IndentingNewLine]", 
+ RowBox[{"?", "Thick"}]}], "Input",
+ CellChangeTimes->{{3.7801930210039577`*^9, 3.7801930270169687`*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"7136154f-9df0-4756-a95c-eb7d97a5c9b0"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.8126377859654393`*^9, 
+  3.8126377863364687`*^9}},ExpressionUUID->"20e490e3-2e77-415f-beec-\
+fbdfec6c7211"],
+
+Cell[TextData[{
+ "7. Rezultate prej\[SHacek]njih treh nalog (obe ploskvi in njuno prese\
+\[CHacek]i\[SHacek]\[CHacek]e) prika\[ZHacek]ite na isti sliki z ukazom ",
+ StyleBox["Show",
+  FontFamily->"Consolas",
+  FontWeight->"Bold"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.496136997265625*^9, 3.496136997453125*^9}, {
+  3.496137337859375*^9, 3.496137352671875*^9}, {3.8126377442488194`*^9, 
+  3.8126377754005995`*^9}, {3.8126421096072426`*^9, 3.812642123527738*^9}, {
+  3.8126466608359385`*^9, 3.8126466613565063`*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"fce2017b-43c4-4d4d-9324-58cd42f3568f"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.6550136260513673`*^9, 
+  3.6550136262123766`*^9}},ExpressionUUID->"533e3a1a-0ae1-414e-a58c-\
+885b8b711ee8"],
+
+Cell[TextData[{
+ "8. Izra\[CHacek]unajte, pod kak\[SHacek]nim kotom se v to\[CHacek]ki z \
+najve\[CHacek]jo koordinato ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox["z",
+    FontFamily->"Consolas",
+    FontWeight->"Bold"], TraditionalForm]],ExpressionUUID->
+  "a6351a45-acd5-4442-bbcb-b19871dcd476"],
+ " sekata ploskvi ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{
+     RowBox[{
+      SuperscriptBox["x", "2"], "+", 
+      SuperscriptBox["y", "2"]}], "=", 
+     StyleBox["1",
+      FontSlant->"Plain"]}],
+    FontFamily->"Consolas",
+    FontWeight->"Bold"], TraditionalForm]],ExpressionUUID->
+  "e0085011-1d5b-49e6-a35c-16777a192b52"],
+ " in ",
+ Cell[BoxData[
+  FormBox[
+   StyleBox[
+    RowBox[{"z", "=", 
+     RowBox[{"x", " ", "y"}]}],
+    FontFamily->"Consolas",
+    FontWeight->"Bold"], TraditionalForm]],ExpressionUUID->
+  "0105c9ea-7e08-4944-9cb8-cae07db3ae51"],
+ ".\n   \n   ",
+ StyleBox["Rezultat",
+  FontWeight->"Bold"],
+ ": ",
+ Cell[BoxData[
+  FractionBox["\[Pi]", "4"]],
+  FontFamily->"Consolas",
+  FontWeight->"Bold",ExpressionUUID->"1f7549d3-fd7b-48d5-8613-deb6c7587808"]
+}], "Text",
+ CellChangeTimes->{{3.4961370018125*^9, 3.49613700196875*^9}, {
+  3.780193207925956*^9, 3.7801932099549594`*^9}, {3.8126377486329355`*^9, 
+  3.8126377487297688`*^9}, {3.8126421266711063`*^9, 3.8126421599489756`*^9}, {
+  3.8126467548002243`*^9, 3.8126468143390245`*^9}, {3.8126469270815945`*^9, 
+  3.8126469353890257`*^9}},
+ Background->RGBColor[
+  0.87, 0.94, 1],ExpressionUUID->"d63612c0-0094-4980-9fcd-42e9d435b595"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.655013628490507*^9, 
+  3.6550136286605167`*^9}},ExpressionUUID->"db96c695-e1df-4fd3-92f9-\
+12dd7c0d8410"]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{814, 853},
+WindowMargins->{{Automatic, 140}, {13, Automatic}},
+PrivateNotebookOptions->{"VersionedStylesheet"->{"Default.nb"[8.] -> False}},
+ShowSelection->True,
+ShowCellLabel->True,
+ShowCellTags->False,
+FrontEndVersion->"12.1 for Microsoft Windows (64-bit) (June 19, 2020)",
+StyleDefinitions->"Default.nb",
+PrivateNotebookOptions -> {"ColorPalette" -> {RGBColor, -1}},
+RenderingOptions -> {"ObjectDithering" -> True},
+RenderingOptions -> {"RasterDithering" -> False},
+ExpressionUUID->"330b51ac-f32f-4802-b037-2020035891e5"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[545, 20, 257, 5, 100, "Title",ExpressionUUID->"7a79f9d3-40a8-4907-9312-b50793fe85b8"],
+Cell[805, 27, 305, 5, 96, "Title",ExpressionUUID->"8987336b-5483-49d1-9e8e-5e12d5a14ea9"],
+Cell[1113, 34, 288, 5, 58, "Subtitle",ExpressionUUID->"df4d272d-1c71-423a-b2a7-6c98b34164a9"],
+Cell[1404, 41, 1224, 40, 138, "Text",ExpressionUUID->"69e15707-7eba-4d38-a7b2-5868885929cd"],
+Cell[2631, 83, 1248, 36, 86, "Input",ExpressionUUID->"7df2cd87-490c-48a1-b2a2-742897ae75d5"],
+Cell[3882, 121, 359, 6, 67, "Input",ExpressionUUID->"f3cc2092-20eb-4ec1-975c-45ec5a239c07"],
+Cell[4244, 129, 739, 19, 72, "Text",ExpressionUUID->"a5c654dd-3cce-46b6-8983-9808c66c20a1"],
+Cell[4986, 150, 196, 3, 28, "Input",ExpressionUUID->"85fe24e7-5894-4621-bce4-5fa0ffdab44f"],
+Cell[5185, 155, 1120, 30, 76, "Text",ExpressionUUID->"514a7258-9182-4946-a4be-b287b21bd2e2"],
+Cell[6308, 187, 153, 3, 28, "Input",ExpressionUUID->"73e5bb7e-0ddc-4c8b-a69e-e530bb40cef6"],
+Cell[6464, 192, 983, 27, 72, "Text",ExpressionUUID->"7ee9c2b0-d475-4d2e-8c5b-5936af24a7c3"],
+Cell[7450, 221, 154, 3, 28, "Input",ExpressionUUID->"bfeed242-4d74-41a0-86a8-2d774393fc2f"],
+Cell[7607, 226, 486, 13, 50, "Text",ExpressionUUID->"5f6f8309-6ab6-4e1b-95f0-22b8fc595e68"],
+Cell[8096, 241, 152, 3, 28, "Input",ExpressionUUID->"7d2461cb-da32-467e-a92f-3f54353d4295"],
+Cell[8251, 246, 2656, 78, 328, "Text",ExpressionUUID->"74ce6a11-51f7-4ab1-a49e-0845b800d2c6"],
+Cell[10910, 326, 255, 6, 28, "Input",ExpressionUUID->"57c347e0-7bcb-429d-9d4e-7ef41decd0ae"],
+Cell[11168, 334, 1285, 38, 67, "Input",ExpressionUUID->"5c2483c5-af2f-40f0-b24c-b2b2f19c63d0"],
+Cell[12456, 374, 293, 4, 76, "Title",ExpressionUUID->"92fdcf52-8ae1-4567-93d6-41b29566aedd"],
+Cell[12752, 380, 642, 17, 50, "Text",ExpressionUUID->"b4cd73d9-2d9f-48b6-8ff9-fe16b1389d93"],
+Cell[13397, 399, 253, 4, 28, "Input",ExpressionUUID->"e9e55f88-2978-4b09-a86d-f3dfa92f63a6"],
+Cell[13653, 405, 2773, 81, 157, "Text",ExpressionUUID->"36c6058f-39da-4f8e-a1d5-4597001479f7"],
+Cell[16429, 488, 471, 14, 48, "Input",ExpressionUUID->"9c5ee840-c4ce-453c-b88e-cc22a38cf96f"],
+Cell[16903, 504, 1121, 31, 102, "Text",ExpressionUUID->"2820f305-58bd-4815-907e-20418a4b05e0"],
+Cell[18027, 537, 473, 14, 48, "Input",ExpressionUUID->"bc08538d-73cd-4711-8275-a9abdc878e78"],
+Cell[18503, 553, 1071, 30, 160, "Text",ExpressionUUID->"6f198d41-5459-4d88-b34d-903d2895d477"],
+Cell[19577, 585, 501, 16, 48, "Input",ExpressionUUID->"fc84da71-866d-4121-b5b5-68c766c96394"],
+Cell[20081, 603, 199, 4, 96, "Title",ExpressionUUID->"5444eff6-7c3f-4c4e-ae98-d225f929b34c"],
+Cell[20283, 609, 2171, 62, 138, "Text",ExpressionUUID->"9d475cd9-0b3e-4ba6-99f5-86b6b995fbf9"],
+Cell[22457, 673, 414, 8, 67, "Input",ExpressionUUID->"1be6d5be-f1a5-4daa-97e2-e7ea69f6098f"],
+Cell[22874, 683, 1381, 33, 100, "Text",ExpressionUUID->"0d8dca24-f93b-4c8d-8343-d5390a1f06a4"],
+Cell[24258, 718, 152, 3, 28, "Input",ExpressionUUID->"370dfd4b-a3a9-4cb6-9a18-363cf0cff380"],
+Cell[24413, 723, 1236, 33, 50, "Text",ExpressionUUID->"ebcbbba4-4945-4f68-b5c3-28e51fb350de"],
+Cell[25652, 758, 200, 4, 28, "Input",ExpressionUUID->"8ff68bc5-a343-4a3f-9d27-be21ebe80279"],
+Cell[25855, 764, 1372, 23, 72, "Text",ExpressionUUID->"27c77a0e-cf3c-4b37-8582-e6932bb3dfd1"],
+Cell[27230, 789, 2946, 83, 105, "Input",ExpressionUUID->"baa6c120-c4a9-4f06-b39d-3571f38f0103"],
+Cell[30179, 874, 1948, 55, 160, "Text",ExpressionUUID->"3161d97a-1c21-4f0a-9894-632bd1a1f17b"],
+Cell[32130, 931, 489, 14, 48, "Input",ExpressionUUID->"bfa7f386-7fde-4f46-a388-ed439b1f3389"],
+Cell[32622, 947, 1347, 36, 86, "Input",ExpressionUUID->"14dcce86-af41-4400-a4db-abd8b14ccec7"],
+Cell[33972, 985, 3130, 81, 175, "Text",ExpressionUUID->"2841a7ab-29ee-4e4f-b7ed-ca184a4705ee"],
+Cell[37105, 1068, 4409, 132, 276, "Input",ExpressionUUID->"862a41e1-06af-476f-8be4-da6e3118ceb2"],
+Cell[41517, 1202, 1139, 28, 72, "Text",ExpressionUUID->"216ca253-669e-4551-b396-b333d4fb23b0"],
+Cell[42659, 1232, 318, 5, 28, "Input",ExpressionUUID->"87fb878d-7e34-4c32-8935-39b001581286"],
+Cell[42980, 1239, 156, 3, 28, "Input",ExpressionUUID->"6bcf0f7d-5222-489c-bd31-74390b19a50a"],
+Cell[43139, 1244, 800, 21, 50, "Text",ExpressionUUID->"f5539703-2f92-432a-9220-dfb33a414409"],
+Cell[43942, 1267, 154, 3, 28, "Input",ExpressionUUID->"635c7c37-5814-47aa-8d50-bf70905e5106"],
+Cell[44099, 1272, 512, 12, 94, "Text",ExpressionUUID->"82d17aa5-69ea-499f-8884-1ee27e8cb071"],
+Cell[44614, 1286, 252, 4, 48, "Input",ExpressionUUID->"7136154f-9df0-4756-a95c-eb7d97a5c9b0"],
+Cell[44869, 1292, 156, 3, 28, "Input",ExpressionUUID->"20e490e3-2e77-415f-beec-fbdfec6c7211"],
+Cell[45028, 1297, 612, 13, 50, "Text",ExpressionUUID->"fce2017b-43c4-4d4d-9324-58cd42f3568f"],
+Cell[45643, 1312, 156, 3, 28, "Input",ExpressionUUID->"533e3a1a-0ae1-414e-a58c-885b8b711ee8"],
+Cell[45802, 1317, 1520, 46, 100, "Text",ExpressionUUID->"d63612c0-0094-4980-9fcd-42e9d435b595"],
+Cell[47325, 1365, 154, 3, 28, "Input",ExpressionUUID->"db96c695-e1df-4fd3-92f9-12dd7c0d8410"]
+}
+]
+*)
+
