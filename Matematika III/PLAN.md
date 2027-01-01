@@ -784,7 +784,7 @@ Two papers, each corrected slowly, teach you more than five in a hurry. Spend th
 
 | Your result | What to do |
 |---|---|
-| Under 40 | no new mocks, go back to steps 10, 13 and 14 |
+| Under 40 | skip the Sunday mock. Use that morning for steps 13 and 14, then the weakest of steps 1–3 |
 | 40–60 | redo every question you lost points on, then the next mock |
 | Over 60 | keep going, work on speed |
 

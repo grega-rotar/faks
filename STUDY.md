@@ -228,7 +228,7 @@ On class days there is only an evening block. Move the blocks if they don't fit 
 | **Sat 16 Jan** | 09:00–12:00 | Mat III | Full exam 2023_3, then correct it | Only the A4 sheet and handbook, no calculator. Write every mistake in the error log. |
 |  | 14:00–17:00 | Mat III | Repair | The two steps where you lost the most points: lesson again, then three problems each. |
 |  | 18:00–19:30 | KS | Applications and DNS, then practice | [KS lesson L11](<Komunikacijski sistemi/LESSONS.md>) (P8a, P8b). |
-| **Sun 17 Jan** | 09:00–12:00 | Mat III | Full exam 2024_3, then correct it | Same rules as the real exam. Finish the A4 sheet. |
+| **Sun 17 Jan** | 09:00–12:00 | Mat III | Full exam 2024_3, then correct it | Same rules as the real exam. Finish the A4 sheet. Under 40 points yesterday: skip this mock and repeat steps 13 and 14, then your weakest of 1–3. |
 |  | 14:00–17:00 | Mat III | Error log and theory | Redo old mistakes. Explain each theorem out loud: what it says, when it applies. Stop by 17:00 and sleep. |
 
 </details>
