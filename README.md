@@ -4,7 +4,7 @@
 
 **Notes, labs, assignments and past exams. One folder per subject.**
 
-[Exam plan](#exam-plan-winter-2027) · [Study plan](#study-plan) · [Checklist](#checklist) · [Subjects](#subjects) · [Matematika III by topic](#matematika-iii-by-topic) · [All exam dates](#all-winter-exam-dates)
+[Exam plan](#exam-plan-winter-2027) · [Study plan](#study-plan) · [**How to learn it all**](STUDY.md) · [Checklist](#checklist) · [Subjects](#subjects) · [Matematika III by topic](#matematika-iii-by-topic) · [All exam dates](#all-winter-exam-dates)
 
 </div>
 
@@ -29,15 +29,18 @@ Start with past papers or solved problems. Go back to the lectures only for what
 
 | Days | Main focus | Also |
 |---|---|---|
-| 1–3 Jan | **Matematika III:** curves, surfaces, integrals with a parameter | 1 h KS + 1 h OE II a day |
-| 4–6 Jan | **Matematika III:** double and triple integrals | 1 h KS + 1 h OE II a day |
-| 7–10 Jan | **Matematika III:** vector fields, line and surface integrals | 1 h KS + 1 h OE II a day |
-| 11–13 Jan | **Matematika III:** complex analysis | 1 h KS + 1 h OE II a day, Mathematica labs |
-| 14–17 Jan | **Matematika III:** full past exams, newest first | 1 h KS a day, DS exam prep on 15 Jan |
+| 1–4 Jan | **Matematika III:** curves, surfaces, integrals with a parameter, double and triple integrals | KS and OE II, 45 min each on free days |
+| 5–9 Jan | **Matematika III:** vector fields, line and surface integrals, Green, Gauss, Stokes | KS or OE II, 45 min a day |
+| 9–11 Jan | **Matematika III:** complex analysis | KS or OE II, 45 min a day |
+| 12–13 Jan | **Matematika III:** Mathematica labs, A4 formula sheet | KS or OE II, 45 min a day |
+| 14–17 Jan | **Matematika III:** full past exams | KS, DS exam prep on 15 Jan |
 | 18–19 Jan | **Komunikacijski sistemi** (from the afternoon of the 18th) | |
-| 21–26 Jan | **Osnove elektrotehnike II:** past exams | |
+| 21–26 Jan | **Osnove elektrotehnike II:** by topic, then full past exams | |
 | 28 Jan–1 Feb | **Digitalne strukture:** Zbirka | |
 | 3–10 Feb | **Meritve:** Zbirka | |
+
+> [!TIP]
+> **[STUDY.md](STUDY.md)** has the details: what each exam asks, how to study, how to picture every topic, and the exact exercises for each day.
 
 ## Checklist
 
