@@ -99,16 +99,16 @@ const NOTES = json("faks-notes") || {};
 function explain(after, what, how) {
   const near = after.nextElementSibling; if (near?.classList.contains("ex")) near.remove();
   const ex = document.createElement("div"); ex.className = "ex"; const turns = [], stop = new AbortController(); ex.stop = stop;
-  ex.innerHTML = `<button class="x" type="button" aria-label="${L("Zapri razlago", "Close")}">${icon("close")}</button><div class="said" aria-live="polite"></div><div class="next" hidden></div>`;
+  ex.innerHTML = `<button class="x" type="button" aria-label="${L("Zapri razlago", "Close")}">${icon("close")}</button><div class="said" aria-live="polite"></div><div class="then" hidden></div>`;
   after.insertAdjacentElement("afterend", ex); after.classList.add("asked");
   $(".x", ex).onclick = () => { stop.abort(); ex.remove(); after.classList.remove("asked"); };
   const first = { explain: L(`Ne razumem tega dela: «${what}». Razloži ga.`, `I don't understand this part: «${what}». Explain it.`), example: L(`Pokaži mi to na čisto preprostem primeru s številkami: «${what}».`, `Show this with a very simple example: «${what}».`), draw: L(`Nariši živi graf, na katerem se vidi, kaj pomeni: «${what}».`, `Draw a live figure that shows what this means: «${what}».`) };
   const go = async (text) => {
-    turns.push({ me: 1, text }); const out = document.createElement("div"); out.className = "answer"; out.innerHTML = DOTS; if (turns.length > 1) $(".said", ex).append(Object.assign(document.createElement("hr"), {})); $(".said", ex).append(out); $(".next", ex).hidden = true;
+    turns.push({ me: 1, text }); const out = document.createElement("div"); out.className = "answer"; out.innerHTML = DOTS; if (turns.length > 1) $(".said", ex).append(Object.assign(document.createElement("hr"), {})); $(".said", ex).append(out); $(".then", ex).hidden = true;
     const k = `${how}|${what}`.slice(0, 400), kept = turns.length === 1 ? NOTES[k] : null;
     try { const got = kept || (await stream(turns, (x) => answerInto(out, x, true), stop)); turns.push({ text: got }); answerInto(out, got); if (turns.length === 2) { NOTES[k] = got; const ks = Object.keys(NOTES); if (ks.length > 120) delete NOTES[ks[0]]; store("faks-notes", JSON.stringify(NOTES)); } }
     catch (e) { if (stop.signal.aborted) return; turns.pop(); out.innerHTML = `<p>${esc(sorry(e))}</p><button class="btn" type="button">${L("Poskusi znova", "Try again")}</button>`; $("button", out).onclick = () => { out.remove(); go(text); }; return; }
-    const next = $(".next", ex); next.hidden = false;
+    const next = $(".then", ex); next.hidden = false;
     next.innerHTML = [["simple", L("Še preprosteje", "Simpler")], ["example", L("Na primeru", "Example")], ["draw", L("Nariši", "Draw it")], ["talk", L("Vprašaj naprej", "Ask more")]].map(([a, b]) => `<button type="button" data-n="${a}">${b}</button>`).join("");
     next.onclick = (e) => { const n = e.target.closest("[data-n]")?.dataset.n; if (n === "simple") go(L("Še vedno ne razumem. Povej še preprosteje, z vsakdanjo primero.", "I still don't get it. Say it more simply, with an everyday comparison.")); else if (n === "example") go(L("Pokaži na čisto preprostem primeru s številkami.", "Show it with very simple numbers.")); else if (n === "draw") go(L("Nariši živi graf, ki to pokaže.", "Draw a live figure that shows this.")); else if (n === "talk") { thread(); TALK.list.push(...turns); keepTalk(); talk(); ACT.chat(true); } };
   };
