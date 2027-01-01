@@ -142,7 +142,7 @@ tasks:
     wrong: {"18^2/R": "Na $R$ ni vseh 18 V, del jih ostane na $3\\ \\Omega$.", "18^2/(R+3)": "To je moč na obeh uporih skupaj. Samo na $R$ je $R\\,I^2$.", "R*18/(R+3)": "To je napetost na $R$. Za moč tok kvadriraj."}
     why: "Premakni drsnik: pri majhnem $R$ ni napetosti, pri velikem ni toka. Vmes je vrh."
     check: "V=solve((32-x)/4-x/12-(x-6)/R, x)[0]; factor((V-6)**2/R)"
-  - say: "Kje je vrh? Enačba $P'(R)=0$ da vedno isti odgovor: takrat je $R$ enak upornosti $R_\\mathrm{Th}$ nadomestnega vira. Te ni treba vsakič odvajati."
+  - say: "Kje je vrh? Enačba $P'(R)=0$ da vedno isti odgovor: takrat je $R$ enak upornosti $R_\\mathrm{Th}$ nadomestnega vira. Odvajati ti torej ni treba."
     line: "R=@\\ \\Omega"
     answer: "3"
     hint: "$R_\\mathrm{Th}$ je iz četrtega koraka."

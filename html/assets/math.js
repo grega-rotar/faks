@@ -6,7 +6,7 @@
   const UNI = { "π": " pi ", "φ": " phi ", "ϕ": " phi ", "ϑ": " theta ", "θ": " theta ", "α": " alpha ", "β": " beta ", "λ": " lambda ", "ω": " omega ", "ρ": " rho ", "ε": " eps ", "μ": " mu ", "√": " sqrt ", "°": "*pi/180", "·": "*", "×": "*", "−": "-", "–": "-", "²": "^2", "³": "^3", "⁴": "^4", "[": "(", "]": ")", "{": "(", "}": ")", ":": "/", ";": "," };
   const WORDS = [...FUN, ...Object.keys(GREEK)].sort((a, b) => b.length - a.length);
   function tokens(text, comma) {
-    const s = [...String(text)].map((c) => UNI[c] ?? c).join("").replace(/\*\*/g, "^").replace(comma ? /^(\s*-?\d+),(\d+)\s*$/ : /(?!)/, "$1.$2"), out = [];
+    const s = [...String(text)].map((c) => UNI[c] ?? c).join("").replace(/\*\*/g, "^").replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, "$1").replace(comma ? /^(\s*-?\d+),(\d+)\s*$/ : /(?!)/, "$1.$2"), out = [];
     for (let i = 0; i < s.length;) {
       const rest = s.slice(i), num = rest.match(/^\d+(\.\d+)?/);
       if (/^\s/.test(rest)) { i++; continue; }
