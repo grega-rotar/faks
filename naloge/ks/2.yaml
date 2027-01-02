@@ -3,337 +3,914 @@ title: Omrežja, sloji, dvojiški zapis
 goal: Iz bitov prebereš omrežje in broadcast naslov ter slediš paketu skozi sloje.
 page: ks/1-2
 keys: ["^"]
+start:
+  about: "Na izpitu dobiš naslov naprave, na primer $130.32.132.11/24$. Vprašajo te, **v katerem omrežju** je in **koliko naprav** gre vanj. Ta naslov je iz Vadnice, zbirke nalog k vaji 5. Razvozlaj ga po en majhen korak naenkrat."
+  figure:
+    box: [0, 8, 0, 7]
+    axes: ["", ""]
+    slide: {name: s, from: 0, to: 255, start: 11, label: "zadnje število"}
+    note: Zgoraj je cel naslov, pod njim zadnje število z biti. Nad vsakim mestom je njegova vrednost.
+    items:
+    - {curve: "(0.925+0.654(abs(cos t+0.7071)-abs(cos t-0.7071)), 5.95+0.318(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {arrow: "(0, 0)", at: "(0.2, 5.5)", label: "130"}
+    - {curve: "(2.975+0.654(abs(cos t+0.7071)-abs(cos t-0.7071)), 5.95+0.318(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {arrow: "(0, 0)", at: "(2.25, 5.5)", label: "32"}
+    - {curve: "(5.025+0.654(abs(cos t+0.7071)-abs(cos t-0.7071)), 5.95+0.318(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {arrow: "(0, 0)", at: "(4.3, 5.5)", label: "132"}
+    - {curve: "(7.075+0.654(abs(cos t+0.7071)-abs(cos t-0.7071)), 5.95+0.318(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {arrow: "(0, 0)", at: "(6.35, 5.5-500(1+(abs(s-11)-0.5)/abs(abs(s-11)-0.5)))", label: "11"}
+    - {arrow: "(0, 0)", at: "(6.35, 5.5-500(1+(s-0.5)/abs(s-0.5)))", label: "0"}
+    - {arrow: "(0, 0)", at: "(6.35, 5.5-500(1-(s-254.5)/abs(s-254.5)))", label: "255"}
+    - {curve: "(6.15-6.15t, 5.4-0.7t)", t: [0, 1], look: soft}
+    - {curve: "(8, 5.4-0.7t)", t: [0, 1], look: soft}
+    - {arrow: "(0, 0)", at: "(-0.2, 6.4)", label: "omrežje", after: 4}
+    - {arrow: "(0, 0)", at: "(5.95, 6.4)", label: "naprava", after: 4}
+    - {curve: "(6.05, t)", t: [5.3, 6.6], look: dark, after: 4}
+    - {curve: "(4+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(0+t-arctan(tan(pi t))/pi, 3.3+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(0.5+0.325((1-sin(pi (s+0.5)/128)/abs(sin(pi (s+0.5)/128)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/128)/abs(sin(pi (s+0.5)/128)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(0, 2.8-900(1-(1-sin(pi (s+0.5)/128)/abs(sin(pi (s+0.5)/128)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(0, 2.8-900((1-sin(pi (s+0.5)/128)/abs(sin(pi (s+0.5)/128)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(-0.1, 3.8)", label: "128"}
+    - {area: "(1.5+0.325((1-sin(pi (s+0.5)/64)/abs(sin(pi (s+0.5)/64)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/64)/abs(sin(pi (s+0.5)/64)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(1, 2.8-900(1-(1-sin(pi (s+0.5)/64)/abs(sin(pi (s+0.5)/64)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(1, 2.8-900((1-sin(pi (s+0.5)/64)/abs(sin(pi (s+0.5)/64)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(0.9, 3.8)", label: "64"}
+    - {area: "(2.5+0.325((1-sin(pi (s+0.5)/32)/abs(sin(pi (s+0.5)/32)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/32)/abs(sin(pi (s+0.5)/32)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(2, 2.8-900(1-(1-sin(pi (s+0.5)/32)/abs(sin(pi (s+0.5)/32)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(2, 2.8-900((1-sin(pi (s+0.5)/32)/abs(sin(pi (s+0.5)/32)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(1.9, 3.8)", label: "32"}
+    - {area: "(3.5+0.325((1-sin(pi (s+0.5)/16)/abs(sin(pi (s+0.5)/16)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/16)/abs(sin(pi (s+0.5)/16)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(3, 2.8-900(1-(1-sin(pi (s+0.5)/16)/abs(sin(pi (s+0.5)/16)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(3, 2.8-900((1-sin(pi (s+0.5)/16)/abs(sin(pi (s+0.5)/16)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(2.9, 3.8)", label: "16"}
+    - {area: "(4.5+0.325((1-sin(pi (s+0.5)/8)/abs(sin(pi (s+0.5)/8)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/8)/abs(sin(pi (s+0.5)/8)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(4, 2.8-900(1-(1-sin(pi (s+0.5)/8)/abs(sin(pi (s+0.5)/8)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(4, 2.8-900((1-sin(pi (s+0.5)/8)/abs(sin(pi (s+0.5)/8)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(3.9, 3.8)", label: "8"}
+    - {area: "(5.5+0.325((1-sin(pi (s+0.5)/4)/abs(sin(pi (s+0.5)/4)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/4)/abs(sin(pi (s+0.5)/4)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(5, 2.8-900(1-(1-sin(pi (s+0.5)/4)/abs(sin(pi (s+0.5)/4)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(5, 2.8-900((1-sin(pi (s+0.5)/4)/abs(sin(pi (s+0.5)/4)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(4.9, 3.8)", label: "4"}
+    - {area: "(6.5+0.325((1-sin(pi (s+0.5)/2)/abs(sin(pi (s+0.5)/2)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/2)/abs(sin(pi (s+0.5)/2)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(6, 2.8-900(1-(1-sin(pi (s+0.5)/2)/abs(sin(pi (s+0.5)/2)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(6, 2.8-900((1-sin(pi (s+0.5)/2)/abs(sin(pi (s+0.5)/2)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(5.9, 3.8)", label: "2"}
+    - {area: "(7.5+0.325((1-sin(pi (s+0.5)/1)/abs(sin(pi (s+0.5)/1)))/2)(abs(cos t+0.7071)-abs(cos t-0.7071)), 3.3+0.311((1-sin(pi (s+0.5)/1)/abs(sin(pi (s+0.5)/1)))/2)(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(7, 2.8-900(1-(1-sin(pi (s+0.5)/1)/abs(sin(pi (s+0.5)/1)))/2))", label: "1"}
+    - {arrow: "(0, 0)", at: "(7, 2.8-900((1-sin(pi (s+0.5)/1)/abs(sin(pi (s+0.5)/1)))/2))", label: "0"}
+    - {arrow: "(0, 0)", at: "(6.9, 3.8)", label: "1"}
+    - {curve: "(t, 1.5)", t: [0, 8], look: dark, after: 6}
+    - {point: "(8s/255, 1.5)", after: 6}
+    - {arrow: "(0, 0)", at: "(-0.3, 0.65)", label: "0", after: 6}
+    - {arrow: "(0, 0)", at: "(7.1, 0.65)", label: "255", after: 7}
+    - {arrow: "(0, 0)", at: "(-0.3, 0.1)", label: "Network ID", after: 7}
+    - {arrow: "(0, 0)", at: "(5.9, 0.1)", label: "broadcast", after: 7}
+  steps:
+  - say: |-
+      Vsaka naprava v omrežju ima **naslov IP**: štiri števila s pikami, tu $130.32.132.11$. Računalnik jih hrani samo z ničlami in enicami. Ena taka ničla ali enica je **bit**.
+
+      V številu 352 so mesta vredna 100, 10 in 1. Pri bitih je vsako mesto vredno dvakrat toliko kot njegov desni sosed: z desne 1, 2, 4, 8, 16 in tako naprej.
+
+      Na sliki je zadnje število naslova. Seštej vrednosti mest, kjer stoji 1. BIN pomeni zapis z biti, DEC običajno število.
+    line: "00001011\\ \\text{(BIN)}=@\\ \\text{(DEC)}"
+    answer: "11"
+    hint: "Enice stojijo na mestih 8, 2 in 1."
+    wrong: {"13": "Mesta štej z desne: zadnje je vredno 1, predzadnje 2, četrto z desne 8.", "3": "Toliko je enic. Seštej njihove vrednosti: 8, 2 in 1.", "1011": "To so še vedno biti. Seštej, koliko je vredna vsaka enica."}
+    why: "Zapisu z biti se reče **dvojiški zapis**, običajnemu **desetiški zapis**."
+    more: |-
+      Pri običajnih številih si tega ne povemo več, a velja:
+      $$352=3\cdot100+5\cdot10+2\cdot1$$
+      Vsako mesto ima svojo vrednost. Pri bitih je enako, le vrednosti so druge. Začneš desno z 1 in jih podvajaš:
+      $$1,\;2,\;4,\;8,\;16,\;32,\;64,\;128$$
+      Zapiši jih nad bite, največjo na levo:
+      $$\begin{array}{cccccccc}128&64&32&16&8&4&2&1\\0&0&0&0&1&0&1&1\end{array}$$
+      Kjer je 1, vrednost vzameš. Kjer je 0, je ne:
+      $$8+2+1=11$$
+    check: "int('00001011', 2)"
+  - say: |-
+      Zdaj obratno. Tretje število naslova, 132, zapiši z osmimi biti, skupaj in brez presledkov.
+
+      Začni pri največji vrednosti. 128 gre v 132, zato zapiši 1. Ostane $132-128=4$. Potem po vrsti poskusi 64, 32, 16, 8, 4, 2 in 1. Če vrednost gre v to, kar je ostalo, zapiši 1 in jo odštej. Če ne gre, zapiši 0.
+    line: "132\\ \\text{(DEC)}=@\\ \\text{(BIN)}"
+    answer: "10000100"
+    hint: "$132=128+4$. Enici sta torej samo na mestih 128 in 4."
+    wrong:
+      "1000100": "Prva enica mora stati na mestu 128, torej čisto na levi. Za njo so do mesta 4 štiri ničle, vseh bitov je osem."
+      "10000010": "To je 130. Ostanek je 4, zato druga enica stoji na mestu 4."
+      "00100001": "Vrstni red je obrnjen. Mesto 128 je prvo z leve."
+      "1000*100": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."
+    why: "Preveri: $128+4=132$. Osem bitov skupaj je **oktet**."
+    more: |-
+      Sprašuješ se vedno isto: ali vrednost gre v to, kar je ostalo?
+      $$\begin{array}{r|c|r}\text{mesto}&\text{bit}&\text{ostane}\\\hline128&1&4\\64&0&4\\32&0&4\\16&0&4\\8&0&4\\4&1&0\\2&0&0\\1&0&0\end{array}$$
+      Pri 128 odšteješ:
+      $$132-128=4$$
+      64, 32, 16 in 8 so večje od 4, zato so tam ničle. Štiri gre v 4 in ne ostane nič.
+
+      Bite preberi od zgoraj navzdol:
+      $$10000100$$
+      Zakaj začneš pri največji? Ker imajo vsa manjša mesta skupaj manj od nje. Brez 128 prideš največ do $64+32+16+8+4+2+1=127$, to pa je za 132 premalo.
+    check: "int(bin(132)[2:])"
+  - say: "Vsako od štirih števil naslova je zapisano z enim oktetom, torej z osmimi biti. Koliko bitov ima cel naslov?"
+    line: "4\\cdot8=@"
+    answer: "32"
+    hint: "Štirikrat po osem."
+    wrong: {"8": "Toliko jih ima eno število. Naslov ima štiri.", "12": "Štiri skupine po osem bitov zmnoži, ne seštej."}
+    why: "Vsak tak naslov ima 32 bitov. Številka 32 pride prav pri skoraj vsakem računu."
+    check: "4*len(format(132, '08b'))"
+  - say: |-
+      Kaj pa $/24$ na koncu? Spomni se na telefonsko številko: najprej je koda države, potem oseba. Tudi naslov ima dva dela. Najprej je omrežje, potem naprava v njem.
+
+      $/24$ pove, da prvih 24 bitov z leve pripada omrežju. Koliko celih števil naslova je to?
+    line: "24:8=@"
+    answer: "3"
+    hint: "Eno število ima 8 bitov."
+    wrong: {"24": "To je število bitov. Vsako število naslova jih ima 8.", "1": "Eno število ostane za napravo. Koliko jih je pred njim?"}
+    why: "Meja je za tretjim številom. Na sliki je to črna črta: levo je omrežje $130.32.132$, desno naprava 11."
+    more: |-
+      Poševnica tu ne pomeni deljenja. Zapis $/24$ je samo oznaka za dolžino omrežnega dela.
+
+      Bite šteješ z leve. Prvo število jih porabi 8, prvi dve 16, prva tri pa:
+      $$8+8+8=24$$
+      Omrežni del se torej konča točno za tretjim številom:
+      $$130.32.132\;|\;11$$
+      Za napravo ostane:
+      $$32-24=8\ \text{bitov}$$
+    check: "Integer(24)/8"
+  - say: "Naprave v istem omrežju imajo enak ves omrežni del, razlikujejo se samo desno od meje. Katera naprava je v istem omrežju kot $130.32.132.11/24$?"
+    pick:
+    - {a: "130.32.133.11", why: "Zadnje število je enako, a to je del za napravo. Tretje število je drugo, zato je to drugo omrežje."}
+    - {a: "130.32.132.200", ok: true}
+    - {a: "131.32.132.11", why: "Prvo število je že drugačno. Omrežni del so prva tri."}
+    hint: "Primerjaj samo prva tri števila."
+    why: "Takemu omrežju rečemo tudi **podomrežje**, ker je kos večjega. Desni del, po katerem se naprave ločijo, je **Host ID**."
+    more: |-
+      Postavi naslove enega pod drugega in potegni mejo za tretjim številom:
+      $$130.32.132\;|\;11$$
+      $$130.32.132\;|\;200$$
+      $$130.32.133\;|\;11$$
+      Prva dva imata na levi isto. Tretji ima na levi 133 namesto 132.
+
+      Kako daleč narazen sta števili na desni, ni pomembno. 11 in 200 sta v istem omrežju, 132 in 133 na levi pa pomenita dve različni omrežji.
+  - say: |-
+      Koliko različnih naslovov je v tem omrežju? Za napravo je ostalo 8 bitov.
+
+      Z enim bitom zapišeš 2 možnosti: 0 in 1. Z dvema 4: 00, 01, 10 in 11. Vsak nov bit število možnosti podvoji.
+    line: "2^8=@"
+    answer: "256"
+    hint: "2, 4, 8, 16, 32, 64, 128 in še enkrat podvoji."
+    wrong: {"16": "$2^8$ ni $2\\cdot8$. Dvojko osemkrat zmnožiš samo s sabo.", "255": "To je največje število. Šteje pa tudi 0, zato je možnosti ena več.", "128": "To je $2^7$. Podvoji še enkrat."}
+    why: "Vse te možnosti so zdaj na sliki. Povleci drsnik in pika gre po njih od prve do zadnje. Ustavi kjerkoli in seštej vrednosti mest z enico: toliko je takrat zadnje število."
+    more: |-
+      Zakaj se podvoji? Vzemi vse možnosti z dvema bitoma in spredaj dodaj nov bit. Lahko je 0 ali 1:
+      $$000,\;001,\;010,\;011$$
+      $$100,\;101,\;110,\;111$$
+      Iz štirih jih je nastalo osem. Zato z $n$ biti zapišeš $2^n$ različnih števil.
+
+      Za osem bitov:
+      $$2^8=2\cdot2\cdot2\cdot2\cdot2\cdot2\cdot2\cdot2=256$$
+    check: "2**(32-24)"
+  - say: |-
+      Prva možnost so same ničle, torej 0. Zadnja so same enice. Koliko je to?
+
+      Ni treba seštevati. Poglej manjši primer: $111$ je $4+2+1=7$, za ena manj od 8, ki bi bila naslednja vrednost mesta. Pri osmih enicah bi bila naslednja vrednost 256.
+    line: "11111111\\ \\text{(BIN)}=@\\ \\text{(DEC)}"
+    answer: "255"
+    hint: "Ena manj od 256."
+    wrong: {"256": "Toliko je vseh možnosti, od 0 naprej. Zadnja je zato ena manj.", "128": "To je samo prva enica. Šteje vseh osem.", "8": "Toliko je enic. Šteje njihova vrednost."}
+    why: "Zato v naslovu IP nikoli ne vidiš števila nad 255. Na sliki imata prva in zadnja možnost zdaj svoje ime. Zakaj, izveš takoj."
+    more: |-
+      Lahko sešteješ tudi po vrsti:
+      $$128+64+32+16=240$$
+      $$8+4+2+1=15$$
+      $$240+15=255$$
+      Bližnjica da isto hitreje. Nizu samih enic prištej 1 in dobiš naslednjo vrednost mesta:
+      $$7+1=8,\qquad15+1=16,\qquad255+1=256$$
+      Zato je osem enic:
+      $$2^8-1=256-1=255$$
+      Ista bližnjica pride prav pri zadnjem naslovu omrežja.
+    check: "int('1'*8, 2)"
+  - say: |-
+      Prvi in zadnji naslov sta zasedena. $130.32.132.0$ je ime celega omrežja, **Network ID**. $130.32.132.255$ je naslov za sporočilo vsem napravam naenkrat, **broadcast**.
+
+      Nobena naprava ju ne sme imeti. Koliko naslovov ostane za naprave?
+    line: "256-2=@"
+    answer: "254"
+    hint: "Od vseh naslovov odštej dva."
+    wrong: {"255": "Odpadeta dva: prvi in zadnji.", "253": "Odpadeta samo prvi in zadnji. 0 je med vsemi 256 naslovi že všteta."}
+    why: "To so **uporabni naslovi**. Zdaj znaš vse, kar rabiš za prvo nalogo: bite, mejo, prvi in zadnji naslov."
+    more: |-
+      Vsi naslovi v omrežju gredo od 0 do 255 na zadnjem mestu. Skupaj jih je 256.
+
+      Prvi, $130.32.132.0$, pomeni omrežje kot celoto. Tako kot ime ulice ni nobena hiša na njej.
+
+      Zadnji, $130.32.132.255$, je kot zvočnik v stavbi: kdor pošlje nanj, doseže vse hkrati.
+
+      Napravam ostanejo naslovi od $130.32.132.1$ do $130.32.132.254$:
+      $$2^8-2=256-2=254$$
+    check: "import ipaddress\nlen(list(ipaddress.ip_network('130.32.132.0/24').hosts()))"
 tasks:
 - paper: "Vaja 5, avditorna, str. 5"
   name: Dva naslova, isto omrežje?
   ask: |-
     Dana sta naslova $193.77.79.5/24$ in $193.77.79.50/24$.
     Ali spadata v isto podomrežje in zakaj? V katerem delu se razlikujeta? Kateri parametri omrežja so za oba enaki in kateri različni?
-  idea: "Maska /24 pove, da prvih 24 od 32 bitov pripada omrežju, ostali pa napravi. Odgovore zato vidiš šele v bitih. Naslov IP so štiri števila, vsako je en **oktet**, torej 8 bitov. Mesta v oktetu so vredna (imajo uteži) $128,\ 64,\ 32,\ 16,\ 8,\ 4,\ 2,\ 1$."
+  plain: "Dve napravi imata skoraj enak naslov. Sta v istem manjšem omrežju (**podomrežju**)? **Parametri omrežja** so vse, kar izračunaš iz naslova in $/24$: ime omrežja, naslov za vse in število naprav. Kaj od tega je za obe enako?"
+  idea: "Napravi sta v istem omrežju, če imata **enake vse bite levo od meje**. Zato naslova zapiši z biti in potegni mejo."
   figure:
-    box: [0.5, 23, 1, 9]
+    box: [-8.5, 8.5, 0, 13]
     axes: ["", ""]
-    note: Zadnja dva okteta. Polno polje je 1, prazno 0. Navpična črta je meja maske.
+    note: Zadnja dva okteta vsakega naslova. Polno polje je 1, prazno 0.
     items:
-    - {point: "(0.8, 7.28)", label: ".79.5"}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 8+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 8+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft}
-    - {area: "(7.3+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 8+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {area: "(11.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 8+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 8+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 8+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft}
-    - {area: "(19.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 8+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi]}
-    - {area: "(21.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 8+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi]}
-    - {point: "(0.8, 5.78)", label: ".79.50"}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 6.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 6.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft}
-    - {area: "(7.3+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 6.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {area: "(11.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 6.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 6.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 6.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft}
-    - {area: "(17.3+0.92(abs(cos t+0.5)-abs(cos t-0.5)), 6.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 1}
-    - {area: "(20.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 6.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 1}
-    - {point: "(0.8, 4.28)", label: "maska", after: 3}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 3}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 3}
-    - {area: "(9.8+3.92(abs(cos t+0.5)-abs(cos t-0.5)), 5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 3}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 3}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 3}
-    - {curve: "(14.05, t)", t: [4.2, 8.8], look: dark, after: 3}
-    - {curve: "(14.05, t)", t: [2.8, 4.2], look: dark, after: 5}
-    - {curve: "(14.05, t)", t: [1.3, 2.8], look: dark, after: 6}
-    - {point: "(0.8, 2.78)", label: "omrežje", after: 5}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 5}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 3.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 5}
-    - {area: "(7.3+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 5}
-    - {area: "(11.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 5}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 5}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 3.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 5}
-    - {point: "(0.8, 1.28)", label: "broadcast", after: 6}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 6}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 2+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 6}
-    - {area: "(7.3+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 6}
-    - {area: "(11.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 6}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 6}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 2+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 6}
-    - {area: "(18.3+3.92(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 6}
+    - {arrow: "(0, 0)", at: "(-8.8, 12.4)", label: "193.77.79.5"}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 11.9+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(-6.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {area: "(-2.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 11.9+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(5.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {area: "(7.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(-8.8, 9.8)", label: "193.77.79.50"}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 9.3+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(-6.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {area: "(-2.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 9.3+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(3.3+0.665(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {area: "(6.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {arrow: "(0, 0)", at: "(-8.8, 7.2)", label: "maska /24", after: 3}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 3}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 6.7+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 3}
+    - {area: "(-4.3+2.786(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 3}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 3}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 6.7+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 3}
+    - {arrow: "(0, 0)", at: "(-8.8, 4.6)", label: "Network ID", after: 5}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 5}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 4.1+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 5}
+    - {area: "(-6.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 5}
+    - {area: "(-2.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 5}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 5}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 4.1+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 5}
+    - {arrow: "(0, 0)", at: "(-8.8, 2)", label: "broadcast", after: 6}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 6}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 1.5+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 6}
+    - {area: "(-6.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 6}
+    - {area: "(-2.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 6}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 6}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 1.5+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 6}
+    - {area: "(4.3+2.786(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 6}
+    - {curve: "(0, t)", t: [5.95, 12.65], look: dark, after: 3}
+    - {curve: "(0, t)", t: [3.35, 5.95], look: dark, after: 5}
+    - {curve: "(0, t)", t: [0.75, 3.35], look: dark, after: 6}
   steps:
-  - say: "Zapiši 50 z 8 biti. Začni pri največji uteži, ki gre v 50, in nadaljuj z ostankom. Bite piši skupaj, brez presledka."
+  - say: |-
+      O omrežju odločajo biti, zato naslova zapiši z njimi. 193 in 77 sta v obeh enaka, zato sta na sliki samo zadnja dva **okteta**, skupini po osem bitov. Petica je že vpisana, $5=4+1$, drugi okteti so še prazni.
+
+      Zdaj 50. Mesta so z leve vredna 128, 64, 32, 16, 8, 4, 2, 1. Kjer gre vrednost v to, kar je ostalo, zapiši 1 in jo odštej, drugje 0. Bite piši skupaj.
     line: "50\\ \\text{(DEC)}=@\\ \\text{(BIN)}"
     answer: "00110010"
-    hint: "$50=32+16+2$. Pri teh utežeh napiši 1, drugje 0."
+    hint: "$50=32+16+2$. Na teh mestih napiši 1, drugje 0."
     wrong:
-      "01001100": "Biti so v obratnem vrstnem redu. Utež 128 je prva z leve."
-      "00010010": "To je 18. Manjka utež 32."
+      "01001100": "Biti so v obratnem vrstnem redu. Mesto 128 je prvo z leve."
+      "00010010": "To je 18. Manjka enica na mestu 32."
       "11*10": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."
-      "00110100": "To je 52. Ostanek po 32 in 16 je 2, ne 4."
-    why: "5 je že na sliki: $4+1$, torej 00000101. Ničle spredaj na papirju vedno napiši."
+      "00110100": "To je 52. Ko odšteješ 32 in 16, ostane 2, ne 4."
+    why: "Preveri: $32+16+2=50$. Petdesetica je zdaj na sliki. Na papir napiši tudi ničle spredaj, da jih je osem."
+    more: |-
+      DEC pomeni običajni zapis, BIN zapis z biti. Pojdi po mestih od leve:
+      $$\begin{array}{r|c|r}\text{mesto}&\text{bit}&\text{ostane}\\\hline128&0&50\\64&0&50\\32&1&18\\16&1&2\\8&0&2\\4&0&2\\2&1&0\\1&0&0\end{array}$$
+      128 in 64 sta večja od 50, zato sta tam ničli. Potem:
+      $$50-32=18$$
+      $$18-16=2$$
+      8 in 4 sta večja od 2, zato spet ničli. Dva gre v 2 in ne ostane nič.
+
+      Bite preberi od zgoraj navzdol:
+      $$50=00110010$$
     check: "int(bin(50)[2:])"
-  - say: "Še 79. Bližnjica z vaj: štiri enice na desni, 1111, so $16-1=15$. Koliko potem še manjka do 79?"
+  - say: |-
+      Še 79. Tudi to število je v obeh naslovih enako, a stoji tik pred mejo $/24$, zato ga rabiš na sliki.
+
+      Začni spet od leve. 128 ne gre v 79, 64 gre in ostane $79-64=15$. Od tu je bližnjica: $8+4+2+1=15$, zato so na zadnjih štirih mestih same enice.
     line: "79\\ \\text{(DEC)}=@\\ \\text{(BIN)}"
     answer: "01001111"
-    hint: "$79-15=64$. Dodaj enico pri uteži 64."
+    hint: "$79=64+15$. 32 in 16 sta večja od 15, zato sta tam ničli."
     wrong:
-      "10001111": "Prva z leve je utež 128. Enica mora biti pri 64, eno mesto bolj desno."
+      "10001111": "Prvo z leve je mesto 128. Enica mora biti na mestu 64, eno bolj desno."
       "100*1111": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."
-      "00101111": "To je 47. Enica stoji pri uteži 32, biti mora pri 64."
+      "00101111": "To je 47. Enica stoji na mestu 32, biti mora na mestu 64."
+    why: "Zdaj sta na sliki oba naslova cela. Manjka še meja med omrežjem in napravo."
+    more: |-
+      Pojdi po mestih od leve:
+      $$\begin{array}{r|c|r}\text{mesto}&\text{bit}&\text{ostane}\\\hline128&0&79\\64&1&15\\32&0&15\\16&0&15\\8&1&7\\4&1&3\\2&1&1\\1&1&0\end{array}$$
+      Zadnjih štirih mest ni treba računati posebej. Same enice na desni so vedno za ena manj od naslednje vrednosti mesta:
+      $$1111=16-1=15$$
+      Zato so po ostanku 15 na zadnjih štirih mestih same enice:
+      $$79=64+15=01001111$$
     check: "int(bin(79)[2:])"
-  - say: "Zdaj **maska**. /24 pomeni 24 enic z leve, torej so prvi trije okteti same enice. Koliko je poln oktet desetiško?"
+  - say: |-
+      Kje je meja, pove **maska podomrežja**. To je 32 bitov: enica pomeni »ta bit je omrežje«, ničla »ta bit je naprava«.
+
+      $/24$ pomeni 24 enic z leve, torej so prvi trije okteti same enice, zadnji pa same ničle. Masko pišemo tudi z običajnimi števili. Koliko je oktet samih enic?
     line: "11111111\\ \\text{(BIN)}=@\\ \\text{(DEC)}"
     answer: "255"
-    hint: "Ista bližnjica: 8 enic je ena manj od $2^8$."
+    hint: "Osem enic je ena manj od $2^8=256$."
     wrong:
-      "256": "Toliko je vseh možnih vrednosti, od 0 do 255. Največja je ena manj."
-      "128": "To je samo prva utež. Seštej vseh osem."
-    why: "Maska je torej 255.255.255.0."
+      "256": "Toliko je vseh možnosti, od 0 do 255. Največja je ena manj."
+      "128": "To je samo prva enica. Seštej vseh osem."
+    why: "Maska $/24$ je torej $255.255.255.0$. Številu 24 se reče **dolžina maske**. Na sliki je nova vrstica. Meja, črna črta, je tam, kjer se enice končajo."
+    more: |-
+      Maska je nalepka nad naslovom. Nad vsakim bitom pove, komu pripada.
+
+      Z biti je taka, meja je pri znaku |:
+      $$11111111\ 11111111\ 11111111\,|\,00000000$$
+      Oktet samih enic je:
+      $$128+64+32+16+8+4+2+1=255$$
+      Oktet samih ničel je 0. Masko zato zapišeš tako:
+      $$255.255.255.0$$
+      $/24$ in $255.255.255.0$ sta dva zapisa iste maske.
     check: "2**8-1"
-  - say: "Poglej sliko levo od črte. Ali sta naslova v istem podomrežju?"
+  - say: "Poglej sliko levo od črte in primerjaj prvi vrstici. Napravi sta v istem podomrežju, če imata tam enake vse bite. Ali sta?"
     pick:
-    - {a: "Ne, ker sta zadnja okteta različna", why: "Zadnji oktet je desno od meje in pove samo, katera naprava je to."}
+    - {a: "Ne, ker sta zadnja okteta različna", why: "Zadnji oktet je desno od meje. Pove samo, katera naprava je to."}
     - {a: "Da, ker je prvih 24 bitov enakih", ok: true}
-    - {a: "Da, ker imata enako masko", why: "Enaka maska še ni dovolj. Ujemati se morajo biti, ki jih maska pokrije."}
-  - say: "**Network ID** dobiš tako, da bite levo od meje prepišeš, desno pa so same ničle."
+    - {a: "Da, ker imata enako masko", why: "Enaka maska ne zadošča. Tudi naslov iz čisto drugega omrežja ima lahko /24. Enaki morajo biti biti, ki jih maska pokrije z enicami."}
+    hint: "193, 77 in 79 so v obeh naslovih."
+    why: "Na izpitu napiši tudi razlog: naslova se ujemata v vseh bitih, ki jih določa maska."
+    more: |-
+      Levo od meje so prvi trije okteti:
+      $$193.77.79\;|\;5$$
+      $$193.77.79\;|\;50$$
+      Trije okteti po osem bitov so:
+      $$3\cdot8=24$$
+      Teh 24 bitov je v obeh naslovih enakih, zato je omrežje isto.
+
+      Zakaj smo sploh pretvarjali? Pri $/24$ je meja točno pri piki in bi se videla tudi brez bitov. V tretji nalogi ne bo, zato se postopka nauči tukaj.
+  - say: |-
+      Zdaj parametri, ki jih naloga omenja. Prvi je **Network ID**, naslov omrežja kot celote. To je prvi naslov v njem.
+
+      Dobiš ga tako, da bite levo od meje prepišeš, desno pa daš same ničle. Kaj pride na zadnje mesto? Napiši samo to število.
     line: "\\text{Network ID}=193.77.79.@"
     answer: "0"
-    hint: "Osem ničel za mejo."
+    hint: "Osem ničel za mejo je število 0."
     wrong:
-      "5": "To je naprava. Bite za mejo postavi na 0."
-      "1": "To je prvi uporabni naslov. Omrežje ima za mejo same ničle."
-    check: "50 & 0"
-  - say: "**Broadcast** je naslov za vse naprave naenkrat. Levi del spet prepišeš, desno od meje so same enice."
+      "5": "To je naprava. Bite desno od meje postavi na 0."
+      "1": "To je prvi uporabni naslov. Omrežje ima desno same ničle."
+      "50": "To je naprava. Bite desno od meje postavi na 0."
+    why: "Isto dobiš iz obeh naslovov, ker imata levi del enak."
+    more: |-
+      Vzemi prvi naslov, zadnja dva okteta:
+      $$01001111\,|\,00000101$$
+      Levo prepiši, desno napiši ničle:
+      $$01001111\,|\,00000000$$
+      Nazaj v običajna števila:
+      $$79\;|\;0$$
+      193 in 77 ostaneta, torej:
+      $$193.77.79.0$$
+      Poskusi še s 50. Desni del prav tako postane 0 in rezultat je isti.
+    check: "import ipaddress\nmax({int(ipaddress.ip_interface(f'193.77.79.{h}/24').network.network_address) % 256 for h in (5, 50)})"
+  - say: "Drugi je **broadcast**, naslov za sporočilo vsem napravam v omrežju naenkrat. To je zadnji naslov. Levi del spet prepišeš, desno pa so tokrat same enice. Napiši samo zadnje število."
     line: "\\text{broadcast}=193.77.79.@"
     answer: "255"
-    hint: "Osem enic, to že imaš iz maske."
+    hint: "Osem enic. To število že imaš iz maske."
     wrong:
       "254": "To je zadnji uporabni naslov. Broadcast je eno za njim."
-      "256": "Oktet ima 8 bitov, največ je 255."
-    check: "50 | 255"
-  - say: "Kaj je torej pri teh dveh naslovih različno?"
+      "256": "Z osmimi biti prideš največ do 255."
+      "0": "Same ničle ima Network ID. Broadcast ima same enice."
+    why: "Na sliki sta zdaj prvi in zadnji naslov omrežja. Vse naprave so med njima."
+    more: |-
+      Levi del ostane, desni so same enice:
+      $$01001111\,|\,11111111$$
+      Osem enic je 255, zato:
+      $$79\;|\;255$$
+      Cel naslov:
+      $$193.77.79.255$$
+      Ali je to največji naslov v omrežju? Da, ker z osmimi biti večjega števila ne zapišeš. Naslednji, $193.77.80.0$, ima levi del že drugačen in je v drugem omrežju.
+    check: "import ipaddress\nmax({int(ipaddress.ip_interface(f'193.77.79.{h}/24').network.broadcast_address) % 256 for h in (5, 50)})"
+  - say: |-
+      Tretji je število **uporabnih naslovov**, torej takih, ki jih lahko dobi naprava. Desno od meje je $32-24=8$ bitov.
+
+      Vsak bit možnosti podvoji, zato je vseh naslovov $2^8=256$. Network ID in broadcast sta že zasedena. Koliko jih ostane?
+    line: "2^8-2=@"
+    answer: "254"
+    hint: "$256-2$"
+    wrong:
+      "256": "To so vsi naslovi. Odštej Network ID in broadcast."
+      "255": "Odpadeta dva naslova, ne samo eden."
+    more: |-
+      Cel naslov ima 32 bitov, omrežje jih vzame 24. Za naprave ostane:
+      $$32-24=8$$
+      Z enim bitom sta 2 možnosti, z dvema 4, s tremi 8. Z osmimi:
+      $$2^8=256$$
+      To so števila od 0 do 255. Število 0 ima Network ID, 255 ima broadcast:
+      $$256-2=254$$
+      Napravam torej ostanejo naslovi od $193.77.79.1$ do $193.77.79.254$.
+    check: "import ipaddress\nlen(list(ipaddress.ip_network('193.77.79.0/24').hosts()))"
+  - say: "Ostane zadnje vprašanje. **Host ID** je del naslova desno od meje, torej številka naprave v omrežju. Kaj je pri teh dveh naslovih različno?"
     pick:
     - {a: "Host ID in broadcast", why: "Broadcast je odvisen samo od levega dela in maske, ta pa sta enaka."}
     - {a: "Network ID in Host ID", why: "Network ID je pri obeh 193.77.79.0."}
     - {a: "Samo **Host ID**: 5 in 50", ok: true}
-    why: "Enaki so maska, Network ID, broadcast in število naslovov. To je popoln odgovor na vsa vprašanja naloge."
+    hint: "Kateri parametri so odvisni samo od levega dela in maske?"
+    why: "Na papir ga napišeš kot cel naslov, z ničlami levo od meje: $0.0.0.5$ in $0.0.0.50$. Maska, Network ID, broadcast in število uporabnih naslovov so enaki."
+    more: |-
+      Pojdi po seznamu in se pri vsakem vprašaj, iz česa je:
+
+      **Maska** je dana, pri obeh $/24$.
+
+      **Network ID** in **broadcast** nastaneta iz levega dela. Ta je enak, zato sta enaka tudi onadva.
+
+      **Število uporabnih naslovov** je odvisno samo od maske.
+
+      **Host ID** je desni del. Prvi naslov ima 5, drugi 50.
+
+      Različna sta torej samo naslova in njun Host ID, nič drugega.
+  written: |-
+    Prva dva okteta sta v obeh naslovih enaka, 193 in 77. Zadnja dva okteta, meja maske je pri |:
+    $$79.5=01001111\,|\,00000101$$
+    $$79.50=01001111\,|\,00110010$$
+    Maska $/24$ ima 24 enic z leve, torej $255.255.255.0$:
+    $$255.0=11111111\,|\,00000000$$
+    **Da, naslova sta v istem podomrežju**, ker imata enakih prvih 24 bitov, ki jih določa maska.
+
+    Razlikujeta se v delu za napravo (Host ID), desno od meje:
+    $$0.0.0.5\quad\text{in}\quad0.0.0.50$$
+    Enaki parametri za oba naslova:
+    $$\text{maska}=255.255.255.0$$
+    $$\text{Network ID}=193.77.79.0$$
+    $$\text{broadcast}=193.77.79.255$$
+    $$\text{uporabnih naslovov: }2^{32-24}-2=254$$
+    **Različen je samo Host ID.**
 - paper: "Učbenik, sliki 29 in 30, ter Vaja 6, 4. naloga (velikosti v bajtih so dodane)"
-  name: Zahteva v štirih ovojnicah
+  name: Zahteva v treh ovojnicah
   ask: |-
     Računalnik v omrežju Ethernet pošlje strežniku $8.8.8.8$ zahtevo DNS (vprašanje, kateri naslov IP ima neko ime), dolgo 40 B. Strežnik je v drugem omrežju. Glava UDP ima 8 B, glava IP 20 B, glava Ethernet 14 B in rep 4 B.
     Kako dolg je okvir na žici? Kaj od njega prebereta stikalo in usmerjevalnik? Ali v tabeli ARP (izpis $\texttt{arp -a}$) potem najdeš naslov MAC tega strežnika? Koliko bajtov podatkov aplikacije gre največ v en okvir, če je njegova vsebina omejena na 1500 B?
-  idea: "To je **enkapsulacija** (gnezdenje): vsak sloj vzame **vse**, kar dobi od zgoraj, in spredaj doda svojo glavo. Kdor zna narisati to sliko, zna tudi povedati, katera naprava kaj vidi."
+  plain: "Vprašanje, dolgo 40 bajtov (B), gre na pot zavito v več ovojnic. UDP, IP in Ethernet so njihova imena, napis na začetku ovojnice je **glava**, dodatek na koncu **rep**, cel zavitek pa **okvir**. Kako dolg je, kateri napis prebereta napravi na poti (**stikalo** in **usmerjevalnik**) in koliko podatkov gre največ noter? Naslov MAC spoznaš v tretjem koraku, tabelo ARP v šestem."
+  idea: "To je **enkapsulacija** (gnezdenje): vsaka ovojnica zavije **vse**, kar je dobila, in spredaj doda svojo glavo. Kdor zna narisati to sliko, zna povedati tudi, kdo kaj prebere."
   figure:
-    box: [0.2, 12, 0.3, 6.9]
+    box: [0, 86, -27, 50]
     axes: ["", ""]
-    note: Pobarvano je tisto, kar sloj doda. Prazen okvir je vsebina, ki jo dobi od zgoraj.
+    note: Pobarvano je tisto, kar sloj doda. Prazen okvir je vsebina, ki jo dobi od zgoraj. Spodaj je pot do strežnika.
     items:
-    - {point: "(0.6, 5.12)", label: "L5"}
-    - {area: "(8.2+2(abs(cos t+0.5)-abs(cos t-0.5)), 5.5+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi]}
-    - {point: "(7.4, 6)", label: "zahteva DNS"}
-    - {point: "(0.6, 3.62)", label: "L4", after: 1}
-    - {area: "(5.8+0.4(abs(cos t+0.5)-abs(cos t-0.5)), 4+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 1}
-    - {curve: "(8.2+2(abs(cos t+0.5)-abs(cos t-0.5)), 4+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 1}
-    - {point: "(5.5, 4.5)", label: "UDP", after: 1}
-    - {point: "(0.6, 2.12)", label: "L3", after: 2}
-    - {area: "(4.4+1(abs(cos t+0.5)-abs(cos t-0.5)), 2.5+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {curve: "(7.8+2.4(abs(cos t+0.5)-abs(cos t-0.5)), 2.5+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 2}
-    - {point: "(4, 3)", label: "IP", after: 2}
-    - {point: "(0.6, 0.62)", label: "L2", after: 3}
-    - {area: "(2.7+0.7(abs(cos t+0.5)-abs(cos t-0.5)), 1+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 3}
-    - {curve: "(6.8+3.4(abs(cos t+0.5)-abs(cos t-0.5)), 1+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 3}
-    - {point: "(2.1, 1.5)", label: "Ethernet", after: 3}
-    - {area: "(10.4+0.2(abs(cos t+0.5)-abs(cos t-0.5)), 1+0.3(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 3}
-    - {point: "(10.1, 1.5)", label: "rep", after: 3}
-  final: {answer: "86", line: "\\text{okvir}=@\\ \\mathrm{B}"}
+    - {arrow: "(0, 0)", at: "(39.5, 49)", label: "L5 zahteva DNS"}
+    - {area: "(62+14.142(abs(cos t+0.7071)-abs(cos t-0.7071)), 46+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(31.5, 36)", label: "L4 UDP", after: 1}
+    - {area: "(38+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 33+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {curve: "(62+14.142(abs(cos t+0.7071)-abs(cos t-0.7071)), 33+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 1}
+    - {arrow: "(0, 0)", at: "(11.5, 23)", label: "L3 IP", after: 2}
+    - {area: "(24+7.071(abs(cos t+0.7071)-abs(cos t-0.7071)), 20+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {curve: "(58+16.971(abs(cos t+0.7071)-abs(cos t-0.7071)), 20+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 2}
+    - {arrow: "(0, 0)", at: "(-2.5, 10)", label: "L2 Ethernet", after: 3}
+    - {area: "(7+4.95(abs(cos t+0.7071)-abs(cos t-0.7071)), 7+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 3}
+    - {curve: "(48+24.042(abs(cos t+0.7071)-abs(cos t-0.7071)), 7+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 3}
+    - {area: "(84+1.414(abs(cos t+0.7071)-abs(cos t-0.7071)), 7+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 3}
+    - {arrow: "(0, 0)", at: "(76.5, 10)", label: "rep", after: 3}
+    - {curve: "(7+4.95(abs(cos t+0.7071)-abs(cos t-0.7071)), 7+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark, after: 4}
+    - {curve: "(24+7.071(abs(cos t+0.7071)-abs(cos t-0.7071)), 20+2.121(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark, after: 5}
+    - {curve: "(t, -8)", t: [2, 82], look: soft}
+    - {point: "(2, -8)", label: "ti"}
+    - {point: "(18, -8)", label: "stikalo"}
+    - {point: "(40, -8)", label: "usmerjevalnik"}
+    - {point: "(82, -8)"}
+    - {arrow: "(0, 0)", at: "(60, -16)", label: "strežnik"}
+    - {arrow: "(38, 0)", at: "(2, -18)", label: "MAC", after: 6}
+    - {arrow: "(80, 0)", at: "(2, -25)", label: "IP", side: left, after: 6}
+  final: {answer: "86", line: "\\text{okvir}=@\\ \\mathrm{B}", wrong: {"94": "Preambule (8 B) k okviru ne štejemo. Okvir so glava, vsebina in rep: 14 B, 68 B in 4 B."}}
   steps:
-  - say: "Aplikacijski sloj (L5) preda 40 B. **Transportni sloj** (L4) doda glavo UDP. V njej so **vrata**, številka programa, ki mu je sporočilo namenjeno. Kako dolgo je zdaj sporočilo?"
+  - say: |-
+      Delo omrežja je razdeljeno na pet **slojev**, od programa (L5, **aplikacijski sloj**) do žice (L1, **fizični sloj**). Zahteva potuje navzdol, sloji pa ji spredaj dodajajo svoje glave. Zato začni pri 40 B in prištevaj.
+
+      Prvi na poti je **transportni sloj** (L4). Računalnik ima hkrati odprtih veliko programov, zato njegova glava UDP pove, kateremu je sporočilo namenjeno. Številki programa se reče **vrata**. Glava ima 8 B. Kako dolgo je zdaj sporočilo?
     line: "\\mathrm{L4}:\\ @\\ \\mathrm{B}"
     answer: "48"
     hint: "Glava UDP in zahteva skupaj."
     wrong:
-      "8": "To je samo glava. Prištej še zahtevo, ki je v njej zavita."
+      "8": "To je samo glava. Prištej še zahtevo, ki je zavita vanjo."
+      "32": "Glavo sloj doda, ne odvzame."
+    why: "Na sliki je nova vrstica: pobarvana glava in za njo zahteva."
+    more: |-
+      B je **bajt**, to je 8 bitov. Dolžine v tej nalogi samo seštevaš.
+
+      Zahteva DNS je vprašanje, na primer: »kateri naslov IP ima wikipedia.org?« Zanj poskrbi program, zato je v sloju L5:
+      $$\mathrm{L5:}\ 40\ \mathrm B$$
+      Sloj L4 pred to postavi svojo glavo, dolgo 8 B:
+      $$\mathrm{L4:}\ 8+40=48\ \mathrm B$$
+      Vsebine ne spreminja in vanjo ne gleda. Zanj je 40 B, ki jih mora zaviti.
     check: "8+40"
-  - say: "**Omrežni sloj** (L3) doda glavo IP z naslovoma IP pošiljatelja (izvorni) in prejemnika (ponorni). Kako dolg je datagram IP?"
+  - say: |-
+      L4 pove, kateri program. Manjka še, katera naprava na svetu. To doda **omrežni sloj** (L3): v glavi IP sta naslov IP pošiljatelja in naslov IP prejemnika, tu $8.8.8.8$. Glava ima 20 B.
+
+      Zavije vse, kar pride z L4. Kako dolg je zavitek? Reče se mu **datagram IP**.
     line: "\\mathrm{L3}:\\ @\\ \\mathrm{B}"
     answer: "68"
-    hint: "Vsebina je celo sporočilo UDP, z glavo vred."
+    hint: "K 48 B prištej glavo IP."
     wrong:
       "60": "Manjka glava UDP. Zaviješ vse, kar pride z L4, ne samo zahteve."
       "28": "To sta samo glavi. Kje je zahteva?"
+    why: "Na sliki je prazen del zdaj cela vrstica L4, z njeno glavo vred."
+    more: |-
+      Sloj L3 je z L4 dobil 48 B. Ne zanima ga, da sta notri glava UDP in zahteva. Pred vse skupaj postavi svojo glavo:
+      $$\mathrm{L3:}\ 20+48=68\ \mathrm B$$
+      Preveri tako, da prešteješ vse dele posebej:
+      $$20+8+40=68$$
+      V učbeniku naslovu pošiljatelja pravijo **izvorni**, naslovu prejemnika **ponorni** ali ciljni.
     check: "sum((20, 8, 40))"
-  - say: "**Podatkovni sloj** (L2) doda glavo Ethernet z naslovoma **MAC**, to sta naslova omrežnih kartic v lokalnem omrežju, in še rep, s katerim prejemnik odkrije napake. Kako dolg je okvir?"
+  - say: |-
+      Strežnik je v drugem omrežju, zato gre datagram najprej do usmerjevalnika, ki vodi iz tvojega **lokalnega omrežja** (omrežja v stanovanju). Za ta skok skrbi **podatkovni sloj** (L2), tu Ethernet.
+
+      V glavo (14 B) napiše dva **naslova MAC**, številki omrežnih kartic: tvoje in tiste v usmerjevalniku, ker bo okvir odprl on. Stikalo na sliki ga samo poda naprej. Na koncu L2 doda še rep (4 B) za odkrivanje napak. Kako dolg je okvir?
     line: "\\mathrm{L2}:\\ @\\ \\mathrm{B}"
     answer: "86"
-    hint: "Edini sloj, ki doda nekaj na obeh koncih: 14 B spredaj in 4 B zadaj."
+    hint: "Datagram ima 68 B. Dodaj 14 B spredaj in 4 B zadaj."
     wrong:
+      "94": "Preambule (8 B) k okviru ne štejemo. Okvir so glava, vsebina in rep: 14 B, 68 B in 4 B."
       "82": "Manjka rep, 4 B."
       "72": "Manjka glava Ethernet, 14 B."
       "58": "Zavij celoten datagram IP, torej 68 B, ne samo zahteve."
-    why: "Fizični sloj (L1) ne doda glave, samo pošlje teh 86 B kot bite."
+    why: "Zadnji sloj, L1, okvir pošlje po žici kot bite. Pred njim pošlje še 8 B, da prejemnik ujame ritem bitov (**preambula**). K dolžini okvira jih ne štejemo."
+    more: |-
+      L2 je edini sloj, ki doda nekaj na obeh koncih:
+      $$\mathrm{L2:}\ 14+68+4=86\ \mathrm B$$
+      Preveri vse dele po vrsti, kot gredo na žico:
+      $$14+20+8+40+4=86$$
+      Zakaj dva naslova, IP in MAC? Naslov IP pove, kam gre paket na koncu. Naslov MAC pove, kdo okvir odpre naslednji, tu je to usmerjevalnik. Kot pri paketu: na njem je naslov prejemnika, poštar pa ga najprej nese na najbližjo pošto.
+
+      Repu se v predavanjih reče tudi FCS. Prejemnik iz njega izračuna, ali se je kakšen bit na poti pokvaril.
     check: "sum((14, 20, 8, 40, 4))"
-  - say: "Okvir pride do **stikala**, ki povezuje naprave v istem lokalnem omrežju. Katero glavo prebere, da ve, na kateri priključek naj ga pošlje?"
+  - say: |-
+      Prvi del je končan, zdaj pot. Spodaj na sliki gre okvir najprej skozi **stikalo**. To je naprava z več priključki, ki povezuje naprave v istem lokalnem omrežju. Dela v sloju L2.
+
+      Katero glavo prebere, da ve, na kateri priključek naj okvir pošlje?
     pick:
-    - {a: "Glavo IP, ponorni naslov IP", why: "Stikalo je naprava sloja L2. Datagram IP je zanj le vsebina okvira."}
-    - {a: "Glavo Ethernet, ponorni naslov MAC", ok: true}
-    - {a: "Glavo UDP, ponorna vrata", why: "Vrata zanimajo šele končno napravo, ki izbere program."}
-    why: "Okvir pošlje naprej nespremenjen."
-  - say: "Nato pride do **usmerjevalnika**, ki povezuje različna omrežja. Ta odvije okvir, da lahko prebere naslov IP. Koliko bajtov ostane, ko odstrani vse, kar je dodal L2?"
+    - {a: "Glavo IP, naslov IP prejemnika", why: "Ta je v sloju L3. Stikalo dela v L2, datagram IP je zanj samo vsebina okvira."}
+    - {a: "Glavo Ethernet, naslov MAC prejemnika", ok: true}
+    - {a: "Glavo UDP, vrata prejemnika", why: "Vrata zanimajo šele strežnik, ki izbere program."}
+    hint: "Katero glavo je dodal sloj L2?"
+    why: "Na sliki je ta glava obrobljena. Prejemnik okvira je usmerjevalnik, zato ga stikalo pošlje njemu in v njem ničesar ne spremeni."
+    more: |-
+      Vsaka naprava odpre zavitek samo do svojega sloja.
+
+      Stikalo dela v L2, zato prebere zunanjo ovojnico, glavo Ethernet. V njej sta dva naslova MAC. Zanimiv je tisti, ki pove, komu je okvir namenjen.
+
+      Stikalo si je zapomnilo, na katerem priključku je katera kartica. Poišče naslov MAC in pošlje okvir samo tja.
+
+      Vanj ne gleda in ga ne spreminja. Zato o naslovih IP ne ve ničesar.
+  - say: |-
+      Nato pride okvir do **usmerjevalnika**. Ta povezuje različna omrežja in dela v sloju L3: pot izbere po naslovu IP. Naslov IP pa je znotraj okvira.
+
+      Zato odstrani vse, kar je dodal sloj L2, torej glavo in rep Ethernet. Koliko bajtov ostane?
     line: "@\\ \\mathrm{B}"
     answer: "68"
-    hint: "Odpadeta glava Ethernet in rep."
+    hint: "Od 86 B odštej 14 B in 4 B."
     wrong:
       "72": "Odpade tudi rep. Tudi tega je dodal L2."
       "48": "To je preveč odvito. Glavo IP usmerjevalnik potrebuje, ker po njej izbere pot."
       "40": "Do same zahteve pride šele strežnik."
-    why: "Datagram zavije v **nov** okvir z novima naslovoma MAC. Ponorni naslov IP ostane 8.8.8.8 vso pot."
+    why: "Ostal je datagram IP, prebrana glava je na sliki obrobljena. Usmerjevalnik ga zavije v **nov** okvir z novima naslovoma MAC. Naslov IP prejemnika ostane $8.8.8.8$ vso pot."
+    more: |-
+      Odvijaš v obratnem vrstnem redu, najprej zunanjo ovojnico. To je dodal L2:
+      $$86-14-4=68$$
+      Toliko je bilo dolgo na sloju L3, torej je to res datagram IP.
+
+      Usmerjevalnik prebere naslov prejemnika, $8.8.8.8$, in izbere, kam naprej. Za naslednji skok rabi nov okvir, ker sta tam drugi kartici.
+
+      Zapomni si: **za vsakim usmerjevalnikom sta naslova MAC nova, naslov IP prejemnika ostane isti.**
     check: "86-14-4"
-  - say: "**Tabela ARP** računalniku pove, kateri naslov MAC spada k naslovu IP. **Privzeti prehod** je usmerjevalnik, ki vodi iz tvojega omrežja. Ali je v tabeli zdaj naslov MAC strežnika 8.8.8.8?"
+  - say: |-
+      Računalnik pozna naslov IP strežnika, v glavo Ethernet pa mora napisati naslov MAC. Naslove MAC naprav, ki jim je že pošiljal, hrani v **tabeli ARP**, skupaj z njihovimi naslovi IP. Izpiše jo ukaz $\texttt{arp -a}$.
+
+      Če je prejemnik v drugem omrežju, gre okvir do usmerjevalnika, ki vodi ven. To je **privzeti prehod**. Ali je v tabeli zdaj naslov MAC strežnika $8.8.8.8$?
     pick:
     - {a: "Da, brez njega okvir ne bi prišel do strežnika", why: "Do strežnika pride datagram IP. Tvoj okvir gre samo do prvega usmerjevalnika."}
-    - {a: "Ne. V tabeli je MAC stikala", why: "Stikalo okvir samo posreduje, nanj ni naslovljen. Kdo ga odvije?"}
+    - {a: "Ne. V tabeli je MAC stikala", why: "Stikalo okvir samo poda naprej, nanj ni naslovljen. Kdo ga odvije?"}
     - {a: "Ne. V tabeli je MAC privzetega prehoda", ok: true}
-    why: "Naslov MAC velja samo znotraj lokalnega omrežja. Za vse zunaj njega je ponorni MAC vedno naslov privzetega prehoda."
-  - say: "Še zadnje. Vsebina okvira je lahko največ 1500 B, glava Ethernet in rep nista všteta. Koliko od tega ostane za podatke aplikacije?"
+    hint: "Kdo odstrani glavo Ethernet, ki jo je napisal tvoj računalnik?"
+    why: "Na sliki sta puščici: okvir z naslovom MAC gre samo do usmerjevalnika, datagram IP gre do strežnika."
+    more: |-
+      Računalnik se pred pošiljanjem vpraša: ali je $8.8.8.8$ v mojem omrežju? To preveri z masko, kot v prvi nalogi.
+
+      **Če je**, po omrežju vpraša »kdo ima ta naslov IP?« in dobi njegov naslov MAC. Temu vprašanju in odgovoru se reče **ARP**.
+
+      **Če ni**, kot tukaj, vpraša po naslovu MAC privzetega prehoda in okvir pošlje njemu.
+
+      Vprašanje ARP doseže samo naprave v lokalnem omrežju. Strežnik v drugem omrežju ga ne sliši, zato njegovega naslova MAC ne moreš izvedeti. V tabeli ga ni.
+  - say: |-
+      Še zadnje vprašanje. Vsebina okvira je lahko največ 1500 B. To je vse, kar je med glavo in repom Ethernet, torej cel datagram IP z vsemi glavami v njem.
+
+      Koliko od tega ostane za podatke aplikacije?
     line: "@\\ \\mathrm{B}"
     answer: "1472"
-    hint: "V teh 1500 B morata biti tudi glava IP in glava UDP."
+    hint: "V teh 1500 B sta tudi glava IP (20 B) in glava UDP (8 B)."
     wrong:
       "1480": "Odšteta je samo glava IP. Znotraj je še glava UDP."
       "1454": "Glava Ethernet in rep nista del teh 1500 B. Ne odštevaj ju."
       "1482": "Odšteti moraš glavi, ki sta znotraj vsebine: IP in UDP, ne Ethernet."
+    more: |-
+      Poglej vrstico L2 na sliki. Prazen okvir v njej je vsebina in ta sme biti dolga 1500 B.
+
+      V njej so trije deli: glava IP, glava UDP in podatki. Glavi sta dolgi toliko kot prej, 20 B in 8 B:
+      $$20+8=28\ \mathrm B$$
+      Za podatke ostane:
+      $$1500-28=1472\ \mathrm B$$
+      Glave in repa Ethernet ne odšteješ. Ta dva sta zunaj vsebine. Cel tak okvir bi bil dolg:
+      $$14+1500+4=1518\ \mathrm B$$
     check: "1500-20-8"
+  written: |-
+    Vsak sloj vzame vse, kar dobi od zgoraj, in doda svojo glavo:
+    $$\text{L5, zahteva DNS: }40\ \mathrm B$$
+    $$\text{L4, glava UDP: }8+40=48\ \mathrm B$$
+    $$\text{L3, glava IP: }20+48=68\ \mathrm B$$
+    $$\text{L2, Ethernet: }14+68+4=86\ \mathrm B$$
+    **Okvir na žici je dolg 86 B.**
+
+    **Stikalo** (L2) prebere samo glavo Ethernet. Po ponornem naslovu MAC izbere priključek in okvira ne spremeni.
+
+    **Usmerjevalnik** (L3) odstrani glavo in rep Ethernet ter v datagramu IP (68 B) prebere ponorni naslov IP. Datagram pošlje naprej v novem okviru z novima naslovoma MAC.
+
+    **Naslova MAC strežnika v tabeli ARP ni.** Strežnik je v drugem omrežju, naslov MAC pa velja samo v lokalnem. V tabeli je naslov MAC privzetega prehoda, ki mu računalnik pošlje okvir.
+
+    V 1500 B vsebine sta tudi glavi IP in UDP:
+    $$1500-20-8=1472\ \mathrm B$$
+    **V en okvir gre največ 1472 B podatkov aplikacije.**
 - paper: "Vaja 5, avditorna, str. 6 (Host ID in število naslovov po Vadnici)"
   name: Maska sredi okteta
   ask: |-
     Naprava ima naslov $10.20.30.130/25$.
+
     a) Določi Network ID, Host ID, broadcast naslov in število uporabnih naslovov.
+
     b) Kako dolga bi morala biti maska, da lahko strežemo 255 uporabnikom? Kateri parametri se s tem spremenijo?
-  idea: "Ko meja pade sredi okteta, desetiško ne vidiš ničesar. Zapiši naslov nad masko, potegni črto in beri: levo prepiši, desno same ničle ali same enice. Takih naslovov je v Vadnici 220."
+  plain: "Spet iščeš naslov omrežja (**Network ID**), številko naprave v njem (**Host ID**), naslov za vse (**broadcast**) in koliko naprav lahko dobi naslov. Novo je, da $/25$ naslova ne prereže pri piki. Nato premakni mejo tako, da bo naslovov dovolj za 255 naprav (**uporabnikov**)."
+  idea: "Kadar meja pade sredi števila, je iz običajnega zapisa ne vidiš. Zapiši bite, potegni črto in beri: levo prepiši, desno same ničle ali same enice."
   figure:
-    box: [0.5, 23, 1, 11]
+    box: [-8.5, 8.5, 0, 15.6]
     axes: ["", ""]
-    note: Zadnja dva okteta. Polno polje je 1, prazno 0. Navpična črta je meja maske.
+    note: Zadnja dva okteta vsakega naslova. Polno polje je 1, prazno 0.
     items:
-    - {point: "(0.8, 9.28)", label: ".30.130"}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 10+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 10+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft}
-    - {area: "(10.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 10+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi]}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 10+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 10+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft}
-    - {area: "(14.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 10+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {area: "(20.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 10+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 2}
-    - {point: "(0.8, 7.78)", label: "maska /25", after: 1}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 8.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 1}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 8.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 1}
-    - {area: "(9.8+3.92(abs(cos t+0.5)-abs(cos t-0.5)), 8.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 1}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 8.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 1}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 8.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 1}
-    - {area: "(14.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 8.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 1}
-    - {point: "(0.8, 6.28)", label: "omrežje", after: 3}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 7+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 3}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 7+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 3}
-    - {area: "(10.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 7+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 3}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 7+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 3}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 7+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 3}
-    - {area: "(14.8+0.42(abs(cos t+0.5)-abs(cos t-0.5)), 7+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 3}
-    - {point: "(0.8, 4.78)", label: "broadcast", after: 4}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 5.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 4}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 5.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 4}
-    - {area: "(10.8+1.92(abs(cos t+0.5)-abs(cos t-0.5)), 5.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 4}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 5.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 4}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 5.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 4}
-    - {area: "(18.3+3.92(abs(cos t+0.5)-abs(cos t-0.5)), 5.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 4}
-    - {curve: "(15.3, t)", t: [4.8, 10.8], look: dark, after: 1}
-    - {point: "(0.8, 2.78)", label: "maska /23", after: 7}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 7}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 3.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 7}
-    - {area: "(9.3+3.42(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 7}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 3.5+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 7}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 3.5+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 7}
-    - {point: "(0.8, 1.28)", label: "broadcast", after: 8}
-    - {curve: "(9.8+4(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 8}
-    - {curve: "(5.8+t-sin(2pi t)/(2pi), 2+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 8}
-    - {area: "(11.3+2.42(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 8}
-    - {curve: "(18.3+4(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.45(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], look: soft, after: 8}
-    - {curve: "(14.3+t-sin(2pi t)/(2pi), 2+0.45(abs(20sin(pi t)+1)-abs(20sin(pi t)-1))/2)", t: [0, 8], look: soft, after: 8}
-    - {area: "(18.3+3.92(abs(cos t+0.5)-abs(cos t-0.5)), 2+0.37(abs(sin t+0.5)-abs(sin t-0.5)))", t: [0, 2pi], after: 8}
-    - {curve: "(12.8, t)", t: [1.3, 4.2], look: dark, after: 7}
+    - {arrow: "(0, 0)", at: "(-8.8, 15)", label: "10.20.30.130"}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 14.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 14.5+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(-3.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 14.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 14.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 14.5+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft}
+    - {area: "(0.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 14.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {area: "(6.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 14.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {arrow: "(0, 0)", at: "(-8.8, 12.4)", label: "maska /25", after: 1}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 1}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 11.9+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 1}
+    - {area: "(-4.3+2.786(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 1}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 11.9+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 1}
+    - {area: "(0.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 11.9+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {arrow: "(0, 0)", at: "(-8.8, 9.8)", label: "Network ID", after: 2}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 2}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 9.3+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 2}
+    - {area: "(-3.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 2}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 9.3+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 2}
+    - {area: "(0.8+0.311(abs(cos t+0.7071)-abs(cos t-0.7071)), 9.3+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {arrow: "(0, 0)", at: "(-8.8, 7.2)", label: "broadcast", after: 4}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 4}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 6.7+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 4}
+    - {area: "(-3.3+1.372(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 4}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 4}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 6.7+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 4}
+    - {area: "(4.3+2.786(abs(cos t+0.7071)-abs(cos t-0.7071)), 6.7+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 4}
+    - {curve: "(1.3, t)", t: [11.15, 15.25], look: dark, after: 1}
+    - {curve: "(1.3, t)", t: [8.55, 11.15], look: dark, after: 2}
+    - {curve: "(1.3, t)", t: [5.95, 8.55], look: dark, after: 4}
+    - {curve: "(t, 13.7)", t: [1.5, 8.3], look: dark, after: 3}
+    - {arrow: "(0, 0)", at: "(-8.8, 4.6)", label: "maska /23", after: 7}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 7}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 4.1+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 7}
+    - {area: "(-4.8+2.432(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 7}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 7}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 4.1+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 7}
+    - {arrow: "(0, 0)", at: "(-8.8, 2)", label: "broadcast", after: 8}
+    - {curve: "(-4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 8}
+    - {curve: "(-8.3+t-arctan(tan(pi t))/pi, 1.5+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 8}
+    - {area: "(-2.8+1.725(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 8}
+    - {curve: "(4.3+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 8}
+    - {curve: "(0.3+t-arctan(tan(pi t))/pi, 1.5+0.5(abs(1.4arctan(tan(pi t))/pi+0.5)-abs(1.4arctan(tan(pi t))/pi-0.5))+1000000(abs(abs(arctan(tan(pi t))/pi)-0.45)+abs(arctan(tan(pi t))/pi)-0.45))", t: [0.5, 7.5], look: soft, after: 8}
+    - {area: "(4.3+2.786(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.297(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 8}
+    - {curve: "(-1.3, t)", t: [3.35, 4.85], look: dark, after: 7}
+    - {curve: "(-1.3, t)", t: [0.75, 3.35], look: dark, after: 8}
   final: {answer: "23", line: "\\text{b) dolžina maske}: /@"}
   steps:
-  - say: "Maska /25 ima 25 enic z leve. Prvi trije okteti jih porabijo 24. Kakšen je zadnji oktet maske desetiško?"
-    line: "255.255.255.@"
-    answer: "128"
-    hint: "Ostane ena enica, na skrajni levi okteta: 10000000."
+  - say: |-
+      Omrežje vzame prvih 25 bitov. Prva tri števila jih imajo $3\cdot8=24$, zato 25. bit stoji že v zadnjem številu, 130. Kateri je, vidiš šele z biti.
+
+      Zapiši 130 z osmimi biti, na sliki je ta oktet še prazen. Mesta so vredna 128, 64, 32, 16, 8, 4, 2 in 1.
+    line: "130\\ \\text{(DEC)}=@\\ \\text{(BIN)}"
+    answer: "10000010"
+    hint: "$130=128+2$"
     wrong:
-      "1": "Enice maske se polnijo z leve, zato ta enica stoji pri uteži 128."
-      "127": "To je sedem enic na desni. Maska ima enico na levi."
-      "25": "25 je dolžina maske. Zapiši zadnjih 8 bitov in jih pretvori."
-    check: "256-2**(32-25)"
-  - say: "Pod masko zapiši še zadnji oktet naslova, 130. Prvi bit (vreden 128) je že tu, za njim je meja maske. Dopiši ostalih sedem bitov, skupaj in brez presledka."
-    line: "130\\ \\text{(DEC)}=1\\,|\\,@\\ \\text{(BIN)}"
-    answer: "0000010"
-    hint: "Ostane $130-128=2$. Mesta so vredna 64, 32, 16, 8, 4, 2, 1."
-    wrong:
-      "0000001": "To bi bilo 129. Zadnje mesto je vredno 1, predzadnje 2."
-      "10000010": "Prvi bit je že zapisan. Napiši samo sedem bitov desno od meje."
-      "2": "Vrednost je prava. Zapiši jo dvojiško, s sedmimi biti."
-    why: "Celoten oktet je 10000010, meja pa je za prvim bitom."
-    check: "int(bin(130)[3:])"
-  - say: "**Network ID**: levo od meje prepiši, desno same ničle."
+      "10000001": "To je 129. Zadnje mesto je vredno 1, predzadnje 2."
+      "01000001": "Vrstni red je obrnjen. Mesto 128 je prvo z leve."
+      "1000010": "Prva enica mora stati na mestu 128, torej čisto na levi. Med mestoma 128 in 2 je pet ničel, vseh bitov je osem."
+      "1000*10": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."
+    why: "Na sliki sta zdaj še maska $/25$ in meja. V zadnjem oktetu ima maska eno samo enico, čisto na levi."
+    more: |-
+      128 gre v 130, zato je prvi bit 1. Ostane:
+      $$130-128=2$$
+      64, 32, 16, 8 in 4 so večje od 2, zato je tam pet ničel. Dva gre v 2, zato 1. Ostane 0, zato je zadnji bit 0:
+      $$130=10000010$$
+      Kje je meja? Maska $/25$ ima 25 enic z leve. Tri polne oktete in še eno:
+      $$25-24=1$$
+      Zato je meja za prvim bitom zadnjega okteta:
+      $$1\,|\,0000010$$
+      Tretje število, 30, je na sliki že zapisano: $30=16+8+4+2=00011110$.
+    check: "int(bin(130)[2:])"
+  - say: |-
+      Poglej mejo na sliki: levo od nje je samo prvi bit zadnjega okteta, $130=1\,|\,0000010$.
+
+      **Network ID** dobiš kot prej: levo od meje prepiši, desno napiši same ničle. Zadnji oktet je torej $1\,|\,0000000$. Koliko je to? Napiši samo zadnje število.
     line: "\\text{Network ID}=10.20.30.@"
     answer: "128"
-    hint: "1|0000000"
+    hint: "Edina enica stoji na mestu 128."
     wrong:
       "0": "Prvi bit je levo od meje in pripada omrežju. Ta enica ostane."
       "130": "Bit z vrednostjo 2 je desno od meje. Postavi ga na 0."
-    why: "**Host ID** je tisto, kar je desno od meje: $130-128=2$."
+      "1": "Enica stoji na prvem mestu z leve, to pa je vredno 128."
+    why: "Pri $/24$ je bila tu vedno 0. Zdaj je prvi bit del omrežja, zato je drugače."
+    more: |-
+      Zapiši naslov, pod njim masko:
+      $$1\,|\,0000010$$
+      $$1\,|\,0000000$$
+      Kjer ima maska 1, bit prepišeš. Kjer ima 0, napišeš 0:
+      $$1\,|\,0000000$$
+      Vrednost ima samo prvo mesto:
+      $$1\cdot128=128$$
+      Cel naslov omrežja:
+      $$10.20.30.128$$
+      Zadnji oktet maske je tu enak, $10000000=128$. Maska $/25$ je zato $255.255.255.128$.
     check: "import ipaddress\nint(ipaddress.ip_interface('10.20.30.130/25').network.network_address) % 256"
-  - say: "**Broadcast**: levo isto, desno same enice."
+  - say: |-
+      **Host ID** je številka naprave v omrežju, torej samo del desno od meje: $0000010$. Zapišeš ga kot cel naslov, le da je vse levo od meje 0. Napiši samo zadnje število.
+    line: "\\text{Host ID}=0.0.0.@"
+    answer: "2"
+    hint: "Desno od meje je enica samo na predzadnjem mestu."
+    wrong:
+      "130": "Prvi bit je del omrežja, ne naprave. Ostane samo desni del."
+      "10": "To so biti. Predzadnje mesto je vredno 2."
+      "128": "To je levi del, omrežje. Host ID je desni."
+    why: "Na sliki je ta del podčrtan. Preveri: omrežje 128 in naprava 2 sta skupaj 130."
+    more: |-
+      Zadnji oktet naslova je:
+      $$1\,|\,0000010$$
+      Tokrat narediš obratno kot pri Network ID. Levo napišeš ničle, desno prepišeš:
+      $$0\,|\,0000010$$
+      Enica je na mestu 2, zato je vrednost 2. Prva tri števila so cela levo od meje, zato so 0:
+      $$0.0.0.2$$
+      Hitra pot: od naslova odštej Network ID.
+      $$130-128=2$$
+    check: "import ipaddress\nint(ipaddress.ip_interface('10.20.30.130/25').ip) - int(ipaddress.ip_interface('10.20.30.130/25').network.network_address)"
+  - say: "**Broadcast** je zadnji naslov v omrežju. Levo od meje prepiši, desno napiši same enice. Zadnji oktet je $1\\,|\\,1111111$. Napiši samo zadnje število."
     line: "\\text{broadcast}=10.20.30.@"
     answer: "255"
-    hint: "1|1111111, torej $128+127$."
+    hint: "Spet je osem enic."
     wrong:
       "127": "To je samo desnih sedem enic. Prištej še 128 z leve strani meje."
       "254": "To je zadnji uporabni naslov. Broadcast je eno za njim."
+    why: "Omrežje gre torej od 128 do 255. To je samo zgornja polovica števil od 0 do 255."
+    more: |-
+      Levo prepiši, desno enice:
+      $$1\,|\,1111111$$
+      Levi bit je vreden 128. Sedem enic na desni je za ena manj od 128:
+      $$2^7-1=127$$
+      Skupaj:
+      $$128+127=255$$
+      Cel naslov:
+      $$10.20.30.255$$
+      Naslov z zadnjim številom od 0 do 127 ima prvi bit 0. Zato je v drugem omrežju, $10.20.30.0/25$.
     check: "import ipaddress\nint(ipaddress.ip_interface('10.20.30.130/25').network.broadcast_address) % 256"
-  - say: "Koliko naprav lahko dobi naslov? Preštej bite desno od meje. Naslova s samimi ničlami in samimi enicami sta že zasedena."
-    line: "\\text{uporabnih}=@"
+  - say: |-
+      Še število **uporabnih naslovov**. Desno od meje je $32-25=7$ bitov. Vsak bit možnosti podvoji, zato je vseh naslovov $2^7=128$.
+
+      Network ID in broadcast sta zasedena. Koliko jih ostane za naprave?
+    line: "2^7-2=@"
     answer: "126"
-    hint: "$32-25=7$ bitov, torej $2^7$ naslovov. Dva odpadeta."
+    hint: "$128-2$"
     wrong:
-      "128": "To so vsi naslovi. Odštej omrežje in broadcast."
+      "128": "To so vsi naslovi. Odštej Network ID in broadcast."
       "127": "Odpadeta dva naslova: Network ID in broadcast."
-      "254": "To velja za /24 z 8 prostimi biti. Tu jih je 7."
+      "254": "To velja za /24 z osmimi biti za naprave. Tu jih je sedem."
+    why: "Del a) je končan. Ena enica več v maski je število naslovov razpolovila."
+    more: |-
+      Cel naslov ima 32 bitov, omrežje jih vzame 25:
+      $$32-25=7$$
+      S sedmimi biti zapišeš:
+      $$2^7=2\cdot2\cdot2\cdot2\cdot2\cdot2\cdot2=128$$
+      Preveri s prejšnjima rezultatoma. Od 128 do 255 je res:
+      $$255-128+1=128$$
+      Prvi in zadnji odpadeta:
+      $$128-2=126$$
+      Naprave imajo lahko naslove od $10.20.30.129$ do $10.20.30.254$.
     check: "import ipaddress\nlen(list(ipaddress.ip_network('10.20.30.128/25').hosts()))"
-  - say: "Del b). Najmanj koliko bitov potrebuješ za naprave, da bo uporabnih naslovov vsaj 255? Tu je past."
+  - say: |-
+      Zdaj del b). Naprav je 255, naslovov pa samo 126, torej rabiš več bitov desno od meje.
+
+      Število teh bitov še ni znano, zato mu reci $n$. Pri $n=7$ je uporabnih $2^7-2=126$. Kateri je najmanjši $n$, pri katerem jih je vsaj 255? Poskušaj po vrsti in ne pozabi na $-2$.
     line: "2^n-2\\ge 255\\;\\Rightarrow\\; n=@"
     answer: "9"
-    hint: "Poskusi $n=8$: $2^8-2=254$."
+    hint: "Poskusi $n=8$: $2^8-2=254$. Je to dovolj?"
     wrong:
-      "8": "$2^8-2=254$, torej en uporabnik ostane brez naslova."
-      "255": "To je število uporabnikov. Iščeš število bitov $n$."
-    why: "$2^9-2=510$. Vmesne možnosti ni, ker vsak bit število naslovov podvoji."
+      "8": "$2^8-2=254$, torej ena naprava ostane brez naslova."
+      "10": "Dovolj je že manj. Najprej poskusi $n=9$."
+      "255": "To je število naprav. Iščeš število bitov $n$."
+    why: "Pri 9 bitih je $2^9-2=510$ naslovov. Skoraj dvakrat preveč, a vmes ni ničesar, ker vsak bit število podvoji."
+    more: |-
+      Znak $\ge$ pomeni »vsaj toliko«. Iščeš najmanjši $n$, ki je dovolj.
+      $$n=7:\quad2^7-2=128-2=126$$
+      Premalo.
+      $$n=8:\quad2^8-2=256-2=254$$
+      Še vedno premalo, manjka natanko en naslov. To je past v tej nalogi: 256 je več od 255, a dva naslova odpadeta.
+      $$n=9:\quad2^9-2=512-2=510$$
+      Dovolj. Zato je $n=9$.
     check: "min(n for n in range(1, 33) if 2**n-2 >= 255)"
-  - say: "Vseh bitov je 32. Koliko jih ostane za omrežje?"
+  - say: "Za naprave gre torej 9 bitov. Cel naslov jih ima 32. Ostali so za omrežje, in ravno njihovo število je dolžina maske. Napiši samo število za poševnico."
     line: "\\text{maska}: /@"
     answer: "23"
-    hint: "$32-n$"
+    hint: "$32-9$"
     wrong:
-      "24": "Pri /24 je prostih 8 bitov, to pa je 254 naprav. Premalo."
-      "34": "Daljša maska pomeni manj naprav. Omrežje mora bite oddati, ne dobiti."
+      "24": "Pri /24 je za naprave 8 bitov, to pa je 254 naslovov. Premalo."
+      "34": "Bitov je skupaj samo 32. Od njih odštej 9."
       "9": "To so biti za naprave. Maska šteje bite za omrežje."
+    why: "Maska je krajša, omrežje pa večje. Na sliki je nova vrstica: meja se je premaknila v levo, v tretje število."
+    more: |-
+      Biti so razdeljeni na dva dela, skupaj jih je 32:
+      $$\text{omrežje}+\text{naprave}=32$$
+      Naprave jih rabijo 9:
+      $$32-9=23$$
+      Zapiši masko $/23$ še z običajnimi števili. Prva dva okteta sta polna, to je 16 enic. V tretjem jih ostane:
+      $$23-16=7$$
+      $$11111110=255-1=254$$
+      Maska je:
+      $$255.255.254.0$$
     check: "32-min(n for n in range(1, 33) if 2**n-2 >= 255)"
-  - say: "Meja je zdaj v tretjem oktetu, pred njegovim zadnjim bitom: $30=0001111|0$. Kakšen je tretji oktet broadcast naslova?"
+  - say: |-
+      Kateri parametri se s tem spremenijo? Poglej broadcast. Prvi dve števili imata 16 bitov, do 23 jih manjka še 7. Zato je meja v tretjem številu, pred njegovim zadnjim bitom: $30=0001111\,|\,0$.
+
+      Desno od meje sta zdaj ta bit in celo četrto število. V broadcastu so tam same enice. Četrto število je 255. Koliko je tretje?
     line: "\\text{broadcast}=10.20.@.255"
     answer: "31"
-    hint: "Desno od meje so same enice, tudi v tretjem oktetu: 0001111|1."
+    hint: "$0001111\\,|\\,1$ je za ena več od 30."
     wrong:
-      "30": "Zadnji bit tretjega okteta je zdaj desno od meje. V broadcastu mora biti 1."
-      "255": "Na 1 postaviš samo bite desno od meje. V tretjem oktetu je tak le zadnji."
-    why: "Network ID je 10.20.30.0. Omrežje sega čez dva okteta, od 30.0 do 31.255."
+      "30": "Zadnji bit tretjega števila je zdaj desno od meje. V broadcastu mora biti 1."
+      "255": "Na 1 postaviš samo bite desno od meje. V tretjem številu je tak le zadnji."
+    why: "Network ID je zdaj $10.20.30.0$, ker so desno same ničle. Omrežje gre od $10.20.30.0$ do $10.20.31.255$."
+    more: |-
+      Zapiši 30 z biti:
+      $$30=16+8+4+2=00011110$$
+      Meja je za sedmim bitom:
+      $$0001111\,|\,0$$
+      Broadcast ima desno enice:
+      $$0001111\,|\,1=30+1=31$$
+      Četrto število je celo desno od meje, zato je 255:
+      $$10.20.31.255$$
+      Za Network ID daj desno ničle. Tretje število ostane 30, četrto postane 0:
+      $$10.20.30.0$$
+      Za Host ID pusti samo desni del. Iz tretjega števila je to bit 0, iz četrtega celo število 130:
+      $$0.0.0.130$$
     check: "import ipaddress\n(int(ipaddress.ip_interface('10.20.30.130/23').network.broadcast_address) >> 8) % 256"
-  - say: "Zadnje vprašanje: kaj se s spremembo maske **ne** spremeni?"
+  - say: "Zadnje vprašanje rešiš najhitreje z druge strani: kaj se s spremembo maske **ne** spremeni?"
     pick:
     - {a: "Network ID", why: "Prej 10.20.30.128, zdaj 10.20.30.0."}
-    - {a: "Host ID", why: "Prej 2, zdaj je desno od meje 9 bitov: 0|10000010, torej 130."}
+    - {a: "Host ID", why: "Prej 0.0.0.2. Zdaj je desno od meje 9 bitov, 0|10000010, zato je 0.0.0.130."}
     - {a: "Naslov naprave, 10.20.30.130", ok: true}
     - {a: "Broadcast naslov", why: "Prej 10.20.30.255, zdaj 10.20.31.255."}
-    why: "Spremenijo se Network ID, Host ID, broadcast in število naslovov. Biti so isti, premakne se samo črta."
+    hint: "Kaj od tega maske sploh ne rabi?"
+    why: "Biti naslova so isti, premakne se samo meja. Zato se spremenijo Network ID, broadcast, število naslovov in Host ID. Ta je zdaj $0.0.0.130$, ker sta desno od meje bit 0 in celo četrto število, 130."
+    more: |-
+      Maska je samo črta čez naslov. Ko jo premakneš, se naslov ne spremeni, spremeni pa se vse, kar prebereš levo in desno od nje.
+
+      Primerjaj $/25$ in $/23$:
+      $$\begin{array}{l|r|r}&/25&/23\\\hline\text{Network ID}&10.20.30.128&10.20.30.0\\\text{Host ID}&0.0.0.2&0.0.0.130\\\text{broadcast}&10.20.30.255&10.20.31.255\\\text{uporabnih}&126&510\end{array}$$
+      Naprava ima ves čas naslov $10.20.30.130$.
+  written: |-
+    **a)** Prva tri števila imajo 24 bitov, zato je meja maske $/25$ za prvim bitom zadnjega okteta:
+    $$130=128+2=1\,|\,0000010$$
+    Network ID, desno od meje same ničle:
+    $$1\,|\,0000000=128\;\Rightarrow\;10.20.30.128$$
+    Host ID, samo biti desno od meje:
+    $$0\,|\,0000010=2\;\Rightarrow\;0.0.0.2$$
+    Broadcast, desno od meje same enice:
+    $$1\,|\,1111111=255\;\Rightarrow\;10.20.30.255$$
+    Število uporabnih naslovov, brez Network ID in broadcasta:
+    $$2^{32-25}-2=2^7-2=126$$
+    **b)** Za naprave rabim $n$ bitov, da velja $2^n-2\ge255$:
+    $$2^8-2=254<255$$
+    $$2^9-2=510\ge255$$
+    Torej $n=9$. Dolžina maske:
+    $$32-9=23$$
+    **Maska mora biti $/23$**, to je $255.255.254.0$.
+
+    Meja je zdaj v tretjem številu, $30=0001111\,|\,0$. Spremenijo se:
+    $$\text{Network ID}=10.20.30.0$$
+    $$\text{Host ID}=0.0.0.130$$
+    $$\text{broadcast}=10.20.31.255$$
+    $$\text{uporabnih naslovov: }510$$
+    Naslov naprave $10.20.30.130$ ostane enak.

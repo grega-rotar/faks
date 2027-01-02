@@ -2,7 +2,199 @@ id: mat-10
 title: Gauss
 goal: Težek pretok skozi ploskev zamenjaš s trojnim integralom, tudi kadar ploskev ni sklenjena.
 page: mat/2-7
-keys: [sin, cos, ^, sqrt, pi, phi]
+keys: [sin, cos, ^, pi, phi, theta]
+start:
+  about: "Na izpitu dobiš vodo, ki teče skozi površino telesa. Vprašajo te, **koliko je izteče**. Lažje je prešteti, koliko je priteče iz pip v notranjosti. Temu se reče **Gaussov izrek**. Poskusi najprej s škatlo, po en majhen korak naenkrat."
+  figure:
+    box: [0, 2.7, 0, 1.6, -0.8, 1.9]
+    axes: [x, y, z]
+    turn: -1.15
+    slide: {name: s, from: 0, to: 2, start: 1.2, label: "izbrani x"}
+    note: "Puščice kažejo hitrost vode. Narisane so krajše, da niso prevelike."
+    items:
+    - {curve: "(t, 0, 0)", t: [0, 2], look: dark}
+    - {curve: "(t, 1, 0)", t: [0, 2], look: soft}
+    - {curve: "(t, 0, 1)", t: [0, 2], look: dark}
+    - {curve: "(t, 1, 1)", t: [0, 2], look: dark}
+    - {curve: "(0, t, 0)", t: [0, 1], look: soft}
+    - {curve: "(2, t, 0)", t: [0, 1], look: dark}
+    - {curve: "(0, t, 1)", t: [0, 1], look: dark}
+    - {curve: "(2, t, 1)", t: [0, 1], look: dark}
+    - {curve: "(0, 0, t)", t: [0, 1], look: dark}
+    - {curve: "(2, 0, t)", t: [0, 1], look: dark}
+    - {curve: "(0, 1, t)", t: [0, 1], look: soft}
+    - {curve: "(2, 1, t)", t: [0, 1], look: dark}
+    - {arrow: "(0.6, 0, 0)", at: "(2, 0.5, 0.5)"}
+    - {arrow: "(0.15s^2, 0, 0)", at: "(s, 0.5, 0.5)"}
+    - {point: "(s, 0.5, 0.5)"}
+    - {arrow: "(0, 0.45, 0)", at: "(0.4, 1, 0.5)", after: 1}
+    - {arrow: "(0, 0, 0.75)", at: "(1, 0.5, 1)", after: 2}
+    - {arrow: "(0, 0, 0.75)", at: "(1, 0.5, -0.75)", after: 2}
+    - {surface: "(s, u, v)", u: [0, 1], v: [0, 1], look: main, after: 4}
+  steps:
+  - say: |-
+      Skozi škatlo na sliki teče voda. Stene so iz mreže, zato je ne ustavijo. Škatla je dolga 2 (smer $x$), široka 1 (smer $y$) in visoka 1 (smer $z$). Mere so v decimetrih.
+
+      V smeri $x$ teče voda s hitrostjo $x^2$. Pri steni $x=2$ je to $2^2$. Ta stena meri 1 krat 1, torej ima ploščino 1. Koliko vode steče skoznjo v eni sekundi? To je hitrost krat ploščina.
+    line: "2^2\\cdot1=@"
+    answer: "4"
+    hint: "$2\\cdot2=4$, ploščina je 1."
+    wrong: {"2": "2 je $x$. Hitrost je $x^2$.", "8": "Ta stena ima ploščino 1. Dolžina škatle tu ne šteje."}
+    why: "To je **pretok** skozi steno, 4 litre na sekundo. Na nasprotni steni je $x=0$. Tam voda v tej smeri stoji, zato je pretok 0."
+    more: |-
+      Zakaj hitrost krat ploščina? Predstavljaj si vodo, ki v eni sekundi steče skozi steno. Hitrost je 4, zato se je premaknila za 4. Skupaj je to kvader, dolg 4, z osnovno ploskvijo 1:
+      $$4\cdot1=4$$
+      Hitrost na tej steni:
+      $$x^2=2^2=4$$
+      Ploščina stene:
+      $$1\cdot1=1$$
+      Kubični decimeter je liter, zato je rezultat v litrih na sekundo.
+
+      Povleci drsnik. Modra pika potuje od leve stene do desne, puščica na njej pa raste: dlje ko je, hitreje teče voda.
+    check: "integrate((x**2).subs(x,2), (y,0,1), (z,0,1))"
+  - say: |-
+      Voda teče tudi v smeri $y$, s hitrostjo $3y$. Pri steni $y=1$ je to $3\cdot1=3$.
+
+      Ta stena je dolga 2 in visoka 1. Kolikšen je pretok skoznjo?
+    line: "\\text{hitrost}\\cdot\\text{ploščina}=@"
+    answer: "6"
+    hint: "Hitrost 3, ploščina $2\\cdot1=2$."
+    wrong: {"3": "To je samo hitrost. Pomnoži jo še s ploščino stene.", "5": "Hitrost in ploščino množiš, ne seštevaš."}
+    why: "Na nasprotni steni je $y=0$ in hitrost je $3\\cdot0=0$. Tudi tam je pretok 0."
+    more: |-
+      Hitrost na steni $y=1$:
+      $$3y=3\cdot1=3$$
+      Stena gre od $x=0$ do $x=2$ in od tal do vrha, zato ima ploščino:
+      $$2\cdot1=2$$
+      Pretok:
+      $$3\cdot2=6$$
+      Zakaj tu ne šteje hitrost $x^2$? Ta kaže vzdolž te stene. Voda, ki teče vzdolž stene, ne gre skoznjo.
+    check: "integrate((3*y).subs(y,1), (x,0,2), (z,0,1))"
+  - say: |-
+      Navzgor teče voda povsod s hitrostjo 5. Strop ima ploščino $2\cdot1=2$, zato skozenj odteče $5\cdot2=10$.
+
+      Skozi dno ravno toliko vode priteče v škatlo. Kar teče ven, šteje plus, kar teče noter, šteje minus. Koliko dasta strop in dno skupaj?
+    line: "10+(-10)=@"
+    answer: "0"
+    hint: "Kolikor spodaj priteče, toliko zgoraj odteče."
+    wrong: {"20": "Skozi dno teče voda v škatlo, zato ima minus."}
+    why: "Če je hitrost povsod enaka, se pritok in odtok vedno izničita. To ti bo na izpitu prihranilo veliko dela."
+    more: |-
+      Strop:
+      $$5\cdot2=10$$
+      Voda gre ven, zato plus.
+
+      Dno ima enako ploščino in enako hitrost. Voda tam prav tako teče navzgor, a to pomeni v škatlo:
+      $$-5\cdot2=-10$$
+      Skupaj:
+      $$10-10=0$$
+      Smer ven je torej vedno tista, ki šteje plus. Puščici, ki kaže pravokotno iz telesa, rečemo **zunanja normala**. Na stropu kaže gor, na dnu kaže dol.
+    check: "integrate(5,(x,0,2),(y,0,1)) + integrate(-5,(x,0,2),(y,0,1))"
+  - say: "Seštej vse stene: v smeri $x$ izteče 4, v smeri $y$ 6, strop in dno skupaj dasta 0."
+    line: "4+6+0=@"
+    answer: "10"
+    hint: "$4+6$"
+    wrong: {"20": "Strop in dno se izničita. Ostaneta 4 in 6."}
+    why: "Stene skupaj nimajo luknje. Taki ploskvi se reče **sklenjena ploskev**. Vse tri hitrosti zapišemo v en oklepaj: $\\vec V=(x^2,\\,3y,\\,5)$. To je **vektorsko polje**. V vsaki točki je puščica, ki pove, kam in kako hitro teče voda."
+    more: |-
+      Škatla ima šest sten, po dve v vsaki smeri:
+      $$x:\quad4+0=4$$
+      $$y:\quad6+0=6$$
+      $$z:\quad10-10=0$$
+      Skupaj:
+      $$4+6+0=10$$
+      Vsako sekundo torej izteče 10 litrov več, kot priteče.
+
+      V zapisu $\vec V=(x^2,\,3y,\,5)$ je prvo število hitrost v smeri $x$, drugo v smeri $y$ in tretje navzgor. Črka $V$ tu ni prostornina, ampak ime za te tri hitrosti.
+    check: "integrate(4,(y,0,1),(z,0,1)) + integrate(3,(x,0,2),(z,0,1)) + 0"
+  - say: |-
+      Od kod pride teh 10? V škatli morajo biti pipe. Povsod so, samo zelo drobne.
+
+      Vzemi tanko rezino škatle, na sliki je modra. Skozi njeno desno stran odteče malo več, kot skozi levo priteče, ker hitrost $x^2$ raste. Razliko dodajo pipe v rezini. Kako hitro hitrost raste, pove njen odvod.
+    line: "\\left(x^2\\right)'=@"
+    answer: "2x"
+    hint: "Dvojka pride dol kot faktor."
+    wrong: {"x": "Manjka dvojka, ki pride dol iz potence.", "2": "Črka $x$ ostane: $(x^2)'=2x$."}
+    why: "Pri $x=1$ je to 2: samo zaradi toka v smeri $x$ tam pipe dodajo 2 litra na vsak liter prostornine. Dlje v desno dodajo še več."
+    more: |-
+      Preveri s številkami. Rezina naj gre od $x=1$ do $x=1{,}1$.
+
+      Na levi strani priteče:
+      $$1^2=1$$
+      Na desni odteče:
+      $$1{,}1^2=1{,}21$$
+      Razlika je $0{,}21$. Toliko morajo pipe v tej rezini dodati zaradi toka v smeri $x$. Smer $y$ pride na vrsto v naslednjem koraku.
+
+      Rezina ima prostornino $0{,}1\cdot1\cdot1=0{,}1$. Na liter prostornine je to:
+      $$\frac{0{,}21}{0{,}1}=2{,}1$$
+      Tanjša ko je rezina, bliže je to odvodu pri $x=1$:
+      $$2x=2\cdot1=2$$
+    check: "diff(x**2, x)"
+  - say: |-
+      Enako narediš v drugih dveh smereh. Hitrost v smeri $y$ je $3y$, zato jo odvajaj po $y$. Hitrost navzgor je 5, odvajaj jo po $z$.
+
+      Nato vse tri odvode seštej. Dobiš, koliko pipe skupaj dodajo na liter prostornine.
+    line: "2x+(3y)'+(5)'=@"
+    answer: "2x+3"
+    hint: "Odvod od $3y$ je 3, odvod števila 5 je 0."
+    wrong: {"2x+8": "5 je stalna hitrost. Njen odvod je 0.", "2x+3y": "Odvod od $3y$ po $y$ je samo 3.", "5x": "Števila 3 ne moreš prišteti k $2x$. Ostane $2x+3$."}
+    why: "Ta vsota se imenuje **divergenca**. Zapišemo jo $\\operatorname{div}\\vec V=2x+3$. Petice v njej ni, saj sta se strop in dno izničila."
+    more: |-
+      Hitrosti po vrsti, vsaka v svoji smeri:
+      $$(x^2)'=2x\quad\text{po }x$$
+      $$(3y)'=3\quad\text{po }y$$
+      $$(5)'=0\quad\text{po }z$$
+      Seštej:
+      $$\operatorname{div}\vec V=2x+3+0=2x+3$$
+      Zakaj vsako hitrost odvajaš ravno po njeni smeri? Ker primerjaš nasprotni strani drobnega koščka. Od leve do desne se spremeni $x$, od sprednje do zadnje $y$, od spodnje do zgornje $z$.
+
+      Divergenca je eno število, ne puščica. Če je pozitivna, voda v točki priteka iz pip. Če je negativna, tam odteka.
+    check: "diff(x**2,x)+diff(3*y,y)+diff(5,z)"
+  - say: |-
+      Zdaj seštej vodo iz vseh pip. Modra rezina ima ploščino $1\cdot1=1$ in zelo majhno debelino $dx$, zato je njena prostornina $1\cdot dx$. Pipe v njej dodajo $(2x+3)\,dx$.
+
+      Rezine gredo od $x=0$ do $x=2$. Sešteje jih integral.
+    line: "\\int_0^2(2x+3)\\,dx=@"
+    answer: "10"
+    hint: "Integral je $x^2+3x$. Vstavi 2."
+    wrong: {"7": "Integriraj oba člena: $2x$ da $x^2$, 3 da $3x$. Šele v njuno vsoto vstavi 2.", "4": "Najprej integriraj oba člena, tudi trojko: $x^2+3x$. Šele nato vstavi 2.", "14": "Integral od $2x$ je $x^2$, ne $2x^2$."}
+    why: "Spet 10, natančno toliko, kot izteče skozi stene. Tokrat brez računanja vsake stene posebej."
+    more: |-
+      Pipe dodajo na liter prostornine $2x+3$. V rezini s prostornino $dx$ je to:
+      $$(2x+3)\cdot dx$$
+      Integriraj vsak člen posebej:
+      $$\int2x\,dx=x^2$$
+      $$\int3\,dx=3x$$
+      Vstavi $x=2$, pri 0 je vse 0:
+      $$2^2+3\cdot2=4+6=10$$
+      Zakaj se ujema? Vode ne moreš stisniti. Kar dodajo pipe, mora iz škatle odteči, drugam ne more.
+    check: "integrate(diff(x**2,x)+diff(3*y,y)+diff(5,z), (x,0,2), (y,0,1), (z,0,1))"
+  - say: |-
+      To pravilo je **Gaussov izrek**:
+      $$\iint_S\vec V\cdot d\vec S=\iiint_W\operatorname{div}\vec V\,dV$$
+      Levo je pretok ven skozi sklenjeno ploskev $S$. Desno je vsota divergence po telesu $W$ v njej, $dV$ je prostornina drobnega koščka.
+
+      Naloga z izpita 2018: $\operatorname{div}\vec V=2$ povsod, $S$ pa je lupina krogle s polmerom 1. Na vsak liter prostornine nastaneta 2 litra, krogla pa ima prostornino $\frac{4\pi}3$. Kolikšen je pretok?
+    line: "2\\cdot\\tfrac{4\\pi}3=@"
+    answer: "8pi/3"
+    hint: "Množiš samo števec: $2\\cdot4\\pi=8\\pi$."
+    wrong: {"4pi/3": "To je enako sami prostornini. Z 2 množiš samo števec, imenovalec ostane 3.", "8pi": "Manjka še deljenje s 3."}
+    why: "To je bila cela izpitna naloga, vredna 10 točk. V prvi nalogi divergenca ni povsod enaka. Zato jo sešteješ z integralom, kot pri škatli."
+    more: |-
+      Kaj pomenijo znaki:
+
+      $\iint_S$ pomeni »seštej po ploskvi $S$«. $\vec V\cdot d\vec S$ je pretok skozi drobno ploščico.
+
+      $\iiint_W$ pomeni »seštej po telesu $W$«. Temu se reče **trojni integral**, ker ima telo tri smeri.
+
+      Pri škatli je bilo na levi 10 in na desni 10.
+
+      Pri krogli je divergenca povsod 2. Zato integrala ni treba računati, dovolj je število krat prostornina. Prostornina krogle s polmerom $R$ je $\frac{4\pi R^3}3$:
+      $$\frac{4\pi\cdot1^3}3=\frac{4\pi}3$$
+      Pretok:
+      $$2\cdot\frac{4\pi}3=\frac{8\pi}3$$
+      Kakšno je polje $\vec V$, naloga sploh ni povedala. Ni treba, divergenca je dovolj.
+    check: "integrate(2*r**2*sin(theta),(r,0,1),(theta,0,pi),(phi,0,2*pi))"
 tasks:
 - paper: "2026_2 no. 4"
   pts: 20
@@ -11,69 +203,217 @@ tasks:
     Izračunaj pretok vektorskega polja
     $$\vec V=(x^3-y^2,\;y^3-z^2,\;z^3-x^2)$$
     skozi ploskev $S:\;x^2+y^2+z^2=a^2$, $a>0$, v smeri zunanje normale.
-  idea: "Kar izteče skozi celo lupino, mora nastati v notranjosti. Koliko nastane v eni točki, pove **divergenca** $\\operatorname{div}\\vec V$. Zato normale sploh ne rabiš: **pretok navzven = trojni integral divergence**. To je **Gaussov izrek**."
+  plain: "$S$ je **sfera**, torej lupina krogle. Njeno središče je v $(0,0,0)$, polmer je $a$. Številke zanj ne povedo, zato $a$ ostane tudi v rezultatu. **Vektorsko polje** $\\vec V$ pove, kam in kako hitro teče voda. Koliko je izteče skozi celo lupino? Ta pretok označimo s $\\Phi$ (veliki »fi«). **V smeri zunanje normale** pomeni, da šteje plus, kar teče ven."
+  idea: "Lupina nima luknje, zato velja **Gaussov izrek: pretok ven = trojni integral divergence**. Računaš torej po notranjosti. Novo je samo, kako sešteješ po polni krogli."
   figure:
-    box: [-2.6, 2.6, -2.6, 2.6, -2.6, 2.6]
+    box: [-2.3, 2.3, -2.3, 2.3, -2.3, 2.3]
     axes: [x, y, z]
-    slide: {name: s, from: 0, to: 2, start: 1.2, label: "polmer plasti r"}
-    note: "Kroglo sestaviš iz tankih plasti s polmerom od 0 do a."
+    slide: {name: s, from: 0, to: 2, start: 1.5, label: "razdalja r"}
     items:
     - {surface: "(2sin(u)cos(v), 2sin(u)sin(v), 2cos(u))", u: [0, pi], v: [0, 2pi]}
-    - {arrow: "(2, 0, 0)", at: "(0, 0, 0)", label: a}
-    - {curve: "(s cos t, s sin t, 0)", t: [0, 2pi], look: main, after: 2}
-    - {curve: "(s cos t, 0, s sin t)", t: [0, 2pi], look: main, after: 2}
-    - {curve: "(0, s cos t, s sin t)", t: [0, 2pi], look: main, after: 2}
-  final: {answer: "12pi a^5/5", line: "\\Phi=@"}
+    - {arrow: "(0, -2, 0)", at: "(0, 0, 0)", label: a, side: left}
+    - {arrow: "(0.783s cos(0.15), 0.783s sin(0.15), 0.622s)", at: "(0, 0, 0)", label: r, after: 1}
+    - {point: "(0.783s cos(0.15), 0.783s sin(0.15), 0.622s)", after: 1}
+    - {curve: "(0.5sin(t)cos(0.15), 0.5sin(t)sin(0.15), 0.5cos(t))", t: [0, 0.9], look: main, after: 2}
+    - {point: "(0.5sin(0.45)cos(0.15), 0.5sin(0.45)sin(0.15), 0.5cos(0.45))", label: "ϑ", after: 2}
+    - {curve: "(0.783s t cos(0.15), 0.783s t sin(0.15), 0.622s)", t: [0, 1], look: dash, after: 2}
+    - {curve: "(0.783s cos(t), 0.783s sin(t), 0.622s)", t: [0, 2pi], look: soft, after: 3}
+    - {surface: "(s sin(u)cos(v), s sin(u)sin(v), s cos(u))", u: [0, pi], v: [0, 2pi], look: main, after: 7}
+  final: {answer: "12a^5/5", line: "\\Phi=\\pi\\cdot @", wrong: {"12pi a^5/5": "Prav misliš, a π je že zapisan pred okencem. Vpiši rezultat brez njega."}}
   steps:
-  - say: "Sfera je **sklenjena ploskev**, zato Gauss velja takoj. Divergenca: prvo komponento odvajaj po $x$, drugo po $y$, tretjo po $z$ in seštej."
+  - say: |-
+      Začni z divergenco. Pove, koliko vode nastane na enoto prostornine. Prvo število v $\vec V$ odvajaj po $x$, drugo po $y$, tretje po $z$, nato seštej.
+
+      Ko odvajaš po $x$, druge črke mirujejo. Če je na primer $y=5$, je prvo število $x^3-25$. Odvod števila 25 je 0, zato izgine.
     line: "\\operatorname{div}\\vec V=@"
     answer: "3x^2+3y^2+3z^2"
-    hint: "Prva komponenta: odvod od $x^3-y^2$ po $x$ je $3x^2$, ker je $y$ pri tem stalen."
+    hint: "Prvi odvod je $3x^2$, druga dva sta enaka, le črka je druga."
     wrong:
-      "3x^2-2y+3y^2-2z+3z^2-2x": "Prvo komponento odvajaj samo po $x$. Člen $-y^2$ je zanjo konstanta. Enako velja pri drugih dveh."
-      "(3x^2, 3y^2, 3z^2)": "Divergenca je število, ne vektor. Te tri odvode še seštej."
+      "3x^2-2y+3y^2-2z+3z^2-2x": "Prvo število odvajaj samo po $x$. Člen $-y^2$ je takrat navadno število. Enako velja pri drugih dveh."
+      "(3x^2, 3y^2, 3z^2)": "Divergenca je eno število, ne puščica. Te tri odvode še seštej."
+      "3r^2": "Prav misliš, a to je že naslednji korak. Tu zapiši še z $x$, $y$ in $z$."
+      "x^2+y^2+z^2": "Manjka trojka, ki pride dol iz potence: $(x^3)'=3x^2$."
+    why: "Členi $-y^2$, $-z^2$ in $-x^2$ so izginili. Njihova voda na eni strani krogle priteče in na drugi enako odteče."
+    more: |-
+      Prvo število odvajaj po $x$. Črka $y$ miruje, zato je odvod od $y^2$ enak 0:
+      $$(x^3-y^2)'=3x^2-0$$
+      Drugo odvajaj po $y$, zdaj miruje $z$:
+      $$(y^3-z^2)'=3y^2-0$$
+      Tretje odvajaj po $z$, miruje $x$:
+      $$(z^3-x^2)'=3z^2-0$$
+      Seštej:
+      $$\operatorname{div}\vec V=3x^2+3y^2+3z^2$$
+      Odvodu po eni črki, ko druge mirujejo, se reče **parcialni odvod**.
     check: "diff(x**3-y**2,x)+diff(y**3-z**2,y)+diff(z**3-x**2,z)"
-  - say: "Integriraš po polni krogli, zato vzemi **sferične koordinate**. V njih je $r$ oddaljenost od izhodišča. Zapiši divergenco z $r$."
-    line: "\\operatorname{div}\\vec V=3(x^2+y^2+z^2)=@"
+  - say: |-
+      Izpostavi 3 in ostane $x^2+y^2+z^2$. To število že poznaš: po Pitagorovem izreku je kvadrat razdalje od središča. Razdaljo označi z $r$.
+
+      Primer: za točko $(1,2,2)$ je $1+4+4=9$, zato je $r=3$. Zapiši divergenco z $r$.
+    line: "3(x^2+y^2+z^2)=@"
     answer: "3r^2"
-    hint: "Kvadrat oddaljenosti od izhodišča je $x^2+y^2+z^2$."
+    hint: "Namesto $x^2+y^2+z^2$ napiši $r^2$."
     wrong:
-      "3a^2": "To velja samo na lupini. Integriraš pa po notranjosti, kjer gre $r$ od 0 do $a$."
+      "3a^2": "To velja samo na lupini, kjer je razdalja $a$. Ti seštevaš po notranjosti, tam je $r$ lahko karkoli od 0 do $a$."
       "3r": "$x^2+y^2+z^2$ je $r^2$, ne $r$."
+      "9r^2": "Trojka ni pod kvadratom, samo prepiši jo."
+    why: "V središču ne nastaja nič, ob lupini pa največ. Vse točke, ki so enako daleč od središča, imajo enako divergenco."
+    more: |-
+      Pitagorov izrek s tremi števili. Od središča do točke $(x,y,z)$ je:
+      $$r=\sqrt{x^2+y^2+z^2}$$
+      Kvadriraj obe strani:
+      $$r^2=x^2+y^2+z^2$$
+      Zato je:
+      $$3x^2+3y^2+3z^2=3(x^2+y^2+z^2)=3r^2$$
+      Zakaj se to splača? Namesto treh črk imaš eno samo.
+
+      Pozor na razliko: $a$ je stalno število, polmer lupine. Črka $r$ pa se spreminja od točke do točke. Povleci drsnik in poglej.
     check: "expand(simplify(3*((r*sin(theta)*cos(phi))**2+(r*sin(theta)*sin(phi))**2+(r*cos(theta))**2)))"
-  - say: "Košček prostora je $dV=r^2\\sin\\vartheta\\,dr\\,d\\vartheta\\,d\\varphi$. Kot $\\vartheta$ meriš od osi $z$, zato gre od 0 do $\\pi$. Sinus je že pri $\\vartheta$. Kaj ostane pod integralom po $r$?"
-    line: "\\Phi=\\int_0^{2\\pi}d\\varphi\\int_0^{\\pi}\\sin\\vartheta\\,d\\vartheta\\int_0^a@\\;dr"
-    answer: "3r^4"
-    hint: "Divergenca krat $r^2$ iz $dV$."
+  - say: |-
+      Zdaj seštej po krogli. Razrežeš jo na drobne koščke in za vsakega rabiš prostornino. Kje je košček, povedo razdalja $r$ in dva kota. Prvi je $\vartheta$ (beri »teta«), ki ga meriš od osi $z$ navzdol. Drugi pove, kako daleč okoli osi si.
+
+      Puščica $r$, os in črtkana črta so pravokotni trikotnik. Črtkana leži nasproti kota $\vartheta$. Kako dolga je?
+    line: "\\text{razdalja od osi}=@"
+    answer: "r sin(theta)"
+    hint: "Nasprotna kateta je hipotenuza krat sinus kota. Hipotenuza je $r$."
     wrong:
-      "3r^2": "To je samo divergenca. Manjka še $r^2$ iz $dV$."
-      "3r^3": "Faktor $r$ je za polarne in cilindrične koordinate. Pri krogli je $r^2$."
+      "r cos(theta)": "To je stranica ob kotu, torej višina $z$. Črtkana je nasproti kota."
+      "sin(theta)": "Tako bi bilo pri hipotenuzi 1. Tu je hipotenuza $r$."
+    why: "Če se zavrtiš okoli osi, ostaneš ves čas tako daleč od nje. Nastane krog s polmerom $r\\sin\\vartheta$, zdaj je na sliki. Kotu okoli osi rečemo $\\varphi$ (beri »fi«)."
+    more: |-
+      V pravokotnem trikotniku je sinus nasprotna kateta, deljena s hipotenuzo:
+      $$\sin\vartheta=\frac{\text{črtkana}}r$$
+      Pomnoži z $r$:
+      $$\text{črtkana}=r\sin\vartheta$$
+      Preveri na primerih. Pri $\vartheta=0$ si na osi, razdalja je $r\cdot0=0$. Pri $\vartheta=\frac\pi2$ si na višini središča, razdalja je $r\cdot1=r$.
+
+      Števila $r$, $\vartheta$ in $\varphi$ skupaj so **sferične koordinate**. Vzameš jih skoraj vedno, kadar je telo krogla.
+    check: "sqrt(trigsimp((r*sin(theta)*cos(phi))**2+(r*sin(theta)*sin(phi))**2)).subs(Abs(sin(theta)), sin(theta))"
+  - say: |-
+      Košček ima tri kratke stranice. Prva gre naravnost ven in je dolga $dr$.
+
+      Drugi dve sta loka. Cel krog ima kot $2\pi$ in obseg $2\pi r$, zato je lok dolg polmer krat kot. Ko se malo spremeni $\vartheta$, greš po krogu s polmerom $r$: stranica je $r\,d\vartheta$. Ko se malo spremeni $\varphi$, greš okoli osi po krogu s polmerom $r\sin\vartheta$: stranica je $r\sin\vartheta\,d\varphi$.
+
+      Zmnoži vse tri. Kaj stoji pred $dr\,d\vartheta\,d\varphi$?
+    line: "dV=@\\;dr\\,d\\vartheta\\,d\\varphi"
+    answer: "r^2 sin(theta)"
+    hint: "V stranicah se $r$ pojavi dvakrat, sinus enkrat."
+    wrong:
+      "r sin(theta)": "To je samo tretja stranica. Tudi druga ima faktor $r$."
+      "r^2": "Manjka še sinus iz tretje stranice."
+      "r": "To velja pri valju. Tu sta od $r$ odvisni dve stranici."
+      "r^2 sin(theta)^2": "Sinus je samo v tretji stranici, zato ni na kvadrat."
+    why: "Temu faktorju na izpitu rečejo **Jacobijeva determinanta** in pišejo $J=r^2\\sin\\vartheta$. Zapomni si ga, pri vsaki krogli je isti."
+    more: |-
+      $dV$ je prostornina zelo majhnega koščka. Tako majhen je, da je skoraj kvader, zato zmnoži stranice:
+      $$dr\cdot r\,d\vartheta\cdot r\sin\vartheta\,d\varphi$$
+      Zberi, kar ni $d$:
+      $$r\cdot r\sin\vartheta=r^2\sin\vartheta$$
+      Primer za lok: krog s polmerom 2 in kot $0{,}1$. Lok je dolg $2\cdot0{,}1=0{,}2$.
+
+      Zakaj sinus? Blizu osi je krog okoli nje majhen, zato so tam koščki ozki. Na višini središča je krog največji.
+    check: "simplify(Matrix([r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]).jacobian([r, theta, phi]).det())"
+  - say: |-
+      V vsakem koščku nastane divergenca krat prostornina: $3r^2\cdot r^2\sin\vartheta$.
+
+      Košček določajo tri števila, zato so integrali trije, za vsako eden. Razdalja $r$ gre od središča do lupine, od 0 do $a$. Kot $\vartheta$ gre od vrha do dna, od 0 do $\pi$. Kot $\varphi$ gre enkrat naokrog, od 0 do $2\pi$.
+
+      Meje so števila in pod integralom se vse samo množi. Zato smeš vsak integral računati posebej. Sinus gre k $\vartheta$. Kaj ostane pri $r$?
+    line: "\\Phi=\\int_0^{2\\pi}\\!d\\varphi\\int_0^{\\pi}\\!\\sin\\vartheta\\,d\\vartheta\\int_0^a@\\;dr"
+    answer: "3r^4"
+    hint: "Zmnoži $3r^2$ iz divergence in $r^2$ iz prostornine koščka."
+    wrong:
+      "3r^2": "To je samo divergenca. Manjka še $r^2$ iz prostornine koščka."
+      "3r^3": "Iz prostornine koščka pride $r^2$, ne $r$: $3r^2\\cdot r^2$."
+      "3r^4 sin(theta)": "Sinus je že zapisan pri integralu po $\\vartheta$."
+      "4r^4": "Trojko samo prepiši, seštejeta se eksponenta."
+    more: |-
+      Gaussov izrek pravi:
+      $$\Phi=\iiint_W\operatorname{div}\vec V\,dV$$
+      Vstavi, kar že imaš:
+      $$3r^2\cdot r^2\sin\vartheta=3r^4\sin\vartheta$$
+      Pri množenju potenc se eksponenta seštejeta: $r^2\cdot r^2=r^4$.
+
+      Zakaj gre $\vartheta$ samo do $\pi$? Od vrha do dna je pol kroga. Drugo stran krogle obiščeš z vrtenjem okoli osi, torej s $\varphi$. Če bi šla oba do $2\pi$, bi vsako točko šteli dvakrat.
+
+      Zakaj smeš integrale ločiti? Ko integriraš po $r$, je $\sin\vartheta$ navadno število in gre pred integral. To bi šlo narobe le, če bi bila v meji za $r$ črka $\vartheta$ ali $\varphi$.
     check: |-
       P = Matrix([r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)])
       simplify(3*P.dot(P)*P.jacobian([r, theta, phi]).det()/sin(theta))
-  - say: "Integrali so ločeni, zato računaj vsakega posebej. Najprej po $r$."
+  - say: "Najprej integral po $r$. Zgornja meja je $a$, ki je navadno število, zato ga samo vstaviš."
     line: "\\int_0^a3r^4\\,dr=@"
     answer: "3a^5/5"
-    hint: "Potenco povečaj za 1 in z njo deli."
+    hint: "Integral od $r^4$ je $\\frac{r^5}5$."
     wrong:
       "12a^3": "To je odvod. Tukaj integriraš."
-      "3a^5": "Manjka deljenje z novo potenco 5."
+      "3a^5": "Manjka deljenje z novim eksponentom 5."
+      "3r^5/5": "Vstavi še mejo: namesto $r$ napiši $a$."
+      "15a^5": "S 5 deliš, ne množiš."
+    more: |-
+      Eksponent povečaj za 1 in z njim deli:
+      $$\int3r^4\,dr=3\cdot\frac{r^5}5$$
+      Vstavi zgornjo mejo $r=a$:
+      $$\frac{3a^5}5$$
+      Pri spodnji meji $r=0$ je vse 0. Ostane:
+      $$\frac{3a^5}5-0=\frac{3a^5}5$$
+      Če te črka moti, si predstavljaj $a=1$. Potem je rezultat $\frac35$.
     check: "integrate(3*r**4,(r,0,a))"
-  - say: "Zdaj oba kota skupaj."
-    line: "\\int_0^{2\\pi}d\\varphi\\int_0^{\\pi}\\sin\\vartheta\\,d\\vartheta=@"
+  - say: |-
+      Zdaj oba kota. Pod integralom po $\varphi$ ni ničesar, zato da samo dolžino intervala, $2\pi$.
+
+      Integral sinusa je $-\cos\vartheta$. Vstavi $\pi$ in odštej, kar dobiš pri 0: $-\cos\pi+\cos0$. Nato oboje zmnoži.
+    line: "\\int_0^{2\\pi}\\!d\\varphi\\int_0^{\\pi}\\!\\sin\\vartheta\\,d\\vartheta=@"
     answer: "4pi"
-    hint: "Drugi integral je $-\\cos\\pi+\\cos0$."
+    hint: "$\\cos\\pi=-1$ in $\\cos0=1$, zato drugi integral da 2."
     wrong:
-      "0": "$-\\cos\\pi$ je $+1$ in $+\\cos0$ je tudi $+1$. Skupaj 2, ne 0."
+      "0": "$\\cos\\pi=-1$, zato je $-\\cos\\pi=+1$. Skupaj s $\\cos0=1$ je to 2, ne 0."
       "2pi": "Integral sinusa od 0 do $\\pi$ je 2, ne 1."
-    why: "$4\\pi$ dobiš pri vsaki polni krogli, kadar je divergenca odvisna samo od $r$."
+      "2": "To je samo integral po $\\vartheta$. Pomnoži ga še z $2\\pi$."
+      "-4pi": "Predznak je obrnjen: $-\\cos\\pi=+1$."
+    why: "$4\\pi$ dobiš pri vsaki polni krogli, kadar je divergenca odvisna samo od $r$. Na sliki je zdaj lupina: vsi koščki z istim $r$. Njena površina je $4\\pi r^2$, od tod $4\\pi$."
+    more: |-
+      Integral po $\varphi$:
+      $$\int_0^{2\pi}d\varphi=2\pi-0=2\pi$$
+      Integral po $\vartheta$. Odvod kosinusa je minus sinus, zato je integral sinusa minus kosinus:
+      $$\int_0^\pi\sin\vartheta\,d\vartheta=-\cos\vartheta\,\Big|_0^\pi$$
+      Zgornja meja:
+      $$-\cos\pi=-(-1)=1$$
+      Spodnja meja:
+      $$-\cos0=-1$$
+      Odštej:
+      $$1-(-1)=2$$
+      Zmnoži:
+      $$2\pi\cdot2=4\pi$$
     check: "integrate(sin(theta),(theta,0,pi),(phi,0,2*pi))"
-  - say: "Zmnoži oba dela."
-    line: "\\Phi=4\\pi\\cdot\\tfrac{3a^5}{5}=@"
-    answer: "12pi a^5/5"
-    hint: "$4\\cdot3=12$, ostalo prepiši."
-    wrong: {"12a^5/5": "Izgubil se je $\\pi$.", "7pi a^5/5": "4 in 3 pomnoži, ne seštej."}
-    check: "integrate(3*r**2*r**2*sin(theta),(r,0,a),(theta,0,pi),(phi,0,2*pi))"
+  - say: "Integrale si računaš posebej, zato njihove rezultate zdaj zmnožiš. $\\pi$ je že zapisan, vpiši samo, kar ga množi."
+    line: "\\Phi=4\\pi\\cdot\\tfrac{3a^5}{5}=\\pi\\cdot @"
+    answer: "12a^5/5"
+    hint: "$4\\cdot3=12$, $a^5$ in imenovalec prepiši."
+    wrong: {"12pi a^5/5": "Prav misliš, a $\\pi$ je že zapisan pred okencem. Vpiši rezultat brez njega.", "7a^5/5": "4 in 3 pomnoži, ne seštej.", "12a^5/20": "S 4 množiš samo števec."}
+    why: "Na izpitu zapišeš $\\Phi=\\frac{12\\pi a^5}5$. Hitra kontrola pri $a=1$: divergenca je povsod manjša od 3, krogla ima prostornino $\\frac{4\\pi}3$. Pretok mora biti manjši od $4\\pi$. Dobili smo $\\frac{12\\pi}5$, torej drži."
+    more: |-
+      Oba dela sta:
+      $$\int_0^{2\pi}\!d\varphi\int_0^\pi\!\sin\vartheta\,d\vartheta=4\pi$$
+      $$\int_0^a3r^4\,dr=\frac{3a^5}5$$
+      Zmnoži števca, imenovalec ostane 5:
+      $$\Phi=\frac{4\pi\cdot3a^5}5=\frac{12\pi a^5}5$$
+      Cela pot v treh stavkih. Sfera je sklenjena, zato Gauss. Divergenca je $3r^2$. Sešteješ jo po krogli s faktorjem $r^2\sin\vartheta$.
+    check: "integrate(3*r**2*r**2*sin(theta),(r,0,a),(theta,0,pi),(phi,0,2*pi))/pi"
+  written: |-
+    Sfera $S$ je sklenjena ploskev in pretok gledamo v smeri zunanje normale, zato uporabim Gaussov izrek. $W$ je polna krogla s polmerom $a$.
+    $$\Phi=\iint_S\vec V\cdot d\vec S=\iiint_W\operatorname{div}\vec V\,dV$$
+    Divergenca:
+    $$\operatorname{div}\vec V=3x^2+3y^2+3z^2$$
+    Sferične koordinate, $J=r^2\sin\vartheta$:
+    $$x^2+y^2+z^2=r^2$$
+    $$0\le r\le a,\quad0\le\vartheta\le\pi,\quad0\le\varphi\le2\pi$$
+    Pretok:
+    $$\Phi=\int_0^{2\pi}\!d\varphi\int_0^\pi\!d\vartheta\int_0^a3r^2\cdot r^2\sin\vartheta\,dr$$
+    Meje so števila, zato integrale ločim:
+    $$\Phi=\int_0^{2\pi}\!d\varphi\int_0^\pi\!\sin\vartheta\,d\vartheta\int_0^a3r^4\,dr$$
+    $$=2\pi\cdot(-\cos\vartheta)\Big|_0^\pi\cdot\frac{3r^5}5\Big|_0^a$$
+    $$=2\pi\cdot2\cdot\frac{3a^5}5$$
+    **Pretok skozi sfero navzven:**
+    $$\Phi=\frac{12\pi a^5}5$$
 - paper: "2026_4 no. 5"
   pts: 25
   name: Pretok iz odrezanega valja
@@ -82,79 +422,268 @@ tasks:
     $$\vec V=\left(\arctan x+xy,\;e^{x^2}-\frac{y}{1+x^2},\;(3-y)z-e^{\sin(xy)}\right)$$
     skozi navzven orientirano površino telesa
     $$x^2+y^2\le4x,\qquad z\ge0,\qquad z\le y.$$
-  idea: "Grdo polje je namig za Gaussa: v divergenci se grdi členi pokrajšajo. Vse delo je potem v **mejah telesa**, in te dobiš iz sence na tleh."
+  plain: "Telo je kos okroglega stebra (**valja**). Spodaj so ravna tla $z=0$, zgoraj ga poševno odreže ravnina $z=y$. Koliko vode izteče skozi njegovo celo površino, torej skozi tla, steno in streho? **Navzven orientirana** pomeni, da šteje plus, kar teče ven."
+  idea: "Grdo polje je namig za Gaussa: v divergenci se grdi členi pokrajšajo. Delo je potem v **mejah telesa**. Dobiš jih, ko telo pogledaš od zgoraj."
   figure:
     box: [-0.5, 4.5, -2.5, 2.5, 0, 2.3]
     axes: [x, y, z]
     slide: {name: s, from: "-pi/2", to: "pi/2", start: 0.6, label: "kot φ"}
-    note: "Krog na tleh in poševna ravnina z = y."
+    note: "Telo leži med tlemi in poševno ravnino z = y."
     items:
-    - {curve: "(2+2cos t, 2sin t, 0)", t: [0, 2pi], look: soft}
     - {surface: "(u, v, v)", u: [0, 4], v: [0, 2]}
-    - {curve: "(t cos(s), t sin(s), 0)", t: [0, "4cos(s)"], look: dark, after: 2}
-    - {point: "(4cos(s)^2, 4cos(s)sin(s), 0)", after: 2}
-    - {curve: "(2+2cos t, 2sin t, 0)", t: [0, pi], look: main, after: 3}
-    - {curve: "(4t, 0, 0)", t: [0, 1], look: main, after: 3}
-    - {curve: "(2+2cos t, 2sin t, 2sin t)", t: [0, pi], look: main, after: 3}
-    - {surface: "(2+2cos(u), 2sin(u), 2v sin(u))", u: [0, pi], v: [0, 1], after: 3}
-    - {curve: "(t cos(s), t sin(s), t(sin(s)+abs(sin(s)))/2)", t: [0, "4cos(s)"], look: dark, after: 4}
-    - {curve: "(4cos(s)^2, 4cos(s)sin(s), 2t cos(s)(sin(s)+abs(sin(s))))", t: [0, 1], look: dark, after: 4}
+    - {curve: "(2+2cos t, 2sin t, 0)", t: [0, 2pi], look: soft}
+    - {curve: "(4t, 0, 0)", t: [0, 1], look: soft}
+    - {curve: "(2+2cos t, 2sin t, 2sin t)", t: [0, pi], look: dark}
+    - {point: "(2, 0, 0)", after: 3}
+    - {arrow: "(4cos(s)^2, 4cos(s)sin(s), 0)", at: "(0, 0, 0)", label: r, after: 3}
+    - {curve: "(0.8cos t, 0.8sin t, 0)", t: [0, s], look: main, after: 3}
+    - {curve: "(2+2cos t, 2sin t, 0)", t: [0, pi], look: main, after: 5}
+    - {curve: "(4t, 0, 0)", t: [0, 1], look: main, after: 5}
+    - {surface: "(2+2cos(u), 2sin(u), 2v sin(u))", u: [0, pi], v: [0, 1], after: 5}
+    - {curve: "(3cos(s)^2, 3cos(s)sin(s), 1.5t cos(s)(sin(s)+abs(sin(s))))", t: [0, 1], look: main, after: 6}
+    - {point: "(3cos(s)^2, 3cos(s)sin(s), 0)", after: 6}
+    - {surface: "(4u cos(s)^2, 4u cos(s)sin(s), 2u v cos(s)(sin(s)+abs(sin(s))))", u: [0, 1], v: [0, 1], look: main, after: 7}
   final: {answer: "16", line: "\\Phi=@"}
   steps:
-  - say: "Površina celega telesa je sklenjena, torej Gauss. Izračunaj divergenco in pokrajšaj, kar se da."
+  - say: |-
+      Površina celega telesa je sklenjena, zato spet velja Gauss. Najprej divergenca, po delih.
+
+      Prvo število odvajaj po $x$. Odvod od $\arctan x$ je $\frac1{1+x^2}$, to najdeš v formulah. V členu $xy$ črka $y$ miruje. Če je na primer $y=5$, je to $5x$ in odvod je 5.
+    line: "\\left(\\arctan x+xy\\right)'=@"
+    answer: "1/(1+x^2)+y"
+    hint: "Odvod prvega člena imaš zgoraj. Pri $xy$ ostane število, ki stoji ob $x$."
+    wrong:
+      "1/(1+x^2)+x": "Odvajaš po $x$, zato $x$ izgine in $y$ ostane."
+      "1/(1+x^2)": "Odvod od $xy$ po $x$ ni 0. Če bi bil $y=5$, bi bil to $5x$."
+      "1/(1+x^2)+1": "Ob $x$ stoji $y$ in ta ostane, kot petica pri $5x$."
+      "1/(1+x^2)+x+y": "Odvajaš samo po $x$. Takrat $y$ miruje."
+    why: "Ulomek je grd, a potrpi. V naslednjem koraku izgine."
+    more: |-
+      $\arctan x$ (beri »arkus tangens«) je kot, katerega tangens je $x$. Njegov odvod vzameš iz tabele:
+      $$(\arctan x)'=\frac1{1+x^2}$$
+      V členu $xy$ je $y$ navadno število, zato ostane, kar stoji ob $x$:
+      $$(xy)'=y$$
+      Seštej:
+      $$\frac1{1+x^2}+y$$
+      Pri tipkanju daj imenovalec v oklepaj: 1/(1+x^2)+y.
+
+      Zakaj po $x$? Ker je prvo število hitrost v smeri $x$.
+    check: "diff(atan(x)+x*y,x)"
+  - say: |-
+      Drugo število odvajaj po $y$. V $e^{x^2}$ ni $y$, zato je odvod 0. Ulomek $-\frac y{1+x^2}$ je $y$, pomnožen s številom $-\frac1{1+x^2}$. Ostane to število.
+
+      Tretje odvajaj po $z$. Člen $(3-y)z$ je kot $5z$, ostane torej oklepaj. V zadnjem členu ni $z$.
+
+      Zdaj vse tri odvode seštej in pokrajšaj.
     line: "\\operatorname{div}\\vec V=@"
     answer: "3"
-    hint: "Odvodi so $\\frac{1}{1+x^2}+y$, nato $-\\frac{1}{1+x^2}$ in $3-y$."
+    hint: "$\\frac{1}{1+x^2}+y-\\frac{1}{1+x^2}+3-y$"
     wrong:
-      "3+y": "Poglej tretjo komponento: odvod od $(3-y)z$ po $z$ je $3-y$."
-      "3+2/(1+x^2)": "Pred ulomkom v drugi komponenti je minus, zato se člena odštejeta."
-      "3+2x e^(x^2)": "Drugo komponento odvajaj po $y$. V $e^{x^2}$ ni $y$, zato odpade."
-    why: "Pretok je torej $3\\cdot$ prostornina telesa."
+      "3+y": "Poglej tretje število: odvod od $(3-y)z$ po $z$ je $3-y$."
+      "3+2/(1+x^2)": "Pred ulomkom v drugem številu je minus, zato se ulomka odštejeta."
+      "3+2x e^(x^2)": "Drugo število odvajaj po $y$. V $e^{x^2}$ ni $y$, zato odpade."
+      "3+2y": "Oklepaj je $3-y$. Njegov $y$ ima minus in se s prvim pokrajša."
+    why: "Vsaka enota prostornine torej doda 3 enote vode. Pretok je kar 3 krat prostornina telesa. Zdaj rabiš samo še meje."
+    more: |-
+      Drugo število, odvod po $y$:
+      $$\left(e^{x^2}\right)'=0$$
+      $$\left(-\frac y{1+x^2}\right)'=-\frac1{1+x^2}$$
+      Tretje število, odvod po $z$:
+      $$\big((3-y)z\big)'=3-y$$
+      $$\left(e^{\sin(xy)}\right)'=0$$
+      Seštej vse tri odvode:
+      $$\frac1{1+x^2}+y-\frac1{1+x^2}+3-y$$
+      Ulomka se odštejeta, $y$ in $-y$ tudi. Ostane:
+      $$\operatorname{div}\vec V=3$$
+      Če na izpitu v divergenci ostane kaj grdega, še enkrat preveri odvode.
     check: "simplify(diff(atan(x)+x*y,x)+diff(exp(x**2)-y/(1+x**2),y)+diff((3-y)*z-exp(sin(x*y)),z))"
-  - say: "Senca na tleh je krog $x^2+y^2\\le4x$ s središčem $(2,0)$ in polmerom 2. Vstavi $x=r\\cos\\varphi$ in $x^2+y^2=r^2$. Do kod gre $r$?"
-    line: "0\\le r\\le @"
+  - say: |-
+      Poglej od zgoraj. Telo je znotraj $x^2+y^2\le4x$, to pa je krog. Kje leži? Krog s središčem $(p,0)$ in polmerom $R$ ima enačbo $(x-p)^2+y^2=R^2$. V to obliko jo spravi.
+
+      $4x$ prenesi na levo in na obeh straneh prištej 4. Zakaj 4? Polovica števila pred $x$ je 2, njen kvadrat je 4. Levo je zdaj $x^2-4x+4=(x-2)^2$. Kolikšen je polmer?
+    line: "(x-2)^2+y^2\\le4\\;\\Rightarrow\\;R=@"
+    answer: "2"
+    hint: "Desno stoji $R^2=4$."
+    wrong: {"4": "4 je $R^2$. Polmer je koren iz tega.", "16": "4 je že kvadrat polmera. Vzemi koren."}
+    why: "Središče je $(2,0)$, na sliki je zdaj pika. Krog se začne v $(0,0)$ in konča v $(4,0)$. Ali telo pokrije cel krog ali samo del, pove še $z$. To pride v 5. koraku."
+    more: |-
+      Začni z neenačbo:
+      $$x^2+y^2\le4x$$
+      Odštej $4x$:
+      $$x^2-4x+y^2\le0$$
+      Na obeh straneh prištej 4:
+      $$x^2-4x+4+y^2\le4$$
+      Prvi trije členi so kvadrat, ker je $(a-b)^2=a^2-2ab+b^2$ z $a=x$ in $b=2$:
+      $$(x-2)^2+y^2\le2^2$$
+      To je krog s središčem $(2,0)$ in polmerom 2. Ker piše $\le$, je zraven tudi notranjost.
+
+      Temu se reče **dopolnitev do popolnega kvadrata**.
+    check: "sqrt(-(x**2+y**2-4*x).subs({x:2,y:0}))"
+  - say: |-
+      Po krogu najlažje sešteješ s **polarnimi koordinatami**. Namesto $x$ in $y$ vzameš razdaljo $r$ od točke $(0,0)$ in kot $\varphi$ od osi $x$. Na sliki je to puščica na tleh. Velja $x=r\cos\varphi$, po Pitagorovem izreku pa $x^2+y^2=r^2$.
+
+      Vstavi oboje v $x^2+y^2\le4x$ in deli z $r$. Do kod gre $r$?
+    line: "r^2\\le4r\\cos\\varphi\\;\\Rightarrow\\;r\\le @"
     answer: "4cos(phi)"
-    hint: "Dobiš $r^2\\le4r\\cos\\varphi$. Deli z $r$."
+    hint: "Obe strani deli z $r$, na levi ostane $r$."
     wrong:
-      "2": "2 je polmer, merjen iz središča $(2,0)$. Tvoj $r$ pa meriš iz izhodišča."
-      "4": "Do 4 pride samo žarek po osi $x$. Pri drugih kotih je rob bliže."
-      "4r cos(phi)": "To je $r^2$. Deli še z $r$."
-    why: "Povleci drsnik: žarek iz izhodišča se konča na krogu."
+      "2": "2 je polmer, merjen iz središča $(2,0)$. Tvoj $r$ pa meriš iz točke $(0,0)$."
+      "4": "Do 4 pride samo puščica vzdolž osi $x$. Pri drugih kotih je rob bliže."
+      "4r cos(phi)": "To je še $r^2$. Deli z $r$."
+      "cos(phi)": "Štirica ostane: $4r\\cos\\varphi$ deljeno z $r$ je $4\\cos\\varphi$."
+    why: "Povleci drsnik: puščica se vedno konča na krogu. Pri $\\varphi=0$ je dolga $4\\cos0=4$, pri večjem kotu je krajša."
+    more: |-
+      Puščica $r$ je hipotenuza pravokotnega trikotnika na tleh. Njen $x$ je kateta ob kotu, $y$ pa nasproti:
+      $$x=r\cos\varphi,\qquad y=r\sin\varphi$$
+      Po Pitagorovem izreku:
+      $$x^2+y^2=r^2$$
+      Vstavi v neenačbo kroga:
+      $$r^2\le4r\cos\varphi$$
+      Deli z $r$. To smeš, ker razdalja ni negativna:
+      $$r\le4\cos\varphi$$
+      Preveri pri $\varphi=\frac\pi4$, torej pri 45°. Dobiš $4\cdot\frac{\sqrt2}2=2\sqrt2$. To je točka $(2,2)$, najvišja točka kroga na sliki od zgoraj. Drži.
     check: "max(solve(l**2-4*l*cos(phi), l), key=lambda q: q.subs(phi, 1/S(2)))"
-  - say: "Kateri koti pridejo v poštev? Iz $0\\le z\\le y$ sledi $y\\ge0$, iz $0\\le r\\le4\\cos\\varphi$ pa $\\cos\\varphi\\ge0$."
+  - say: |-
+      Zdaj kot. Telo je med tlemi in streho, $0\le z\le y$. Zato $y$ ne more biti negativen in od kroga ostane samo polovica z $y\ge0$.
+
+      Začneš na osi $x$, pri $\varphi=0$. Ko kot raste, je puščica vse krajša. Dolga je $4\cos\varphi$. Pri katerem kotu pade na 0?
     line: "0\\le\\varphi\\le @"
     answer: "pi/2"
-    hint: "Od kroga ostane samo polovica nad osjo $x$, in ta leži v prvem kvadrantu."
+    hint: "Kje je $\\cos\\varphi=0$? To je pravi kot."
     wrong:
-      "pi": "Od $\\frac\\pi2$ do $\\pi$ je kosinus negativen. Cel krog leži desno od osi $y$."
-      "2pi": "To bi bilo za cel krog okoli izhodišča. Tukaj rabiš $y\\ge0$ in $x\\ge0$."
+      "pi": "Od $\\frac\\pi2$ do $\\pi$ je kosinus negativen, razdalja pa ne more biti. Cel krog leži desno od osi $y$."
+      "2pi": "Tako bi bilo, če bi bilo središče kroga v $(0,0)$. Ta krog leži ves desno od osi $y$."
+      "90": "Prav misliš, a kot zapiši v radianih: 90° je $\\frac\\pi2$."
+    why: "Telo je zdaj na sliki modro obrobljeno. Od zgoraj pokaže polovico kroga. Temu na izpitu rečejo **projekcija** na ravnino $xy$."
+    more: |-
+      Iz neenačb $z\ge0$ in $z\le y$ sledi:
+      $$0\le z\le y$$
+      Če bi bil $y=-1$, bi moral biti $z$ hkrati nad 0 in pod $-1$. To ne gre. Zato je $y\ge0$.
+
+      Ker je $y=r\sin\varphi$, mora biti tudi $\sin\varphi\ge0$. To velja od 0 do $\pi$. Kot pod 0 bi dal drugo polovico kroga, kjer je $y<0$. Tam telesa ni.
+
+      Hkrati mora biti $4\cos\varphi\ge0$, ker je to dolžina. To velja do pravega kota:
+      $$\cos\tfrac\pi2=0$$
+      Oboje skupaj da:
+      $$0\le\varphi\le\tfrac\pi2$$
     check: "acos(0)"
-  - say: "Pod trojnim integralom je divergenca 3, iz $dx\\,dy=r\\,dr\\,d\\varphi$ pa pride še faktor $r$. Najprej integriraj navzgor, od tal do ravnine $z=y$. Rezultat zapiši z $r$ in $\\varphi$."
-    line: "\\int_0^{y}3\\cdot r\\,dz=@"
+  - say: |-
+      Zdaj razreži telo na drobne koščke. Ena stranica je $dr$, druga $dz$ navzgor. Tretja je lok okoli točke $(0,0)$, dolg polmer krat kot, torej $r\,d\varphi$. Prostornina koščka je zato $r\,dr\,d\varphi\,dz$.
+
+      V koščku nastane divergenca krat prostornina. Divergenca je 3. Kaj pride pod integral?
+    line: "\\Phi=\\int_0^{\\pi/2}\\!d\\varphi\\int_0^{4\\cos\\varphi}\\!dr\\int_0^{y}@\\;dz"
+    answer: "3r"
+    hint: "Trojka iz divergence in faktor $r$ iz loka."
+    wrong:
+      "3": "Manjka faktor $r$: lok na robu kroga je daljši kot blizu točke $(0,0)$."
+      "r": "To je samo prostornina koščka. Pomnoži jo z divergenco 3."
+      "3r^2": "$r^2$ je v faktorju pri krogli. Tu je od $r$ odvisna samo ena stranica."
+    why: "Razdalja $r$, kot $\\varphi$ in višina $z$ so **cilindrične koordinate**, faktor je $J=r$. Na sliki je zdaj **stolpič**: tak kup koščkov od tal do strehe sešteješ najprej."
+    more: |-
+      Cel krog ima kot $2\pi$ in obseg $2\pi r$. Lok je torej vedno polmer krat kot:
+      $$r\cdot d\varphi$$
+      Košček je skoraj kvader:
+      $$dr\cdot r\,d\varphi\cdot dz$$
+      Zakaj se faktor razlikuje od tistega pri krogli? Tam sta bili loka dve stranici, zato $r^2\sin\vartheta$. Tu je lok le ena stranica, višina $dz$ je ravna.
+
+      Zakaj tak vrstni red integralov? Meja za $z$ vsebuje $y$, meja za $r$ vsebuje $\varphi$. Zato najprej $z$, potem $r$ in na koncu $\varphi$. Spredaj ostanejo samo števila.
+    check: "3*simplify(Matrix([r*cos(phi), r*sin(phi), z]).jacobian([r, phi, z]).det())"
+  - say: |-
+      Meji $4\cos\varphi$ in $y$ se spreminjata, zato integralov ne smeš računati posebej kot pri krogli. Začni s tistim, katerega meja je odvisna od drugih dveh. To je integral po $z$: streha je na višini $y=r\sin\varphi$ (kateta nasproti kota).
+
+      Stolpič torej sega od 0 do $r\sin\varphi$. V njem sta $r$ in $\varphi$ navadni števili. Integral števila je število krat dolžina.
+    line: "\\int_0^{r\\sin\\varphi}3r\\,dz=@"
     answer: "3r^2 sin(phi)"
-    hint: "Dobiš $3r\\cdot y$, kjer je $y=r\\sin\\varphi$."
+    hint: "$3r$ krat višina $r\\sin\\varphi$."
     wrong:
       "3r y": "Račun je prav. Zamenjaj še $y$ z $r\\sin\\varphi$."
-      "3r sin(phi)": "Dva $r$ sta: eden iz $dx\\,dy$, drugi iz $y=r\\sin\\varphi$."
-      "3r^2 cos(phi)": "$r\\cos\\varphi$ je $x$. Višina telesa je $y$."
+      "3r sin(phi)": "Dva $r$ sta: eden je v $3r$, drugi v višini $r\\sin\\varphi$."
+      "3r^2 cos(phi)": "$r\\cos\\varphi$ je $x$. Višina stolpiča je $y$."
+      "3r^3 sin(phi)/2": "Integriraš po $z$, ne po $r$. Takrat $r$ miruje."
+    why: "Na sliki je zdaj cela rezina pri izbranem kotu. V njej stolpiče sešteješ v naslednjem koraku, po $r$."
+    more: |-
+      V $3r$ ni črke $z$, zato je na celem stolpiču enako:
+      $$\int3r\,dz=3r\cdot z$$
+      Vstavi zgornjo mejo in odštej spodnjo:
+      $$3r\cdot r\sin\varphi-3r\cdot0=3r^2\sin\varphi$$
+      Zakaj moraš $y$ zamenjati? V naslednjih korakih integriraš po $r$ in $\varphi$. Če bi v izrazu ostal $y$, ne bi vedeli, da se z njima spreminja.
     check: "integrate(3*r,(z,0,r*sin(phi)))"
-  - say: "Zdaj po $r$. Kot je pri tem navadno število."
+  - say: |-
+      Zdaj rezina, po $r$ od 0 do $4\cos\varphi$. Kot v njej miruje, zato je $\sin\varphi$ navadno število in ga samo prepišeš.
+
+      Integral od $3r^2$ je $r^3$. Vstavi zgornjo mejo in pazi, da gre na tretjo tudi štirica.
     line: "\\int_0^{4\\cos\\varphi}3r^2\\sin\\varphi\\,dr=@"
     answer: "64cos(phi)^3 sin(phi)"
-    hint: "Integral od $3r^2$ je $r^3$. Vstavi $r=4\\cos\\varphi$."
+    hint: "$(4\\cos\\varphi)^3=4^3\\cos^3\\varphi$ in $4^3=64$."
     wrong:
       "4cos(phi)^3 sin(phi)": "Na tretjo gre tudi štirica: $4^3=64$."
+      "12cos(phi)^3 sin(phi)": "$4^3$ je $4\\cdot4\\cdot4=64$, ne $4\\cdot3$."
       "64cos(phi)^3": "$\\sin\\varphi$ ostane, samo prepišeš ga."
+      "192cos(phi)^3 sin(phi)": "Integral od $3r^2$ je $r^3$, trojka se pokrajša."
+    more: |-
+      Število $\sin\varphi$ postavi pred integral:
+      $$\sin\varphi\int_0^{4\cos\varphi}3r^2\,dr$$
+      Integral:
+      $$\int3r^2\,dr=3\cdot\frac{r^3}3=r^3$$
+      Vstavi zgornjo mejo, pri 0 je vse 0:
+      $$(4\cos\varphi)^3=4^3\cdot\cos^3\varphi=64\cos^3\varphi$$
+      Dodaj sinus:
+      $$64\cos^3\varphi\,\sin\varphi$$
+      Zapis $\cos^3\varphi$ pomeni $(\cos\varphi)^3$. Vpišeš ga kot cos(phi)^3.
     check: "integrate(3*r**2*sin(phi),(r,0,4*cos(phi)))"
-  - say: "Še po kotu. Nova spremenljivka $u=\\cos\\varphi$, $du=-\\sin\\varphi\\,d\\varphi$, in meji postaneta 1 in 0."
-    line: "\\Phi=\\int_0^{\\pi/2}64\\cos^3\\varphi\\,\\sin\\varphi\\,d\\varphi=@"
+  - say: |-
+      Ostane še kot. Potenca kosinusa krat sinus je znak za novo črko: $u=\cos\varphi$. Njena majhna sprememba $du$ je odvod krat majhna sprememba kota: $du=-\sin\varphi\,d\varphi$. Torej $\sin\varphi\,d\varphi$ zamenjaš z $-du$.
+
+      Tudi meji zapiši z $u$: pri $\varphi=0$ je $u=1$, pri $\varphi=\frac\pi2$ je $u=0$. Dobiš integral od 1 do 0 z minusom. Če meji zamenjaš, odštevaš v obratnem vrstnem redu in predznak se obrne. Zato minus izgine in greš od 0 do 1.
+    line: "\\int_1^064u^3\\,(-du)=\\int_0^164u^3\\,du=@"
     answer: "16"
-    hint: "Minus obrne meji: $64\\int_0^1u^3\\,du$."
+    hint: "Integral od $u^3$ je $\\frac{u^4}4$."
     wrong:
-      "-16": "Minus iz $du$ obrne meji, zato gre $u$ od 0 do 1 in rezultat je pozitiven."
+      "-16": "Minus iz $-du$ je že porabljen: obrnil je meji. Od 0 do 1 je rezultat pozitiven."
       "64": "Integral od $u^3$ je $\\frac{u^4}{4}$, torej deli še s 4."
-    why: "Prostornina telesa je $\\frac{16}{3}$, in $3\\cdot\\frac{16}{3}=16$."
+      "192": "To je odvod, $64\\cdot3$. Tukaj integriraš."
+      "256": "S 4 deliš, ne množiš."
+    why: "Iz grdega polja je nastalo celo število. Telo ima torej prostornino $\\frac{16}3$, saj je $3\\cdot\\frac{16}3=16$."
+    more: |-
+      Izhodišče:
+      $$\int_0^{\pi/2}64\cos^3\varphi\,\sin\varphi\,d\varphi$$
+      Nova črka:
+      $$u=\cos\varphi$$
+      Odvod pove, kolikokrat hitreje kot $\varphi$ se spreminja $u$. Zato odvod pomnožiš z $d\varphi$:
+      $$du=-\sin\varphi\,d\varphi$$
+      Meji:
+      $$\varphi=0:\quad u=\cos0=1$$
+      $$\varphi=\tfrac\pi2:\quad u=\cos\tfrac\pi2=0$$
+      Zamenjaj:
+      $$\int_1^064u^3\cdot(-du)$$
+      Zakaj zamenjava mej obrne predznak? Poglej $\int2u\,du=u^2$. Od 0 do 1 da $1-0=1$, od 1 do 0 da $0-1=-1$. Zato meji zamenjaj in minus izgine:
+      $$\int_0^164u^3\,du$$
+      Izračunaj:
+      $$64\cdot\frac{u^4}4\,\Big|_0^1=16\cdot1-0=16$$
+      Hitra kontrola: telo ima osnovno ploskev, ki je pol kroga s polmerom 2, torej $2\pi\approx6{,}3$. Nikjer ni višje od 2. Prostornina $\frac{16}3\approx5{,}3$ je smiselna.
     check: "integrate(3*r,(z,0,r*sin(phi)),(r,0,4*cos(phi)),(phi,0,pi/2))"
+  written: |-
+    Površina telesa je sklenjena in navzven orientirana, zato uporabim Gaussov izrek:
+    $$\Phi=\iiint_W\operatorname{div}\vec V\,dV$$
+    Divergenca:
+    $$\operatorname{div}\vec V=\tfrac1{1+x^2}+y-\tfrac1{1+x^2}+(3-y)$$
+    $$\operatorname{div}\vec V=3$$
+    Projekcija telesa na ravnino $xy$:
+    $$x^2+y^2\le4x$$
+    $$(x-2)^2+y^2\le4$$
+    To je krog s središčem $(2,0)$ in polmerom 2. Iz $0\le z\le y$ sledi še $y\ge0$.
+
+    Cilindrične koordinate, $J=r$:
+    $$r^2\le4r\cos\varphi\;\Rightarrow\;0\le r\le4\cos\varphi$$
+    Iz $\cos\varphi\ge0$ in $\sin\varphi\ge0$ sledi $0\le\varphi\le\frac\pi2$.
+    $$0\le z\le r\sin\varphi$$
+    Pretok:
+    $$\Phi=\int_0^{\pi/2}\!d\varphi\int_0^{4\cos\varphi}\!dr\int_0^{r\sin\varphi}3r\,dz$$
+    $$=\int_0^{\pi/2}\!d\varphi\int_0^{4\cos\varphi}3r^2\sin\varphi\,dr$$
+    $$=\int_0^{\pi/2}64\cos^3\varphi\,\sin\varphi\,d\varphi$$
+    Substitucija $u=\cos\varphi$, $du=-\sin\varphi\,d\varphi$, meji 1 in 0:
+    $$\Phi=-\int_1^064u^3\,du=16u^4\,\Big|_0^1=16$$
+    **Pretok skozi površino telesa navzven je 16.**
 - paper: "K2_2025 no. 5"
   pts: 30
   name: Odprta ploskev s pokrovom
@@ -164,101 +693,271 @@ tasks:
     skozi tisti del ploskve
     $$z=4-x^2-x-y^2,$$
     kjer je $z\ge-x$. Pretok gledamo v smeri stran od koordinatnega izhodišča.
-  idea: "Besede **»tisti del ploskve«** povedo, da ploskev ni sklenjena. Zapreš jo z ravnim pokrovom (tukaj je spodaj, zato mu rečemo dno), uporabiš Gaussa in pretok skozi pokrov na koncu odšteješ. Ista naloga je bila že leta 2017, zelo podobni sta bili v letih 2021 in 2024."
+  plain: "Ploskev je kupola. Poševno jo odreže ravnina $z=-x$ in obdržiš tisto, kar je nad njo. Spodaj je odprta, kot skleda, obrnjena na glavo. Koliko vode steče skozi kupolo? Plus šteje, kar teče **stran od izhodišča**, torej stran od točke $O(0,0,0)$. Puščica na sliki kaže to smer."
+  idea: "Besede **»tisti del ploskve«** povedo, da ploskev ni sklenjena. Zapreš jo z ravnim pokrovom (tukaj je spodaj, zato mu rečemo **dno**), uporabiš Gaussa in pretok skozi dno na koncu odšteješ. Ista naloga je bila že leta 2017, zelo podobni sta bili v letih 2021 in 2024."
   figure:
-    box: [-2.6, 2.6, -3, 3, -2.6, 4.8]
+    box: [-2.6, 3, -2.4, 2.4, -2.6, 5]
     axes: [x, y, z]
-    slide: {name: s, from: 0, to: 2, start: 1, label: "oddaljenost r"}
-    note: "Kupola S₁ in smer, v katero meriš pretok."
+    turn: -1.4
+    slide: {name: s, from: 0, to: 2, start: 1, label: "razdalja r"}
     items:
     - {surface: "(u cos(v), u sin(v), 4-u^2-u cos(v))", u: [0, 2], v: [0, 2pi]}
     - {point: "(0, 0, 0)", label: O}
-    - {arrow: "(1/sqrt(2+4s^2), -2s/sqrt(2+4s^2), 1/sqrt(2+4s^2))", at: "(0, -s, 4-s^2)", label: n₁}
-    - {surface: "(u cos(v), u sin(v), -u cos(v))", u: [0, 2], v: [0, 2pi], after: 1}
+    - {arrow: "((1+2s)/sqrt(1+(1+2s)^2), 0, 1/sqrt(1+(1+2s)^2))", at: "(s, 0, 4-s-s^2)", label: ven}
+    - {surface: "(u cos(v), u sin(v), -u cos(v))", u: [0, 2], v: [0, 2pi], look: main, after: 1}
     - {curve: "(2cos t, 2sin t, -2cos t)", t: [0, 2pi], look: main, after: 1}
     - {curve: "(2cos t, 2sin t, -2.6)", t: [0, 2pi], look: dash, after: 3}
-    - {curve: "(0, -s, t(4-s^2))", t: [0, 1], look: dark, after: 4}
-    - {arrow: "(-1, 0, -1)", at: "(1, 0, -1)", label: n₂, after: 6}
+    - {curve: "(s, 0, -s+t(4-s^2))", t: [0, 1], look: dark, after: 3}
+    - {arrow: "(-1, 0, -1)", at: "(-1, 0, 1)", label: "n", side: left, after: 6}
   final: {answer: "16pi", line: "\\Phi=@"}
   steps:
-  - say: "Dana ploskev $S_1$ je kupola brez dna. Kako na njej uporabiš Gaussov izrek?"
+  - say: |-
+      Gaussov izrek velja samo za sklenjeno ploskev, torej brez lukenj. Kupola je spodaj odprta. Označi jo s $S_1$.
+
+      Kako lahko Gaussa vseeno uporabiš?
     pick:
-    - {a: "Gauss uporabim kar na $S_1$", why: "Gauss velja samo za sklenjeno ploskev. Skozi odprto dno tok uhaja, ne da bi ga kdo štel."}
-    - {a: "Dodam dno $S_2$ na ravnini $z=-x$ in njegov pretok na koncu odštejem", ok: true}
+    - {a: "Uporabim ga kar na $S_1$", why: "Skozi odprto dno voda prav tako teče, a je nihče ne šteje. Vsota iz notranjosti se zato ne ujema s pretokom skozi kupolo."}
+    - {a: "Dodam dno na ravnini $z=-x$ in njegov pretok na koncu odštejem", ok: true}
     - {a: "Dodam dno na ravnini $z=0$ in njegov pretok na koncu odštejem", why: "Kupola se konča tam, kjer je $z=-x$. Dno mora zapreti ravno ta rob, drugače ostane luknja."}
-    why: "$\\iint_{S_1}=\\iiint_W\\operatorname{div}\\vec V\\,dV-\\iint_{S_2}$, kjer je $W$ telo med kupolo in dnom. Izhodišče leži na dnu, kupola je nad njim, zato »stran od izhodišča« pomeni ven iz telesa."
-  - say: "Najprej trojni integral. Divergenca?"
+    why: "Dno je zdaj na sliki, označi ga s $S_2$. Kupola in dno skupaj sta sklenjena. Trojni integral da pretok skozi oba, zato velja: kupola = trojni integral $-$ dno."
+    more: |-
+      Kupola $S_1$ in dno $S_2$ skupaj zapreta telo $W$. Zanju velja Gauss:
+      $$\iint_{S_1}+\iint_{S_2}=\iiint_W\operatorname{div}\vec V\,dV$$
+      Tu $\iint_{S_1}$ na kratko pomeni pretok skozi kupolo in $\iint_{S_2}$ pretok skozi dno.
+
+      Naloga sprašuje samo po kupoli, zato dno prenesi na drugo stran:
+      $$\iint_{S_1}=\iiint_W\operatorname{div}\vec V\,dV-\iint_{S_2}$$
+      Zakaj je to lažje? Dno je ravno. Pretok skozi ravno ploskev je kratek račun, skozi kupolo pa bi bil dolg in z grdim $e^{z^2}$.
+
+      To vrstico na izpitu zapiši na začetku. Potem dno in minus ne moreta izginiti.
+  - say: |-
+      Preveri še smer. Gauss šteje, kar teče **iz telesa**, naloga pa, kar teče stran od $O$. Točka $O$ leži na dnu, saj je pri $x=0$ tudi $-x=0$. Kupola je tam na višini 4, torej nad njo. Stran od $O$ zato pomeni ven in obrniti ni treba ničesar.
+
+      Zdaj trojni integral. Najprej divergenca: prvo število odvajaj po $x$, drugo po $y$, tretje po $z$.
     line: "\\operatorname{div}\\vec V=@"
     answer: "1"
-    hint: "V drugi komponenti ni $y$, v tretji ni $z$."
+    hint: "V drugem številu ni $y$, v tretjem ni $z$. Oba odvoda sta 0."
     wrong:
-      "1+2z e^(z^2)": "$e^{z^2}$ je druga komponenta, zato jo odvajaj po $y$."
-      "1+2x+2y": "$x^2+y^2$ je tretja komponenta, zato jo odvajaj po $z$."
+      "1+2z e^(z^2)": "$e^{z^2}$ je drugo število, zato ga odvajaj po $y$."
+      "1+2x+2y": "$x^2+y^2$ je tretje število, zato ga odvajaj po $z$."
+      "0": "Odvod od $x$ po $x$ je 1."
+    why: "Na enoto prostornine nastane 1 enota vode. Trojni integral bo torej kar prostornina telesa."
+    more: |-
+      Prvo število, odvod po $x$:
+      $$(x)'=1$$
+      Drugo število je $e^{z^2}$. Odvajaš po $y$, ki ga v njem ni:
+      $$\left(e^{z^2}\right)'=0$$
+      Tretje število je $x^2+y^2$. Odvajaš po $z$, ki ga v njem ni:
+      $$(x^2+y^2)'=0$$
+      Seštej:
+      $$\operatorname{div}\vec V=1+0+0=1$$
+      Zakaj preverjamo smer? Če bi naloga hotela tok **proti** $O$, bi moral rezultat na koncu dobiti minus.
     check: "diff(x,x)+diff(exp(z**2),y)+diff(x**2+y**2,z)"
-  - say: "Kje se kupola in dno srečata? Izenači $4-x^2-x-y^2=-x$. Dobiš senco telesa."
+  - say: |-
+      Zdaj meje telesa. Kupola in dno se stikata tam, kjer sta enako visoko. Zato višini izenači: $4-x^2-x-y^2=-x$.
+
+      Na obeh straneh prištej $x$, nato $x^2+y^2$ prenesi na drugo stran.
     line: "x^2+y^2=@"
     answer: "4"
-    hint: "Na obeh straneh prištej $x$."
+    hint: "Ko na obeh straneh prišteješ $x$, ostane $4-x^2-y^2=0$."
     wrong:
       "4-2x": "$-x$ je na obeh straneh, zato se odšteje."
-      "2": "2 je polmer. Na desni je njegov kvadrat."
-    why: "Krog s polmerom 2 okoli izhodišča, zato $0\\le r\\le2$ in cel kot $2\\pi$."
+      "4-x": "Na obeh straneh je $-x$. Ko na obeh straneh prišteješ $x$, izgine povsod."
+      "2": "Na desni je 4. Polmer 2 dobiš šele s korenom."
+    why: "Od zgoraj vidiš krog s polmerom 2. To je **senca** kupole, na sliki je črtkana čisto spodaj. Razdalja $r$ od osi $z$ gre torej od 0 do 2, kot $\\varphi$ pa enkrat naokrog, od 0 do $2\\pi$."
+    more: |-
+      Višina kupole:
+      $$z=4-x^2-x-y^2$$
+      Višina dna:
+      $$z=-x$$
+      Na skupnem robu sta enaki:
+      $$4-x^2-x-y^2=-x$$
+      Prištej $x$:
+      $$4-x^2-y^2=0$$
+      Prenesi:
+      $$x^2+y^2=4$$
+      Krog s središčem $(0,0)$ ima enačbo $x^2+y^2=R^2$. Tu je $R^2=4$, zato $R=2$.
+
+      Sam rob kupole ni raven krog, ker je dno poševno. Krog je njegova senca na tleh. Za meje rabiš samo senco.
     check: "expand((4-x**2-x-y**2)-(-x)+x**2+y**2)"
-  - say: "Kako visoko je telo nad točko te sence? Zgornja ploskev minus spodnja, zapisano z $r$."
+  - say: |-
+      Kako visok je stolpič nad točko te sence? Stoji na dnu in sega do kupole (temna črta na sliki). Njegova višina je torej zgoraj minus spodaj.
+
+      Na koncu namesto $x^2+y^2$ napiši $r^2$, ker je $r$ razdalja od osi $z$.
     line: "(4-x^2-x-y^2)-(-x)=@"
     answer: "4-r^2"
-    hint: "$-x$ in $+x$ se odštejeta, $x^2+y^2=r^2$."
+    hint: "$-x$ in $+x$ se odštejeta. Ostane $4-(x^2+y^2)$."
     wrong:
       "4-x^2-y^2": "Prav, samo zapiši še z $r$: $x^2+y^2=r^2$."
-      "4-r^2-r cos(phi)": "To je samo zgornja ploskev. Odštej še dno $z=-x$."
+      "4-r^2-r cos(phi)": "To je samo višina kupole. Odštej še dno $z=-x$."
       "4-r^2-2r cos(phi)": "Odštevaš $-x$, to pa je $+x$. Člena se izničita."
+      "4-r": "$x^2+y^2$ je $r^2$, ne $r$."
+    why: "Na sredini je stolpič visok 4, na robu pri $r=2$ pa 0. Kota v višini ni, zato bo račun kratek."
+    more: |-
+      Zgoraj:
+      $$4-x^2-x-y^2$$
+      Spodaj:
+      $$-x$$
+      Odštej. Minus pred $-x$ da plus:
+      $$4-x^2-x-y^2+x$$
+      $$=4-x^2-y^2$$
+      Po Pitagorovem izreku je $x^2+y^2=r^2$:
+      $$=4-(x^2+y^2)=4-r^2$$
+      Zakaj $r$? Senca je krog okoli osi $z$. Takrat je $r$ vedno najboljša izbira.
     check: "simplify((4-(r*cos(phi))**2-r*cos(phi)-(r*sin(phi))**2)-(-r*cos(phi)))"
-  - say: "Divergenca je 1, zato integriraš samo višino. Ne pozabi faktorja $r$ iz $dx\\,dy=r\\,dr\\,d\\varphi$."
-    line: "\\iiint_W1\\,dV=\\int_0^{2\\pi}d\\varphi\\int_0^2(4-r^2)\\,r\\,dr=@"
+  - say: |-
+      Divergenca je 1, zato je voda iz vsakega stolpiča kar njegova prostornina, višina krat dno. Dno stolpiča ima stranici $dr$ in lok $r\,d\varphi$ (polmer krat kot), torej ploščino $r\,dr\,d\varphi$.
+
+      Pod integralom je zato $(4-r^2)\,r=4r-r^3$. Integriraj po $r$. Kota ni nikjer, zato na koncu samo pomnožiš z $2\pi$.
+    line: "\\int_0^{2\\pi}\\!d\\varphi\\int_0^2(4r-r^3)\\,dr=@"
     answer: "8pi"
-    hint: "$\\int_0^2(4r-r^3)\\,dr=8-4$. Nato krat $2\\pi$."
+    hint: "Integral je $2r^2-\\frac{r^4}4$. Pri $r=2$ je to $8-4$."
     wrong:
       "4": "To je notranji integral. Pomnoži še z $2\\pi$."
+      "4pi": "Notranji integral je 4, kot pa gre do $2\\pi$: $4\\cdot2\\pi$."
       "32pi/3": "Manjka faktor $r$: integriraš $4r-r^3$, ne $4-r^2$."
+      "0": "Mejo vstavi v integral $2r^2-\\frac{r^4}4$, ne v $4r-r^3$."
+    why: "Prvi del je končan: v telesu nastane $8\\pi$. Toliko izteče skozi kupolo in dno skupaj. Od tega moraš odšteti dno."
+    more: |-
+      Integriraj vsak člen:
+      $$\int4r\,dr=4\cdot\frac{r^2}2=2r^2$$
+      $$\int r^3\,dr=\frac{r^4}4$$
+      Vstavi $r=2$, pri 0 je vse 0:
+      $$2\cdot2^2-\frac{2^4}4=8-4=4$$
+      Po kotu dobiš dolžino intervala:
+      $$4\cdot2\pi=8\pi$$
+      Uradna rešitev zapiše še tretji integral, po $z$ od dna do kupole. Rezultat je isti:
+      $$\int_{-x}^{4-r^2-x}r\,dz=(4-r^2)\,r$$
     check: "integrate(r,(z,-r*cos(phi),4-r**2-r*cos(phi)),(r,0,2),(phi,0,2*pi))"
-  - say: "Zdaj dno $S_2$, ravnina $x+z=0$. Normala mora kazati **iz telesa**. Zapiši jo tako, da je tretja komponenta $1$ ali $-1$, potem je $d\\vec S=\\vec n\\,dx\\,dy$."
+  - say: |-
+      Zdaj pretok skozi dno. Zanj rabiš **normalo**, puščico, pravokotno na dno. Pri ravnini jo prebereš iz enačbe, to so števila pred $x$, $y$ in $z$. Tla $z=0$ dajo $(0,0,1)$, torej naravnost gor. Dno $z=-x$ zapiši kot $x+z=0$ in dobiš $(1,0,1)$.
+
+      Nasprotna puščica ima vsa števila z minusom in je tudi pravokotna. Izbrati moraš tisto, ki kaže **iz telesa**. Telo je nad dnom. Katera je prava?
     line: "\\vec n=@"
     answer: "(-1, 0, -1)"
-    hint: "Koeficienti ravnine $x+z=0$ dajo $(1,0,1)$. Telo je nad dnom. Kam potem kaže ven?"
+    hint: "Ven iz telesa je tu navzdol. Tretje število mora biti negativno."
     wrong:
-      "(1, 0, 1)": "Pravokotna je, a kaže navzgor, torej v telo. Obrni jo."
-      "(0, 0, -1)": "Navzdol je prav, a dno je nagnjeno. Poglej koeficiente pri $x$, $y$ in $z$ v $x+z=0$."
-      "(1, 0, -1)": "Ta ni pravokotna na ravnino. V $(1,0,1)$ obrni predznak pri obeh enicah."
+      "(1, 0, 1)": "Pravokotna je, a tretje število je pozitivno. Kaže navzgor, torej v telo. Obrni jo."
+      "(0, 0, -1)": "Navzdol je prav, a dno je nagnjeno. Poglej števila v $x+z=0$."
+      "(-1/sqrt(2), 0, -1/sqrt(2))": "Smer je prava, a je puščica skrajšana na dolžino 1. Tu pusti števila iz enačbe, samo z minusom. Njeno dolžino še rabimo."
+      "(1, 0, -1)": "Ta ni pravokotna na dno. V $(1,0,1)$ obrni predznak pri obeh enicah."
+      "(-1, 0, 1)": "Ta ni pravokotna na dno. V $(1,0,1)$ obrni predznak pri obeh enicah."
+    why: "Njena dolžina $\\sqrt{1+1}=\\sqrt2$ ni naključna. Dno je poševno, zato je njegov košček $\\sqrt2$-krat večji od svoje sence $dx\\,dy$. To puščica že upošteva, zato bomo seštevali kar po senci."
+    more: |-
+      Zakaj je $(1,0,1)$ pravokotna na dno? Po dnu se lahko premakneš na primer za $(1,0,-1)$: ena v desno in ena dol, saj je $z=-x$. Zmnoži istoležna števila in seštej:
+      $$1\cdot1+0\cdot0+1\cdot(-1)=0$$
+      Pri pravem kotu vedno dobiš 0.
+
+      Obrni jo, da bo kazala navzdol:
+      $$\vec n=(-1,0,-1)$$
+      Zakaj $\sqrt2$? Na senci vzemi kvadrat s stranico 1. Nad njim gre dno v smeri $x$ za 1 dol, zato je poševna stranica $\sqrt{1^2+1^2}=\sqrt2$. Druga ostane 1. Ploščina je torej $\sqrt2$, ravno dolžina normale.
+
+      To deluje vedno, kadar je tretje število normale $1$ ali $-1$. Zapišemo:
+      $$d\vec S=\vec n\,dx\,dy$$
     check: "tuple(-Matrix([x,y,-x]).diff(x).cross(Matrix([x,y,-x]).diff(y)))"
-  - say: "Skalarni produkt polja in te normale na dnu."
-    line: "\\vec V\\cdot\\vec n=\\left(x,\\,e^{z^2},\\,x^2+y^2\\right)\\cdot(-1,0,-1)=@"
+  - say: |-
+      Koliko vode gre skozi košček dna? Zmnoži istoležna števila hitrosti in normale in seštej. To je **skalarni produkt**, piše se s piko.
+
+      Primer: voda teče naravnost gor s 5, torej $(0,0,5)$, normala tal pa kaže dol, $(0,0,-1)$. Dobiš $-5$. Minus pove, da teče v telo. Zdaj naredi enako za naše dno.
+    line: "\\left(x,\\,e^{z^2},\\,x^2+y^2\\right)\\cdot(-1,0,-1)=@"
     answer: "-x-x^2-y^2"
-    also: ["-r cos(phi)-r^2"]
-    hint: "Prva krat prva, druga krat druga, tretja krat tretja, nato seštej."
+    also: ["-r cos(phi)-r^2", "-x-r^2"]
+    hint: "Prvo krat prvo, drugo krat drugo, tretje krat tretje. Drugo je krat 0."
     wrong:
-      "-x+x^2+y^2": "Tudi tretja komponenta normale je $-1$."
-      "-x-e^(z^2)-x^2-y^2": "Druga komponenta normale je 0, zato $e^{z^2}$ izgine."
-      "-x-e^(x^2)-x^2-y^2": "Druga komponenta normale je 0, zato eksponentni člen izgine."
-    why: "Zato se dno splača: grdi člen je izginil."
+      "-x+x^2+y^2": "Tudi tretje število normale je $-1$."
+      "x+x^2+y^2": "Obe enici v normali imata minus."
+      "-x+r^2": "Tudi tretje število normale je $-1$."
+      "x+r^2": "Obe enici v normali imata minus."
+      "-x-e^(z^2)-x^2-y^2": "Drugo število normale je 0, zato $e^{z^2}$ izgine."
+      "(-x, 0, -x^2-y^2)": "Skalarni produkt je eno število. Te tri dele še seštej."
+    why: "Zato se dno splača: grdi $e^{z^2}$ je izginil, ker je drugo število normale 0."
+    more: |-
+      Zmnoži po vrsti:
+      $$x\cdot(-1)=-x$$
+      $$e^{z^2}\cdot0=0$$
+      $$(x^2+y^2)\cdot(-1)=-x^2-y^2$$
+      Seštej:
+      $$-x-x^2-y^2$$
+      Kaj to število pomeni? Hitrost vode naravnost skozi dno, že pomnožena s $\sqrt2$ za poševno dno. Zato ga pomnožiš samo še s ploščino sence $dx\,dy$.
+
+      Zakaj šteje samo del hitrosti? Voda, ki teče vzdolž dna, ne gre skozenj. Takrat je skalarni produkt 0.
     check: "Matrix([x,exp(z**2),x**2+y**2]).dot(Matrix([-1,0,-1]))"
-  - say: "Integriraj po krogu $r\\le2$. Člen $-x$ da 0, ker se leva in desna polovica izničita. Ostane $-r^2$."
-    line: "\\iint_{S_2}\\vec V\\cdot d\\vec S=\\int_0^{2\\pi}d\\varphi\\int_0^2(-r^2)\\,r\\,dr=@"
+  - say: |-
+      Seštej po senci, torej po krogu s polmerom 2. Člen $-x$ je na desni polovici negativen, na levi enako velik pozitiven. Skupaj da 0, zato ga izpusti.
+
+      Ostane $-x^2-y^2=-r^2$. Košček sence ima spet ploščino $r\,dr\,d\varphi$, zato je pod integralom $-r^2\cdot r=-r^3$.
+    line: "\\int_0^{2\\pi}\\!d\\varphi\\int_0^2(-r^3)\\,dr=@"
     answer: "-8pi"
-    hint: "$\\int_0^2r^3\\,dr=\\frac{16}{4}=4$"
+    hint: "$\\int_0^2r^3\\,dr=\\frac{2^4}4=4$. Minus ostane, nato krat $2\\pi$."
     wrong:
-      "8pi": "Minus iz $-r^2$ ostane. Skozi dno teče tok v telo."
-      "-16pi/3": "Manjka faktor $r$: integriraš $-r^3$."
+      "8pi": "Izgubil se je minus iz $-r^3$."
+      "-16pi/3": "Manjka faktor $r$: integriraš $-r^3$, ne $-r^2$."
       "-4": "To je notranji integral. Pomnoži še z $2\\pi$."
+      "-4pi": "Notranji integral je $-4$, kot pa gre do $2\\pi$: $-4\\cdot2\\pi$."
+    why: "Minus pomeni, da skozi dno voda teče v telo, ne iz njega."
+    more: |-
+      Cel integral s polarnimi koordinatami, $x=r\cos\varphi$:
+      $$\int_0^{2\pi}\!d\varphi\int_0^2(-r\cos\varphi-r^2)\,r\,dr$$
+      Prvi člen vsebuje $\cos\varphi$. Kosinus je na celem krogu enako dolgo nad ničlo kot pod njo:
+      $$\int_0^{2\pi}\cos\varphi\,d\varphi=\sin2\pi-\sin0=0$$
+      Zato prvi člen odpade. Na izpitu napiši ta razlog.
+
+      Ostane drugi:
+      $$\int_0^2(-r^3)\,dr=-\frac{r^4}4\,\Big|_0^2=-\frac{16}4=-4$$
+      Po kotu pomnoži z $2\pi$:
+      $$-4\cdot2\pi=-8\pi$$
     check: "integrate((-r*cos(phi)-r**2)*r,(r,0,2),(phi,0,2*pi))"
-  - say: "Od celote odštej dno. Pazi na predznak."
-    line: "\\Phi=\\iiint_W-\\iint_{S_2}=@"
+  - say: |-
+      Sestavi. Skozi kupolo in dno skupaj izteče $8\pi$, skozi dno samo $-8\pi$. Zanima te kupola, zato dno odštej.
+
+      Odštevaš negativno število. Daj ga v oklepaj in pazi na predznak.
+    line: "\\Phi=8\\pi-(-8\\pi)=@"
     answer: "16pi"
-    hint: "$8\\pi-(-8\\pi)$"
+    hint: "Minus in minus da plus."
     wrong:
-      "0": "Dno odšteješ, njegov pretok pa je že negativen: minus in minus da plus."
-      "-16pi": "Trojni integral je $+8\\pi$, dno pa $-8\\pi$. Odštej v tem vrstnem redu."
-    why: "Skozi dno priteče $8\\pi$, v telesu nastane $8\\pi$, skozi kupolo zato odteče $16\\pi$."
+      "0": "Odštevaš negativno število: minus in minus da plus."
+      "-16pi": "Oba dela sta na koncu pozitivna: $8\\pi+8\\pi$."
+    why: "Smiselno je: skozi dno priteče $8\\pi$, pipe v telesu dodajo še $8\\pi$. Skozi kupolo mora torej odteči $16\\pi$."
+    more: |-
+      Zapis iz prvega koraka:
+      $$\iint_{S_1}=\iiint_W\operatorname{div}\vec V\,dV-\iint_{S_2}$$
+      Vstavi:
+      $$8\pi-(-8\pi)$$
+      Odšteti negativno število je isto kot prišteti pozitivno:
+      $$8\pi+8\pi=16\pi$$
+      Ves postopek za odprto ploskev:
+
+      1. Dodaj pokrov in zapiši »ploskev = trojni integral $-$ pokrov«.
+
+      2. Izračunaj divergenco in trojni integral.
+
+      3. Izračunaj pretok skozi pokrov, normala kaže iz telesa.
+
+      4. Odštej.
     check: |-
       N = Matrix([x,y,4-x**2-x-y**2]).diff(x).cross(Matrix([x,y,4-x**2-x-y**2]).diff(y))
       f = expand(Matrix([x,0,x**2+y**2]).dot(N))
       integrate(expand(f.subs({x:r*cos(phi),y:r*sin(phi)},simultaneous=True)*r),(r,0,2),(phi,0,2*pi))
+  written: |-
+    Dana ploskev $S_1$ ni sklenjena. Zaprem jo z dnom $S_2$, delom ravnine $z=-x$. Za telo $W$ med njima velja Gaussov izrek:
+    $$\iint_{S_1}\!\vec V\cdot d\vec S=\iiint_W\!\operatorname{div}\vec V\,dV-\iint_{S_2}\!\vec V\cdot d\vec S$$
+    Izhodišče leži na dnu, $S_1$ je nad njim. Smer stran od izhodišča je zato smer iz telesa.
+
+    **1. Trojni integral**
+    $$\operatorname{div}\vec V=1+0+0=1$$
+    Presek kupole in dna:
+    $$4-x^2-x-y^2=-x$$
+    $$x^2+y^2=4$$
+    Cilindrične koordinate, $J=r$. Višina telesa je $(4-x^2-x-y^2)-(-x)=4-r^2$.
+    $$\iiint_WdV=\int_0^{2\pi}\!d\varphi\int_0^2(4-r^2)\,r\,dr$$
+    $$=2\pi\left(2r^2-\frac{r^4}4\right)\Big|_0^2=8\pi$$
+    **2. Dno** $S_2:\;x+z=0$. Normala mora kazati iz telesa, torej navzdol:
+    $$\vec n=(-1,0,-1),\qquad d\vec S=\vec n\,dx\,dy$$
+    $$\vec V\cdot\vec n=-x-x^2-y^2$$
+    Polarne koordinate:
+    $$\iint_{S_2}\!\vec V\cdot d\vec S=\int_0^{2\pi}\!d\varphi\int_0^2(-r\cos\varphi-r^2)\,r\,dr$$
+    Člen s $\cos\varphi$ da 0, ker je $\int_0^{2\pi}\cos\varphi\,d\varphi=0$. Ostane:
+    $$2\pi\int_0^2(-r^3)\,dr=2\pi\cdot(-4)=-8\pi$$
+    **3. Pretok skozi dano ploskev**
+    $$\iint_{S_1}\!\vec V\cdot d\vec S=8\pi-(-8\pi)=16\pi$$
+    **Pretok v smeri stran od izhodišča je $16\pi$.**

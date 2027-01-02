@@ -3,6 +3,213 @@ title: Laurentova vrsta in residui
 goal: Razviješ ulomek v Laurentovo vrsto na danem območju in z residui izračunaš integral.
 page: mat/3-4
 keys: ["^", pi, e, i]
+start:
+  about: "Na izpitu skoraj vsako leto piše »razvij v Laurentovo vrsto«. To pomeni: ulomek zapiši kot **neskončno vsoto** preprostih členov, na primer $\\frac1{z^3}-\\frac3{z^4}+\\dots$ Poskusi najprej z nalogo z izpita 2023, po en majhen korak naenkrat."
+  figure:
+    box: [-3.3, 4.1, -3.3, 4.9]
+    axes: [Re, Im]
+    slide: {name: r, from: 2, to: 6, start: 5, label: "razdalja |z|"}
+    items:
+    - {curve: "(3cos t, 3sin t)", t: [0, 2pi], look: dash}
+    - {curve: "(0.6r t, 0)", t: [0, 1], look: soft}
+    - {curve: "(0.6r, 0.8r t)", t: [0, 1], look: soft}
+    - {curve: "(0.6r t, 0.8r t)", t: [0, 1], look: dark}
+    - {point: "(0.6r, 0.8r)", label: z, side: left}
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: soft, after: 5}
+    - {arrow: "(-1.8/r, 2.4/r)", at: "(0, 0)", label: q, side: left, after: 5}
+  steps:
+  - say: |-
+      Naloga želi vrsto za funkcijo $f(z)=\frac1{z^2(z+3)}$ na območju $|z|>3$. Začni z območjem.
+
+      $z$ je točka v ravnini. $3+4i$ je 3 desno in 4 gor ($i$ je novo število, zanj velja $i\cdot i=-1$). Navpični črti pomenita razdaljo točke od 0. Kako daleč je $3+4i$? Poglej trikotnik na sliki.
+    line: "|3+4i|=\\sqrt{3^2+4^2}=@"
+    answer: "5"
+    hint: "Pitagorov izrek: $9+16=25$, nato koren."
+    wrong: {"7": "3 in 4 sta kateti. Iščeš poševno stranico, ta je krajša od poti po obeh katetah.", "25": "To je še pod korenom."}
+    why: "5 je več kot 3, zato ta točka leži na območju $|z|>3$. To je vse, kar je **zunaj** črtkane krožnice s polmerom 3."
+    more: |-
+      Število $z$ je **kompleksno število**. Zapišeš ga kot
+      $$z=x+iy,$$
+      kjer $x$ pove, koliko greš desno, $y$ pa, koliko greš gor.
+
+      Pri $3+4i$ sta kateti 3 in 4. Razdalja od 0 je poševna stranica:
+      $$|z|=\sqrt{3^2+4^2}$$
+      $$=\sqrt{9+16}=\sqrt{25}=5$$
+      Katere točke imajo $|z|=3$? Vse, ki so od 0 oddaljene 3. To je črtkana krožnica.
+
+      Katere imajo $|z|>3$? Vse, ki so od 0 dlje. Povleci drsnik in poglej, kdaj gre $z$ čez krožnico.
+    check: "sqrt(3**2+4**2)"
+  - say: |-
+      Območje imaš, zdaj pa neskončna vsota. Kako ima lahko sploh en rezultat?
+
+      Stojiš 2 m pred steno. Greš 1 m, potem pol metra, potem četrt metra, vsakič polovico prejšnjega koraka. Stene nikoli ne prestopiš, prideš pa ji tako blizu, kot želiš. Kateremu številu se bliža vsota korakov?
+    line: "1+\\tfrac12+\\tfrac14+\\tfrac18+\\dots=@"
+    answer: "2"
+    hint: "Kako daleč je stena?"
+    wrong: {"15/8": "To so samo prvi štirje koraki. Pike pomenijo, da greš naprej.", "7/4": "To so samo prvi trije koraki. Pike pomenijo, da greš naprej."}
+    why: "Taki neskončni vsoti rečemo **vrsta**. Če se bliža enemu številu, **konvergira**."
+    more: |-
+      Seštevaj po vrsti:
+      $$1$$
+      $$1+\tfrac12=1{,}5$$
+      $$1{,}5+\tfrac14=1{,}75$$
+      $$1{,}75+\tfrac18=1{,}875$$
+      Do stene ti vsakič ostane še pol toliko kot prej:
+      $$1,\;\;0{,}5,\;\;0{,}25,\;\;0{,}125,\;\dots$$
+      Ostanek gre proti 0, zato gre vsota proti 2. Zato smemo napisati, da je cela vrsta **enaka** 2.
+    check: "summation(Rational(1,2)**n, (n, 0, oo))"
+  - say: |-
+      Za tako vsoto obstaja formula. S $q$ označi število, s katerim iz enega člena dobiš naslednjega. Prej je bil $q=\frac12$. Vsota je $S=1+q+q^2+\dots$
+
+      Pomnoži jo s $q$: $qS=q+q^2+\dots$ To je ista vsota brez enke. Zato je $S-qS=1$ in $S=\frac1{1-q}$. Za $q=\frac12$ dobiš 2, kot prej. Koliko je za $q=\frac13$?
+    line: "1+\\tfrac13+\\tfrac19+\\dots=\\frac1{1-\\frac13}=@"
+    answer: "3/2"
+    hint: "Spodaj je $\\frac23$. Deliti z $\\frac23$ je isto kot množiti s $\\frac32$."
+    wrong: {"2/3": "To je šele imenovalec, $1-\\frac13$. Enko še deli z njim.", "4/3": "To sta samo prva dva člena.", "13/9": "To so samo prvi trije členi."}
+    why: "Vrsti $\\frac1{1-q}=1+q+q^2+\\dots$ rečemo **geometrijska vrsta**. Z njo rešiš skoraj vsako tako nalogo."
+    more: |-
+      Zapiši obe vsoti eno pod drugo:
+      $$S=1+q+q^2+q^3+\dots$$
+      $$qS=\phantom{1+{}}q+q^2+q^3+\dots$$
+      Odštej. Vse razen enke se izniči:
+      $$S-qS=1$$
+      Izpostavi $S$:
+      $$S\,(1-q)=1$$
+      Deli z oklepajem:
+      $$S=\frac1{1-q}$$
+      Za $q=\frac13$:
+      $$S=\frac1{1-\frac13}=\frac1{\frac23}=\frac32$$
+      Preveri s prvimi členi: $1+0{,}33+0{,}11+0{,}04=1{,}48$. Bliža se $1{,}5$.
+    check: "summation(Rational(1,3)**n, (n, 0, oo))"
+  - say: |-
+      Na izpitu greš v drugo smer: ulomek imaš, vrsto iščeš. Naš ulomek je $\frac1{z+3}$. Za poskus vzemi $z=10$, torej $\frac1{10+3}$.
+
+      Da ga primerjaš z $\frac1{1-q}$, mora spodaj na začetku stati 1. Izpostavi 10, ker je večje od 3: ostanek bo potem manjši od 1, kot $\frac12$ in $\frac13$ prej. Kaj ostane ob enki?
+    line: "10+3=10\\left(1+@\\right)"
+    answer: "3/10"
+    hint: "S čim moraš pomnožiti 10, da dobiš 3?"
+    wrong: {"3": "Pomnoži nazaj: $10\\cdot(1+3)=40$. Trojko moraš deliti z 10.", "10/3": "Obrnjeno. Pomnoži nazaj: $10\\cdot\\frac{10}3$ ni 3."}
+    why: "Zapomni si: vedno izpostaviš **večjega**. Zakaj mora biti ostanek manjši od 1, vidiš čez dva koraka."
+    more: |-
+      Izpostaviti pomeni: vsak člen deliš z 10, desetico pa napišeš pred oklepaj.
+      $$10:10=1$$
+      $$3:10=\tfrac3{10}$$
+      Zato:
+      $$10+3=10\left(1+\tfrac3{10}\right)$$
+      Preveri z množenjem nazaj:
+      $$10\cdot1+10\cdot\tfrac3{10}=10+3$$
+    check: "Rational(10+3, 10)-1"
+  - say: |-
+      Isto s črko: $z+3=z\left(1+\frac3z\right)$.
+
+      V formuli stoji $1-q$, tu pa je plus. Plus zapiši kot minus minus: ${1+\frac3{10}=1-\left(-\frac3{10}\right)}$. Pri $z=10$ je torej $q=-\frac3{10}$. Kaj je $q$ pri poljubnem $z$?
+    line: "1+\\frac3z=1-q\\;\\Rightarrow\\;q=@"
+    answer: "-3/z"
+    hint: "Namesto 10 napiši $z$."
+    wrong: {"3/z": "Potem bi bilo $1-q=1-\\frac3z$. Poglej predznak.", "-3z": "Trojka je deljena z $z$, ne pomnožena."}
+    why: "Tudi $q$ je točka v ravnini. Na sliki kaže puščica od 0 do nje. Nova je še krožnica s polmerom 1."
+    more: |-
+      Primerjaj obe obliki:
+      $$1+\frac3z$$
+      $$1-q$$
+      Enki se ujemata, zato se mora ujemati še ostalo:
+      $$\frac3z=-q$$
+      Obema stranema zamenjaj predznak:
+      $$q=-\frac3z$$
+      Preveri: $1-\left(-\frac3z\right)=1+\frac3z$. Drži.
+    check: "1-(z+3)/z"
+  - say: |-
+      Geometrijska vrsta velja samo, če je $q$ od točke 0 oddaljen manj kot 1, torej $|q|<1$. Pri $q=2$ bi bila vsota $1+2+4+\dots$ in bi rasla brez konca.
+
+      Pri deljenju se delita tudi razdalji, zato je $|q|=\frac3{|z|}$. Minus spremeni samo smer puščice, dolžine ne. Koliko je to pri $z=3+4i$, kjer je $|z|=5$?
+    line: "|q|=\\frac3{|z|}=@"
+    answer: "3/5"
+    hint: "Namesto $|z|$ vstavi 5."
+    wrong: {"-3/5": "Razdalja ni nikoli negativna.", "5/3": "Obrnjeno: 3 je zgoraj, $|z|$ spodaj.", "3/7": "$|3+4i|$ je 5, to je bil prvi korak."}
+    why: "To je manj kot 1, torej vrsta velja. $\\frac3{|z|}$ je manj kot 1 natanko takrat, ko je $|z|>3$. Zato je v nalogi območje. Z drsnikom premakni $z$ v črtkano krožnico in $q$ uide iz male."
+    more: |-
+      Zakaj se razdalji delita? Preveri pri $z=3+4i$. Ulomek razširi s $3-4i$:
+      $$\frac3{3+4i}=\frac{3\,(3-4i)}{(3+4i)(3-4i)}$$
+      Spodaj je $9-16\,i\cdot i=9+16=25$:
+      $$=\frac{9-12i}{25}$$
+      Razdalja te točke od 0:
+      $$\frac{\sqrt{9^2+12^2}}{25}=\frac{15}{25}=\frac35$$
+      To je isto kot $\frac3{|z|}=\frac35$.
+
+      Kdaj je $|q|<1$? Obe strani pomnoži z $|z|$:
+      $$\frac3{|z|}<1$$
+      $$3<|z|$$
+      To je ravno območje iz naloge. Če bi izpostavili 3 namesto $z$, bi bil $q=-\frac z3$, ta pa je tu prevelik.
+    check: "3/Abs(3+4*I)"
+  - say: |-
+      Izpostavljeni $z$ ostane spodaj: $\frac1{z+3}=\frac1{z(1-q)}=\frac1z\cdot\frac1{1-q}$. Zadnji ulomek je vrsta $1+q+q^2+\dots$
+
+      Tu je $q=-\frac3z$ in $q^2=\frac9{z^2}$, ker je minus krat minus plus. Vsakega od teh treh členov pomnoži z $\frac1z$.
+    line: "\\frac1{z+3}=@-\\dots"
+    answer: "1/z-3/z^2+9/z^3"
+    hint: "Prvi je $\\frac1z\\cdot1$, drugi $\\frac1z\\cdot\\left(-\\frac3z\\right)$. Potenco vpišeš z znakom ^."
+    wrong:
+      "1/z+3/z^2+9/z^3": "$q$ je negativen, zato ima srednji člen minus."
+      "1-3/z+9/z^2": "To je šele $1+q+q^2$. Vsak člen pomnoži še z $\\frac1z$."
+      "1/z-3/z^2+3/z^3": "Pri $q^2$ kvadriraj tudi trojko: $3^2=9$."
+      "1/z-3/z^2-9/z^3": "$q^2$ je pozitiven, ker je minus krat minus plus."
+    more: |-
+      V imenovalcu namesto $z+3$ piši $z\,(1-q)$. Nato ulomek razdeli na dva:
+      $$\frac1{z+3}=\frac1{z\,(1-q)}=\frac1z\cdot\frac1{1-q}$$
+      Drugi del je geometrijska vrsta. Njeni členi:
+      $$1$$
+      $$q=-\frac3z$$
+      $$q^2=\left(-\frac3z\right)\cdot\left(-\frac3z\right)=\frac9{z^2}$$
+      Vsakega pomnoži z $\frac1z$:
+      $$\frac1z-\frac3{z^2}+\frac9{z^3}$$
+      Preveri pri $z=10$: $0{,}1-0{,}03+0{,}009=0{,}079$. Prava vrednost je $\frac1{13}\approx0{,}077$. Z več členi bi se še bolj ujemalo.
+    check: "series(simplify(1/(1/w+3)), w, 0, 4).removeO().subs(w, 1/z)"
+  - say: |-
+      Naša funkcija je $f(z)=\frac1{z^2}\cdot\frac1{z+3}$. Del $\frac1{z^2}$ je že potenca, zato ga ni bilo treba razvijati.
+
+      Zdaj z njim pomnoži vsak člen. Prvi da $\frac1z\cdot\frac1{z^2}=\frac1{z^3}$.
+    line: "f(z)=@-\\dots"
+    answer: "1/z^3-3/z^4+9/z^5"
+    hint: "Vsaka potenca spodaj zraste za 2."
+    wrong:
+      "1/z^2-3/z^4+9/z^6": "Pri množenju se potence seštevajo, ne množijo: $z\\cdot z^2=z^3$."
+      "1/z^3-3/z^2+9/z^3": "Z $\\frac1{z^2}$ pomnoži vse člene, ne samo prvega."
+    why: "To je **Laurentova vrsta** funkcije $f$: vsota potenc $z$, ki so lahko tudi v imenovalcu."
+    more: |-
+      Začneš z vrsto iz prejšnjega koraka:
+      $$\frac1z-\frac3{z^2}+\frac9{z^3}-\dots$$
+      Vsak člen pomnoži z $\frac1{z^2}$. Zgoraj se nič ne spremeni, spodaj se potenci seštejeta:
+      $$\frac1z\cdot\frac1{z^2}=\frac1{z^3}$$
+      $$-\frac3{z^2}\cdot\frac1{z^2}=-\frac3{z^4}$$
+      $$\frac9{z^3}\cdot\frac1{z^2}=\frac9{z^5}$$
+    check: "series(simplify(1/((1/w)**2*(1/w+3))), w, 0, 6).removeO().subs(w, 1/z)"
+  - say: |-
+      Namesto pik hočejo na izpitu eno formulo za vse člene, **splošni člen**. Člene štej od 0: $n=0,1,2,\dots$
+
+      Števci so $1,3,9$, torej $3^0,3^1,3^2$. Spodaj so $z^3,z^4,z^5$. Predznake $+,-,+$ naredi $(-1)^n$, ta že stoji. Znak $\sum$ pomeni: seštej za vse $n$ od 0 naprej.
+    line: "f(z)=\\sum_{n=0}^{\\infty}(-1)^n\\,@"
+    answer: "3^n/z^(n+3)"
+    hint: "Zgoraj je $3^n$. Potenca spodaj je pri $n=0$ enaka 3, potem raste za 1. Eksponent daj v oklepaj."
+    wrong:
+      "3^n/z^n": "Preveri pri $n=0$: spodaj mora biti $z^3$."
+      "3^n/z^n+3": "Če misliš eksponent $n+3$, ga daj v oklepaj: z^(n+3)."
+      "3n/z^(n+3)": "Preveri pri $n=2$: zgoraj mora biti 9, $3\\cdot2$ pa je 6."
+      "3^n/z^(3n)": "Preveri pri $n=1$: spodaj mora biti $z^4$, ne $z^3$."
+      "(-1)^n 3^n/z^(n+3)": "Prav misliš, le $(-1)^n$ je že zapisan pred okencem. Napiši samo ostalo."
+    why: "To je uradni rezultat prvega dela te naloge. Prva naloga gre po isti poti: izpostavi večjega, preberi $q$, zapiši vrsto. Na koncu doda samo še eno novo vprašanje."
+    more: |-
+      Splošni člen je stroj: vstaviš $n$, dobiš člen.
+
+      Zgoraj je vsak števec trikrat večji od prejšnjega:
+      $$3^0=1,\quad3^1=3,\quad3^2=9$$
+      Spodaj je potenca vedno za 3 večja od $n$:
+      $$z^{n+3}$$
+      Predznak. $(-1)^n$ je plus pri sodih $n$ in minus pri lihih:
+      $$(-1)^0=1,\quad(-1)^1=-1,\quad(-1)^2=1$$
+      Skupaj:
+      $$f(z)=\sum_{n=0}^\infty(-1)^n\,\frac{3^n}{z^{n+3}}$$
+      Preveri pri $n=1$: $-\frac3{z^4}$. To je res drugi člen.
+    check: "1/z**2*1/z*(3/z)**n"
 tasks:
 - paper: "2026_3 no. 2"
   pts: 20
@@ -13,84 +220,229 @@ tasks:
     (a) Razvij $f$ v Laurentovo vrsto, ki konvergira na območju $2<|z|<\infty$.
 
     (b) Določi residuum funkcije $f$ v singularnosti $z_0=0$.
-  idea: "**Laurentova vrsta** je vsota potenc $z$, tudi negativnih. Vsa pride iz ene vrste: $\\frac{1}{1-q}=1+q+q^2+\\dots$, ki velja samo za $|q|<1$. Zato iz vsote **izpostaviš večjega**: kar ostane, je majhno. Kdo je večji, pove območje."
+  plain: "Najprej zapiši $f$ kot vsoto potenc $z$ (**Laurentova vrsta**), ki velja za vse točke, od 0 oddaljene več kot 2. Neskončno v ${2<|z|<\\infty}$ pomeni samo, da zgornje meje ni. Nato hočejo **residuum**, eno samo število, ki ga prebereš iz vrste. **Singularnost** je točka, v kateri je imenovalec enak 0."
+  idea: "Vse pride iz ene vrste: $\\frac{1}{1-q}=1+q+q^2+\\dots$, ki velja samo za $|q|<1$. Zato iz vsote **izpostaviš večjega**. Kdo je večji, pove območje."
   figure:
     box: [-4, 4, -4, 4]
     axes: [Re, Im]
-    slide: {name: r, from: 1, to: 4, start: 3, label: "razdalja |z|"}
-    note: "Črtkano je |z| = 2. Ko je z zunaj te krožnice, je |q| manjši od 1."
+    slide: {name: r, from: 1, to: 3.8, start: 3, label: "razdalja |z|"}
     items:
+    - {surface: "(u cos(v), u sin(v))", u: [2, 4], v: [0, 2pi]}
     - {area: "(2cos t, 2sin t)", t: [0, 2pi], after: 6}
     - {curve: "(2cos t, 2sin t)", t: [0, 2pi], look: dash}
     - {curve: "(cos t, sin t)", t: [0, 2pi], look: soft, after: 2}
     - {point: "(0, 0)", label: "0"}
-    - {point: "(-2, 0)", label: "-2"}
+    - {point: "(-2, 0)", label: "−2", side: left, after: 6}
     - {point: "(r cos(0.8), r sin(0.8))", label: z}
-    - {arrow: "(-2cos(0.8)/r, 2sin(0.8)/r)", at: "(0, 0)", label: q, after: 2}
+    - {arrow: "(-2cos(0.8)/r, 2sin(0.8)/r)", at: "(0, 0)", label: q, side: left, after: 2}
+    - {arrow: "(-r cos(0.8)/2, -r sin(0.8)/2)", at: "(0, 0)", after: 7}
+    - {arrow: "(0, 0.001)", at: "(-r cos(0.8)/2-0.1, -r sin(0.8)/2-0.85)", label: "novi q", after: 7}   # too short to be drawn, only the name, below the tip
   steps:
-  - say: "$\\frac{1}{z^3}$ je že potenca, zato ga pusti pri miru. Delaj z $z+2$. Ker je $|z|>2$, je večji $z$. Izpostavi ga."
+  - say: |-
+      $\frac{1}{z^3}$ je že potenca, zato ga pusti pri miru. Delaj z $z+2$: iz njega hočeš obliko $1-q$.
+
+      Na območju (mreža na sliki) je $|z|>2$, torej je večji $z$. Izpostavi ga.
     line: "z+2=z\\left(1+@\\right)"
     answer: "2/z"
     hint: "Kaj moraš pomnožiti z $z$, da dobiš 2?"
     wrong:
       "z/2": "To ostane, če izpostaviš 2. Tu pa je $|z|>2$, zato bi bil $\\frac z2$ po velikosti večji od 1."
       "2": "Pomnoži nazaj: $z(1+2)=3z$. Dvojko moraš deliti z $z$."
+    more: |-
+      Zakaj večjega? V vrsti mora biti $q$ po velikosti manjši od 1. To dobiš, če manjše število deliš z večjim.
+
+      Izpostavi $z$. Vsak člen deli z $z$:
+      $$z:z=1$$
+      $$2:z=\frac2z$$
+      Zato:
+      $$z+2=z\left(1+\frac2z\right)$$
+      Poskusi s številom. Pri $z=10$ je $12=10\cdot(1+0{,}2)$. Drži, in $0{,}2$ je res majhno.
     check: "expand((z+2)/z)-1"
-  - say: "Vrsta potrebuje v imenovalcu obliko $1-q$. Kaj je tukaj $q$?"
+  - say: "Formula ima $1-q$, tu pa je plus. Zapiši ga kot minus minus, tako kot v začetku pri $1+\\frac3z$. Kaj je zdaj $q$?"
     line: "1+\\frac2z=1-q\\;\\Rightarrow\\;q=@"
     answer: "-2/z"
-    hint: "Plus zapiši kot minus minus."
+    hint: "$1+\\frac2z=1-\\left(-\\frac2z\\right)$"
     wrong: {"2/z": "Potem bi bilo $1-q=1-\\frac2z$. Poglej predznak."}
-    why: "$|q|=\\frac{2}{|z|}<1$ natanko takrat, ko je $|z|>2$. Zato ta vrsta velja ravno na danem območju."
+    why: "$|q|=\\frac{2}{|z|}$ je manj kot 1 natanko takrat, ko je $|z|>2$. Vrsta torej velja ravno na danem območju. Na sliki je $q$ nova puščica: dokler je $z$ zunaj črtkane krožnice, ostane v mali."
+    more: |-
+      Primerjaj:
+      $$1+\frac2z$$
+      $$1-q$$
+      Ujemata se, če je:
+      $$-q=\frac2z$$
+      $$q=-\frac2z$$
+      Ta korak na izpitu res napiši. Iz njega pride razlog, da vrsta velja:
+      $$|q|=\frac2{|z|}<1$$
+      Obe strani pomnoži z $|z|$:
+      $$2<|z|$$
     check: "1-(1+2/z)"
-  - say: "Zberi vse, kar stoji pred vrsto: $\\frac1{z^3}$, števec 2 in izpostavljeni $z$."
+  - say: |-
+      Zdaj $f$ zapiši tako, da na koncu stoji $\frac1{1-q}$, vse drugo pa pred njim.
+
+      Pred njim so trije kosi: $\frac1{z^3}$, števec 2 in izpostavljeni $z$, ki je spodaj. Zmnoži jih.
     line: "f(z)=\\frac{1}{z^3}\\cdot\\frac{2}{z(1-q)}=@\\cdot\\frac{1}{1-q}"
     answer: "2/z^4"
-    hint: "$z^3\\cdot z$"
-    wrong: {"2/z^3": "Manjka še $z$, ki je prišel iz $z+2$.", "2/z^2": "Oba $z$ sta v imenovalcu, zato potenci seštej: $3+1$."}
+    hint: "Spodaj je $z^3\\cdot z$."
+    wrong: {"2/z^3": "Manjka še $z$, ki je prišel iz $z+2$.", "2/z^2": "Oba $z$ sta v imenovalcu, zato potenci seštej: $3+1$.", "1/z^4": "Manjka še dvojka iz števca."}
+    more: |-
+      Namesto $z+2$ piši $z\,(1-q)$:
+      $$f(z)=\frac{2}{z^3\cdot z\,(1-q)}$$
+      Spodaj združi potenci. $z$ je isto kot $z^1$, zato:
+      $$z^3\cdot z=z^{3+1}=z^4$$
+      Oklepaj daj v svoj ulomek:
+      $$f(z)=\frac2{z^4}\cdot\frac1{1-q}$$
     check: "simplify(2/(z**3*(z+2))*(1+2/z))"
-  - say: "Zdaj $\\frac{2}{z^4}$ pomnoži z $1+q+q^2$, kjer je $q=-\\frac2z$. Napiši prve tri člene."
-    line: "f(z)=@+\\dots"
+  - say: |-
+      Namesto $\frac1{1-q}$ napiši vrsto $1+q+q^2+\dots$ Tu je $q=-\frac2z$ in $q^2=\frac4{z^2}$.
+
+      Vsakega od teh treh členov pomnoži z $\frac{2}{z^4}$.
+    line: "f(z)=@-\\dots"
     answer: "2/z^4-4/z^5+8/z^6"
-    hint: "$q^2=\\frac{4}{z^2}$. Vsak člen je prejšnji krat $-\\frac2z$."
+    hint: "Drugi člen je $\\frac2{z^4}\\cdot\\left(-\\frac2z\\right)$. Vsak naslednji je prejšnji krat $-\\frac2z$."
     wrong:
       "2/z^4+4/z^5+8/z^6": "$q$ je negativen, zato se predznaka izmenjujeta."
       "2/z^4-4/z^5+4/z^6": "Pri $q^2$ kvadriraj tudi dvojko: $\\left(-\\frac2z\\right)^2=\\frac4{z^2}$."
       "2/z^4-4/z^5-8/z^6": "$q^2$ je pozitiven."
+    more: |-
+      Trije členi vrste:
+      $$1$$
+      $$q=-\frac2z$$
+      $$q^2=\left(-\frac2z\right)\cdot\left(-\frac2z\right)=\frac4{z^2}$$
+      Vsakega pomnoži z $\frac2{z^4}$. Zgoraj množiš števili, spodaj seštevaš potence:
+      $$\frac2{z^4}\cdot1=\frac2{z^4}$$
+      $$\frac2{z^4}\cdot\left(-\frac2z\right)=-\frac4{z^5}$$
+      $$\frac2{z^4}\cdot\frac4{z^2}=\frac8{z^6}$$
+      Skupaj:
+      $$\frac2{z^4}-\frac4{z^5}+\frac8{z^6}-\dots$$
     check: "series(simplify(2/((1/w)**3*(1/w+2))), w, 0, 7).removeO().subs(w, 1/z)"
-  - say: "Na izpitu hočejo **splošni člen**. Predznak že stoji, ti zapiši ostalo z $n$."
+  - say: |-
+      Zapiši še **splošni člen**, eno formulo za vse. Štej od $n=0$. Predznak $(-1)^n$ že stoji.
+
+      Števci $2,4,8$ so potence dvojke, a pri $n=0$ stoji že $2^1$. Potence spodaj se začnejo s 4.
     line: "f(z)=\\sum_{n=0}^{\\infty}(-1)^n\\,@"
     answer: "2^(n+1)/z^(n+4)"
-    hint: "$\\frac{2}{z^4}\\cdot\\frac{2^n}{z^n}$. Potence z isto osnovo združi."
+    hint: "$\\frac{2}{z^4}\\cdot\\frac{2^n}{z^n}$. Potence z isto osnovo združi, eksponent daj v oklepaj."
     wrong:
       "2^n/z^(n+4)": "Preveri pri $n=0$: prvi člen je $\\frac{2}{z^4}$, ne $\\frac{1}{z^4}$."
       "2^(n+1)/z^n": "Preveri pri $n=0$: spodaj mora biti $z^4$."
+      "2^(n+1)/z^n+4": "Če misliš eksponent $n+4$, ga daj v oklepaj: z^(n+4)."
+      "2^n+1/z^n+4": "Vsak eksponent daj v svoj oklepaj: 2^(n+1) in z^(n+4)."
       "(-1)^n 2^(n+1)/z^(n+4)": "Prav misliš, le $(-1)^n$ je že zapisan pred okencem. Napiši samo ostalo."
       "2^(n+1)/z^(4n)": "Pri množenju potenci seštevaš: $z^4\\cdot z^n$."
     why: "To je odgovor na (a). Vstavi $n=0$ in $n=1$ in primerjaj s prejšnjo vrstico."
+    more: |-
+      Člen s številko $n$ v geometrijski vrsti je $q^n$:
+      $$q^n=\left(-\frac2z\right)^n=(-1)^n\,\frac{2^n}{z^n}$$
+      Pred vrsto stoji $\frac2{z^4}$. Zmnoži brez predznaka:
+      $$\frac2{z^4}\cdot\frac{2^n}{z^n}$$
+      Zgoraj: $2\cdot2^n=2^{n+1}$.
+
+      Spodaj: $z^4\cdot z^n=z^{n+4}$.
+
+      Splošni člen je torej:
+      $$(-1)^n\,\frac{2^{n+1}}{z^{n+4}}$$
+      Preveri pri $n=2$: $\frac{2^3}{z^6}=\frac8{z^6}$. Drži.
     check: "2/z**4*(2/z)**n"
-  - say: "**Residuum** je koeficient pri $\\frac1z$. V tvoji vrsti so samo $\\frac1{z^4},\\frac1{z^5},\\dots$, člena $\\frac1z$ torej ni. Je residuum v 0 enak 0?"
+  - say: |-
+      Zdaj (b). **Residuum** v točki 0 je število pred $\frac1z$ v vrsti, ki velja **tik ob 0**. V 3. nalogi z njim skoraj brez računanja dobiš vrednost integrala.
+
+      V tvoji vrsti so samo $\frac1{z^4},\frac1{z^5},\dots$, člena $\frac1z$ torej ni. Je residuum zato enak 0?
     pick:
     - {a: "Ne. Ta vrsta velja šele za $|z|>2$, residuum pa se bere iz vrste tik ob 0.", ok: true}
-    - {a: "Da, ker je koeficient pri $\\frac1z$ enak 0", why: "To bi držalo, če bi vrsta veljala tik ob točki 0. Poglej, na katerem območju velja."}
-    - {a: "Ne, residuum je 2, torej prvi koeficient", why: "Prvi koeficient stoji pri $\\frac1{z^4}$. Residuum je vedno pri $\\frac1z$."}
-    why: "To je past te naloge. Za residuum rabiš vrsto na $0<|z|<2$, to je obarvani krog."
-  - say: "Tik ob 0 je $|z|<2$, zato je zdaj večja dvojka. Izpostavi jo in napiši prve tri člene."
-    line: "\\frac{2}{z+2}=\\frac{1}{1+\\frac z2}=@-\\dots"
-    answer: "1-z/2+z^2/4"
-    hint: "Isti postopek, le da je $q=-\\frac z2$."
+    - {a: "Da, ker je število pred $\\frac1z$ enako 0", why: "To bi držalo, če bi vrsta veljala tik ob točki 0. Poglej, na katerem območju velja."}
+    - {a: "Ne, residuum je 2, torej prvo število v vrsti", why: "Prvo število stoji pred $\\frac1{z^4}$. Residuum v točki 0 je vedno pred $\\frac1z$."}
+    why: "To je past te naloge. Rabiš drugo vrsto, za $0<|z|<2$. To je pobarvani krog na sliki. Sega do točke $-2$, kjer je imenovalec spet 0."
+    more: |-
+      Vrsta iz (a) velja na mreži, torej daleč od 0. Blizu 0 ne velja.
+
+      Preveri pri $z=1$. Prava vrednost je:
+      $$f(1)=\frac2{1\cdot3}=\frac23$$
+      Vrsta iz (a) pa bi dala:
+      $$2-4+8-16+\dots$$
+      To se ne bliža nobenemu številu.
+
+      Za točke blizu 0 zato rabiš drugo vrsto iste funkcije. Šele v njej smeš prebrati število pred $\frac1z$.
+
+      Zakaj vrsta ne gre čez mejo 2? Ker je v $z=-2$ imenovalec enak 0 in $f$ tam nima vrednosti.
+  - say: |-
+      Tik ob 0 je $|z|<2$, zato je zdaj večja dvojka. Izpostavi jo: $z+2=2\left(1+\frac z2\right)$. Pokrajša se z dvojko v števcu.
+
+      Spet rabiš obliko $1-q$. Kaj je zdaj $q$?
+    line: "\\frac{2}{z+2}=\\frac{1}{1+\\frac z2}=\\frac1{1-q}\\;\\Rightarrow\\;q=@"
+    answer: "-z/2"
+    hint: "$1+\\frac z2=1-\\left(-\\frac z2\\right)$"
     wrong:
-      "1+z/2+z^2/4": "$1+\\frac z2=1-q$, zato je $q=-\\frac z2$."
+      "z/2": "Potem bi bilo $1-q=1-\\frac z2$. Poglej predznak."
+      "-2/z": "To je bil $q$ za $|z|>2$. Zdaj je izpostavljena dvojka."
+    why: "$|q|=\\frac{|z|}2$ je manj kot 1, kadar je $|z|<2$. Z drsnikom premakni $z$ v pobarvani krog: novi $q$ pride v malo krožnico, stari pa iz nje uide."
+    more: |-
+      Izpostavi 2, vsak člen deli z 2:
+      $$z+2=2\left(1+\frac z2\right)$$
+      Vstavi v ulomek in pokrajšaj dvojki:
+      $$\frac2{z+2}=\frac2{2\left(1+\frac z2\right)}=\frac1{1+\frac z2}$$
+      Plus zapiši kot minus minus:
+      $$1+\frac z2=1-\left(-\frac z2\right)$$
+      Torej:
+      $$q=-\frac z2$$
+      Del $\frac1{z^3}$ spet čaka, ker je že potenca.
+    check: "1-(z+2)/2"
+  - say: "Nova vrsta je spet $1+q+q^2+\\dots$, le da je zdaj $q=-\\frac z2$. Napiši prve tri člene."
+    line: "\\frac{2}{z+2}=@-\\dots"
+    answer: "1-z/2+z^2/4"
+    hint: "$q^2=\\left(-\\frac z2\\right)^2$. Kvadriraj $z$ in dvojko."
+    wrong:
+      "1+z/2+z^2/4": "$q$ je negativen, zato ima srednji člen minus."
       "1-z/2+z^2/2": "Kvadriraj cel $q$: $\\left(-\\frac z2\\right)^2=\\frac{z^2}4$."
       "1-2/z+4/z^2": "To je spet vrsta za $|z|>2$. Zdaj je $q=-\\frac z2$."
+      "1-z/2-z^2/4": "$q^2$ je pozitiven, ker je minus krat minus plus."
+    more: |-
+      Trije členi:
+      $$1$$
+      $$q=-\frac z2$$
+      $$q^2=\left(-\frac z2\right)\cdot\left(-\frac z2\right)=\frac{z^2}4$$
+      Seštej:
+      $$1-\frac z2+\frac{z^2}4-\dots$$
+      Preveri pri $z=0{,}2$: $1-0{,}1+0{,}01=0{,}91$. Prava vrednost je $\frac2{2{,}2}\approx0{,}909$. Ujema se.
     check: "series(2/(z+2), z, 0, 3).removeO()"
-  - say: "Vsak člen deli še z $z^3$. Kateri koeficient pristane pri $\\frac1z$?"
+  - say: |-
+      Vrni še $\frac1{z^3}$, ki je ves čas čakal: vsak člen deli z $z^3$. Enka na primer da $\frac1{z^3}$.
+
+      Residuum v točki 0 je število pred $\frac1z$, zapišeš ga $\operatorname*{res}_{z=0}f$. Kateri od treh členov da $\frac1z$ in katero število stoji pred njim?
     line: "\\operatorname*{res}_{z=0}f=@"
     answer: "1/4"
     hint: "Iskani člen je tisti z $z^2$, ker je $\\frac{z^2}{z^3}=\\frac1z$."
-    wrong: {"-1/2": "Ta stoji pri $\\frac{z}{z^3}=\\frac{1}{z^2}$.", "1": "Ta stoji pri $\\frac1{z^3}$."}
-    why: "V imenovalcu je $z^3$, zato je 0 **pol tretje stopnje**. Isto da formula zanj: $\\frac1{2!}\\left(z^3f\\right)''=\\frac{2}{(z+2)^3}$, pri $z=0$ je to $\\frac14$."
+    wrong: {"1/(4z)": "To je pravi člen. Residuum je samo število pred $\\frac1z$.", "-1/2": "Ta stoji pred $\\frac{z}{z^3}=\\frac{1}{z^2}$.", "1": "Ta stoji pred $\\frac1{z^3}$.", "0": "Člen $\\frac1z$ tokrat je. Deli $\\frac{z^2}4$ z $z^3$."}
+    why: "Vrsta tik ob 0 se začne z $\\frac1{z^3}$, zato 0 rečemo **pol tretje stopnje**."
+    more: |-
+      Deli vsak člen z $z^3$:
+      $$1:z^3=\frac1{z^3}$$
+      $$-\frac z2:z^3=-\frac1{2z^2}$$
+      $$\frac{z^2}4:z^3=\frac1{4z}$$
+      Skupaj:
+      $$f(z)=\frac1{z^3}-\frac1{2z^2}+\frac1{4z}-\dots$$
+      Pred $\frac1z$ stoji $\frac14$.
+
+      Uradna rešitev gre po drugi poti, z odvodi. $f$ pomnoži z $z^3$:
+      $$z^3f=\frac2{z+2}=1-\frac z2+\frac{z^2}4-\dots$$
+      Iščeš število pred $z^2$. Odvajaj dvakrat. Prva dva člena izgineta, $\frac{z^2}4$ da $\frac12$, pri vseh naslednjih pa $z$ ostane in so v točki 0 enaki 0. Zato deliš še z 2:
+      $$\frac12\left(\frac2{z+2}\right)''=\frac12\cdot\frac4{(z+2)^3}$$
+      Pri $z=0$:
+      $$\frac12\cdot\frac48=\frac14$$
+      Isto število. Izberi pot, ki ti je lažja.
     check: "residue(2/(z**3*(z+2)), z, 0)"
+  written: |-
+    **(a)** Za $|z|>2$ je $\left|\frac2z\right|<1$, zato izpostavim $z$ in uporabim geometrijsko vrsto:
+    $$f(z)=\frac1{z^3}\cdot\frac2{z\left(1+\frac2z\right)}$$
+    $$=\frac2{z^4}\cdot\frac1{1-\left(-\frac2z\right)}$$
+    $$=\frac2{z^4}\sum_{n=0}^\infty\left(-\frac2z\right)^n$$
+    Rezultat:
+    $$f(z)=\sum_{n=0}^\infty\frac{(-1)^n\,2^{n+1}}{z^{n+4}}$$
+    **(b)** Vrsta iz (a) ne velja v bližini točke 0, zato iz nje residuuma ne smem prebrati. Za $0<|z|<2$ je $\left|\frac z2\right|<1$:
+    $$f(z)=\frac1{z^3}\cdot\frac2{2\left(1+\frac z2\right)}$$
+    $$=\frac1{z^3}\left(1-\frac z2+\frac{z^2}4-\dots\right)$$
+    $$=\frac1{z^3}-\frac1{2z^2}+\frac1{4z}-\dots$$
+    Točka 0 je pol tretje stopnje. Residuum je koeficient pri $\frac1z$:
+    $$\operatorname*{res}_{z=0}f=\frac14$$
 - paper: "2025_1 no. 2"
   pts: 15
   name: Vrsta na kolobarju
@@ -98,80 +450,195 @@ tasks:
     Razvij funkcijo
     $$f(z)=\frac{5z-1}{z^2-z-2}$$
     v Laurentovo vrsto na kolobarju $1<|z|<2$. Utemelji še, koliko je residuum funkcije $f$ v točki $z_0=0$.
-  idea: "Razbij $f$ na dva ulomka, vsak ima svojo singularnost. Kolobar leži **zunaj ene in znotraj druge**, zato pri enem ulomku izpostaviš $z$, pri drugem število."
+  plain: "Spet iščeš vsoto potenc $z$, tokrat za točke, ki so od 0 oddaljene več kot 1 in manj kot 2. Temu pasu med krožnicama se reče **kolobar**. Na koncu povej še število pred $\\frac1z$ v vrsti tik ob 0 (**residuum**) in zakaj je tako."
+  idea: "Razbij $f$ na dva preprosta ulomka in vsakega razvij posebej. Kolobar leži **zunaj ene krožnice in znotraj druge**, zato pri enem ulomku izpostaviš $z$, pri drugem število."
   figure:
-    box: [-3, 3, -3, 3]
+    box: [-2.7, 2.7, -2.5, 2.9]
     axes: [Re, Im]
-    slide: {name: r, from: 0.5, to: 2.9, start: 1.5, label: "razdalja |z|"}
-    note: "Z mrežo je pokrit kolobar. Samo na njem sta količnika obeh vrst po velikosti manjša od 1."
+    slide: {name: r, from: 0.6, to: 2.5, start: 1.5, label: "razdalja |z|"}
     items:
     - {surface: "(u cos(v), u sin(v))", u: [1, 2], v: [0, 2pi]}
     - {curve: "(cos t, sin t)", t: [0, 2pi], look: dash}
     - {curve: "(2cos t, 2sin t)", t: [0, 2pi], look: dash}
-    - {point: "(-1, 0)", label: "-1", after: 1}
+    - {point: "(-1, 0)", label: "−1", side: left, after: 1}
     - {point: "(2, 0)", label: "2", after: 1}
     - {point: "(r cos(0.8), r sin(0.8))", label: z}
-    - {arrow: "(-cos(0.8)/r, sin(0.8)/r)", at: "(0, 0)", label: q₁, after: 3}
-    - {arrow: "(r cos(0.8)/2, r sin(0.8)/2)", at: "(0, 0)", label: q₂, after: 5}
+    - {arrow: "(-cos(0.8)/r, sin(0.8)/r)", at: "(0, 0)", label: q₁, after: 4}
+    - {arrow: "(r cos(0.8)/2, r sin(0.8)/2)", at: "(0, 0)", label: q₂, side: left, after: 6}
   steps:
-  - say: "Kje je imenovalec enak 0? Napiši obe ničli z vejico vmes."
+  - say: |-
+      V prvi nalogi je bil imenovalec že zmnožek, tu ga moraš šele razcepiti. Za to rabiš točki, v katerih je enak 0.
+
+      Reši kvadratno enačbo in napiši obe rešitvi z vejico vmes.
     line: "z^2-z-2=0\\;\\Rightarrow\\;z=@"
     answer: "2, -1"
     set: true
     hint: "Poišči števili z zmnožkom $-2$ in vsoto $1$."
     wrong: {"-2, 1": "Predznaka sta obrnjena. Vstavi $z=1$: $1-1-2\\ne0$."}
-    why: "Ena ničla je na notranjem robu kolobarja, druga na zunanjem. Na kolobarju samem težav ni."
+    why: "Imenovalec je torej $(z-2)(z+1)$. Obe točki sta zdaj na sliki: $-1$ na notranjem robu kolobarja, 2 na zunanjem. Na kolobarju samem težav ni."
+    more: |-
+      Po formuli za kvadratno enačbo:
+      $$z=\frac{1\pm\sqrt{1+8}}2=\frac{1\pm3}2$$
+      $$\frac{1+3}2=2,\qquad\frac{1-3}2=-1$$
+      Vsaka rešitev da en faktor, $z$ minus rešitev:
+      $$z^2-z-2=(z-2)(z+1)$$
+      Preveri z množenjem nazaj:
+      $$(z-2)(z+1)=z^2+z-2z-2$$
+      $$=z^2-z-2$$
     check: "solve(z**2-z-2, z)"
-  - say: "**Parcialni ulomki** na hitro: za $A$ v $f$ pokrij faktor $z-2$ in v ostanek vstavi $z=2$. Za $B$ pokrij $z+1$ in vstavi $z=-1$."
-    line: "\\frac{5z-1}{(z-2)(z+1)}=\\frac{A}{z-2}+\\frac{B}{z+1},\\quad(A,B)=@"
-    answer: "(3, 2)"
-    hint: "$A=\\frac{5\\cdot2-1}{2+1}$, $B=\\frac{5\\cdot(-1)-1}{-1-2}$. Napiši kot (A, B)."
-    wrong:
-      "(2, 3)": "Zamenjana sta. $A$ spada k $z-2$, zato vanj vstaviš $z=2$."
-      "(3, -2)": "Pri $B$ sta števec $-6$ in imenovalec $-3$ oba negativna."
-    check: "f=(5*z-1)/((z-2)*(z+1))\n(residue(f,z,2), residue(f,z,-1))"
-  - say: "Najprej $\\frac{2}{z+1}$. Na kolobarju je $|z|>1$, torej izpostaviš $z$. Kakšen je $q$?"
+  - say: |-
+      Vrsto znaš zapisati za ulomek z enim faktorjem spodaj. Zato $f$ razbij na vsoto dveh takih, tako kot ${\frac56=\frac12+\frac13}$. To so **parcialni ulomki**. $A$ in $B$ v spodnji vrstici sta števili, ki ju še ne poznaš.
+
+      Za $A$ vse pomnoži z $z-2$ in vstavi $z=2$. Člen z $B$ dobi faktor ${2-2=0}$ in izgine, na levi pa se $z-2$ pokrajša. Ostane $\frac{5z-1}{z+1}$ pri $z=2$. Koliko je to?
+    line: "\\frac{5z-1}{(z-2)(z+1)}=\\frac A{z-2}+\\frac B{z+1},\\;\\;A=@"
+    answer: "3"
+    hint: "Zgoraj je $10-1$, spodaj 3."
+    wrong: {"9": "To je samo števec. Deli še s 3.", "1/3": "Ulomek je obrnjen. Zgoraj je $10-1=9$."}
+    why: "Krajše: z roko **pokrij** faktor $z-2$ in v vse, kar ostane, vstavi $z=2$."
+    more: |-
+      Začni z enačbo:
+      $$\frac{5z-1}{(z-2)(z+1)}=\frac A{z-2}+\frac B{z+1}$$
+      Obe strani pomnoži z $z-2$:
+      $$\frac{5z-1}{z+1}=A+\frac{B\,(z-2)}{z+1}$$
+      To velja za vsak $z$, zato si izberi najbolj ugodnega. Pri $z=2$ je zadnji člen 0:
+      $$\frac{5\cdot2-1}{2+1}=A+0$$
+      $$A=\frac93=3$$
+    check: "apart((5*z-1)/(z**2-z-2)).coeff(1/(z-2))"
+  - say: "Za $B$ enako: pokrij faktor $z+1$ in v ostalo vstavi točko, kjer je ta faktor 0, torej $z=-1$."
+    line: "B=\\frac{5\\cdot(-1)-1}{-1-2}=@"
+    answer: "2"
+    hint: "Zgoraj je $-6$, spodaj $-3$."
+    wrong: {"-2": "Števec in imenovalec sta oba negativna. Minus deljeno z minus je plus.", "4/3": "Zgoraj je $-5-1=-6$, ne $-4$."}
+    why: "Torej $f(z)=\\frac3{z-2}+\\frac2{z+1}$. Preveri pri $z=0$: $-\\frac32+2=\\frac12$ in $f(0)=\\frac{-1}{-2}=\\frac12$. Drži."
+    more: |-
+      Zdaj vse pomnoži z $z+1$:
+      $$\frac{5z-1}{z-2}=\frac{A\,(z+1)}{z-2}+B$$
+      Pri $z=-1$ je člen z $A$ enak 0. Ostane:
+      $$B=\frac{5\cdot(-1)-1}{-1-2}=\frac{-6}{-3}=2$$
+      Funkcija je razbita:
+      $$f(z)=\frac3{z-2}+\frac2{z+1}$$
+    check: "apart((5*z-1)/(z**2-z-2)).coeff(1/(z+1))"
+  - say: |-
+      Zdaj razvij vsak ulomek posebej. Začni z $\frac{2}{z+1}$: kdo je večji, $z$ ali 1? Na kolobarju je $|z|>1$, zato izpostavi $z$, dvojka zgoraj počaka pred vrsto.
+
+      Kaj je $q$? Pri tem ulomku ga označi s $q_1$, drugi ulomek bo imel svojega, $q_2$.
     line: "\\frac{2}{z+1}=\\frac2z\\cdot\\frac{1}{1-q_1},\\quad q_1=@"
     answer: "-1/z"
     hint: "$z+1=z\\left(1+\\frac1z\\right)$"
     wrong:
       "1/z": "$1+\\frac1z=1-q_1$. Poglej predznak."
       "-z": "To dobiš, če izpostaviš 1. Tu je $|z|>1$, zato bi bil $q_1$ prevelik."
+    why: "$|q_1|=\\frac1{|z|}$ je manj kot 1, kadar je $|z|>1$. Na sliki je $q_1$ nova puščica."
+    more: |-
+      Izpostavi $z$ v imenovalcu:
+      $$z+1=z\left(1+\frac1z\right)$$
+      Plus zapiši kot minus minus:
+      $$=z\left(1-\left(-\frac1z\right)\right)$$
+      Ulomek je zato:
+      $$\frac2{z+1}=\frac2z\cdot\frac1{1-\left(-\frac1z\right)}$$
+      Primerjaj z $\frac1{1-q_1}$:
+      $$q_1=-\frac1z$$
     check: "1-(z+1)/z"
-  - say: "Zapiši vrsto s splošnim členom. Predznak $(-1)^n$ že stoji."
+  - say: |-
+      Zapiši vrsto s splošnim členom. Člen s številko $n$ je $q_1^n=(-1)^n\frac1{z^n}$, pred vrsto pa stoji $\frac2z$. Zmnoži ju.
+
+      Predznak $(-1)^n$ že stoji.
     line: "\\frac{2}{z+1}=\\sum_{n=0}^{\\infty}(-1)^n\\,@"
     answer: "2/z^(n+1)"
-    hint: "$\\frac2z\\cdot\\frac{1}{z^n}$"
+    hint: "$\\frac2z\\cdot\\frac{1}{z^n}$, spodaj je $z\\cdot z^n$. Eksponent daj v oklepaj."
     wrong:
       "2/z^n": "Pozabljen je $\\frac1z$ pred vrsto. Pri $n=0$ mora priti $\\frac2z$."
       "(-1)^n 2/z^(n+1)": "Prav misliš, le $(-1)^n$ je že zapisan pred okencem. Napiši samo ostalo."
       "2z^n": "$q_1=-\\frac1z$, zato so potence $z$ v imenovalcu."
+      "2/z^n+1": "Če misliš eksponent $n+1$, ga daj v oklepaj: z^(n+1)."
+      "2^n/z^(n+1)": "Dvojka stoji samo pred vrsto, zato nima eksponenta $n$."
+    more: |-
+      Geometrijska vrsta za ta $q_1$:
+      $$\frac1{1-q_1}=\sum_{n=0}^\infty\left(-\frac1z\right)^n=\sum_{n=0}^\infty(-1)^n\,\frac1{z^n}$$
+      Vsak člen pomnoži z $\frac2z$:
+      $$\frac2z\cdot\frac1{z^n}=\frac2{z^{n+1}}$$
+      Prvi trije členi so:
+      $$\frac2z-\frac2{z^2}+\frac2{z^3}$$
+      Dvojka se ne spreminja, ker v $q_1$ ni dvojke.
     check: "2/z*(1/z)**n"
-  - say: "Še $\\frac{3}{z-2}$. Tu je $|z|<2$, večje je število, zato izpostavi kar $-2$."
+  - say: |-
+      Še $\frac{3}{z-2}$. Na kolobarju je $|z|<2$, zato je tu večja dvojka. Izpostavi kar $-2$, z minusom vred. Tako ostane v oklepaju spredaj 1.
     line: "z-2=-2\\,(1-q_2),\\quad q_2=@"
     answer: "z/2"
     hint: "Pomnoži nazaj: $-2\\cdot(-q_2)$ mora biti $z$."
     wrong:
       "-z/2": "Pomnoži nazaj: $-2\\left(1+\\frac z2\\right)=-2-z$."
-      "2/z": "To velja, če izpostaviš $z$, torej za $|z|>2$. Kolobar je znotraj $|z|=2$."
+      "2/z": "To velja, če izpostaviš $z$, torej za $|z|>2$. Kolobar je znotraj krožnice $|z|=2$."
+    why: "$|q_2|=\\frac{|z|}2$ je manj kot 1, kadar je $|z|<2$. Na sliki sta zdaj obe puščici. Povleci drsnik: samo na kolobarju sta obe krajši od 1."
+    more: |-
+      Oba člena deli z $-2$:
+      $$-2:(-2)=1$$
+      $$z:(-2)=-\frac z2$$
+      Zato:
+      $$z-2=-2\left(1-\frac z2\right)$$
+      Preveri z množenjem nazaj:
+      $$-2\cdot1=-2$$
+      $$-2\cdot\left(-\frac z2\right)=z$$
+      V oklepaju že stoji minus, zato je
+      $$q_2=\frac z2.$$
     check: "1-(z-2)/(-2)"
-  - say: "Pred vrsto stoji $\\frac{3}{-2}$. Minus je že zapisan, ti dodaj splošni člen."
+  - say: |-
+      Pred to vrsto stoji $\frac{3}{-2}=-\frac32$. Minus je že zapisan pred vsoto.
+
+      Ti zmnoži $\frac32$ in $q_2^n=\frac{z^n}{2^n}$.
     line: "\\frac{3}{z-2}=-\\sum_{n=0}^{\\infty}@"
     answer: "3z^n/2^(n+1)"
-    hint: "$\\frac32\\cdot\\frac{z^n}{2^n}$"
+    hint: "Spodaj je $2\\cdot2^n$. Eksponent daj v oklepaj."
     wrong:
       "3z^n/2^n": "Manjka $\\frac12$ iz ulomka pred vrsto. Pri $n=0$ mora priti $\\frac32$."
       "-3z^n/2^(n+1)": "Prav misliš, le minus je že zapisan pred vsoto."
+      "3z^n/2^n+1": "Če misliš eksponent $n+1$, ga daj v oklepaj: 2^(n+1)."
       "3z^n/2": "Na $n$ potenciraš cel $\\frac z2$, tudi dvojko."
       "3z^n/4^n": "$2\\cdot2^n$ je $2^{n+1}$, ne $4^n$."
-    why: "Skupaj: $f(z)=\\sum_{n=0}^{\\infty}\\frac{2(-1)^n}{z^{n+1}}-\\sum_{n=0}^{\\infty}\\frac{3z^n}{2^{n+1}}$. To je odgovor na prvi del."
+    why: "Prvi del je rešen: $f$ je vsota obeh vrst. Ena ima potence $z$ spodaj, druga zgoraj."
+    more: |-
+      Vstavi izpostavljeni imenovalec:
+      $$\frac3{z-2}=\frac3{-2\,(1-q_2)}=-\frac32\cdot\frac1{1-q_2}$$
+      Geometrijska vrsta:
+      $$\frac1{1-q_2}=\sum_{n=0}^\infty\left(\frac z2\right)^n=\sum_{n=0}^\infty\frac{z^n}{2^n}$$
+      Zmnoži brez minusa:
+      $$\frac32\cdot\frac{z^n}{2^n}=\frac{3z^n}{2^{n+1}}$$
+      Oba dela skupaj:
+      $$f(z)=\sum_{n=0}^\infty\frac{2\,(-1)^n}{z^{n+1}}-\sum_{n=0}^\infty\frac{3z^n}{2^{n+1}}$$
     check: "-(3/(z-2)).subs(z,0)*(z/2)**n"
-  - say: "Ostane residuum v $z_0=0$. V prvi vsoti je pri $n=0$ člen $\\frac2z$. Koliko je torej residuum?"
+  - say: |-
+      Ostane residuum v $z_0=0$. To je število pred $\frac1z$ v vrsti, ki velja **tik ob 0**.
+
+      V prvi vsoti je pri $n=0$ člen $\frac2z$. Koliko je torej residuum?
     pick:
     - {a: "0, ker $f$ v točki 0 sploh nima singularnosti", ok: true}
-    - {a: "2, ker je to koeficient pri $\\frac1z$", why: "Ta vrsta velja samo na kolobarju, ne tik ob 0. Poskusi v $f$ vstaviti $z=0$."}
-    - {a: "$\\frac12$, ker je $f(0)=\\frac12$", why: "To je vrednost funkcije. Residuum je koeficient pri $\\frac1z$ v vrsti tik ob 0."}
-    why: "$f(0)=\\frac{-1}{-2}=\\frac12$ se da izračunati, zato tik ob 0 člena $\\frac1z$ ni. Na izpitu zapiši ta razlog, ne samo rezultata 0."
+    - {a: "2, ker je to število pred $\\frac1z$", why: "Ta vrsta velja samo na kolobarju, ne tik ob 0. Poskusi v $f$ vstaviti $z=0$."}
+    - {a: "$\\frac12$, ker je $f(0)=\\frac12$", why: "To je vrednost funkcije. Residuum je število pred $\\frac1z$ v vrsti tik ob 0."}
+    why: "Člen $\\frac1z$ bi blizu 0 zrasel čez vse meje, $f$ pa je tam blizu $\\frac12$. Zato ga v vrsti tik ob 0 ni. Na izpitu zapiši, da 0 ni singularnost, ne samo rezultata."
+    more: |-
+      Vstavi $z=0$ v funkcijo:
+      $$f(0)=\frac{5\cdot0-1}{0-0-2}=\frac{-1}{-2}=\frac12$$
+      Imenovalec ni 0, zato je $f$ v točki 0 in okrog nje čisto navadna.
+
+      Poskusi tik ob 0, pri $z=0{,}001$. Člen $\frac1z$ je tam 1000, $f$ pa približno $0{,}497$. Zato tega člena v vrsti tik ob 0 ne more biti in residuum je 0.
+
+      Člen $\frac2z$ iz naše vrste ni napaka. Velja na kolobarju, tik ob 0 pa ne.
+  written: |-
+    Imenovalec razcepim:
+    $$z^2-z-2=(z-2)(z+1)$$
+    Parcialni ulomki:
+    $$\frac{5z-1}{(z-2)(z+1)}=\frac A{z-2}+\frac B{z+1}$$
+    $$A=\frac{5\cdot2-1}{2+1}=3$$
+    $$B=\frac{5\cdot(-1)-1}{-1-2}=2$$
+    Na kolobarju je $|z|>1$, zato je $\left|\frac1z\right|<1$:
+    $$\frac2{z+1}=\frac2z\cdot\frac1{1-\left(-\frac1z\right)}$$
+    $$=\sum_{n=0}^\infty\frac{2\,(-1)^n}{z^{n+1}}$$
+    Na kolobarju je tudi $|z|<2$, zato je $\left|\frac z2\right|<1$:
+    $$\frac3{z-2}=-\frac32\cdot\frac1{1-\frac z2}$$
+    $$=-\sum_{n=0}^\infty\frac{3z^n}{2^{n+1}}$$
+    Rezultat za $1<|z|<2$:
+    $$f(z)=\sum_{n=0}^\infty\frac{2\,(-1)^n}{z^{n+1}}-\sum_{n=0}^\infty\frac{3z^n}{2^{n+1}}$$
+    **Residuum v $z_0=0$ je 0**, ker 0 ni singularnost funkcije $f$: imenovalec je tam $-2$ in $f(0)=\frac12$. Člen $\frac2z$ v zgornji vrsti ni residuum, ker ta vrsta ne velja v okolici točke 0.
 - paper: "2023_2 no. 5"
   pts: 30
   name: Integral z residui
@@ -179,85 +646,246 @@ tasks:
     Izračunaj kompleksni integral
     $$\int_{|z+i|=\pi}\frac{e^z}{z^2(z^2+\pi^2)}\,dz,$$
     kjer je integracija v pozitivni smeri.
-  idea: "**Izrek o residuih**: integral po sklenjeni krivulji je $2\\pi i$ krat vsota residuov, in to samo v točkah **znotraj** krivulje. Zato najprej slika in šele potem računanje."
+  plain: "Po krožnici greš enkrat naokrog, na vsakem koraku množiš vrednost ulomka s korakom $dz$ in vse sešteješ, to je **kompleksni integral**. ${|z+i|=\\pi}$ je enačba te krožnice. **Pozitivna smer** je nasprotna smeri urinega kazalca."
+  idea: "Po krožnici ti ni treba računati. **Izrek o residuih**: integral po sklenjeni krivulji je $2\\pi i$ krat vsota residuov, in to samo v točkah **znotraj** krivulje."
   figure:
-    box: [-4.5, 4.5, -5, 4]
+    box: [-3.7, 3.7, -4.5, 4.4]
     axes: [Re, Im]
-    slide: {name: s, from: 0, to: 2pi, start: 1, label: "pot po krožnici"}
-    note: "Pozitivna smer je nasprotna smeri urinega kazalca."
+    slide: {name: s, from: 0, to: 2pi, start: 1, label: "kot t"}
     items:
-    - {area: "(pi cos t, -1+pi sin t)", t: [0, 2pi], after: 2}
-    - {curve: "(pi cos t, -1+pi sin t)", t: [0, 2pi], look: soft, after: 2}
-    - {curve: "(pi cos t, -1+pi sin t)", t: [0, s], look: main, after: 2}
-    - {arrow: "(-sin(s), cos(s))", at: "(pi cos(s), -1+pi sin(s))", after: 2}
+    - {area: "(pi cos t, -1+pi sin t)", t: [0, 2pi], after: 3}
+    - {curve: "(pi cos t, -1+pi sin t)", t: [0, 2pi], look: main}
+    - {arrow: "(-sin(s), cos(s))", at: "(pi cos(s), -1+pi sin(s))"}
+    - {curve: "(cos t, sin t)", t: [0, 2pi], look: dash}
+    - {point: "(cos(s), sin(s))", label: z}
     - {point: "(0, 0)", label: "0"}
-    - {point: "(0, pi)", label: "πi", after: 1}
-    - {point: "(0, -pi)", label: "-πi", after: 1}
-    - {point: "(0, -1)", label: "središče", after: 2}
+    - {point: "(0, pi)", label: "πi", side: left, after: 2}
+    - {point: "(0, -pi)", label: "−πi", after: 2}
+    - {point: "(0, -1)", after: 3}
+    - {arrow: "(0, 0.001)", at: "(0, -1.75)", label: "−i", after: 3}   # too short to be drawn, only the name, below the dashed circle
+    - {curve: "(0.3cos t, -pi+0.3sin t)", t: [0, 2pi], look: dash, after: 3}
   final: {answer: "(2pi i-1)/pi^2", line: "\\int_{|z+i|=\\pi}\\frac{e^z}{z^2(z^2+\\pi^2)}\\,dz=@"}
   steps:
-  - say: "Kje je imenovalec enak 0? Ena singularnost je $z=0$. Kateri dve da drugi faktor?"
+  - say: |-
+      Od kod $2\pi i$? Poglej najlažji primer: $\frac1z$ po črtkani krožnici okoli 0, polmer 1. Točka pri kotu $t$ je $z=\cos t+i\sin t$.
+
+      Korak je odvod krat $dt$: $dz=(-\sin t+i\cos t)\,dt$. To je ravno $i\,z\,dt$, ker je $i\cdot i\sin t=-\sin t$. Zato je $\frac{dz}z=i\,dt$. Seštej za cel krog.
+    line: "\\int\\frac{dz}{z}=\\int_0^{2\\pi}i\\,dt=@"
+    answer: "2pi i"
+    hint: "$i$ je navadno število pred $dt$. Dolžina intervala je $2\\pi$."
+    wrong: {"2pi": "$i$ stoji pred $dt$ in ostane.", "0": "Vsak košček prispeva $i\\,dt$, nič se ne izniči.", "pi i": "Cel krog je $2\\pi$, ne $\\pi$."}
+    why: "Če je pred $\\frac1z$ število, na primer 5, dobiš petkrat toliko. To število je residuum."
+    more: |-
+      Kompleksni integral sešteva »vrednost funkcije krat korak«. Funkcija je tu $\frac1z$, korak je $dz$.
+
+      Odvajaj $z=\cos t+i\sin t$ po $t$:
+      $$dz=(-\sin t+i\cos t)\,dt$$
+      Primerjaj z $i\,z$:
+      $$i\,(\cos t+i\sin t)=i\cos t+i\cdot i\sin t$$
+      $$=i\cos t-\sin t$$
+      To je isti oklepaj. Zato:
+      $$dz=i\,z\,dt$$
+      $$\frac{dz}z=i\,dt$$
+      Integral števila $i$ je $i$ krat dolžina intervala:
+      $$\int_0^{2\pi}i\,dt=i\,(2\pi-0)=2\pi i$$
+      Pri krožnici z drugim polmerom se polmer zgoraj in spodaj pokrajša. Rezultat je isti.
+    check: |-
+      p = cos(t)+I*sin(t)
+      integrate(simplify(diff(p, t)/p), (t, 0, 2*pi))
+  - say: |-
+      Vse druge potence, na primer $z^2$ ali $\frac1{z^2}$, imajo navaden nedoločeni integral. Po celem krogu si spet na začetku, zato je konec minus začetek 0. Od cele vrste ostane samo residuum krat $2\pi i$.
+
+      Residuum rabiš tam, kjer je imenovalec 0. Ena taka točka je $z=0$. Kateri dve da drugi faktor?
     line: "z^2+\\pi^2=0\\;\\Rightarrow\\;z=@"
     answer: "pi i, -pi i"
     set: true
-    hint: "$z^2=-\\pi^2$ in $\\sqrt{-1}=i$. Napiši obe z vejico vmes."
-    wrong: {"pi, -pi": "$\\pi^2+\\pi^2$ ni 0. Rabiš $z^2=-\\pi^2$, torej manjka $i$."}
-    why: "$e^z$ ni nikoli 0 in nima težav, zato so to vse tri."
+    hint: "$z^2=-\\pi^2$ in $i^2=-1$. Napiši obe z vejico vmes."
+    wrong: {"pi, -pi": "$\\pi^2+\\pi^2$ ni 0. Rabiš $z^2=-\\pi^2$, torej manjka $i$.", "pi i": "Ena je prava. Kvadrat ima vedno dve rešitvi, poišči še negativno."}
+    why: "Obe sta zdaj na sliki, ena nad 0 in ena pod njo. Števec $e^z$ ima vrednost povsod, zato drugih singularnosti ni."
+    more: |-
+      Zakaj da $\frac1{z^2}$ po celem krogu 0? Poišči njegov nedoločeni integral:
+      $$\left(-\frac1z\right)'=\frac1{z^2}$$
+      Integral je vrednost na koncu minus vrednost na začetku. Pri krogu sta to isti točki:
+      $$\text{konec}-\text{začetek}=0$$
+      Pri $\frac1z$ to ne gre, ker navadna potenca z odvodom $\frac1z$ ne obstaja. Zato je ta člen izjema.
+
+      Zdaj enačba:
+      $$z^2=-\pi^2$$
+      Ker je $i^2=-1$, je:
+      $$(\pi i)^2=\pi^2\cdot i^2=-\pi^2$$
+      $$(-\pi i)^2=\pi^2\cdot i^2=-\pi^2$$
+      Rešitvi sta $\pi i$ in $-\pi i$.
     check: "solve(z**2+pi**2, z)"
-  - say: "Krivulja $|z+i|=\\pi$ je krožnica s polmerom $\\pi$. Kje ima središče? Napiši ga kot kompleksno število."
-    line: "|z-z_s|=\\pi,\\quad z_s=@"
-    answer: "-i"
-    hint: "$z+i=z-(\\dots)$"
-    wrong: {"i": "$|z-z_s|$ je razdalja do $z_s$. Pri tebi bi bilo $|z-i|$.", "-1": "Središče je na imaginarni osi: $z+i=z-(-i)$."}
-    check: "solve(z+I, z)[0]"
-  - say: "Za vsako singularnost primerjaj razdaljo do $-i$ s polmerom $\\pi\\approx3{,}14$. Katere so znotraj?"
+  - say: |-
+      Štejejo samo točke znotraj krožnice. $|z-3|$ je razdalja od $z$ do 3. Zato je $|z+i|=|z-(-i)|$ razdalja do $-i$. Krožnica ima torej središče $-i$ (1 pod točko 0) in polmer $\pi\approx3{,}14$.
+
+      Za $0$, $\pi i$ in $-\pi i$ izračunaj razdaljo do $-i$. Vse so na navpični osi. Pri katerih je manjša od $\pi$?
     pick:
     - {a: "$0$ in $-\\pi i$", ok: true}
-    - {a: "Vse tri", why: "Od $-i$ do $\\pi i$ je $\\pi+1$, to je več od polmera."}
+    - {a: "Vse tri", why: "Od $-i$ do $\\pi i$ je $1+\\pi$, to je več od polmera."}
     - {a: "Samo $0$", why: "Od $-i$ do $-\\pi i$ je $\\pi-1\\approx2{,}14$, to je manj od polmera."}
     - {a: "$\\pi i$ in $-\\pi i$", why: "Krožnica nima središča v 0. Razdalje meri od $-i$."}
-    why: "Razdalje so $1$, $\\pi-1$ in $\\pi+1$. Residuum v $\\pi i$ te ne zanima več."
-  - say: "Začni z $-\\pi i$. Ker je $z^2+\\pi^2=(z-\\pi i)(z+\\pi i)$, je tam 0 samo en faktor, to je **pol prve stopnje**. Pokrij $z+\\pi i$ in v ostanek vstavi $z=-\\pi i$. Najprej imenovalec."
-    line: "z^2(z-\\pi i)\\Big|_{z=-\\pi i}=(-\\pi i)^2\\cdot(-2\\pi i)=@"
+    why: "Razdalje so $1$, $\\pi+1$ in $\\pi-1$. Točka $\\pi i$ je zunaj in te ne zanima več. Na sliki ima zdaj vsaka notranja točka svojo črtkano krožnico. Med veliko potjo in njima ni nobene singularnosti, zato da velika pot isto kot obe mali skupaj."
+    more: |-
+      Navpična os, od zgoraj navzdol. Višina je število ob $i$:
+      $$\pi i:\;3{,}14$$
+      $$0:\;0$$
+      $$-i:\;-1$$
+      $$-\pi i:\;-3{,}14$$
+      Razdalje do $-i$ so razlike višin:
+      $$0:\quad0-(-1)=1$$
+      $$\pi i:\quad3{,}14-(-1)=4{,}14$$
+      $$-\pi i:\quad-1-(-3{,}14)=2{,}14$$
+      Polmer je $3{,}14$. Znotraj sta $0$ in $-\pi i$.
+
+      Zakaj velika pot da isto kot obe mali? Med njimi ni nobene singularnosti. Veliko pot lahko stisneš, ne da bi se rezultat spremenil. Ustavi se samo pri singularnostih, zato okoli vsake ostane mali krog.
+
+      Vsak mali krog da $2\pi i$ krat residuum svoje točke. To je cel izrek o residuih.
+  - say: |-
+      Začni z residuumom v $-\pi i$. Pri točki 0 je bil $z$ odmik od 0. Odmik od $-\pi i$ je $z-(-\pi i)=z+\pi i$, zato je residuum tu število pred $\frac1{z+\pi i}$.
+
+      Razcepi $z^2+\pi^2=(z-\pi i)(z+\pi i)$. Nato naredi kot pri $A$ v 2. nalogi: pokrij $z+\pi i$ in v ostalo vstavi $z=-\pi i$. Najprej samo imenovalec.
+    line: "z^2(z-\\pi i)\\;\\to\\;(-\\pi i)^2(-\\pi i-\\pi i)=@"
     answer: "2pi^3 i"
-    hint: "$(-\\pi i)^2=\\pi^2i^2=-\\pi^2$"
+    hint: "$(-\\pi i)^2=\\pi^2i^2=-\\pi^2$, v oklepaju pa je $-2\\pi i$."
     wrong:
       "-2pi^3 i": "$(-\\pi i)^2=-\\pi^2$, ker je $i^2=-1$. Minus krat minus je plus."
       "2pi^2 i": "Preštej $\\pi$: dva iz kvadrata in eden iz $-2\\pi i$."
+      "2pi^3": "$i$ iz $-2\\pi i$ ostane. V kvadratu sta izginila samo druga dva."
+    why: "V $-\\pi i$ je 0 samo en faktor, $z+\\pi i$. To je **pol prve stopnje** in pri njem pokrivanje zadošča."
+    more: |-
+      Razcep preveri z množenjem nazaj:
+      $$(z-\pi i)(z+\pi i)=z^2-(\pi i)^2=z^2+\pi^2$$
+      Cela funkcija je:
+      $$\frac{e^z}{z^2\,(z-\pi i)\,(z+\pi i)}$$
+      Pokrij zadnji faktor. Ostane:
+      $$\frac{e^z}{z^2\,(z-\pi i)}$$
+      V imenovalec vstavi $z=-\pi i$:
+      $$z^2=(-\pi i)^2=\pi^2\cdot i^2=-\pi^2$$
+      $$z-\pi i=-\pi i-\pi i=-2\pi i$$
+      Zmnoži:
+      $$-\pi^2\cdot(-2\pi i)=2\pi^3i$$
+      Zakaj pred $\frac1{z+\pi i}$? Odmik označi z $w=z+\pi i$. Ko gre $z$ po malem krogu okoli $-\pi i$, gre $w$ po enakem krogu okoli 0. Integral je zato spet
+      $$\int\frac{dw}w=2\pi i.$$
+      Zakaj ga dobiš s pokrivanjem? V 2. nalogi je bil $f=\frac3{z-2}+\dots$, drugi ulomek pa je bil pri $z=2$ brez težav. Število pred $\frac1{z-2}$ je bilo torej $A=3$, in to je residuum v točki 2.
     check: "expand((-pi*I)**2*(-pi*I-pi*I))"
-  - say: "Zdaj števec. Uporabi $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$ pri $\\varphi=-\\pi$."
-    line: "e^{-\\pi i}=@"
+  - say: |-
+      Zgoraj ostane $e^{-\pi i}$. Kaj pomeni $i$ v eksponentu? $e^x$ se pri odvajanju ne spremeni. Pri $e^{i\varphi}$ množiš še z odvodom eksponenta, zato dobiš $i$ krat isto funkcijo. Enako pravilo ima $\cos\varphi+i\sin\varphi$ (1. korak).
+
+      Pri $\varphi=0$ sta obe 1, zato ostaneta enaki: $e^{i\varphi}=\cos\varphi+i\sin\varphi$. Tu je kot $\varphi=-\pi$. Vstavi ga.
+    line: "e^{-\\pi i}=\\cos(-\\pi)+i\\sin(-\\pi)=@"
     answer: "-1"
-    hint: "Kje na enotski krožnici si po pol obrata?"
+    hint: "Po pol obrata si na levi strani krožnice s polmerom 1. Višina je 0."
     wrong: {"1": "$\\cos(-\\pi)=-1$. Po pol obrata si na levi strani.", "-i": "Na $-i$ prideš po četrt obrata. Tu je obrat za $\\pi$."}
+    why: "Tej zvezi se reče **Eulerjeva formula**. Iz nje vedno dobiš navadno kompleksno število."
+    more: |-
+      Kot $-\pi$ je pol obrata v smeri urinega kazalca. Začneš v točki 1 in končaš v točki $-1$:
+      $$\cos(-\pi)=-1$$
+      $$\sin(-\pi)=0$$
+      Vstavi:
+      $$e^{-\pi i}=-1+i\cdot0=-1$$
+      Zakaj formula velja? Obe strani imata pri $\varphi=0$ vrednost 1:
+      $$e^0=1,\qquad\cos0+i\sin0=1$$
+      Obe se odvajata po istem pravilu, $i$ krat funkcija:
+      $$\left(e^{i\varphi}\right)'=i\,e^{i\varphi}$$
+      $$(\cos\varphi+i\sin\varphi)'=-\sin\varphi+i\cos\varphi$$
+      $$=i\,(\cos\varphi+i\sin\varphi)$$
+      Začneta torej enako in se enako spreminjata, zato ostaneta enaki.
     check: "cos(-pi)+I*sin(-pi)"
-  - say: Deli števec z imenovalcem in spravi $i$ v števec.
+  - say: |-
+      Deli števec z imenovalcem. Da $i$ spodaj izgine, ulomek razširi z $i$: spodaj nastane $i\cdot i=-1$.
     line: "\\operatorname*{res}_{z=-\\pi i}f=\\frac{-1}{2\\pi^3i}=@"
     answer: "i/(2pi^3)"
-    hint: "Ulomek razširi z $i$: spodaj dobiš $i^2=-1$."
+    hint: "Zgoraj je $-i$, spodaj $-2\\pi^3$. Imenovalec daj v oklepaj."
     wrong: {"-i/(2pi^3)": "$\\frac1i=-i$, zato je $\\frac{-1}{i}=+i$.", "-1/(2pi^3)": "$i$ je izginil. Razširi z $i$, zgoraj ostane.", "i pi^3/2": "Če misliš $i$ deljeno z $2\\pi^3$, napiši oklepaj: i/(2pi^3)."}
+    why: "Prvi residuum imaš. Prihrani ga za konec."
+    more: |-
+      Zgoraj in spodaj pomnoži z $i$. Vrednost ulomka se ne spremeni:
+      $$\frac{-1}{2\pi^3i}=\frac{-1\cdot i}{2\pi^3\,i\cdot i}$$
+      Spodaj je $i\cdot i=-1$:
+      $$=\frac{-i}{-2\pi^3}$$
+      Minus deljeno z minus je plus:
+      $$=\frac i{2\pi^3}$$
     check: "f=exp(z)/(z**2*(z**2+pi**2))\nsimplify(residue(f, z, -pi*I))"
-  - say: "V točki 0 je **pol druge stopnje** zaradi $z^2$. Pokrij $z^2$. Kaj ostane?"
+  - say: |-
+      Zdaj residuum v točki 0. Tam je v imenovalcu $z^2$, zato je to **pol druge stopnje**. Samo pokriti in vstaviti zato ne bo dovolj.
+
+      Začneš pa enako: pokrij $z^2$. Kar ostane, poimenuj $g(z)$.
     line: "g(z)=z^2f(z)=@"
     answer: "e^z/(z^2+pi^2)"
-    hint: "Iz $f$ izbriši samo faktor $z^2$ pred oklepajem."
-    wrong: {"e^z/pi^2": "Ne vstavljaj še. Naslednji korak je odvod, zanj pa $z$ v imenovalcu potrebuješ.", "e^z/z^2+pi^2": "Cel imenovalec daj v oklepaj: e^z/(z^2+pi^2)."}
+    hint: "Iz $f$ izbriši samo faktor $z^2$ pred oklepajem. Imenovalec daj v oklepaj."
+    wrong: {"e^z/pi^2": "Ne vstavljaj še. V naslednjem koraku $g$ odvajaš, zato $z$ še rabiš.", "e^z/z^2+pi^2": "Cel imenovalec daj v oklepaj: e^z/(z^2+pi^2)."}
+    more: |-
+      $f$ je naš ulomek:
+      $$f(z)=\frac{e^z}{z^2\,(z^2+\pi^2)}$$
+      Pomnoži z $z^2$. Faktor pred oklepajem se pokrajša, $z^2$ v oklepaju pa ostane:
+      $$g(z)=\frac{e^z}{z^2+\pi^2}$$
+      $g$ je pri $z=0$ brez težav, ker je spodaj $\pi^2$. Ves slabi del je v $\frac1{z^2}$:
+      $$f(z)=\frac{g(z)}{z^2}$$
     check: "z**2*exp(z)/(z**2*(z**2+pi**2))"
-  - say: "Pri polu druge stopnje je residuum **odvod**: $g'(0)$. Odvajaj ulomek in vstavi 0."
+  - say: |-
+      Blizu 0 je $g(z)\approx g(0)+g'(0)\,z$, vrednost plus odvod krat korak. Deli z $z^2$: dobiš $\frac{g(0)}{z^2}+\frac{g'(0)}z$. Pred $\frac1z$ stoji $g'(0)$. Residuum je torej **odvod**.
+
+      Ulomek odvajaš po pravilu $\left(\frac ab\right)'=\frac{a'b-ab'}{b^2}$, pri tem je $(e^z)'=e^z$. Odvod je že zapisan. Črta z $z=0$ pomeni: vstavi 0.
     line: "g'(0)=\\frac{e^z(z^2+\\pi^2)-e^z\\cdot2z}{(z^2+\\pi^2)^2}\\Big|_{z=0}=@"
     answer: "1/pi^2"
     hint: "$e^0=1$, člen z $2z$ izgine. Ostane $\\frac{\\pi^2}{\\pi^4}$."
     wrong:
       "1/pi^4": "V števcu ostane $e^0\\cdot\\pi^2$, ne 1."
-      "1/(2pi^2)": "Pri polu druge stopnje deliš z $1!=1$. Z $2!$ deliš šele pri tretji stopnji."
-    why: "Tu je slučajno tudi $g(0)=\\frac1{\\pi^2}$, a residuum je odvod. Zato odvajanje na izpitu izpiši."
+      "1/(2pi^2)": "Deljenja z 2 tu ni. Pride šele pri polu tretje stopnje, kjer odvajaš dvakrat."
+      "0": "Samo člen z $2z$ izgine. V števcu ostane $e^0\\cdot\\pi^2$."
+    why: "Po naključju je tudi $g(0)=\\frac1{\\pi^2}$. Residuum je vseeno odvod, zato ga na izpitu izpiši."
+    more: |-
+      V pravilu za ulomek je:
+      $$a=e^z,\qquad a'=e^z$$
+      $$b=z^2+\pi^2,\qquad b'=2z$$
+      $\pi^2$ je število, zato je njegov odvod 0.
+
+      Vstavi:
+      $$g'(z)=\frac{e^z(z^2+\pi^2)-e^z\cdot2z}{(z^2+\pi^2)^2}$$
+      Zdaj $z=0$. Velja $e^0=1$:
+      $$\text{zgoraj: }\;1\cdot(0+\pi^2)-1\cdot0=\pi^2$$
+      $$\text{spodaj: }\;(0+\pi^2)^2=\pi^4$$
+      Pokrajšaj:
+      $$g'(0)=\frac{\pi^2}{\pi^4}=\frac1{\pi^2}$$
+      V približku za $g$ so še členi z $z^2$, $z^3$ in tako naprej. Ko jih deliš z $z^2$, nimajo več $z$ v imenovalcu, zato na število pred $\frac1z$ ne vplivajo.
     check: "residue(exp(z)/(z**2*(z**2+pi**2)), z, 0)"
-  - say: "Uporabi izrek: seštej residua in pomnoži z $2\\pi i$."
+  - say: "Oba notranja residuuma imaš. Po izreku ju seštej in pomnoži z $2\\pi i$. Množi vsakega posebej."
     line: "2\\pi i\\left(\\frac{1}{\\pi^2}+\\frac{i}{2\\pi^3}\\right)=@"
     answer: "2i/pi-1/pi^2"
-    hint: "Množi vsak člen posebej. V drugem je $i\\cdot i=-1$."
+    hint: "V prvem se pokrajša en $\\pi$. V drugem je $i\\cdot i=-1$."
     wrong:
       "2i/pi+1/pi^2": "$i\\cdot i=-1$, zato ima drugi člen minus."
       "1/pi^2+i/(2pi^3)": "To je samo vsota residuov. Pomnoži jo z $2\\pi i$."
-    why: "Isto v enem ulomku: $\\frac{-1+2\\pi i}{\\pi^2}$."
+    why: "Uradni rezultat je zapisan v enem ulomku: $\\frac{-1+2\\pi i}{\\pi^2}$. To je isto."
+    more: |-
+      Prvi zmnožek. En $\pi$ se pokrajša:
+      $$2\pi i\cdot\frac1{\pi^2}=\frac{2i}\pi$$
+      Drugi zmnožek. Pokrajšata se dvojka in en $\pi$:
+      $$2\pi i\cdot\frac i{2\pi^3}=\frac{i\cdot i}{\pi^2}=-\frac1{\pi^2}$$
+      Seštej:
+      $$\frac{2i}\pi-\frac1{\pi^2}$$
+      Na skupni imenovalec $\pi^2$:
+      $$\frac{2\pi i}{\pi^2}-\frac1{\pi^2}=\frac{-1+2\pi i}{\pi^2}$$
+      Če bi šla pot v smeri urinega kazalca, bi rezultat dobil nasprotni predznak.
     check: "f=exp(z)/(z**2*(z**2+pi**2))\nexpand(2*pi*I*(residue(f,z,0)+residue(f,z,-pi*I)))"
+  written: |-
+    Singularnosti so tam, kjer je imenovalec 0:
+    $$z=0\quad\text{(pol druge stopnje)}$$
+    $$z=\pm\pi i\quad\text{(pola prve stopnje)}$$
+    Krivulja je krožnica s središčem $-i$ in polmerom $\pi$. Razdalje do središča:
+    $$|0+i|=1<\pi$$
+    $$|-\pi i+i|=\pi-1<\pi$$
+    $$|\pi i+i|=\pi+1>\pi$$
+    Znotraj sta $0$ in $-\pi i$.
+
+    Residuum v $-\pi i$:
+    $$\operatorname*{res}_{z=-\pi i}f=\frac{e^z}{z^2(z-\pi i)}\Big|_{z=-\pi i}$$
+    $$=\frac{e^{-\pi i}}{(-\pi i)^2(-2\pi i)}=\frac{-1}{2\pi^3i}=\frac i{2\pi^3}$$
+    Residuum v $0$:
+    $$\operatorname*{res}_{z=0}f=\left(\frac{e^z}{z^2+\pi^2}\right)'\Big|_{z=0}$$
+    $$=\frac{e^z(z^2+\pi^2)-e^z\cdot2z}{(z^2+\pi^2)^2}\Big|_{z=0}$$
+    $$=\frac{\pi^2}{\pi^4}=\frac1{\pi^2}$$
+    Izrek o residuih:
+    $$\int_{|z+i|=\pi}f(z)\,dz=2\pi i\left(\frac1{\pi^2}+\frac i{2\pi^3}\right)$$
+    $$=\frac{2i}\pi-\frac1{\pi^2}=\frac{-1+2\pi i}{\pi^2}$$

@@ -3,6 +3,169 @@ title: Trojni integral
 goal: Prebereš meje telesa, izbereš prave koordinate in izračunaš maso.
 page: mat/1-6
 keys: [sqrt, ^, pi, sin, cos, theta]
+start:
+  about: "Na izpitu dobiš telo in njegovo gostoto. Vprašajo te, **koliko tehta**. Poskusi najprej s kovinskim klinom, po en majhen korak naenkrat."
+  figure:
+    box: [0, 4.5, 0, 3.5, 0, 4.5]
+    axes: [x, y, z]
+    slide: {name: s, from: 0, to: 4, start: 1, label: "izbrani x"}
+    items:
+    - {surface: "(u, v, 4-u)", u: [0, 4], v: [0, 3]}
+    - {curve: "(t, 3, 0)", t: [0, 4], look: soft}
+    - {curve: "(0, 3, t)", t: [0, 4], look: soft}
+    - {curve: "(4, t, 0)", t: [0, 3], look: soft}
+    - {point: "(s, 1, 0)"}
+    - {curve: "(s, 1, (4-s)t)", t: [0, 1], look: main}
+    - {surface: "(s, 3u, (4-s)v)", u: [0, 1], v: [0, 1], look: main, after: 4}
+    - {curve: "(s, 3t, 4-s)", t: [0, 1], look: dark, after: 4}
+    - {curve: "(s, 3t, 0)", t: [0, 1], look: dark, after: 4}
+  steps:
+  - say: |-
+      Na sliki je kovinski klin, podoben tistemu za pod vrata. Mere so v decimetrih. Na tleh $x$ meri dolžino, $y$ širino, $z$ pa pove, kako visoko si.
+
+      Streha se spušča: nad točko $(x,y)$ na tleh je klin visok $4-x$. Kako visok je pri $x=1$?
+    line: "4-1=@"
+    answer: "3"
+    hint: "Namesto $x$ piše 1."
+    wrong: {"4": "Tako visok je pri $x=0$, na debelem koncu.", "5": "Streha pada, zato $x$ odšteješ."}
+    why: "Toliko meri modri stolpič na sliki. Za vse stolpiče naenkrat to zapišejo z **neenačbo** $0\\le z\\le4-x$. Beri: »od tal do strehe«."
+    more: |-
+      Tla so na višini $z=0$. Stolpič se tam začne in gre navzgor do strehe.
+
+      Višina strehe je odvisna od tega, kje stojiš. Nekaj primerov:
+      $$x=0:\quad4-0=4$$
+      $$x=1:\quad4-1=3$$
+      $$x=4:\quad4-4=0$$
+      Pri $x=4$ je klina konec, tam je streha že na tleh.
+
+      V $4-x$ ni črke $y$. To pomeni, da je klin po širini povsod enako visok.
+
+      Povleci drsnik pod sliko in poglej, kako se stolpič krajša.
+    check: "(4-x).subs(x,1)"
+  - say: |-
+      Kovina ni povsod enako težka. **Gostota** pove, koliko kilogramov je v enem kubičnem decimetru. Tu je $\rho=2y$ (beri »ro«): pri $y=1$ sta to 2 kilograma, pri $y=3$ jih je 6.
+
+      Pri $y=1$ izrežeš košček s prostornino $0{,}1$. Masa je gostota krat prostornina. Koliko tehta?
+    line: "2\\cdot0{,}1=@"
+    answer: "0.2"
+    hint: "Cel kubični decimeter bi tehtal 2 kg, ti imaš desetino."
+    wrong: {"0.1": "To je prostornina. Pomnoži jo še z gostoto 2.", "2.1": "Gostoto in prostornino zmnožiš, ne sešteješ."}
+    why: "Celega klina tako ne moreš izračunati naenkrat, ker gostota ni povsod ista. Zato ga razrežeš na drobne koščke in seštevaš."
+    more: |-
+      Gostota je odvisna od mesta. Zapis $\rho=2y$ pove, da šteje samo $y$:
+      $$y=1:\quad\rho=2\cdot1=2$$
+      $$y=3:\quad\rho=2\cdot3=6$$
+      Če ima cel kubični decimeter 2 kilograma, ima desetina desetkrat manj:
+      $$2\cdot0{,}1=0{,}2$$
+      Prav zaradi te razlike moraš klin razrezati. V zelo majhnem koščku se gostota skoraj ne spremeni in tam še velja »gostota krat prostornina«.
+
+      Drobna kockica ima stranice $dx$, $dy$ in $dz$. To so zelo kratke dolžine v treh smereh. Njena masa je:
+      $$\rho\,dx\,dy\,dz$$
+    check: "(2*y).subs(y,1)*Rational(1,10)"
+  - say: |-
+      Koščke najprej naložiš enega na drugega v tanek **stolpič**. Modri stoji pri $x=1$ in $y=1$. Visok je 3, gostota v njem pa je povsod 2, ker v $2y$ ni črke $z$.
+
+      Misli si, da ima dno 1 krat 1. Potem je masa kar gostota krat višina. Isto da integral gostote po $z$, od tal do strehe, saj je integral števila število krat dolžina.
+    line: "\\int_0^32\\,dz=@"
+    answer: "6"
+    hint: "Gostota 2 krat višina 3."
+    wrong: {"2": "To je samo gostota. Pomnoži jo z višino stolpiča.", "3": "To je samo višina. Pomnoži jo z gostoto.", "9": "To je integral od $2z$. Pod integralom je samo 2.", "5": "Gostoto in višino zmnožiš, ne sešteješ."}
+    why: "Pravi stolpič je tanek. Ima dno $dx$ krat $dy$, zato tehta le $6\\,dx\\,dy$."
+    more: |-
+      Oznaka $dz$ pove, da greš po $z$, torej navzgor. Meji sta tla, $z=0$, in streha, $z=3$.
+
+      Integral od 2 po $z$ je $2z$, ker je $(2z)'=2$. Vstavi zgornjo mejo in odštej spodnjo:
+      $$2\cdot3-2\cdot0=6$$
+      Isto dobiš brez integrala, kot »gostota krat višina«:
+      $$2\cdot3=6$$
+      Krajša pot velja vedno, kadar se pod integralom nič ne spreminja.
+    check: "integrate(2, (z,0,3))"
+  - say: |-
+      Enako narediš za katerikoli stolpič. Ko greš po njem navzgor, se spreminja samo $z$, zato sta $x$ in $y$ navadni števili.
+
+      Prej je bila gostota 2 in višina 3. Zdaj je gostota $2y$, višina pa $4-x$.
+    line: "\\int_0^{4-x}2y\\,dz=@"
+    answer: "2y(4-x)"
+    hint: "Spet gostota krat višina. Višino daj v oklepaj."
+    wrong: {"4-x": "To je samo višina. Manjka gostota $2y$.", "y^2(4-x)": "Integriraš po $z$, ne po $y$. Zato $2y$ samo prepišeš.", "2y 4-x": "Višino daj v oklepaj, da pomnožiš celo: 2y(4-x)."}
+    why: "Preveri pri $x=1$ in $y=1$: $2\\cdot1\\cdot3=6$, enako kot prej. Na sliki je zdaj nova **rezina**. V njej so vsi stolpiči z istim $x$."
+    more: |-
+      Predstavljaj si, da na mestu $2y$ piše 2, na mestu $4-x$ pa 3. To je prejšnji korak.
+
+      S črkami je račun isti. Integral števila $2y$ po $z$ je:
+      $$2y\cdot z$$
+      Vstavi zgornjo mejo $z=4-x$:
+      $$2y\cdot(4-x)$$
+      Spodnja meja $z=0$ da 0. Ostane:
+      $$2y(4-x)$$
+      Črke $z$ v rezultatu ni več. Po njej je že vse sešteto.
+    check: "integrate(2*y, (z,0,4-x))"
+  - say: |-
+      Stolpiče zložiš v rezino. Vzemi tisto pri $x=1$. Vsi stolpiči v njej so visoki 3, zato ima vsak $2y\cdot3=6y$.
+
+      Rezina gre čez vso širino klina, od $y=0$ do $y=3$. Seštej stolpiče, torej integriraj po $y$.
+    line: "\\int_0^36y\\,dy=@"
+    answer: "27"
+    hint: "Integral od $6y$ je $3y^2$. Vstavi 3."
+    wrong: {"18": "Mejo vstavi v integral $3y^2$, ne v $6y$.", "54": "Integral od $y$ je $\\frac{y^2}2$. Manjka še deljenje z 2."}
+    more: |-
+      Iz prejšnjega koraka vzemi $2y(4-x)$ in vstavi $x=1$:
+      $$2y\cdot(4-1)=6y$$
+      Stolpiči niso vsi enako težki. Pri $y=0$ je gostota 0, pri $y=3$ je največja. Zato ne moreš samo množiti, ampak integriraš.
+
+      Integral potence: eksponent povečaš za 1 in z njim deliš.
+      $$\int6y\,dy=6\cdot\tfrac{y^2}2=3y^2$$
+      Vstavi meji in odštej:
+      $$3\cdot3^2-3\cdot0^2=27$$
+    check: "integrate((2*y*(4-x)).subs(x,1), (y,0,3))"
+  - say: |-
+      Zdaj še katerakoli rezina. Število $4-x$ je v njej ves čas isto, zato ga postavi pred integral.
+
+      Kar ostane, je $\int_0^32y\,dy=3^2=9$. Koliko da cela rezina?
+    line: "(4-x)\\int_0^32y\\,dy=@"
+    answer: "9(4-x)"
+    hint: "Številu 9 dodaj še faktor, ki stoji pred integralom."
+    wrong: {"9": "Faktor $4-x$ pred integralom ostane.", "6(4-x)": "Mejo vstavi v integral $y^2$, ne v $2y$.", "9 4-x": "Cel $4-x$ množiš z 9. Daj ga v oklepaj: 9(4-x)."}
+    why: "Preveri pri $x=1$: $9\\cdot3=27$. Enako kot prej."
+    more: |-
+      V rezini je povsod isti $x$. Zato je $4-x$ navadno število, kot je bilo prej 3.
+
+      Število smeš postaviti pred integral:
+      $$\int_0^32y(4-x)\,dy=(4-x)\int_0^32y\,dy$$
+      Integral od $2y$ je $y^2$:
+      $$3^2-0^2=9$$
+      Zmnoži:
+      $$9(4-x)$$
+      Ostala je samo še črka $x$. Pove, za katero rezino gre.
+    check: "integrate(2*y*(4-x), (y,0,3))"
+  - say: |-
+      Seštej še vse rezine, od debelega konca pri $x=0$ do tankega pri $x=4$. Najprej odpravi oklepaj: $9(4-x)=36-9x$.
+    line: "m=\\int_0^4(36-9x)\\,dx=@"
+    answer: "72"
+    hint: "Integral je $36x-\\frac{9x^2}2$. Vstavi 4."
+    wrong: {"144": "To je samo prvi člen. Odštej še $\\frac{9\\cdot4^2}2$.", "0": "Preveri integral: $36x-\\frac{9x^2}2$. Vanj vstavi 4."}
+    why: |-
+      Klin tehta 72 kg. Na izpitu ves račun zapišejo v eno vrstico, $\int_0^4dx\int_0^3dy\int_0^{4-x}2y\,dz$. To je **trojni integral**. Računaš ga od zadaj: stolpič, rezina, vse rezine.
+
+      $dx$ tu stoji takoj za svojim znakom, da vidiš, čigavi sta meji. Integral še vedno velja za vse, kar je desno od njega.
+    more: |-
+      Črka $m$ je masa. Integriraj vsak člen posebej:
+      $$\int36\,dx=36x$$
+      $$\int9x\,dx=\tfrac{9x^2}2$$
+      Vstavi $x=4$:
+      $$36\cdot4-\tfrac{9\cdot16}2=144-72=72$$
+      Pri $x=0$ je vse 0, zato je rezultat 72.
+
+      Zdaj razberi celoten zapis od zadaj:
+      $$\int_0^4dx\int_0^3dy\int_0^{4-x}2y\,dz$$
+      Zadnji integral je stolpič, od tal do strehe.
+
+      Srednji je rezina, čez vso širino.
+
+      Prvi so vse rezine, od začetka do konca klina.
+
+      Na splošno to zapišejo $\iiint_V\rho\,dx\,dy\,dz$. Črka $V$ je ime za telo, trije znaki pa pomenijo, da seštevaš v treh smereh.
+    check: "integrate(integrate(integrate(2*y, (z,0,4-x)), (y,0,3)), (x,0,4))"
 tasks:
 - paper: "2025_3 no. 2"
   pts: 15
@@ -11,68 +174,214 @@ tasks:
     Izračunaj maso telesa, določenega z
     $$x\ge0,\quad y\ge0,\quad z\ge0\quad\text{in}\quad z\le1-x-y,$$
     če je gostota telesa enaka $\rho=x$.
-  idea: "Masa je vsota gostote po vsem telesu. Seštevaš po vrsti: **po $z$ en stolpič, po $y$ ena stena iz stolpičev, po $x$ vse stene.** Ko so meje prave, so integrali kratki."
+  plain: "Neenačbe povedo, kje se telo konča: ob dveh stenah ($x\\ge0$ in $y\\ge0$), na tleh ($z\\ge0$) in pod poševno streho ($z\\le1-x-y$). Dobiš majhno piramido. Poišči njeno **maso**, torej koliko tehta, če je **gostota** v vsaki točki enaka njenemu $x$."
+  idea: "Seštevaš po vrsti: **po $z$ stolpič, po $y$ rezina, po $x$ vse rezine.** Novo je samo to, da so tla trikotnik, zato rezine niso enako dolge."
   figure:
     box: [0, 1.15, 0, 1.15, 0, 1.15]
     axes: [x, y, z]
-    slide: {name: s, from: 0, to: 1, start: 0.3, label: "stena pri x"}
+    turn: 0.5
+    slide: {name: s, from: 0, to: 1, start: 0.3, label: "izbrani x"}
     items:
     - {surface: "(u, v(1-u), (1-u)(1-v))", u: [0, 1], v: [0, 1]}
     - {curve: "(t, 0, 1-t)", t: [0, 1], look: soft}
     - {curve: "(0, t, 1-t)", t: [0, 1], look: soft}
     - {curve: "(t, 1-t, 0)", t: [0, 1], look: soft}
-    - {curve: "(s, 0.35(1-s), 0.65(1-s)t)", t: [0, 1], look: main}
-    - {point: "(s, 0.35(1-s), 0)"}
-    - {curve: "(s, (1-s)t, 0)", t: [0, 1], look: dash, after: 2}
-    - {surface: "(s, u(1-s), v(1-u)(1-s))", u: [0, 1], v: [0, 1], after: 4}
-    - {curve: "(s, (1-s)t, (1-s)(1-t))", t: [0, 1], look: dark, after: 4}
+    - {curve: "(s, 2(1-s)/7, 5(1-s)t/7)", t: [0, 1], look: main}
+    - {point: "(s, 2(1-s)/7, 0)"}
+    - {curve: "(s, (1-s)t, 0)", t: [0, 1], look: dash, after: 1}
+    - {surface: "(s, u(1-s), v(1-u)(1-s))", u: [0, 1], v: [0, 1], look: main, after: 5}
+    - {curve: "(s, (1-s)t, (1-s)(1-t))", t: [0, 1], look: dark, after: 5}
   final: {answer: "1/24", line: "m=@"}
   steps:
-  - say: "Na sliki je en stolpič. Stoji na tleh, torej pri $z=0$. Pri katerem $z$ se dotakne strehe?"
+  - say: |-
+      Začni s stolpičem. Stoji na tleh, pri $z=0$, in sega do strehe $z=1-x-y$. Tisti na sliki je pri $x=0{,}3$ in $y=0{,}2$, zato je visok $1-0{,}3-0{,}2=0{,}5$.
+
+      Do katere višine pa gre stolpič nad poljubno točko $(x,y)$?
     line: "0\\le z\\le @"
     answer: "1-x-y"
-    hint: "Zgornjo mejo za $z$ že imaš v zadnji neenačbi naloge."
-    wrong: {"1": "Tako visok je le stolpič v kotu, pri $x=y=0$. Drugje je streha nižja."}
+    hint: "V računu za 0,5 namesto številk pusti črki $x$ in $y$."
+    wrong: {"1": "Tako visok je le stolpič v kotu, pri $x=y=0$. Drugje je streha nižja.", "0.5": "To velja samo za stolpič na sliki. Zapiši s črkama $x$ in $y$."}
+    why: "Črtkana črta na sliki je nova. Kaže, do kam pri tem $x$ segajo tla."
+    more: |-
+      Poglej neenačbi, v katerih je $z$:
+      $$z\ge0$$
+      $$z\le1-x-y$$
+      Prva pove, kje se stolpič začne, druga, kje se konča.
+
+      Preveri z dvema točkama na tleh. V kotu, kjer je $x=0$ in $y=0$:
+      $$1-0-0=1$$
+      Pri $x=0{,}3$ in $y=0{,}2$:
+      $$1-0{,}3-0{,}2=0{,}5$$
+      Višina je torej odvisna od obeh črk. Obe skupaj zapišeš takole:
+      $$0\le z\le1-x-y$$
+      To sta meji za integral po $z$. Ta pride na vrsto prvi.
     check: "h = Symbol('h'); solve(h-(1-x-y), h)[0]"
-  - say: "Zdaj tla. Telo sega do tam, kjer se streha spusti na $z=0$. Do katerega $y$ prideš pri izbranem $x$?"
+  - say: |-
+      Zdaj tla. Telo se konča tam, kjer se streha spusti do njih, torej kjer je njena višina 0. Pri $x=0{,}3$ je to $0=1-0{,}3-y$, zato je $y=0{,}7$. Tako dolga je črtkana črta.
+
+      Do katerega $y$ pa segajo tla pri poljubnem $x$?
     line: "0=1-x-y\\;\\Rightarrow\\;0\\le y\\le @"
     answer: "1-x"
     hint: "Iz $0=1-x-y$ izrazi $y$."
-    wrong: {"1": "S to mejo bi bila tla kvadrat. Na sliki so trikotnik, zato je meja odvisna od $x$.", "x-1": "Predznak: $y$ prestavi na levo, $x$ ostane na desni z minusom."}
-    why: "$x$ gre od $0$ do $1$, ker je pri $x=1$ stena dolga $0$."
+    wrong: {"1": "S to mejo bi bila tla kvadrat. Na sliki so trikotnik, zato je meja odvisna od $x$.", "x-1": "Predznak: $y$ prestavi na levo, $x$ ostane na desni z minusom.", "0.7": "To velja samo pri $x=0{,}3$. Zapiši s črko $x$.", "1-x-y": "To je višina strehe. Postavi jo na 0 in izrazi $y$."}
+    why: "Tla so trikotnik. Obliki, ki jo telo pokaže od zgoraj, na izpitu rečejo **projekcija** na ravnino $xy$."
+    more: |-
+      Streha je poševna ploskev. Kjer pride do tal, je njena višina 0:
+      $$1-x-y=0$$
+      Prištej $y$ na obeh straneh:
+      $$1-x=y$$
+      To je rob trikotnika na tleh. Od stene $y=0$ do tega roba segajo tla:
+      $$0\le y\le1-x$$
+      Preveri z drsnikom. Pri $x=0$ je črtkana črta dolga 1. Bolj ko greš po $x$ naprej, krajša je.
+
+      Pri klinu v začetku tega ni bilo. Tam je bila širina povsod ista, zato je bila meja število.
     check: "h = Symbol('h'); solve(1-x-h, h)[0]"
-  - say: "Zloži meje v trojni integral. Levi integral je zunanji, desni je notranji in ga računaš prvega. Kateri zapis je pravi?"
+  - say: "Ostane še $x$. Telo se začne pri steni $x=0$. Konča se tam, kjer je črtkana črta dolga 0. Kje je to?"
+    line: "1-x=0\\;\\Rightarrow\\;0\\le x\\le @"
+    answer: "1"
+    hint: "Kateri $x$ moraš odšteti od 1, da ostane 0?"
+    wrong: {"0": "Pri $x=0$ je črta najdaljša, dolga je 1.", "1-x": "To je dolžina črte. Zanima te, pri katerem $x$ je enaka 0."}
+    more: |-
+      Dolžino črtkane črte že imaš, to je $1-x$. Ko je enaka 0, telesa ni več:
+      $$1-x=0$$
+      $$x=1$$
+      Zdaj so vse tri meje znane:
+      $$0\le z\le1-x-y$$
+      $$0\le y\le1-x$$
+      $$0\le x\le1$$
+      Poglej vzorec. V mejah za $z$ sta dve črki, v mejah za $y$ ena, v mejah za $x$ nobena. Pri drugih telesih je črk lahko manj. Vedno pa velja: v meji sme biti samo črka, ki pride na vrsto pozneje.
+    check: "solve(1-x, x)[0]"
+  - say: |-
+      Zloži meje v **trojni integral**. Računaš ga od zadaj: zadnji integral je stolpič, srednji je rezina, prvi so vse rezine. Pod integralom je gostota, tu je to $x$.
+
+      Ko izračunaš en integral, njegova črka izgine in se ne sme več pojaviti. Zato sta v mejah čisto spredaj samo števili. Kateri zapis je pravi?
     pick:
-    - {a: "$\\displaystyle\\int_0^{1-x-y}\\!dz\\int_0^{1-x}\\!dy\\int_0^1x\\,dx$", why: "V zunanji meji ostaneta $x$ in $y$, zato rezultat ne bi bil število. Zunaj sta vedno številki."}
+    - {a: "$\\displaystyle\\int_0^{1-x-y}\\!dz\\int_0^{1-x}\\!dy\\int_0^1x\\,dx$", why: "V mejah prvega integrala ostaneta $x$ in $y$, zato rezultat ne bi bil število."}
     - {a: "$\\displaystyle\\int_0^1\\!dx\\int_0^{1-x}\\!dy\\int_0^{1-x-y}\\!x\\,dz$", ok: true}
     - {a: "$\\displaystyle\\int_0^1\\!dx\\int_0^1\\!dy\\int_0^{1-x-y}\\!x\\,dz$", why: "Tla niso kvadrat. Zgornja meja za $y$ je $1-x$."}
-    why: "Meja sme vsebovati samo spremenljivke, ki stojijo bolj zunaj. Računaš od znotraj navzven."
-  - say: "Najprej stolpič. Integriraš po $z$, zato sta $x$ in $y$ tu navadni števili."
+    more: |-
+      Masa je vsota gostote po vsem telesu:
+      $$m=\iiint_V\rho\,dx\,dy\,dz$$
+      Zapis sestaviš od zadaj naprej. Stolpič, po $z$:
+      $$\int_0^{1-x-y}x\,dz$$
+      Pred njim je rezina, po $y$:
+      $$\int_0^{1-x}dy$$
+      Čisto spredaj so vse rezine, po $x$:
+      $$\int_0^1dx$$
+      Skupaj:
+      $$m=\int_0^1dx\int_0^{1-x}dy\int_0^{1-x-y}x\,dz$$
+      Vsak integral velja za vse, kar je desno od njega.
+
+      Zakaj tak vrstni red? Vsak integral porabi eno črko. Po prvem ni več $z$, po drugem ni več $y$, po tretjem ostane število.
+  - say: |-
+      Izračunaj stolpič, torej zadnji integral. Integriraš po $z$, zato sta $x$ in $y$ tu navadni števili. Gostota $x$ je v vsem stolpiču ista.
+
+      Integral števila je število krat dolžina.
     line: "\\int_0^{1-x-y}x\\,dz=@"
     answer: "x(1-x-y)"
-    hint: "Integral konstante je konstanta krat dolžina intervala. Konstanta je $x$."
+    hint: "Gostota $x$ krat višina $1-x-y$. Višino daj v oklepaj."
     wrong:
       "1-x-y": "To je samo višina stolpiča. Manjka gostota $x$."
-      "(1-x-y)^2/2": "To je integral od $z$. Pod integralom je $x$, ta pa je konstanta."
+      "(1-x-y)^2/2": "To je integral od $z$. Pod integralom je $x$, ta pa je tu navadno število."
       "x^2/2": "Integriraš po $z$, ne po $x$."
+      "x 1-x-y": "Celo višino množiš z $x$. Daj jo v oklepaj: x(1-x-y)."
+    why: "Na sliki je zdaj cela rezina pri izbranem $x$. Seštevanje stolpičev v njej je naslednji korak."
+    more: |-
+      Oznaka $dz$ pove, da se spreminja samo $z$. Če bi na mestu $x$ pisalo 5, bi bil integral $5z$. Tu je:
+      $$\int x\,dz=x\cdot z$$
+      Vstavi zgornjo mejo $z=1-x-y$:
+      $$x(1-x-y)$$
+      Spodnja meja $z=0$ da 0. Ostane:
+      $$x(1-x-y)$$
+      Preveri s stolpičem na sliki. Gostota je $0{,}3$, višina $0{,}5$:
+      $$0{,}3\cdot0{,}5=0{,}15$$
     check: "integrate(x, (z, 0, 1-x-y))"
-  - say: "Zdaj stolpiče sešteješ v steno. Po $y$ je $1-x$ število. Pusti ga skupaj v oklepaju, pa bo krajše."
-    line: "x\\int_0^{1-x}\\big((1-x)-y\\big)\\,dy=@"
-    answer: "x(1-x)^2/2"
-    hint: "Piši $a=1-x$. Potem je $\\int_0^a(a-y)\\,dy=a^2-\\frac{a^2}2$."
+  - say: |-
+      Zdaj rezina, po $y$ od 0 do $1-x$. Faktor $x$ je število, zato ga postavi pred integral. Ostane $\int_0^{1-x}(1-x-y)\,dy$.
+
+      Tudi $1-x$ je tu število. Označi ga z $a$, da bo krajše. Integral od $a$ je $a\cdot y$, integral od $y$ je $\frac{y^2}2$.
+    line: "\\int_0^a(a-y)\\,dy=@"
+    answer: "a^2/2"
+    also: ["(1-x)^2/2"]
+    hint: "V $ay-\\frac{y^2}2$ vstavi $y=a$."
     wrong:
-      "(1-x)^2/2": "Izginil je $x$ pred integralom."
-      "x(1-x)^2": "To je samo prvi člen. Odštej še $\\int_0^{1-x}y\\,dy$."
-      "x(1-x)/2": "Ko vstaviš $y=1-x$, dobiš kvadrat: $(1-x)^2$."
-    why: "Razpisano: $\\frac12(x-2x^2+x^3)$. To rabiš v zadnjem koraku."
-    check: "integrate(integrate(x, (z, 0, 1-x-y)), (y, 0, 1-x))"
-  - say: "Še vse stene skupaj, od $x=0$ do $x=1$."
+      "a^2": "To je samo prvi člen. Odštej še $\\frac{a^2}2$."
+      "0": "Mejo vstavi v integral $ay-\\frac{y^2}2$, ne v $a-y$."
+      "a-a^2/2": "Število $a$ integriraš po $y$: dobiš $ay$, pri $y=a$ torej $a^2$."
+    why: "Rezina na sliki je res trikotnik: dolga je $a$ in visoka $a$, zato ima ploščino $\\frac{a^2}2$."
+    more: |-
+      Od kod $a$? V oklepaju je:
+      $$1-x-y=(1-x)-y$$
+      Ker integriraš po $y$, se $1-x$ ne spreminja. Namesto njega pišeš $a$:
+      $$a-y$$
+      Integriraj vsak člen posebej:
+      $$\int a\,dy=a\cdot y$$
+      $$\int y\,dy=\tfrac{y^2}2$$
+      Vstavi zgornjo mejo $y=a$:
+      $$a\cdot a-\tfrac{a^2}2=a^2-\tfrac{a^2}2=\tfrac{a^2}2$$
+      Pri $y=0$ je vse 0.
+
+      Preizkus s številom: če je $a=2$, dobiš $4-2=2$, in to je $\frac{2^2}2$.
+    check: "integrate(a-y, (y, 0, a))"
+  - say: |-
+      Vrni, kar je bilo prej: namesto $a$ spet $1-x$, spredaj pa še gostota $x$. Rezina je torej $\frac12\,x(1-x)^2$.
+
+      Na vrsti bo integral po $x$, zato odpravi oklepaj. Velja $(1-x)^2=1-2x+x^2$. Pomnoži vsak člen z $x$, polovica naj počaka.
+    line: "x(1-x)^2=@"
+    answer: "x-2x^2+x^3"
+    hint: "$x\\cdot1$, $x\\cdot2x$ in $x\\cdot x^2$. Pazi na predznake."
+    wrong: {"x-x^3": "$(1-x)^2$ ni $1-x^2$. Manjka srednji člen $-2x$.", "1-2x+x^2": "To je samo kvadrat. Vsak člen pomnoži še z $x$.", "x-2x+x^3": "$x\\cdot2x=2x^2$, ne $2x$."}
+    more: |-
+      Prejšnji korak je dal $\frac{a^2}2$. Vstavi $a=1-x$ in dodaj faktor $x$, ki je čakal pred integralom:
+      $$x\cdot\tfrac{(1-x)^2}2=\tfrac12\,x(1-x)^2$$
+      Kvadrat razpiši po $(a-b)^2=a^2-2ab+b^2$:
+      $$(1-x)^2=1-2x+x^2$$
+      Pomnoži z $x$:
+      $$x\cdot1=x$$
+      $$x\cdot(-2x)=-2x^2$$
+      $$x\cdot x^2=x^3$$
+      Skupaj:
+      $$x-2x^2+x^3$$
+      Zakaj sploh? Vsoto potenc integriraš člen za členom. Oklepaja na kvadrat, pomnoženega z $x$, pa ne.
+    check: "expand(2*integrate(integrate(x, (z, 0, 1-x-y)), (y, 0, 1-x)))"
+  - say: "Seštej še vse rezine, od $x=0$ do $x=1$. Integriraj vsak člen posebej, na koncu pomnoži s polovico, ki je čakala spredaj."
     line: "m=\\frac12\\int_0^1(x-2x^2+x^3)\\,dx=@"
     answer: "1/24"
-    hint: "$\\frac12\\left(\\frac12-\\frac23+\\frac14\\right)$"
-    wrong: {"1/12": "Pozabljena je $\\frac12$ pred integralom."}
-    why: "Hitra kontrola: piramida ima prostornino $\\frac16$, gostota pa je povsod največ $1$. Masa mora biti manjša od $\\frac16$."
+    hint: "$\\frac12\\left(\\frac12-\\frac23+\\frac14\\right)$, skupni imenovalec v oklepaju je 12."
+    wrong: {"1/12": "To je še brez polovice pred integralom.", "0": "Mejo vstavi v integral $\\frac{x^2}2-\\frac{2x^3}3+\\frac{x^4}4$, ne v samo funkcijo."}
+    why: "Hitra kontrola: prostornina piramide je $\\frac13\\cdot\\frac12\\cdot1=\\frac16$, gostota pa ni nikjer večja od 1. Masa mora biti manjša od $\\frac16$ in to drži."
+    more: |-
+      Integral vsakega člena:
+      $$\int x\,dx=\tfrac{x^2}2$$
+      $$\int2x^2\,dx=\tfrac{2x^3}3$$
+      $$\int x^3\,dx=\tfrac{x^4}4$$
+      Vstavi $x=1$. Pri $x=0$ je vse 0:
+      $$\tfrac12-\tfrac23+\tfrac14$$
+      Skupni imenovalec je 12:
+      $$\tfrac6{12}-\tfrac8{12}+\tfrac3{12}=\tfrac1{12}$$
+      Še polovica spredaj:
+      $$m=\tfrac12\cdot\tfrac1{12}=\tfrac1{24}$$
+      Za kontrolo si pomagaš s prostornino. Piramida ima prostornino tretjina krat ploščina tal krat višina. Tla so trikotnik s ploščino $\frac12$, višina je 1:
+      $$\tfrac13\cdot\tfrac12\cdot1=\tfrac16$$
     check: "integrate(integrate(integrate(x, (z, 0, 1-x-y)), (y, 0, 1-x)), (x, 0, 1))"
+  written: |-
+    Telo omejujejo ravnine. Spodaj je $z=0$, zgoraj $z=1-x-y$.
+
+    Projekcija na ravnino $xy$ je trikotnik, ker je $z=0$ pri $y=1-x$. Meje so:
+    $$0\le x\le1$$
+    $$0\le y\le1-x$$
+    $$0\le z\le1-x-y$$
+    Masa je integral gostote:
+    $$m=\iiint_V\rho\,dx\,dy\,dz$$
+    $$m=\int_0^1dx\int_0^{1-x}dy\int_0^{1-x-y}x\,dz$$
+    Po $z$:
+    $$\int_0^{1-x-y}x\,dz=x(1-x-y)$$
+    Po $y$:
+    $$x\int_0^{1-x}(1-x-y)\,dy=\tfrac12\,x(1-x)^2$$
+    Po $x$:
+    $$m=\tfrac12\int_0^1(x-2x^2+x^3)\,dx$$
+    $$m=\tfrac12\left(\tfrac12-\tfrac23+\tfrac14\right)=\tfrac1{24}$$
+    **Masa telesa je $m=\frac1{24}$.**
 - paper: "K1_2023 no. 4"
   pts: 20
   name: Masa in težišče čaše
@@ -82,72 +391,233 @@ tasks:
     in ima gostoto enako $\rho(x,y,z)=z$.
 
     Napiši še trikratni integral za $z$-koordinato težišča telesa. Tega integrala ni treba izračunati.
-  idea: "Vidiš $x^2+y^2$, krogle pa ni? To so **cilindrične koordinate**: $r$ je razdalja od osi $z$, $\\varphi$ je kot okoli nje, $z$ ostane. Potem je vse kot prej, le da pod integral dodaš še faktor $r$."
+  plain: "Prva ploskev je okrogla čaša, druga je raven vrh na višini $\\sqrt2\\approx1{,}41$. Telo je vsebina čaše, polne do roba. Koliko tehta, če je gostota enaka višini $z$? Zapiši še, kako bi dobili višino **težišča**, torej povprečno višino mase. **Trikratni integral** so trije integrali, eden v drugem."
+  idea: "Čaša je okrogla. Zato namesto $x$ in $y$ vzameš razdaljo $r$ od osi $z$ in kot $\\varphi$ (beri »fi«) okoli nje. Z višino $z$ vred so to **cilindrične koordinate**."
   figure:
     box: [-2.2, 2.2, -2.2, 2.2, 0, 2]
     axes: [x, y, z]
-    slide: {name: s, from: 0, to: 1.98, start: 0.8, label: "razdalja r"}
+    turn: -1.4
+    slide: {name: s, from: 0, to: 1.98, start: 1, label: "razdalja r"}
     items:
     - {surface: "(u cos(v), u sin(v), sqrt(u))", u: [0, 2], v: [0, 2pi]}
-    - {curve: "(s t, 0, 0)", t: [0, 1], look: dash}
+    - {curve: "(2cos t, 2sin t, sqrt(2))", t: [0, 2pi], look: dark}
+    - {arrow: "(s, 0, 0)", at: "(0, 0, 0)", label: r, side: left}
     - {point: "(s, 0, sqrt(s))"}
-    - {curve: "(s, 0, sqrt(s)+(sqrt(2)-sqrt(s))t)", t: [0, 1], look: main, after: 2}
-    - {curve: "(2cos t, 2sin t, sqrt(2))", t: [0, 2pi], look: dark, after: 3}
-    - {curve: "(2cos t, 2sin t, 0)", t: [0, 2pi], look: dash, after: 3}
-    - {surface: "(s cos(u), s sin(u), sqrt(s)+(sqrt(2)-sqrt(s))v)", u: [0, 2pi], v: [0, 1], after: 5}
-    - {point: "(0, 0, 6sqrt(2)/7)", label: T, after: 7}
+    - {curve: "(s, 0, sqrt(s)+(sqrt(2)-sqrt(s))t)", t: [0, 1], look: main, after: 3}
+    - {curve: "(2cos t, 2sin t, 0)", t: [0, 2pi], look: dash, after: 4}
+    - {curve: "(s t cos(1), s t sin(1), 0)", t: [0, 1], look: dash, after: 4}
+    - {curve: "(s cos(t), s sin(t), 0)", t: [0, 1], look: main, after: 4}
+    - {surface: "(s cos(u), s sin(u), sqrt(s)+(sqrt(2)-sqrt(s))v)", u: [0, 2pi], v: [0, 1], look: main, after: 7}
+    - {point: "(0, 0, 6sqrt(2)/7)", label: T, after: 9}
   final: {answer: "4pi/3", line: "m=@"}
   steps:
-  - say: "Prvo ploskev zapiši z $r$. Velja $x^2+y^2=r^2$."
+  - say: |-
+      V enačbi čaše nastopa samo $x^2+y^2$. Po Pitagorovem izreku je to kvadrat razdalje od osi $z$. To razdaljo označi z $r$, zato je $x^2+y^2=r^2$. Na sliki jo kaže puščica na tleh.
+
+      Kako daleč od osi je točka z $x=0{,}6$ in $y=0{,}8$?
+    line: "r=\\sqrt{0{,}6^2+0{,}8^2}=@"
+    answer: "1"
+    hint: "$0{,}36+0{,}64=1$"
+    wrong: {"1.4": "Najprej kvadriraj, potem seštej, na koncu koren."}
+    why: "Enako daleč je še veliko točk. Skupaj so krog okoli osi. Povsod na njem je čaša enako visoka, zato kota $\\varphi$ v njeni enačbi ni."
+    more: |-
+      Poglej na tla od zgoraj. Os $z$ je pika v točki $(0,0)$. Do svoje točke greš $0{,}6$ v smeri $x$ in $0{,}8$ v smeri $y$. To sta kateti pravokotnega trikotnika, $r$ je hipotenuza:
+      $$r^2=x^2+y^2$$
+      $$r^2=0{,}36+0{,}64=1$$
+      $$r=1$$
+      Kadar v nalogi vidiš $x^2+y^2$, je to skoraj vedno znak, da vzameš $r$. Namesto dveh črk dobiš eno.
+    check: "sqrt(Rational(6,10)**2+Rational(8,10)**2)"
+  - say: |-
+      Zdaj enačbo čaše zapiši z $r$. Namesto $x^2+y^2$ napišeš $r^2$.
+
+      Četrti koren sta dva navadna korena, eden za drugim. Pri 16 dobiš najprej 4, nato 2. Kaj dobiš pri $r^2$?
     line: "z=\\sqrt[4]{r^2}=@"
     answer: "sqrt(r)"
-    hint: "Četrti koren je potenca $\\frac14$, torej $r^{2\\cdot\\frac14}$."
-    wrong: {"r": "To bi bil navadni koren iz $r^2$. Tu je četrti.", "r^1/2": "Eksponent daj v oklepaj: r^(1/2). Lahko napišeš tudi sqrt(r).", "r^2": "Koren potenco zmanjša: $2\\cdot\\frac14=\\frac12$."}
+    hint: "Prvi koren iz $r^2$ je $r$. Potem naredi še en koren."
+    wrong: {"r": "To je šele prvi koren. Naredi še drugega.", "r^1/2": "To je polovica od $r$. Koren ni deljenje z 2: koren iz 9 je 3, ne 4,5. Če pišeš potenco, daj njen eksponent v oklepaj.", "r^2": "Koren potenco zmanjša. Prvi koren iz $r^2$ je $r$."}
+    why: "Preveri pri $r=1$: čaša je tam na višini $\\sqrt1=1$. Povleci drsnik, pa bo točka zlezla po čaši."
+    more: |-
+      Četrti koren je obratno od četrte potence:
+      $$\sqrt[4]{16}=2,\quad\text{ker je }2\cdot2\cdot2\cdot2=16$$
+      Isto dobiš z dvema korenoma:
+      $$\sqrt{16}=4,\qquad\sqrt4=2$$
+      Naredi enako z $r^2$:
+      $$\sqrt{r^2}=r$$
+      $$\sqrt r$$
+      Pri prvem korenu ni težav s predznakom, ker je $r$ razdalja in zato nikoli negativna.
+
+      S potencami je to $\left(r^2\right)^{1/4}=r^{2/4}=r^{1/2}$.
     check: "root(r**2, 4)"
-  - say: "Stolpič gre od dna do strehe. Katera ploskev je dno? Preizkusi na sredini, pri $r=0$."
+  - say: |-
+      Spet začni s stolpičem. Stati mora na eni ploskvi in segati do druge. Katera je spodaj?
+
+      Preizkusi na osi, pri $r=0$. Čaša je tam na višini $\sqrt0=0$, vrh pa na $\sqrt2\approx1{,}41$.
     pick:
-    - {a: "dno $z=\\sqrt r$, streha $z=\\sqrt2$", ok: true}
-    - {a: "dno $z=\\sqrt2$, streha $z=\\sqrt r$", why: "Pri $r=0$ je $\\sqrt r=0$, to pa je pod $\\sqrt2$."}
-    - {a: "dno $z=0$, streha $z=\\sqrt r$", why: "Ravnine $z=0$ v nalogi ni. To bi bil prostor pod čašo."}
-    why: "Torej $\\sqrt r\\le z\\le\\sqrt2$. Telo je vsebina čaše, polne do roba."
-  - say: "Kako široka so tla? Čaša se konča tam, kjer se dno in streha srečata."
+    - {a: "spodaj $z=\\sqrt r$, zgoraj $z=\\sqrt2$", ok: true}
+    - {a: "spodaj $z=\\sqrt2$, zgoraj $z=\\sqrt r$", why: "Pri $r=0$ je $\\sqrt r=0$, to pa je pod $\\sqrt2$."}
+    - {a: "spodaj $z=0$, zgoraj $z=\\sqrt r$", why: "Tla $z=0$ v nalogi ne nastopajo. To bi bil prostor pod čašo, ne v njej."}
+    why: "Torej $\\sqrt r\\le z\\le\\sqrt2$. To je modri stolpič na sliki. Dlje od osi je krajši, ker se čaša dviga."
+    more: |-
+      Telo omejujeta samo dve ploskvi, zato stolpič stoji na eni in se konča pri drugi.
+
+      Kadar na pamet ne veš, katera je spodaj, vstavi eno točko iz telesa. Najlažja je $r=0$:
+      $$\sqrt r=\sqrt0=0$$
+      $$\sqrt2\approx1{,}41$$
+      Manjša višina je spodaj. Zato je spodnja meja $\sqrt r$, zgornja pa $\sqrt2$.
+
+      Pazi: stolpič ne stoji na tleh $z=0$. Začne se šele na steni čaše.
+  - say: "Kako široka je čaša? Njen rob je tam, kjer stena doseže vrh, torej kjer sta obe višini enaki."
     line: "\\sqrt r=\\sqrt2\\;\\Rightarrow\\;r=@"
     answer: "2"
     hint: Kvadriraj obe strani.
     wrong: {"sqrt(2)": "To je $\\sqrt r$. Kvadriraj, da dobiš $r$.", "4": "En kvadrat je dovolj: $(\\sqrt2)^2=2$."}
-    why: "Projekcija na tla je cel krog: $0\\le r\\le2$ in $0\\le\\varphi\\le2\\pi$."
+    why: "Od zgoraj vidiš krog s polmerom 2, to je projekcija čaše. Na tleh je črtkan. Zato gre $r$ od 0 do 2, kot $\\varphi$ pa od osi $x$ enkrat naokrog, od 0 do $2\\pi$."
+    more: |-
+      Na robu je stolpič dolg 0. Začetek in konec sta na isti višini:
+      $$\sqrt r=\sqrt2$$
+      Kvadriraj obe strani:
+      $$r=2$$
+      Zdaj imaš vse tri meje:
+      $$\sqrt r\le z\le\sqrt2$$
+      $$0\le r\le2$$
+      $$0\le\varphi\le2\pi$$
+      Kot $2\pi$ je cel krog, v stopinjah 360°. Rabiš vsega, ker gre čaša okoli in okoli osi.
     check: "solve(sqrt(r)-sqrt(2), r)[0]"
-  - say: "Kaj pride pod integral? Gostota $\\rho=z$ krat faktor cilindričnih koordinat."
+  - say: |-
+      Pri klinu je imel stolpič dno $dx$ krat $dy$, torej dve zelo kratki stranici. Pri čaši ga omejita razdalja in kot. Ena stranica je $dr$, druga pa je lok okoli osi.
+
+      Cel krog ima kot $2\pi$ in obseg $2\pi r$. Lok je torej dolg $r$ krat kot. Koliko meri pri $r=2$ in kotu $0{,}1$?
+    line: "2\\cdot0{,}1=@"
+    answer: "0.2"
+    hint: "Razdalja krat kot."
+    wrong: {"0.1": "To je kot. Pomnoži ga še z razdaljo 2.", "2.1": "Razdaljo in kot zmnožiš, ne sešteješ."}
+    why: "Na razdalji 1 bi bil lok pri istem kotu dolg le $0{,}1$. Modri lok na sliki ima večji kot, $1$, da ga bolje vidiš. Premikaj $r$ in poglej, kako raste."
+    more: |-
+      Predstavljaj si kos pice. Kot ob konici je ves čas isti, a zunanji rob je širši, če je pica večja.
+
+      Pri celem krogu je lok kar obseg:
+      $$2\pi\cdot r$$
+      Pri polovici kota je dolg pol toliko:
+      $$\pi\cdot r$$
+      Lok je torej vedno kot krat $r$. To velja, kadar je kot v radianih. Pri kotu $0{,}1$ in $r=2$:
+      $$0{,}1\cdot2=0{,}2$$
+      Če je kot zelo majhen, ga pišeš $d\varphi$. Lok je potem dolg:
+      $$r\,d\varphi$$
+    check: "integrate(r, (phi, 0, Rational(1,10))).subs(r,2)"
+  - say: |-
+      Zelo majhen kot označi z $d\varphi$, zato je lok dolg $r\,d\varphi$. Drobni košček čaše ima torej stranice $dr$, $r\,d\varphi$ in $dz$. Njegova prostornina je $r\,dr\,d\varphi\,dz$. Od $dx\,dy\,dz$ se razlikuje za faktor $r$.
+
+      Masa koščka je gostota krat prostornina. Gostota je tu $z$. Kaj pride pod integral?
     line: "m=\\int_0^{2\\pi}\\!d\\varphi\\int_0^2\\!dr\\int_{\\sqrt r}^{\\sqrt2}@\\;dz"
     answer: "z r"
-    hint: "Faktor je razdalja od osi, torej $r$. Pred njim je še gostota."
-    wrong: {"z": "Manjka faktor $r$. Daleč od osi je isti košček kota $d\\varphi$ širši.", "r": "To da prostornino. Za maso dodaj gostoto $z$."}
-    why: "Kot $d\\varphi$ na razdalji $r$ pokrije lok $r\\,d\\varphi$. Od tod faktor $r$, ki mu na izpitu rečejo **Jacobijeva determinanta**: $J=r$."
+    hint: "Gostota krat faktor."
+    wrong: {"z": "Manjka faktor $r$. Brez njega bi bili koščki daleč od osi enako široki kot tisti ob njej.", "r": "To da prostornino. Za maso dodaj gostoto $z$."}
+    why: "Faktorju $r$ na izpitu rečejo **Jacobijeva determinanta** in pišejo $J=r$. Pozabljen $r$ je najpogostejša napaka pri teh nalogah."
+    more: |-
+      Košček je skoraj kvader, zato je njegova prostornina produkt stranic:
+      $$dr\cdot r\,d\varphi\cdot dz=r\,dr\,d\varphi\,dz$$
+      Masa koščka:
+      $$z\cdot r\,dr\,d\varphi\,dz$$
+      Znaki $dr$, $d\varphi$ in $dz$ že stojijo v zapisu, vsak pri svojem integralu. Zato pod integral vpišeš samo:
+      $$z\,r$$
+      Poglej še meje. Zadnji integral je stolpič, srednji gre od osi do roba, prvi pa enkrat naokrog:
+      $$m=\int_0^{2\pi}d\varphi\int_0^2dr\int_{\sqrt r}^{\sqrt2}z\,r\,dz$$
     check: "z*Matrix([r*cos(phi), r*sin(phi)]).jacobian([r, phi]).det().simplify()"
-  - say: "Integriraj po $z$. Pri tem je $r$ število."
-    line: "r\\cdot\\frac{z^2}2\\Big|_{\\sqrt r}^{\\sqrt2}=@"
+  - say: |-
+      Najprej stolpič, po $z$. Pri tem je $r$ navadno število. Integral od $z$ je $\frac{z^2}2$.
+
+      Vstavi zgornjo mejo $\sqrt2$ in odštej, kar dobiš pri spodnji $\sqrt r$. Kvadrat in koren se izničita.
+    line: "r\\cdot\\frac{z^2}2\\,\\Big|_{\\sqrt r}^{\\sqrt2}=@"
     answer: "r-r^2/2"
-    hint: "$(\\sqrt2)^2=2$ in $(\\sqrt r)^2=r$. Zgornja minus spodnja."
+    hint: "$(\\sqrt2)^2=2$ in $(\\sqrt r)^2=r$, zato je to $r\\left(\\frac22-\\frac r2\\right)$."
     wrong:
-      "1-r/2": "Izginil je faktor $r$ spredaj."
+      "1-r/2": "Faktor $r$ spredaj mora ostati. Pomnoži oba člena z njim."
       "2r-r^2": "Deliti je treba še z 2."
       "r^2/2-r": "Obratno: zgornja meja minus spodnja."
+      "r(sqrt(2)-sqrt(r))": "Meji vstavi v $\\frac{z^2}2$, ne v $z$."
+    why: "Na sliki so zdaj vsi stolpiči, ki so enako daleč od osi. Skupaj so kot kos cevi."
+    more: |-
+      Navpična črta z mejama pomeni: vstavi zgornjo, vstavi spodnjo, odštej.
+
+      Zgornja meja $z=\sqrt2$:
+      $$\tfrac{(\sqrt2)^2}2=\tfrac22=1$$
+      Spodnja meja $z=\sqrt r$:
+      $$\tfrac{(\sqrt r)^2}2=\tfrac r2$$
+      Odštej in pomnoži z $r$, ki stoji spredaj:
+      $$r\left(1-\tfrac r2\right)=r-\tfrac{r^2}2$$
+      Preveri na robu, pri $r=2$:
+      $$2-\tfrac42=0$$
+      Tam je stolpič dolg 0, zato mora biti tudi rezultat 0.
     check: "integrate(z*r, (z, sqrt(r), sqrt(2)))"
-  - say: "Integriraj še po $r$. Od $\\varphi$ ni nič odvisno, zato kot prispeva kar $2\\pi$."
+  - say: |-
+      Ostaneta $r$ in $\varphi$. Kota $\varphi$ pod integralom ni, zato njegov integral da samo dolžino intervala, to je $2\pi$.
+
+      Integriraj še po $r$, od osi do roba, in pomnoži z $2\pi$.
     line: "m=2\\pi\\int_0^2\\left(r-\\frac{r^2}2\\right)dr=@"
     answer: "4pi/3"
-    hint: "$2\\pi\\left(\\frac{r^2}2-\\frac{r^3}6\\right)$ pri $r=2$: v oklepaju je $2-\\frac86$."
+    hint: "$2\\pi\\left(\\frac{r^2}2-\\frac{r^3}6\\right)$ pri $r=2$: v oklepaju je $2-\\frac86=\\frac23$."
     wrong:
       "2/3": "To je samo integral po $r$. Pomnoži še z $2\\pi$."
       "-4pi/3": "Masa ni nikoli negativna. Integral od $\\frac{r^2}2$ je $\\frac{r^3}6$, ne $\\frac{r^3}3$."
+      "0": "Mejo vstavi v integral $\\frac{r^2}2-\\frac{r^3}6$, ne v $r-\\frac{r^2}2$."
+    more: |-
+      Integral po kotu je dolžina intervala:
+      $$\int_0^{2\pi}d\varphi=2\pi$$
+      Integral po $r$, vsak člen posebej:
+      $$\int r\,dr=\tfrac{r^2}2$$
+      $$\int\tfrac{r^2}2\,dr=\tfrac12\cdot\tfrac{r^3}3=\tfrac{r^3}6$$
+      Vstavi $r=2$:
+      $$\tfrac42-\tfrac86=2-\tfrac43=\tfrac23$$
+      Pri $r=0$ je vse 0. Zmnoži:
+      $$m=2\pi\cdot\tfrac23=\tfrac{4\pi}3$$
+      Z $2\pi$ smeš samo množiti, ker je v vsaki smeri okoli osi enako. Če bi bil v gostoti še $x$, to ne bi veljalo.
     check: "integrate(integrate(integrate(z*r, (z, sqrt(r), sqrt(2))), (r, 0, 2)), (phi, 0, 2*pi))"
-  - say: "Še **težišče**. To je povprečna višina, pri kateri šteje masa: $z_T=\\frac1m\\iiint_Vz\\,\\rho\\,dV$. Meje ostanejo iste. Kaj je zdaj pod integralom?"
+  - say: |-
+      Masa je končana, zdaj **težišče**. Primer: 1 kg je na višini 0, 3 kg so na višini 2. Povprečna višina mase je $\frac{1\cdot0+3\cdot2}{4}=1{,}5$. Višino množiš z maso, sešteješ in deliš s celo maso.
+
+      Višino težišča čaše označi z $z_T$. Deljenje z maso $\frac{4\pi}3$ že stoji spredaj kot $\frac3{4\pi}$.
+
+      Košček čaše je na višini $z$, njegova masa pa je $z\,r\,dr\,d\varphi\,dz$. Kaj pride pod integral?
     line: "z_T=\\frac3{4\\pi}\\int_0^{2\\pi}\\!d\\varphi\\int_0^2\\!dr\\int_{\\sqrt r}^{\\sqrt2}@\\;dz"
     answer: "z^2 r"
-    hint: "Kar je bilo pod integralom za maso, pomnoži še z $z$."
-    wrong: {"z r": "To je spet integral za maso. Dodaj še en $z$.", "z^2": "Faktor $r$ mora ostati."}
-    why: "Tu se na izpitu ustaviš. Za $x_T$ namesto $z$ dodaš $x$, a je tu zaradi simetrije $x_T=y_T=0$."
+    hint: "Kar je bilo pod integralom za maso, pomnoži še z višino $z$."
+    wrong: {"z r": "To je spet integral za maso. Dodaj še višino, torej en $z$.", "z^2": "Faktor $r$ mora ostati."}
+    why: "Meje so iste, ker je telo isto. Tu se na izpitu ustaviš. Na sliki je težišče točka $T$."
+    more: |-
+      $z_T$ je višina težišča. Pove, na kateri višini je masa v povprečju.
+
+      V primeru z dvema utežema je bilo:
+      $$\frac{\text{višina}\cdot\text{masa, sešteto}}{\text{cela masa}}$$
+      Pri čaši seštevaš koščke, zato je zgoraj integral. Košček ima višino $z$ in maso $z\cdot r\,dr\,d\varphi\,dz$:
+      $$z\cdot z\,r=z^2r$$
+      Prvi $z$ je višina, drugi je gostota. Le v tej nalogi sta slučajno enaka.
+
+      Deliš s celo maso $m=\frac{4\pi}3$. Deliti z ulomkom je isto kot množiti z obrnjenim:
+      $$\tfrac1m=\tfrac3{4\pi}$$
+      Zapis na izpitu:
+      $$z_T=\frac1m\iiint_Vz\,\rho\,dx\,dy\,dz$$
+      Zaradi okrogle oblike je težišče na osi, zato je $x_T=y_T=0$.
     check: "z*z*Matrix([r*cos(phi), r*sin(phi)]).jacobian([r, phi]).det().simplify()"
+  written: |-
+    Uporabim cilindrične koordinate, $x^2+y^2=r^2$ in $J=r$. Ploskvi sta
+    $$z=\sqrt[4]{r^2}=\sqrt r\quad\text{in}\quad z=\sqrt2.$$
+    Presek ploskev:
+    $$\sqrt r=\sqrt2\;\Rightarrow\;r=2$$
+    Projekcija na ravnino $xy$ je krog s polmerom 2. Meje so:
+    $$0\le\varphi\le2\pi$$
+    $$0\le r\le2$$
+    $$\sqrt r\le z\le\sqrt2$$
+    Masa:
+    $$m=\int_0^{2\pi}d\varphi\int_0^2dr\int_{\sqrt r}^{\sqrt2}z\,r\,dz$$
+    Po $z$:
+    $$r\cdot\frac{z^2}2\,\Big|_{\sqrt r}^{\sqrt2}=r-\frac{r^2}2$$
+    Po $r$ in $\varphi$:
+    $$m=2\pi\left(\frac{r^2}2-\frac{r^3}6\right)\Big|_0^2=2\pi\cdot\frac23$$
+    **Masa telesa je $m=\frac{4\pi}3$.**
+
+    Koordinata težišča:
+    $$z_T=\frac1m\iiint_Vz\,\rho\,dx\,dy\,dz$$
+    $$z_T=\frac3{4\pi}\int_0^{2\pi}d\varphi\int_0^2dr\int_{\sqrt r}^{\sqrt2}z^2\,r\,dz$$
 - paper: "2026_3 no. 5"
   pts: 25
   name: Ali polica zdrži
@@ -157,85 +627,260 @@ tasks:
     Gostota tako postavljenega izdelka je (v ustreznih enotah)
     $$\rho=\sqrt{x^2+y^2+(z-2)^2}.$$
     Izdelati želijo 20 kosov. Računsko utemelji, ali smejo vse skladiščiti na polici z nosilnostjo 80 kg.
-  idea: "Krogla okoli izhodišča pomeni **sferične koordinate**. Gostota je razdalja do točke $P(0,0,2)$ in ta koren je videti grd. Trik: **najprej integriraj po $\\vartheta$**, ker tako koren izgine s substitucijo. Skoraj enaka naloga je bila tudi na kolokviju 2024."
+  plain: "Prva neenačba je polna krogla s polmerom 1, druga pusti od nje samo polovico. **Gostota** je v vsaki točki enaka razdalji do točke $P(0,0,2)$, ki je nad kroglo. Koliko tehta en kos in ali 20 kosov skupaj preseže 80 kg (**nosilnost**)?"
+  idea: "Pri krogli vzameš **sferične koordinate**: razdaljo od središča in dva kota. Grdi koren izgine, če **najprej integriraš po kotu $\\vartheta$**. Skoraj enaka naloga je bila na kolokviju 2024."
   figure:
-    box: [-1.2, 1.2, -0.4, 1.4, -1.2, 2.2]
+    box: [-1.2, 1.2, -0.4, 1.4, -1.2, 2.6]
     axes: [x, y, z]
+    turn: -0.6
     slide: {name: s, from: 0, to: pi, start: 1.1, label: "kot ϑ"}
-    note: "Puščica ρ je razdalja do P. Premikaj ϑ: kdaj je najkrajša in kdaj najdaljša?"
+    note: "Puščica ρ je razdalja do P, torej gostota. Kdaj je najkrajša in kdaj najdaljša?"
     items:
     - {surface: "(sin(u)cos(v), sin(u)sin(v), cos(u))", u: [0, pi], v: [0, pi]}
     - {curve: "(cos t, 0, sin t)", t: [0, 2pi], look: soft}
-    - {point: "(0, 0, 2)", label: P}
+    - {point: "(0, 0, 2)", label: P, side: left}
     - {point: "(0, 0.7sin(s), 0.7cos(s))"}
     - {arrow: "(0, 0.7sin(s), 0.7cos(s))", at: "(0, 0, 0)", label: r}
     - {arrow: "(0, -0.7sin(s), 2-0.7cos(s))", at: "(0, 0.7sin(s), 0.7cos(s))", label: "ρ"}
-    - {curve: "(0, 0.7sin t, 0.7cos t)", t: [0, s], look: main, after: 3}
-    - {curve: "(0, 0.7sin t, 0.7cos t)", t: [0, pi], look: dash, after: 5}
-    - {surface: "(0.7sin(u)cos(v), 0.7sin(u)sin(v), 0.7cos(u))", u: [0, pi], v: [0, pi], after: 7}
+    - {curve: "(0, 0.7sin(s)t, 0.7cos(s))", t: [0, 1], look: dash}
+    - {curve: "(0, 0.25sin t, 0.25cos t)", t: [0, s], look: main}
+    - {curve: "(cos t, sin t, 0)", t: [0, pi], look: main, after: 2}
+    - {curve: "(0, 0.7sin t, 0.7cos t)", t: [0, pi], look: dark, after: 4}
+    - {surface: "(0.7sin(u)cos(v), 0.7sin(u)sin(v), 0.7cos(u))", u: [0, pi], v: [0, pi], look: main, after: 7}
   final: {answer: "7pi/5", line: "m_1=@"}
   steps:
-  - say: "Meje. Tu je $r$ razdalja od izhodišča. Kot $\\vartheta$ meriš od osi $z$ navzdol, $\\varphi$ pa okoli nje. Cela krogla ima $0\\le\\varphi\\le2\\pi$. Kaj ostane pri $y=r\\sin\\varphi\\sin\\vartheta\\ge0$?"
+  - say: |-
+      Točko v krogli opišeš najprej z razdaljo od središča. Spet ji rečeš $r$, a pozor: prej je bila to razdalja od osi. Nato rabiš kot $\vartheta$ (beri »teta«), ki ga meriš od osi $z$ navzdol. Na sliki je to majhen modri lok.
+
+      Puščica $r$ in črtkana črta z osjo sestavita pravokotni trikotnik. Višina $z$ je kateta ob kotu $\vartheta$. Zapiši jo z $r$ in $\vartheta$.
+    line: "z=@"
+    answer: "r cos(theta)"
+    hint: "Kosinus je kateta ob kotu, deljena s hipotenuzo: $\\cos\\vartheta=\\frac zr$. Kot napišeš s tipko ϑ."
+    wrong: {"r sin(theta)": "To je črtkana črta, torej kateta nasproti kota. Višina je kateta ob kotu.", "cos(theta)": "To velja samo pri $r=1$. Hipotenuza je dolga $r$."}
+    why: "Preveri: pri $\\vartheta=0$ je $z=r$, naravnost gor. Pri $\\vartheta=\\pi$ je $z=-r$, naravnost dol. Črtkana črta, razdalja od osi, je dolga $r\\sin\\vartheta$."
+    more: |-
+      Hipotenuza trikotnika je puščica $r$. Ena kateta leži na osi $z$, druga je črtkana.
+
+      Kosinus je kateta ob kotu, deljena s hipotenuzo:
+      $$\cos\vartheta=\tfrac zr$$
+      Množi z $r$:
+      $$z=r\cos\vartheta$$
+      Sinus je kateta nasproti kota, deljena s hipotenuzo. Zato je črtkana črta dolga:
+      $$r\sin\vartheta$$
+      Primer: $r=1$ in $\vartheta=\frac\pi3$, torej 60°. Višina je:
+      $$1\cdot\cos\tfrac\pi3=\tfrac12$$
+      Kot $\vartheta$ gre od 0 (naravnost gor) prek $\frac\pi2$ (vodoravno) do $\pi$ (naravnost dol). Več ne rabiš, ker okoli osi greš z drugim kotom.
+    check: "solve(cos(theta)-z/r, z)[0]"
+  - say: |-
+      Dve meji sta že vpisani. $r$ gre od središča do površja, od 0 do 1. Kot $\vartheta$ gre od vrha do dna, od 0 do $\pi$. Več ne rabi, ker gre naokrog drugi kot, $\varphi$.
+
+      Tega meriš kot pri čaši, od osi $x$. Po četrtini kroga si na osi $y$, po polovici na levi strani osi $x$. Cela krogla bi šla do $2\pi$, naša pa ima samo del, kjer je $y\ge0$. Do kod gre $\varphi$?
     line: "0\\le r\\le1,\\;\\;0\\le\\vartheta\\le\\pi,\\;\\;0\\le\\varphi\\le @"
     answer: "pi"
-    hint: "$r$ in $\\sin\\vartheta$ nista negativna, zato mora biti $\\sin\\varphi\\ge0$."
-    wrong: {"2pi": "To je cela krogla. Pogoj $y\\ge0$ odreže polovico.", "pi/2": "To je le četrtina krogle. $x$ sme biti tudi negativen."}
+    hint: "Polovica kroga. Cel krog je $2\\pi$."
+    wrong: {"2pi": "To je cela krogla. Pogoj $y\\ge0$ odreže polovico.", "pi/2": "To je le četrtina kroga, od osi $x$ do osi $y$. $x$ sme biti tudi negativen."}
+    why: "Ta polkrog je zdaj moder tudi na sliki. Vse meje so števila, zato bo integriranje lažje."
+    more: |-
+      Poglej od zgoraj. V ravnini $xy$ je $y\ge0$ vse, kar leži nad osjo $x$.
+
+      Kot $\varphi$ začne na desni strani osi $x$:
+      $$\varphi=0:\quad y=0$$
+      Na osi $y$:
+      $$\varphi=\tfrac\pi2:\quad y\text{ je največji}$$
+      Na levi strani osi $x$:
+      $$\varphi=\pi:\quad y=0$$
+      Če greš še naprej, postane $y$ negativen. Tam pokrova ni.
+
+      Drugih pogojev v nalogi ni. Zato gresta $r$ in $\vartheta$ čez vse, kar je mogoče: od središča do površja in od vrha do dna.
     check: "max(solveset(sin(Symbol('p', real=True)) >= 0, Symbol('p', real=True), Interval.Ropen(0, 2*pi)).boundary)"
-  - say: "Gostota. Razpiši $(z-2)^2$, nato uporabi $x^2+y^2+z^2=r^2$ in $z=r\\cos\\vartheta$."
+  - say: |-
+      Zdaj gostota. Pod korenom so kvadrati razlik do točke $P(0,0,2)$: $x-0$, $y-0$ in $z-2$. Po Pitagorovem izreku je koren zato razdalja do $P$.
+
+      Zapiši z $r$ in $\vartheta$ samo to, kar je pod korenom. Razpiši $(z-2)^2=z^2-4z+4$, potem zamenjaj dvoje. $x^2+y^2+z^2$ je kvadrat razdalje od središča, torej $r^2$. Višina je $z=r\cos\vartheta$.
     line: "x^2+y^2+(z-2)^2=@"
     answer: "r^2-4r cos(theta)+4"
-    hint: "$x^2+y^2+z^2-4z+4$. Prve tri skupaj so $r^2$. Kot napišeš kot theta."
+    hint: "$x^2+y^2+z^2-4z+4$. Prve tri skupaj so $r^2$."
     wrong:
       "r^2-4z+4": "Prav do sem. Zamenjaj še $z$ z $r\\cos\\vartheta$."
       "r^2+4": "$(z-2)^2$ ima tudi srednji člen $-4z$."
-      "r^2-4r sin(theta)+4": "$\\vartheta$ meriš od osi $z$, zato je $z=r\\cos\\vartheta$."
-    why: "Gostota je koren iz tega."
+      "r^2-4r sin(theta)+4": "Višina je kateta ob kotu, zato je $z=r\\cos\\vartheta$."
+      "r^2-4cos(theta)+4": "$z$ je $r\\cos\\vartheta$, manjka faktor $r$."
+    why: "Gostota je koren iz tega: $\\rho=\\sqrt{r^2-4r\\cos\\vartheta+4}$. Kota $\\varphi$ v njej ni, zato bo spet samo faktor."
+    more: |-
+      Zakaj je $x^2+y^2+z^2=r^2$? To je Pitagorov izrek s tremi števili. Razdalja od središča do točke $(x,y,z)$ je:
+      $$r=\sqrt{x^2+y^2+z^2}$$
+      Razpiši kvadrat po $(a-b)^2=a^2-2ab+b^2$:
+      $$(z-2)^2=z^2-4z+4$$
+      Zloži vse skupaj:
+      $$x^2+y^2+z^2-4z+4$$
+      Prvi trije členi so $r^2$:
+      $$r^2-4z+4$$
+      Vstavi $z=r\cos\vartheta$:
+      $$r^2-4r\cos\vartheta+4$$
     check: "X, Y, Q = r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta); simplify(X**2+Y**2+(Q-2)**2)"
-  - say: "Zapiši maso. $\\vartheta$ damo najbolj noter, ker gre ta integral prvi. Košček krogle ima stranice $dr$, $r\\,d\\vartheta$ in $r\\sin\\vartheta\\,d\\varphi$. Zmnoži jih in dopiši faktor, ki stoji pred $dr\\,d\\vartheta\\,d\\varphi$."
-    line: "m_1=\\int_0^\\pi\\!d\\varphi\\int_0^1\\!dr\\int_0^\\pi\\!\\sqrt{r^2-4r\\cos\\vartheta+4}\\cdot @\\;d\\vartheta"
+  - say: |-
+      Drobni košček krogle ima tri kratke stranice. Prva je $dr$, naravnost ven.
+
+      Druga je $r\,d\vartheta$: ko se malo spremeni $\vartheta$, greš po loku s polmerom $r$.
+
+      Tretja je $r\sin\vartheta\,d\varphi$: ko se malo spremeni $\varphi$, greš po loku okoli osi, ta pa je oddaljena $r\sin\vartheta$.
+
+      Masa enega kosa je $m_1$. Pod integralom je spet gostota $\rho$ krat prostornina. Zmnoži stranice. Kateri faktor stoji pred $dr\,d\vartheta\,d\varphi$?
+    line: "m_1=\\int_0^\\pi\\!d\\varphi\\int_0^1\\!dr\\int_0^\\pi\\!\\rho\\cdot @\\;d\\vartheta"
     answer: "r^2 sin(theta)"
     hint: "V treh stranicah se $r$ pojavi dvakrat, sinus pa enkrat."
-    wrong: {"r": "To je faktor cilindričnih koordinat. Tu sta od $r$ odvisni dve stranici.", "r^2": "Manjka še $\\sin\\vartheta$. Blizu osi $z$ so koščki ožji.", "r sin(theta)": "$r$ je na kvadrat."}
-    why: "Same številke v mejah, zato smeš vrstni red menjati. Ob korenu zdaj stoji $\\sin\\vartheta$, in ravno to rabiš za substitucijo."
+    wrong: {"r": "To je faktor cilindričnih koordinat. Tu sta od $r$ odvisni dve stranici.", "r^2": "Manjka še $\\sin\\vartheta$ iz tretje stranice.", "r sin(theta)": "To je samo tretja stranica. Tudi druga ima faktor $r$.", "r^2 sin(theta)^2": "Sinus je samo v tretji stranici, zato ni na kvadrat."}
+    why: "To je $J$ sferičnih koordinat. Ker so vse meje števila, smeš vrstni red izbrati. $\\vartheta$ je zadnji, torej prvi na vrsti. Temni polkrog na sliki kaže to pot, od vrha do dna."
+    more: |-
+      Košček je spet skoraj kvader, zato zmnoži stranice:
+      $$dr\cdot r\,d\vartheta\cdot r\sin\vartheta\,d\varphi$$
+      Zberi, kar ni $d$:
+      $$r\cdot r\sin\vartheta=r^2\sin\vartheta$$
+      Zakaj sinus? Blizu osi $z$ je krog okoli nje majhen, na sredini krogle pa velik. Njegov polmer je razdalja od osi, črtkana črta $r\sin\vartheta$.
+
+      Masa koščka je gostota krat prostornina. Gostota je koren, faktor pride zraven:
+      $$\sqrt{r^2-4r\cos\vartheta+4}\cdot r^2\sin\vartheta$$
+      Zakaj najprej po $\vartheta$? Ker $\sin\vartheta$ ob tem korenu ravno pomaga. Kako, pokaže naslednji korak.
     check: "simplify(Matrix([r*sin(theta)*cos(phi), r*sin(theta)*sin(phi), r*cos(theta)]).jacobian([r, theta, phi]).det())"
-  - say: "Nova spremenljivka naj bo vse pod korenom: $t=r^2-4r\\cos\\vartheta+4$. Odvajaj po $\\vartheta$, $r$ je število."
+  - say: |-
+      Koren je grd, zato vse pod njim označi z eno črko: $t=r^2-4r\cos\vartheta+4$. Temu se reče **substitucija**.
+
+      Ko se $\vartheta$ spremeni za $d\vartheta$, se $t$ spremeni za odvod krat $d\vartheta$. Odvajaj po $\vartheta$. Pri tem je $r$ število, odvod kosinusa pa je minus sinus.
     line: "dt=@\\;d\\vartheta"
     answer: "4r sin(theta)"
-    hint: "$(\\cos\\vartheta)'=-\\sin\\vartheta$, pred njim pa je $-4r$."
-    wrong: {"-4r sin(theta)": "Dva minusa: eden je že v $-4r$, drugi pride od odvoda kosinusa.", "2r-4cos(theta)": "To je odvod po $r$. Odvajaj po $\\vartheta$."}
-    why: "Zato je $r^2\\sin\\vartheta\\,d\\vartheta=\\frac r4\\,dt$ in sinusa ni več."
+    hint: "$r^2$ in 4 sta števili, njun odvod je 0. Ostane $-4r\\cdot(-\\sin\\vartheta)$."
+    wrong: {"-4r sin(theta)": "Dva minusa: eden je že v $-4r$, drugi pride od odvoda kosinusa.", "2r-4cos(theta)": "To je odvod po $r$. Odvajaj po $\\vartheta$.", "2r+4r sin(theta)": "$r$ je tu število, zato je odvod od $r^2$ enak 0."}
+    why: "Pod integralom stoji $r^2\\sin\\vartheta\\,d\\vartheta$. To je ravno $\\frac r4\\,dt$, zato sinus in kot izgineta."
+    more: |-
+      Odvajaj vsak člen po $\vartheta$:
+      $$(r^2)'=0$$
+      $$(-4r\cos\vartheta)'=-4r\cdot(-\sin\vartheta)=4r\sin\vartheta$$
+      $$(4)'=0$$
+      Zato je:
+      $$dt=4r\sin\vartheta\,d\vartheta$$
+      Primerjaj s tem, kar že imaš pod integralom:
+      $$r^2\sin\vartheta\,d\vartheta$$
+      Množi prvo vrstico z $\frac r4$:
+      $$\tfrac r4\,dt=\tfrac r4\cdot4r\sin\vartheta\,d\vartheta=r^2\sin\vartheta\,d\vartheta$$
+      Ujema se. Brez sinusa iz faktorja ta zamenjava ne bi delovala. Zato je $\vartheta$ na vrsti prvi.
     check: "diff(r**2-4*r*cos(theta)+4, theta)"
-  - say: "Nove meje. Pri $\\vartheta=0$ je $t=r^2-4r+4=(2-r)^2$. Kaj pa pri $\\vartheta=\\pi$?"
+  - say: |-
+      Zdaj integriraš po $t$, zato rabiš tudi meji za $t$. Pri $\vartheta=0$ je $\cos0=1$, zato je $t=r^2-4r+4$. To je $(2-r)^2$.
+
+      Kaj dobiš pri $\vartheta=\pi$, kjer je $\cos\pi=-1$?
     line: "\\vartheta=\\pi:\\quad t=@"
     answer: "(2+r)^2"
-    hint: "$\\cos\\pi=-1$"
+    hint: "$r^2-4r\\cdot(-1)+4$"
     wrong: {"(2-r)^2": "$\\cos\\pi=-1$, zato se srednji člen prišteje.", "r^2+4": "To je pri $\\vartheta=\\frac\\pi2$, kjer je kosinus $0$."}
-    why: "Poglej sliko: $\\sqrt t$ je dolžina puščice $\\rho$. Zgoraj meri $2-r$, spodaj $2+r$."
+    why: "Poglej sliko: $\\sqrt t$ je dolžina puščice $\\rho$. Ko je točka zgoraj, meri $2-r$, ko je spodaj, meri $2+r$."
+    more: |-
+      V $t=r^2-4r\cos\vartheta+4$ vstavi $\cos\pi=-1$:
+      $$r^2-4r\cdot(-1)+4=r^2+4r+4$$
+      To je popoln kvadrat, ker je $(a+b)^2=a^2+2ab+b^2$. Vzemi $a=2$ in $b=r$:
+      $$(2+r)^2=4+4r+r^2$$
+      Ujema se. Pri spodnji meji je enako, le srednji člen je negativen:
+      $$(2-r)^2=4-4r+r^2$$
+      Kvadrata sta dobra novica. Pod integralom je koren in ta ju bo odpravil.
     check: "(r**2-4*r*cos(theta)+4).subs(theta, pi)"
-  - say: "Integral od $\\sqrt t$ je $\\frac23t^{3/2}$. Vstavi meji. Potenca $\\frac32$ pomeni: najprej koren, nato na tretjo."
-    line: "\\frac r4\\cdot\\frac23\\,t^{3/2}\\Big|_{(2-r)^2}^{(2+r)^2}=\\frac r6\\Big(@\\Big)"
+  - say: |-
+      Ostane $\int\sqrt t\cdot\frac r4\,dt$. Koren je potenca $\frac12$, zato je njegov integral $\frac23t^{3/2}$. Spredaj dobiš $\frac r4\cdot\frac23=\frac r6$.
+
+      Potenca $\frac32$ pomeni: najprej koren, nato na tretjo. Koren zgornje meje je $2+r$, koren spodnje pa $2-r$. Oba daj na tretjo in odštej.
+    line: "\\frac r6\\,t^{3/2}\\,\\Big|_{(2-r)^2}^{(2+r)^2}=\\frac r6\\Big(@\\Big)"
     answer: "(2+r)^3-(2-r)^3"
     hint: "$\\big((2+r)^2\\big)^{3/2}=(2+r)^3$. Enako spodnja meja, vmes je minus."
     wrong:
-      "(r+2)^3-(r-2)^3": "Pazi na koren: $\\sqrt{(r-2)^2}=|r-2|$. Ker je $r\\le1$, je to $2-r$."
+      "(r+2)^3-(r-2)^3": "Koren spodnje meje je $2-r$, ne $r-2$, ker je $r\\le1$. Med potencama $(2+r)^3$ in $(2-r)^3$ pa mora biti minus."
       "(2+r)^2-(2-r)^2": "Po korenu dobiš $2+r$ in $2-r$, nato ju daj na tretjo."
-    why: "Na izpitu zapiši tudi, zakaj je $|r-2|=2-r$: ker je $0\\le r\\le1$."
+      "(2-r)^3-(2+r)^3": "Obratno: zgornja meja minus spodnja."
+    why: "Na izpitu pripiši, zakaj je $\\sqrt{(2-r)^2}=2-r$: ker je $r\\le1$. Na sliki je zdaj lupina, torej vse točke z istim $r$."
+    more: |-
+      Koren zapiši kot potenco:
+      $$\sqrt t=t^{1/2}$$
+      Eksponent povečaj za 1 in z njim deli. Deliti s $\frac32$ je isto kot množiti z $\frac23$:
+      $$\int t^{1/2}\,dt=\frac{t^{3/2}}{3/2}=\tfrac23\,t^{3/2}$$
+      Spredaj je še $\frac r4$:
+      $$\tfrac r4\cdot\tfrac23=\tfrac{2r}{12}=\tfrac r6$$
+      Zgornja meja. Najprej koren, nato tretja potenca:
+      $$\sqrt{(2+r)^2}=2+r\;\longrightarrow\;(2+r)^3$$
+      Spodnja meja:
+      $$\sqrt{(2-r)^2}=2-r\;\longrightarrow\;(2-r)^3$$
+      Tu pazi. Koren iz kvadrata je vedno pozitiven. Število $2-r$ je med 1 in 2, zato je v redu, $r-2$ pa bi bilo negativno.
+
+      Odštej:
+      $$\tfrac r6\big((2+r)^3-(2-r)^3\big)$$
     check: "simplify(6/r*integrate(r/4*sqrt(t), (t, (2-r)**2, (2+r)**2)))"
-  - say: "Odpravi oklepaja: $(2\\pm r)^3=8\\pm12r+6r^2\\pm r^3$. Pri odštevanju $8$ in $6r^2$ izgineta. Kaj ostane poleg $4r^2$?"
-    line: "\\frac r6\\big((2+r)^3-(2-r)^3\\big)=4r^2+@"
-    answer: "r^4/3"
-    hint: "V oklepaju ostane $24r+2r^3$. Vse krat $\\frac r6$."
-    wrong: {"r^3/3": "Pred oklepajem je $\\frac r6$, zato se potenca zviša za 1.", "r^4/6": "$r^3$ nastopi dvakrat: $r^3-(-r^3)=2r^3$.", "2r^3": "Pomnoži še s $\\frac r6$."}
-    check: "expand(r/6*((2+r)**3-(2-r)**3)) - 4*r**2"
-  - say: "Ostaneta $r$ in $\\varphi$. Po $\\varphi$ dobiš samo dolžino intervala, to je $\\pi$."
+  - say: |-
+      Odpravi oklepaja po $(a+b)^3=a^3+3a^2b+3ab^2+b^3$. Tu je $a=2$, $b$ pa $r$ ali $-r$:
+
+      $(2+r)^3=8+12r+6r^2+r^3$
+
+      $(2-r)^3=8-12r+6r^2-r^3$
+
+      Ko odšteješ, ostane $24r+2r^3$.
+
+      Krat $\frac r6$ je to $4r^2+\frac{r^4}3$.
+
+      Kota $\varphi$ ni nikjer, zato da samo dolžino intervala $\pi$. Integriraj še po $r$.
     line: "m_1=\\pi\\int_0^1\\left(4r^2+\\frac{r^4}3\\right)dr=@"
     answer: "7pi/5"
-    hint: "$\\frac43+\\frac1{15}=\\frac{21}{15}$"
-    wrong: {"7/5": "Manjka $\\pi$ od integrala po $\\varphi$.", "14pi/5": "Kot $\\varphi$ gre le do $\\pi$, ker je to polovica krogle."}
+    hint: "$\\frac43+\\frac1{15}=\\frac{21}{15}$, nato krat $\\pi$."
+    wrong: {"7/5": "Manjka $\\pi$ od integrala po $\\varphi$.", "14pi/5": "Kot $\\varphi$ gre le do $\\pi$, ker je to polovica krogle.", "13pi/3": "Mejo vstavi v integral $\\frac{4r^3}3+\\frac{r^5}{15}$, ne v $4r^2+\\frac{r^4}3$."}
+    more: |-
+      V $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ vstavi $a=2$ in $b=r$, vsak člen posebej:
+      $$2^3=8$$
+      $$3\cdot2^2\cdot r=3\cdot4\cdot r=12r$$
+      $$3\cdot2\cdot r^2=6r^2$$
+      Zadnji člen je $r^3$. Pri $(2-r)^3$ je $b=-r$. Člena z $r$ in $r^3$ dobita minus, $r^2$ pa ne, ker je $(-r)^2=r^2$.
+
+      Odštej. Členi 8 in $6r^2$ izginejo, druga dva se podvojita:
+      $$24r+2r^3$$
+      Pomnoži z $\frac r6$:
+      $$\tfrac{24r^2}6+\tfrac{2r^4}6=4r^2+\tfrac{r^4}3$$
+      Integriraj po $r$:
+      $$\int4r^2\,dr=\tfrac{4r^3}3$$
+      $$\int\tfrac{r^4}3\,dr=\tfrac{r^5}{15}$$
+      Vstavi $r=1$, pri 0 je vse 0:
+      $$\tfrac43+\tfrac1{15}=\tfrac{20}{15}+\tfrac1{15}=\tfrac{21}{15}=\tfrac75$$
+      Pomnoži s $\pi$:
+      $$m_1=\tfrac{7\pi}5\approx4{,}4$$
+      Kontrola: gostota je med 1 in 3, prostornina polkrogle pa približno $2{,}1$. Masa mora biti med $2{,}1$ in $6{,}3$. Drži.
     check: "pi*integrate(r/6*((2+r)**3-(2-r)**3), (r, 0, 1))"
-  - say: "20 kosov tehta $20\\cdot\\frac{7\\pi}5=28\\pi$ kg. Zdrži polica z 80 kg?"
+  - say: "En kos tehta $\\frac{7\\pi}5$ kg, 20 kosov torej $20\\cdot\\frac{7\\pi}5=28\\pi$ kg. Kalkulatorja ni, zato $\\pi$ oceni s celim številom. Ali polica zdrži 80 kg?"
     pick:
     - {a: "Da, ker je $28<80$", why: "Izgubljen je $\\pi$. Masa je $28\\pi$."}
     - {a: "Da, ker je $28\\pi\\approx80$", why: "Za utemeljitev je to preveč na grobo. Oceni $\\pi$ navzdol, s $3$."}
     - {a: "Ne, ker je $28\\pi>28\\cdot3=84>80$", ok: true}
-    why: "Kalkulatorja ni, zato vzameš $\\pi>3$. Ta stavek z oceno je del odgovora."
+    why: "Ta ocena je del odgovora. Brez nje »računsko utemelji« ni izpolnjeno."
+    more: |-
+      Masa vseh kosov:
+      $$20\cdot\tfrac{7\pi}5=\tfrac{140\pi}5=28\pi$$
+      Primerjati moraš $28\pi$ in 80. Število $\pi$ je približno $3{,}14$, zagotovo pa je večje od 3:
+      $$28\pi>28\cdot3=84$$
+      Že 84 je več kot 80. Prava masa je še večja, približno 88 kg. Polica ne zdrži.
+
+      Zakaj zaokrožiš navzdol? Ker hočeš pokazati, da je masa prevelika. Če je prevelika že manjša ocena, je prevelika tudi prava masa.
+  written: |-
+    Telo je polovica krogle s polmerom 1. Uporabim sferične koordinate, $J=r^2\sin\vartheta$:
+    $$x^2+y^2+z^2=r^2$$
+    $$z=r\cos\vartheta$$
+    Zaradi $y\ge0$ je $0\le\varphi\le\pi$. Drugi meji sta $0\le\vartheta\le\pi$ in $0\le r\le1$.
+
+    Gostota:
+    $$\rho=\sqrt{x^2+y^2+z^2-4z+4}$$
+    $$\rho=\sqrt{r^2-4r\cos\vartheta+4}$$
+    Masa enega izdelka. Meje so števila, zato najprej integriram po $\vartheta$:
+    $$m_1=\int_0^\pi d\varphi\int_0^1dr\int_0^\pi\rho\;r^2\sin\vartheta\,d\vartheta$$
+    Substitucija:
+    $$t=r^2-4r\cos\vartheta+4$$
+    $$dt=4r\sin\vartheta\,d\vartheta$$
+    Meji: pri $\vartheta=0$ je $t=(2-r)^2$, pri $\vartheta=\pi$ je $t=(2+r)^2$.
+    $$\int_{(2-r)^2}^{(2+r)^2}\sqrt t\cdot\frac r4\,dt=\frac r6\,t^{3/2}\,\Big|_{(2-r)^2}^{(2+r)^2}$$
+    Ker je $0\le r\le1$, je $\sqrt{(2-r)^2}=2-r$:
+    $$\frac r6\big((2+r)^3-(2-r)^3\big)=4r^2+\frac{r^4}3$$
+    Integral po $\varphi$ da $\pi$:
+    $$m_1=\pi\int_0^1\left(4r^2+\frac{r^4}3\right)dr$$
+    $$m_1=\pi\left(\frac43+\frac1{15}\right)=\frac{7\pi}5$$
+    Masa 20 izdelkov, ker je $\pi>3$:
+    $$m_{20}=20\cdot\frac{7\pi}5=28\pi>84>80$$
+    **Ne, vseh 20 izdelkov ne smejo skladiščiti na tej polici**, ker je njihova skupna masa večja od 80 kg.

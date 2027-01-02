@@ -3,8 +3,190 @@ title: Vodila in okvir RS-232
 goal: Sestaviš in prebereš okvir RS-232, izračunaš koristno hitrost in čas prenosa ter izbereš pravo vodilo.
 page: ks/1-3
 keys: []
+start:
+  about: "Dva računalnika poveže žica, po njej pa gredo ničle in enice, ena za drugo. Naloge sprašujejo, **kaj točno** gre po žici in **koliko časa** traja. Poskusi najprej z eno samo besedo in zelo počasno žico, po en majhen korak naenkrat."
+  figure:
+    box: [0, 14, 0, 7]
+    axes: ["", ""]
+    slide: {name: s, from: 0, to: 0.3, start: 0, label: "premor med črkami"}
+    note: "Kaj gre po žici, od leve proti desni. Polno polje je 1, prazno 0."
+    items:
+    - {curve: "(7+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(4, t)", t: [3.7, 4.7], look: soft}
+    - {curve: "(5, t)", t: [3.7, 4.7], look: soft}
+    - {curve: "(6, t)", t: [3.7, 4.7], look: soft}
+    - {curve: "(7, t)", t: [3.7, 4.7], look: soft}
+    - {curve: "(8, t)", t: [3.7, 4.7], look: soft}
+    - {curve: "(9, t)", t: [3.7, 4.7], look: soft}
+    - {curve: "(10, t)", t: [3.7, 4.7], look: soft}
+    - {area: "(4.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {area: "(9.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi]}
+    - {arrow: "(0, 0)", at: "(2.92, 3.67)", label: "0"}
+    - {arrow: "(0, 0)", at: "(3.92, 3.67)", label: "1"}
+    - {arrow: "(0, 0)", at: "(4.92, 3.67)", label: "0"}
+    - {arrow: "(0, 0)", at: "(5.92, 3.67)", label: "0"}
+    - {arrow: "(0, 0)", at: "(6.92, 3.67)", label: "0"}
+    - {arrow: "(0, 0)", at: "(7.92, 3.67)", label: "0"}
+    - {arrow: "(0, 0)", at: "(8.92, 3.67)", label: "1"}
+    - {arrow: "(0, 0)", at: "(9.92, 3.67)", label: "0"}
+    - {arrow: "(0, 0)", at: "(5.6, 4.8)", label: "črka B"}
+    - {area: "(1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {arrow: "(0, 0)", at: "(-0.3, 4.8)", label: "mir", after: 1}
+    - {curve: "(2.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 2}
+    - {arrow: "(0, 0)", at: "(1.92, 3.67)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(1.55, 4.8)", label: "START", after: 2}
+    - {area: "(11.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 3}
+    - {curve: "(11.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 3}
+    - {arrow: "(0, 0)", at: "(10.92, 3.67)", label: "1", after: 3}
+    - {arrow: "(0, 0)", at: "(10.6, 4.8)", label: "STOP", after: 3}
+    - {area: "(13+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.2+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 3}
+    - {arrow: "(0, 0)", at: "(12.6, 4.8)", label: "mir", after: 3}
+    - {area: "(0(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 5}
+    - {curve: "(0(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 5}
+    - {arrow: "(0, 0)", at: "(0(2+4s)+0.45, 0.98)", label: "B", after: 5}
+    - {area: "(1(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 5}
+    - {curve: "(1(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 5}
+    - {arrow: "(0, 0)", at: "(1(2+4s)+0.45, 0.98)", label: "R", after: 5}
+    - {area: "(2(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 5}
+    - {curve: "(2(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 5}
+    - {arrow: "(0, 0)", at: "(2(2+4s)+0.45, 0.98)", label: "A", after: 5}
+    - {area: "(3(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 5}
+    - {curve: "(3(2+4s)+1+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), 1.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 5}
+    - {arrow: "(0, 0)", at: "(3(2+4s)+0.45, 0.98)", label: "T", after: 5}
+    - {curve: "(4, t)", t: [-0.15, 0.25], look: dark, after: 7}
+    - {arrow: "(0, 0)", at: "(3.25, 0.15)", label: "1 s", after: 7}
+    - {curve: "(8, t)", t: [-0.15, 0.25], look: dark, after: 7}
+    - {arrow: "(0, 0)", at: "(7.25, 0.15)", label: "2 s", after: 7}
+    - {curve: "(12, t)", t: [-0.15, 0.25], look: dark, after: 7}
+    - {arrow: "(0, 0)", at: "(11.25, 0.15)", label: "3 s", after: 7}
+  steps:
+  - say: |-
+      Računalnik vse hrani z ničlami in enicami. Ena taka ničla ali enica je **bit**. Vsaka črka je zapisana z osmimi biti. Na sliki je črka B: 01000010.
+
+      Drugemu računalniku želiš poslati besedo BRAT. Koliko bitov imajo vse štiri črke skupaj?
+    line: "4\\cdot8=@"
+    answer: "32"
+    hint: "Štiri črke, vsaka ima 8 bitov."
+    wrong: {"8": "Toliko jih ima ena črka. Beseda ima štiri.", "12": "Štirikrat po osem bitov: zmnoži, ne seštej."}
+    why: "Osmim bitom skupaj se reče **oktet**, tudi **bajt**. Ena črka je torej en oktet. Na sliki je levo od črke zdaj še trak »mir«, ta pride na vrsto takoj."
+    more: |-
+      Zakaj osem? Tak je dogovor. Z osmimi biti lahko zapišeš $2^8=256$ različnih znakov, to pa je dovolj za vse črke, številke in ločila.
+
+      Vsaka črka ima svoj zapis. B je na primer vedno 01000010. Kako do takega zapisa prideš, izveš v drugi nalogi. Tukaj bite samo šteješ:
+      $$\text{B}\;\;\text{R}\;\;\text{A}\;\;\text{T}$$
+      $$8+8+8+8=4\cdot8=32$$
+    check: "4*len(format(ord('B'), '08b'))"
+  - say: |-
+      Biti gredo po žici eden za drugim. Kadar nihče nič ne pošilja, je na žici ves čas 1. Na sliki je to polni trak na levi, »mir«.
+
+      Drugi računalnik mora opaziti, da se črka začenja. Zato prvi tik pred njo pošlje še en bit. Kakšen mora biti, da ga drugi opazi?
+    pick:
+    - {a: "1", why: "Na žici je že ves čas 1. Še ena enica bi bila videti čisto enako kot mir."}
+    - {a: "0", ok: true}
+    - {a: "Vseeno, 0 ali 1", why: "Opazi se samo sprememba. Kaj je na žici pred črko?"}
+    why: "Ko se 1 spremeni v 0, drugi računalnik ve: zdaj se začenja. To je **START bit**. Zdaj je tudi na sliki."
+    more: |-
+      Predstavljaj si luč, ki ves čas gori. Kako z njo nekomu poveš »zdaj«? Tako, da jo ugasneš. Če samo naprej gori, ne opazi nihče nič.
+
+      Na žici je enako. Mir je 1, zato je znak za začetek 0:
+      $$\dots1\;1\;1\;1\;\;\mathbf{0}\;\;\text{črka}$$
+      Brez tega bita bi nastala zmeda. Črka B se sicer začne z 0, veliko drugih pa se na žici začne z 1. Pri njih drugi računalnik ne bi vedel, kje se mir konča in črka začne.
+  - say: |-
+      Tudi za črko pride še en bit, vedno 1. Z njim je žica spet v miru, zato se bo naslednji START spet opazil. To je **STOP bit**.
+
+      Koliko bitov gre torej po žici za eno črko?
+    line: "\\text{START}+\\text{črka}+\\text{STOP}=@\\ \\text{bitov}"
+    answer: "10"
+    hint: "En bit spredaj, osem bitov črke, en bit zadaj."
+    wrong: {"8": "To je samo črka. Prištej še bit pred njo in bit za njo.", "9": "En bit manjka. Poleg črke gresta po žici START in STOP.", "3": "Toliko je delov. Črka ima 8 bitov."}
+    why: "Takemu paketu, od START do STOP, rečemo **okvir**. Na sliki je zdaj cel okvir črke B."
+    more: |-
+      Okvir črke B po delih:
+      $$\begin{array}{ccc}\text{START}&\text{črka B}&\text{STOP}\\0&01000010&1\end{array}$$
+      Preštej bite:
+      $$1+8+1=10$$
+      Zakaj mora biti STOP ravno 1? Če bi se okvir končal z 0 in bi takoj prišel nov START, ki je tudi 0, se na žici ne bi nič spremenilo. Začetka naslednje črke ne bi bilo videti.
+    check: "1+len(format(ord('B'), '08b'))+1"
+  - say: |-
+      Naša žica je zelo počasna: v eni sekundi gre po njej 20 bitov. To je njena **bitna hitrost**, zapišemo 20 bit/s.
+
+      Ena črka porabi 10 bitov. Koliko črk gre po žici v eni sekundi?
+    line: "\\frac{20}{10}=@\\ \\text{črk/s}"
+    answer: "2"
+    hint: "Koliko skupin po 10 bitov je v 20 bitih?"
+    wrong: {"2.5": "To je 20 deljeno z 8. Po žici gre za vsako črko 10 bitov.", "200": "Bite razdeliš med črke, torej deliš."}
+    why: "V nalogah piše **znaki na sekundo**. Znak je črka, številka, ločilo ali presledek."
+    more: |-
+      V eni sekundi gre po žici 20 bitov. Prvih 10 je okvir prve črke, drugih 10 okvir druge:
+      $$\frac{20\ \text{bitov na sekundo}}{10\ \text{bitov na črko}}=2\ \text{črki na sekundo}$$
+      Deliš z 10 in ne z 8, ker žica prenaša tudi START in STOP. Zanjo so vsi biti enaki.
+    check: "Rational(20, 1+8+1)"
+  - say: |-
+      START in STOP sta potrebna, a o sporočilu ne povesta nič. Zanima nas, koliko bitov na sekundo je res od črk.
+
+      V sekundi prideta 2 črki, vsaka ima 8 svojih bitov. Koliko je to?
+    line: "2\\cdot8=@\\ \\mathrm{bit/s}"
+    answer: "16"
+    hint: "Dvakrat po osem."
+    wrong: {"20": "To so vsi biti na žici. START in STOP ne štejeta.", "18": "Na vsako črko odpadeta dva bita, START in STOP."}
+    why: "To je **koristna hitrost**, reče se ji tudi **efektivna**. Hitreje jo dobiš z ulomkom: od vsakih 10 bitov je koristnih 8, torej $20\\cdot\\frac8{10}=16$. Spodaj na sliki je zdaj cela beseda."
+    more: |-
+      V eni sekundi gresta po žici dva okvira:
+      $$\underbrace{1+8+1}_{\text{prva črka}}+\underbrace{1+8+1}_{\text{druga črka}}=20$$
+      Štirje biti so START in STOP. Ostane:
+      $$20-4=16$$
+      Isto dobiš z ulomkom. V vsakem okviru je koristnih 8 bitov od 10:
+      $$20\cdot\frac8{10}=\frac{160}{10}=16\ \mathrm{bit/s}$$
+      Ta ulomek dela pri vsaki hitrosti, zato si ga zapomni.
+    check: "20*Rational(8, 1+8+1)"
+  - say: "Zdaj cela beseda BRAT. Zanima nas, koliko časa potuje, zato najprej preštej vse bite na žici. Štiri črke, vsaka v svojem okviru. Koliko bitov je to?"
+    line: "4\\cdot10=@"
+    answer: "40"
+    hint: "Štirje okviri po 10 bitov."
+    wrong: {"32": "To so samo biti črk. Po žici gredo celi okviri, vsak ima 10 bitov.", "14": "Štirikrat po deset: zmnoži, ne seštej."}
+    more: |-
+      Koristnih bitov je 32, to že veš. Za čas pa so pomembni vsi biti, ker mora vsak po žici.
+
+      Vsaka črka dobi svoj START in svoj STOP:
+      $$4\cdot(1+8+1)=4\cdot10=40$$
+      Na sliki je vsak pravokotnik spodaj en tak okvir.
+    check: "len('BRAT')*(1+8+1)"
+  - say: "Po žici gre 20 bitov vsako sekundo. Koliko sekund potrebuje 40 bitov?"
+    line: "t=\\frac{40}{20}=@\\ \\mathrm{s}"
+    answer: "2"
+    hint: "V prvi sekundi gre 20 bitov. Koliko jih še ostane?"
+    wrong: {"2.5": "To je 40 deljeno s 16. Koristna hitrost šteje samo bite črk, v 40 bitih pa sta tudi START in STOP.", "1.6": "To je 32 deljeno z 20. Po žici gre vseh 40 bitov.", "1/2": "Ulomek je obrnjen: bite deliš s hitrostjo.", "800": "Bite deliš s hitrostjo, ne množiš."}
+    why: "Čas je število bitov, deljeno s hitrostjo. Oboje mora šteti iste bite. Na sliki so spodaj zdaj tudi sekunde."
+    more: |-
+      Enako je kot pri poti. Če prevoziš 40 km s hitrostjo 20 km/h, rabiš 2 uri:
+      $$t=\frac{\text{pot}}{\text{hitrost}}=\frac{40}{20}=2$$
+      Pri žici je namesto poti število bitov:
+      $$t=\frac{\text{vsi biti}}{\text{bitna hitrost}}=\frac{40}{20}=2\ \mathrm{s}$$
+      Preveri še po drugi poti. Žica prenese 2 črki na sekundo, črke pa so štiri:
+      $$\frac42=2\ \mathrm{s}$$
+    check: "Rational(len('BRAT')*(1+8+1), 20)"
+  - say: |-
+      Računalnik lahko med dvema črkama malo počaka. Takrat je na žici mir. Povleci drsnik pod sliko: biti so enako hitri, beseda pa traja dlje.
+
+      S štoparico nameriš 2,5 s. Koliko črk na sekundo je v resnici prišlo?
+    line: "\\frac{4}{2{,}5}=@\\ \\text{črk/s}"
+    answer: "1.6"
+    hint: "Ulomek razširi z 2, dobiš $\\frac85$."
+    wrong: {"10": "Število črk deliš s časom, ne množiš.", "2": "To velja brez premorov, ko beseda traja 2 s. Zdaj traja 2,5 s.", "0.625": "Ulomek je obrnjen: črke deliš s časom.", "16": "To so biti na sekundo. Tu šteješ črke.", "2.5": &cas "2,5 s je čas. Izračunaj, koliko je 4 deljeno z 2,5.", "4/2,5": *cas}
+    why: "Brez premorov bi prišli 2 črki na sekundo, s premori pa samo 1,6. To je vse, kar rabiš za prvo nalogo: biti na znak, koristna hitrost, čas in meritev. Tam je samo več znakov."
+    more: |-
+      Po računu bi beseda trajala 2 s, štoparica pa pokaže 2,5 s. Pol sekunde je torej šlo za premore:
+      $$2{,}5-2=0{,}5\ \mathrm{s}$$
+      Med štirimi črkami so trije premori. Skupaj trajajo pol sekunde.
+
+      »Črke na sekundo« pomeni, da število črk deliš s časom. Vzemi čas, ki je v resnici minil:
+      $$\frac4{2{,}5}$$
+      Da se znebiš vejice, zgoraj in spodaj pomnoži z 2:
+      $$\frac{4\cdot2}{2{,}5\cdot2}=\frac85=1{,}6$$
+      To je manj od 2, kar je prav: med premori ne pride nobena črka.
+    check: "len('BRAT')/Rational(5,2)"
 tasks:
-- paper: "Vaja 4, naloge B, D in E (starih izpitov ni v gradivu)"
+- paper: "Vaja 4, naloge B, D, E in F (čas 90 s je dodan, starih izpitov ni v gradivu)"
   name: Čas prenosa datoteke
   ask: |-
     Dva računalnika povežeš prek RS-232 in nastaviš **1200,8,N,1**. Pošlješ datoteko dolžine 10 kB (1 kB = 1024 oktetov).
@@ -16,90 +198,195 @@ tasks:
     c) Izračunaj čas prenosa.
 
     d) S štoparico nameriš 90 s. Koliko znakov na sekundo je šlo v resnici skozi in zakaj manj od izračunanega?
+  plain: "**RS-232** je dogovor, kako dva računalnika po žicah pošiljata bite. Kam priključiš žice, koliko bitov datoteke pride skozi vsako sekundo (**koristna hitrost**) in koliko časa traja vse skupaj? **1200,8,N,1** so nastavitve: hitrost in oblika okvira. Na koncu račun primerjaš s štoparico."
   idea: "Nastavljena hitrost šteje **vse** bite na žici, datoteka pa je samo del njih. Najprej zato ugotovi, koliko bitov na žici stane en znak. Od tam naprej je vse le množenje in deljenje."
   figure:
-    box: [-1, 11, -3, 6]
+    box: [0, 12, 0, 10.5]
     axes: ["", ""]
-    note: "Zgoraj vezava, na sredini en znak na žici, spodaj časa prenosa (10 s na enoto)."
+    note: "Zgoraj so priključki obeh računalnikov, pod njimi en znak na žici. Čisto spodaj bo čas."
     items:
-    - {point: "(1, 5.3)", label: TXD}
-    - {point: "(1, 4.3)", label: RXD}
-    - {point: "(1, 3.3)", label: GND}
-    - {point: "(9, 5.3)", label: TXD}
-    - {point: "(9, 4.3)", label: RXD}
-    - {point: "(9, 3.3)", label: GND}
-    - {curve: "(1+8t, 3.3)", t: [0, 1], look: dark}
-    - {curve: "(1+8t, 5.3-t)", t: [0, 1], look: main, after: 1}
-    - {curve: "(1+8t, 4.3+t)", t: [0, 1], look: main, after: 1}
-    - {area: "(0+1(abs(t)-abs(t-1)-abs(t-2)+abs(t-3))/2, 1+1(abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 2}
-    - {area: "(9+1(abs(t)-abs(t-1)-abs(t-2)+abs(t-3))/2, 1+1(abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 2}
-    - {curve: "(1, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(2, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(3, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(4, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(5, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(6, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(7, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(8, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(9, t)", t: [1, 2], look: soft, after: 2}
-    - {curve: "(t, 1)", t: [0, 10], look: dark, after: 2}
-    - {curve: "(t, 2)", t: [0, 10], look: dark, after: 2}
-    - {point: "(0.1, 2.25)", label: START, after: 2}
-    - {point: "(3.4, 2.25)", label: "8 podatkovnih", after: 2}
-    - {point: "(9.1, 2.25)", label: STOP, after: 2}
-    - {area: "(0+8.533(abs(t)-abs(t-1)-abs(t-2)+abs(t-3))/2, -1+0.6(abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 5}
-    - {point: "(8.533, -0.7)", label: "račun", after: 5}
-    - {curve: "(6.827, t)", t: [-1.2, -0.2], look: dash, after: 5}
-    - {area: "(0+9(abs(t)-abs(t-1)-abs(t-2)+abs(t-3))/2, -2.4+0.6(abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 6}
-    - {point: "(9, -2.1)", label: "izmerjeno", after: 6}
-  final: {answer: "256/3", also: ["85.3"], line: "\\text{c)}\\quad t=@\\ \\mathrm{s}"}
+    - {point: "(2.6, 9)", label: TXD, side: left}
+    - {point: "(2.6, 8)", label: RXD, side: left}
+    - {point: "(2.6, 7)", label: GND, side: left}
+    - {point: "(9.4, 9)", label: TXD}
+    - {point: "(9.4, 8)", label: RXD}
+    - {point: "(9.4, 7)", label: GND}
+    - {curve: "(t, 7)", t: [2.6, 9.4], look: dark}
+    - {curve: "(2.6+6.8t, 9-t)", t: [0, 1], look: main, after: 1}
+    - {curve: "(2.6+6.8t, 8+t)", t: [0, 1], look: main, after: 1}
+    - {arrow: "(0, 0)", at: "(1.1, 9.8)", label: "PC 1"}
+    - {arrow: "(0, 0)", at: "(9.1, 9.8)", label: "PC 2"}
+    - {curve: "(6+2.828(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(3, t)", t: [4, 5], look: soft}
+    - {curve: "(4, t)", t: [4, 5], look: soft}
+    - {curve: "(5, t)", t: [4, 5], look: soft}
+    - {curve: "(6, t)", t: [4, 5], look: soft}
+    - {curve: "(7, t)", t: [4, 5], look: soft}
+    - {curve: "(8, t)", t: [4, 5], look: soft}
+    - {curve: "(9, t)", t: [4, 5], look: soft}
+    - {arrow: "(0, 0)", at: "(3.3, 5.05)", label: "8 bitov znaka"}
+    - {curve: "(1.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 2}
+    - {arrow: "(0, 0)", at: "(0.92, 3.97)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(0.35, 5.05)", label: "START", after: 2}
+    - {area: "(10.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {curve: "(10.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), 4.5+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 2}
+    - {arrow: "(0, 0)", at: "(9.92, 3.97)", label: "1", after: 2}
+    - {arrow: "(0, 0)", at: "(9.7, 5.05)", label: "STOP", after: 2}
+    - {area: "(4.266+3.017(abs(cos t+0.7071)-abs(cos t-0.7071)), 2.15+0.247(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 6}
+    - {arrow: "(0, 0)", at: "(8.3, 1.75)", label: "račun 85,3 s", after: 6}
+    - {curve: "(6.827, t)", t: [1.6, 2.7], look: dash, after: 6}
+    - {area: "(4.5+3.182(abs(cos t+0.7071)-abs(cos t-0.7071)), 0.85+0.247(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 7}
+    - {arrow: "(0, 0)", at: "(8.8, 0.45)", label: "meritev 90 s", after: 7}
+  final:
+    answer: "256/3"
+    also: ["85.3", "85"]
+    line: "\\text{c)}\\quad t=@\\ \\mathrm{s}"
+    wrong: {"1024/15": &t8 "Tu je vsak znak vreden le 8 bitov. Pri 8N1 jih je 10.", "68.3": *t8, "68": *t8, "320/3": &t960 "To je deljeno z 960. Če šteješ vse bite, deli z 1200.", "106.7": *t960, "107": *t960}
   steps:
-  - say: "**RS-232** pošilja bite enega za drugim po eni žici. TXD je priključek za oddajo, RXD za sprejem, GND je skupna masa. Kam gre TXD prvega računalnika?"
+  - say: |-
+      Začni pri a). Žice med napravama in dogovor, kako gredo po njih biti, so skupaj **vodilo**. Vsak računalnik ima tri priključke. **TXD** oddaja, **RXD** sprejema, **GND** ali masa je skupna ničla, od katere obe strani merita napetost.
+
+      Kam povežeš TXD prvega računalnika?
     pick:
     - {a: "Na TXD drugega računalnika", why: "Potem oba oddajata na isto žico, sprejema pa nihče. Kar eden oddaja, mora drugi sprejemati."}
     - {a: "Na RXD drugega računalnika", ok: true}
-    - {a: "Na GND drugega računalnika", why: "GND je skupna masa. Ta gre naravnost, GND na GND."}
-    why: "Kabel s prekrižanima TXD in RXD se imenuje **null-modem**. To ime na vaji vpišeš."
-  - say: "Zdaj en znak. V zapisu 8,N,1 je 8 podatkovnih bitov, N pomeni brez **paritetnega bita**, 1 pa en **STOP bit**. Pred vsakim znakom je še en bit, ki ga zapis zamolči. Koliko bitov gre na žico?"
+    - {a: "Na GND drugega računalnika", why: "GND je skupna ničla. Ta gre naravnost, GND na GND."}
+    why: "Modri žici na sliki se križata. Tak kabel se imenuje **null-modem** in to ime na vaji vpišeš."
+    more: |-
+      Predstavljaj si dva telefona. Kar eden govori v mikrofon, mora drugi slišati v slušalki. Če zvežeš mikrofon z mikrofonom, se nihče ne sliši.
+
+      TXD je mikrofon, RXD je slušalka. Zato:
+      $$\begin{array}{ccc}\text{PC 1}&&\text{PC 2}\\\hline\text{TXD}&\to&\text{RXD}\\\text{RXD}&\leftarrow&\text{TXD}\\\text{GND}&-&\text{GND}\end{array}$$
+      Masa GND gre naravnost. Brez nje strani ne bi imeli iste ničle in napetosti ne bi mogli primerjati.
+
+      Na vaji vpišeš tudi številke nožic (pinov) v priključku: RXD je 2, TXD je 3, GND je 5.
+  - say: |-
+      Zdaj b). Najprej ugotovi, koliko bitov porabi en znak. Nastavitev 1200,8,N,1 beri po vrsti: 1200 bitov na sekundo, 8 bitov za znak, N pomeni »brez dodatnega bita za iskanje napak« (angleško »none«), 1 je en STOP bit.
+
+      Enega bita zapis ne omeni, ker je zraven vedno. Koliko bitov gre na žico za en znak?
     line: "n=@\\ \\text{bitov na znak}"
     answer: "10"
-    hint: "START + 8 podatkovnih + STOP."
-    wrong: {"8": "To so samo podatki. Dodaj bita, ki označita začetek in konec.", "9": "Manjka **START bit**. V zapisu ga ni, na žici pa je vedno."}
+    hint: "START + 8 bitov znaka + STOP."
+    wrong: {"8": "To je samo znak. Dodaj bita, ki označita začetek in konec.", "9": "Manjka **START bit**. V zapisu ga ni, na žici pa je vedno.", "11": "Bita za iskanje napak tu ni, to pove N."}
+    why: "Kratko temu rečemo **8N1**. Bit za iskanje napak je **paritetni bit**, spoznaš ga v drugi nalogi."
+    more: |-
+      Nastavitev po delih:
+      $$\begin{array}{rl}1200&\text{bitov na sekundo}\\8&\text{bitov za znak}\\\text{N}&\text{brez paritetnega bita}\\1&\text{en STOP bit}\end{array}$$
+      START bita ni v seznamu, ker ga ne moreš izklopiti. Brez njega drugi računalnik ne bi opazil, da se znak začenja.
+
+      Črka $n$ je tu število bitov na znak:
+      $$n=1+8+0+1=10$$
+      Nastavitvi morata biti na obeh računalnikih enaki. Če nista, drugi dobi nesmiselne znake ali nič.
     check: "1+8+0+1"
-  - say: "**Koristna (efektivna) hitrost** šteje samo podatkovne bite. Na žici je 1200 bit/s, podatkov pa je le 8 od vsakih 10."
+  - say: |-
+      Po žici gre 1200 bitov na sekundo. Koristni so samo tisti, ki so v datoteki: 8 od vsakih 10. START in STOP sproti odpadeta.
+
+      Koliko koristnih bitov pride skozi vsako sekundo? Mali k v $v_k$ pomeni koristna.
     line: "v_k=@\\ \\mathrm{bit/s}"
     answer: "960"
     hint: "$1200\\cdot\\frac{8}{10}$"
     wrong: {"1200": "To je hitrost vseh bitov, tudi START in STOP.", "120": "To so znaki na sekundo. Vsak nosi 8 koristnih bitov.", "1500": "Ulomek je obrnjen. Koristnih bitov je manj kot vseh."}
+    why: "Del b) je končan. Datoteka potuje, kot da bi bila hitrost 960 bit/s."
+    more: |-
+      Enako kot pri besedi BRAT. Tam je bilo $20\cdot\frac8{10}=16$, tu je samo hitrost druga:
+      $$v_k=1200\cdot\frac8{10}$$
+      Najprej deli z 10, potem množi z 8:
+      $$1200:10=120$$
+      $$120\cdot8=960\ \mathrm{bit/s}$$
+      Vmesna številka 120 ni naključna. To so znaki na sekundo, in še prav bo prišla.
     check: "1200*Rational(8,1+8+0+1)"
-  - say: "Koliko bitov gre na žico za celo datoteko? En oktet je en znak. Napišeš lahko tudi kar račun, na primer 3*1024*5, število pa brez presledka in pike za tisočice."
-    line: "N=@\\ \\text{bitov}"
+  - say: |-
+      Pri c) iščeš čas. Čas je število vseh bitov, deljeno s hitrostjo, zato najprej preštej bite. Začni z znaki.
+
+      Datoteka ima 10 kB. B je oktet, torej en znak. Kilo tu ne pomeni 1000, ampak 1024, tako piše v nalogi. Koliko znakov ima datoteka? Število napiši brez pike.
+    line: "10\\cdot1024=@\\ \\text{znakov}"
+    answer: "10240"
+    hint: "Pri množenju z 10 na koncu dodaš ničlo."
+    wrong: {"10000": "Pri velikosti datoteke je 1 kB = 1024 oktetov.", "10.24": "Napiši brez pike za tisočice.", "81920": "To so že biti. Tu šteješ znake."}
+    more: |-
+      Zakaj 1024? Računalnik šteje v dvojkah in $2^{10}=1024$ je blizu tisoč. Zato pri velikosti datotek kilo pogosto pomeni 1024:
+      $$1\ \mathrm{kB}=1024\ \text{oktetov}$$
+      Datoteka ima torej:
+      $$10\cdot1024=10\,240\ \text{oktetov}$$
+      En oktet je osem bitov, to pa je v tej datoteki ravno en znak. Znakov je zato prav tako 10 240.
+
+      Pri hitrosti pa kilo pomeni navadnih 1000. Če v nalogi piše 9,6 kbit/s, je to 9600 bit/s.
+    check: "10*2**10"
+  - say: "Vsak znak gre po žici v svojem okviru, torej stane 10 bitov. Koliko bitov gre po žici za celo datoteko?"
+    line: "\\text{vsi biti}=@\\ \\text{bitov}"
     answer: "102400"
-    hint: "Število znakov je $10\\cdot1024$, vsak pa stane 10 bitov."
-    wrong: {"81920": "Vsak znak stane 10 bitov, ne 8. START in STOP potujeta z vsakim znakom.", "100000": "Pri velikosti datoteke je 1 kB = 1024 oktetov.", "10240": "To so znaki. Pomnoži še z biti na znak.", "102*400": "Presledek pomeni krat. Napiši število skupaj.", "102.4": "Napiši brez pike za tisočice."}
+    hint: "$10\\,240\\cdot10$"
+    wrong: {"81920": "Vsak znak stane 10 bitov, ne 8. START in STOP potujeta z vsakim znakom.", "100000": "Pri velikosti datoteke je 1 kB = 1024 oktetov.", "1024": "Množiš z 10, ne deliš.", "102.4": "Napiši brez pike za tisočice."}
+    more: |-
+      Isti račun kot pri besedi BRAT: število znakov krat biti na znak.
+      $$10\,240\cdot10=102\,400\ \text{bitov}$$
+      V sami datoteki je samo $10\,240\cdot8=81\,920$ bitov. Ostalih 20 480 je START in STOP. To je petina vsega, kar gre po žici.
     check: "10*2**10*(1+8+1)"
-  - say: "Čas je število bitov, deljeno s hitrostjo na žici. Zapiši na dve decimalki ali pusti ulomek."
-    line: "t=\\frac{N}{1200}=@\\ \\mathrm{s}"
+  - say: "Zdaj čas: vsi biti na žici, deljeno s hitrostjo na žici. Zapiši na dve decimalki ali pusti ulomek."
+    line: "t=\\frac{\\text{vsi biti}}{1200}=@\\ \\mathrm{s}"
     answer: "256/3"
-    also: ["85.3"]
-    hint: "$\\frac{102\\,400}{1200}$"
-    wrong: {"1024/15": "Tu je vsak znak vreden le 8 bitov. Pri 8N1 jih je 10.", "320/3": "To je deljeno z 960. Če šteješ vse bite, deli z 1200.", "128/15": "To so znaki, deljeni z biti na sekundo. Vzemi bite."}
-    why: "Črtkana črta na sliki je 68 s: toliko bi trajali goli podatki. To številko najdeš v vaji 8, kjer piše »brez režije«. Ko naloga omenja 8N1, šteješ vseh 10 bitov."
+    also: ["85.3", "85"]
+    hint: "$\\frac{102\\,400}{1200}=\\frac{1024}{12}$"
+    wrong: {"1024/15": *t8, "68.3": *t8, "68": *t8, "320/3": *t960, "106.7": *t960, "107": *t960, "128/15": &tz "To so znaki, deljeni z biti na sekundo. Vzemi bite.", "8.5": *tz}
+    why: "Na sliki je modri trak dolg 85,3 s. Črtkana črta je pri 68 s: toliko bi trajalo brez START in STOP."
+    more: |-
+      Vstavi vse bite in pokrajšaj dve ničli zgoraj in spodaj:
+      $$t=\frac{102\,400}{1200}=\frac{1024}{12}$$
+      Pokrajšaj še s 4:
+      $$t=\frac{256}{3}$$
+      Deli na roko. $3\cdot85=255$, ostane 1, torej še tretjina:
+      $$t=85\tfrac13\approx85{,}33\ \mathrm{s}$$
+      Preveri po drugi poti. Žica prenese 120 znakov na sekundo, znakov pa je 10 240:
+      $$\frac{10\,240}{120}\approx85{,}33\ \mathrm{s}$$
+      V vaji 8 piše za enako datoteko 68,2 s, ker je tam račun »brez režije«. Režija so dodatni biti, tu START in STOP. Ko naloga omenja 8N1, jih šteješ zraven.
     check: "Rational(10*1024*(1+8+1), 1200)"
-  - say: "Zdaj meritev. V 90 s je prišla cela datoteka. Koliko **znakov** na sekundo je to?"
+  - say: |-
+      Ostane d). Štoparica pokaže 90 s, več od izračuna. V tem času je prišla cela datoteka.
+
+      Koliko **znakov** na sekundo je to? Mali z v $v_z$ pomeni znaki. Rezultat lahko zaokrožiš na celo število.
     line: "v_z=@\\ \\mathrm{znakov/s}"
     answer: "1024/9"
-    also: ["113.8", "114", "113.7", "113.77"]
-    hint: "Znakov je $10\\cdot1024$, čas pa je izmerjeni, ne izračunani."
-    wrong: {"10240/9": "To je resnična **bitna** hitrost, tudi ta gre v tabelo. Za znake deli število znakov.", "120": "To velja za izračunani čas. Vzemi izmerjenih 90 s.", "8192/9": "To so koristni biti na sekundo. Vprašanje je po znakih."}
+    also: ["113.8", "114", "113", "113.7", "113.77"]
+    hint: "Znakov je 10 240, čas pa je izmerjeni, ne izračunani."
+    wrong: {"10240/9": &vb "To je resnična **bitna** hitrost, tudi ta gre v tabelo na vaji. Za znake deli število znakov.", "1137.8": *vb, "1138": *vb, "120": "To velja za izračunani čas. Vzemi izmerjenih 90 s.", "8192/9": &vk "To so koristni biti na sekundo. Vprašanje je po znakih.", "910.2": *vk, "910": *vk}
+    why: "Na sliki je izmerjeni čas pod izračunanim. Malo daljši je."
+    more: |-
+      Število znakov poznaš iz četrtega koraka, čas pa s štoparice:
+      $$v_z=\frac{10\,240}{90}=\frac{1024}{9}$$
+      Deli na roko. $9\cdot113=1017$, ostane 7:
+      $$v_z=113\tfrac79\approx113{,}8\ \text{znakov na sekundo}$$
+      V tabelo na vaji vpišeš še resnično bitno hitrost. Tam namesto znakov vzameš vse bite:
+      $$\frac{102\,400}{90}\approx1138\ \mathrm{bit/s}$$
     check: "Rational(10*1024, 90)"
-  - say: "Račun da 120 znakov na sekundo, meritev manj. Kaj je najverjetnejši razlog?"
+  - say: "Po računu bi šlo skozi $1200:10=120$ znakov na sekundo, v resnici jih je bilo skoraj 114. Kaj je najverjetnejši razlog?"
     pick:
     - {a: "V računu manjkata START in STOP bit", why: "Oba sta že v 10 bitih na znak. Poglej, kaj se dogaja med enim in drugim okvirom."}
-    - {a: "Biti potujejo počasneje od 1200 bit/s", why: "Dolžino bita določa nastavitev in je stalna. Če bi se spremenila, bi sprejemnik bral napačne bite."}
+    - {a: "Biti potujejo počasneje od 1200 bit/s", why: "Kako dolg je en bit, določa nastavitev. Če bi se med prenosom spremenil, bi drugi računalnik bral napačne bite."}
     - {a: "Med posameznimi znaki so premori", ok: true}
-    why: "Pri asinhronem prenosu se naslednji znak lahko začne kadarkoli. Drugi razlog: štoparico ročno sprožiš in ustaviš."
-- paper: "Predavanje P3a, str. 15 (prenos črke J)"
+    why: "Naslednji znak se lahko začne kadarkoli, zato so vmes premori. Takemu prenosu rečemo **asinhron**. Vaja zahteva dva razloga. Drugi je štoparica: sprožiš in ustaviš jo ročno."
+    more: |-
+      To je ista zgodba kot pri besedi BRAT in drsniku. Biti so enako dolgi, med okviri pa je včasih kratek mir.
+
+      Koliko premora je bilo skupaj?
+      $$90-85{,}3=4{,}7\ \mathrm{s}$$
+      Razdeljeno na 10 240 znakov je to manj kot pol milisekunde na znak. Posameznega premora ne opaziš, skupaj pa se poznajo.
+  written: |-
+    a) TXD povežem z RXD, RXD s TXD, GND z GND. Oddajna in sprejemna linija se križata, to je kabel **null-modem**.
+
+    b) 8N1, en znak na žici:
+    $$1\ \text{START}+8+1\ \text{STOP}=10\ \text{bitov}$$
+    Koristna hitrost:
+    $$v_k=1200\cdot\tfrac8{10}=960\ \mathrm{bit/s}$$
+    c) Število znakov (1 oktet = 1 znak):
+    $$10\cdot1024=10\,240$$
+    Vseh bitov na žici:
+    $$10\,240\cdot10=102\,400$$
+    Čas prenosa:
+    $$t=\frac{102\,400}{1200}\approx85{,}3\ \mathrm{s}$$
+    d) Resnična hitrost prenosa znakov:
+    $$v_z=\frac{10\,240}{90}\approx113{,}8\ \text{znakov/s}$$
+    Po izračunu bi jih bilo $\frac{1200}{10}=120$. Resnična hitrost je manjša, ker so **pri asinhronem prenosu med znaki možni premori**. Nekaj napake doda tudi ročno merjenje s štoparico.
+- paper: "Po predavanju P3a, str. 15 (prenos črke J), nastavitev 8E1 je dodana, vprašanja tudi"
   name: Okvir za črko J
   ask: |-
     Prek RS-232 pošlješ črko J. V tabeli ASCII, kjer ima vsak znak svojo številko, je na 74. mestu. Nastavitev je **9600 bit/s, 8E1**, na žici sta napetosti $+12$ V in $-12$ V.
@@ -111,111 +398,268 @@ tasks:
     c) Koliko časa traja okvir?
 
     d) Kaj sprejemnik opazi, če se med prenosom pokvari en podatkovni bit?
+  plain: "Kateri biti gredo po žici, ko pošlješ J, in kdaj je napetost zgoraj, kdaj spodaj? V **8E1** je namesto N črka E: okvir ima še en bit za iskanje napak. **Podatkovni biti** so biti črke. »Brez ure« pomeni, da nobena dodatna žica ne pove, kdaj je na vrsti nov bit."
   idea: "Vse skupaj so štirje koščki v stalnem vrstnem redu: **START, podatki, pariteta, STOP**. Točke se izgubijo na dveh mestih: podatki gredo na žico od zadaj naprej, napetost pa je obrnjena na glavo."
   figure:
-    box: [-1, 12, -3, 3]
+    box: [-1.6, 12.4, -4.7, 1.9]
     axes: [t, U]
     slide: {name: s, from: 0, to: 11, start: 0.2, label: "čas v dolžinah bita"}
-    note: "Vsak stolpec je en bit, spodaj je njegova logična vrednost."
+    note: "Vsak stolpec je en bit. Zgoraj je prostor za napetost, spodaj za bite."
     items:
-    - {curve: "(0, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(1, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(2, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(3, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(4, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(5, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(6, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(7, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(8, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(9, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(10, t)", t: [-1.3, 1.3], look: dash}
-    - {curve: "(11, t)", t: [-1.3, 1.3], look: dash}
-    - {point: "(1.08, -2)", label: "0", after: 2}
-    - {point: "(2.08, -2)", label: "1", after: 2}
-    - {point: "(3.08, -2)", label: "0", after: 2}
-    - {point: "(4.08, -2)", label: "1", after: 2}
-    - {point: "(5.08, -2)", label: "0", after: 2}
-    - {point: "(6.08, -2)", label: "0", after: 2}
-    - {point: "(7.08, -2)", label: "1", after: 2}
-    - {point: "(8.08, -2)", label: "0", after: 2}
-    - {point: "(9.08, -2)", label: "1", after: 3}
-    - {point: "(0.08, -2)", label: "0", after: 4}
-    - {point: "(10.08, -2)", label: "1", after: 4}
-    - {point: "(0.08, 2)", label: START, after: 4}
-    - {point: "(9.08, 2)", label: P, after: 4}
-    - {point: "(10.05, 2)", label: STOP, after: 4}
+    - {curve: "(0, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(1, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(2, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(3, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(4, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(5, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(6, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(7, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(8, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(9, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(10, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(11, t)", t: [-1.35, 1.35], look: dash}
+    - {curve: "(5.5+3.889(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft}
+    - {curve: "(1, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(2, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(3, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(4, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(5, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(6, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(7, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(8, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(9, t)", t: [-3.6, -2.6], look: soft}
+    - {curve: "(10, t)", t: [-3.6, -2.6], look: soft}
+    - {area: "(2.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {area: "(4.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {area: "(7.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 2}
+    - {arrow: "(0, 0)", at: "(0.92, -3.63)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(1.92, -3.63)", label: "1", after: 2}
+    - {arrow: "(0, 0)", at: "(2.92, -3.63)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(3.92, -3.63)", label: "1", after: 2}
+    - {arrow: "(0, 0)", at: "(4.92, -3.63)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(5.92, -3.63)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(6.92, -3.63)", label: "1", after: 2}
+    - {arrow: "(0, 0)", at: "(7.92, -3.63)", label: "0", after: 2}
+    - {arrow: "(0, 0)", at: "(0.8, -4.65)", label: "b₀", after: 2}
+    - {arrow: "(0, 0)", at: "(7.8, -4.65)", label: "b₇", after: 2}
+    - {area: "(9.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 3}
+    - {arrow: "(0, 0)", at: "(8.92, -3.63)", label: "1", after: 3}
+    - {arrow: "(0, 0)", at: "(8.92, -2.45)", label: "P", after: 3}
+    - {arrow: "(0, 0)", at: "(-0.08, -3.63)", label: "0", after: 4}
+    - {area: "(10.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 4}
+    - {arrow: "(0, 0)", at: "(9.92, -3.63)", label: "1", after: 4}
+    - {arrow: "(0, 0)", at: "(-0.85, -2.45)", label: "START", after: 4}
+    - {arrow: "(0, 0)", at: "(9.72, -2.45)", label: "STOP", after: 4}
+    - {arrow: "(0, 0)", at: "(-1.6, 0.85)", label: "+12", after: 5}
+    - {arrow: "(0, 0)", at: "(-1.6, -1.2)", label: "−12", after: 5}
     - {curve: "(t, -1)", t: [-1, 0], look: main, after: 5}
-    - {curve: "(t, 1)", t: [0, 2], look: main, after: 5}
     - {curve: "(0, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, -1)", t: [2, 3], look: main, after: 5}
-    - {curve: "(2, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, 1)", t: [3, 4], look: main, after: 5}
-    - {curve: "(3, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, -1)", t: [4, 5], look: main, after: 5}
-    - {curve: "(4, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, 1)", t: [5, 7], look: main, after: 5}
-    - {curve: "(5, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, -1)", t: [7, 8], look: main, after: 5}
-    - {curve: "(7, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, 1)", t: [8, 9], look: main, after: 5}
-    - {curve: "(8, t)", t: [-1, 1], look: main, after: 5}
-    - {curve: "(t, -1)", t: [9, 12], look: main, after: 5}
-    - {curve: "(9, t)", t: [-1, 1], look: main, after: 5}
-    - {point: "(s, -1+2arctan(999s)/pi-2arctan(999(s-2))/pi+2arctan(999(s-3))/pi-2arctan(999(s-4))/pi+2arctan(999(s-5))/pi-2arctan(999(s-7))/pi+2arctan(999(s-8))/pi-2arctan(999(s-9))/pi)", label: "branje", after: 6}
-  final: {answer: "(0, 01010010, 1, 1)", line: "\\text{START, podatki, P, STOP}=@"}
+    - {curve: "(t, 1)", t: [0, 1], look: main, after: 5}
+    - {curve: "(t, 1)", t: [0, 2], look: main, after: 6}
+    - {curve: "(t, -1)", t: [2, 3], look: main, after: 6}
+    - {curve: "(2, t)", t: [-1, 1], look: main, after: 6}
+    - {curve: "(t, 1)", t: [3, 4], look: main, after: 6}
+    - {curve: "(3, t)", t: [-1, 1], look: main, after: 6}
+    - {curve: "(t, -1)", t: [4, 5], look: main, after: 6}
+    - {curve: "(4, t)", t: [-1, 1], look: main, after: 6}
+    - {curve: "(t, 1)", t: [5, 7], look: main, after: 6}
+    - {curve: "(5, t)", t: [-1, 1], look: main, after: 6}
+    - {curve: "(t, -1)", t: [7, 8], look: main, after: 6}
+    - {curve: "(7, t)", t: [-1, 1], look: main, after: 6}
+    - {curve: "(t, 1)", t: [8, 9], look: main, after: 6}
+    - {curve: "(8, t)", t: [-1, 1], look: main, after: 6}
+    - {curve: "(t, -1)", t: [9, 12], look: main, after: 6}
+    - {curve: "(9, t)", t: [-1, 1], look: main, after: 6}
+    - {point: "(s, -1+2arctan(999s)/pi-2arctan(999(s-2))/pi+2arctan(999(s-3))/pi-2arctan(999(s-4))/pi+2arctan(999(s-5))/pi-2arctan(999(s-7))/pi+2arctan(999(s-8))/pi-2arctan(999(s-9))/pi)", label: "branje", after: 7}
+  final:
+    answer: "(0, 01010010, 1, 1)"
+    also: ["(0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1)"]
+    line: "\\begin{aligned}&(\\text{START},\\;b_0\\dots b_7,\\;P,\\;\\text{STOP})\\\\&=@\\end{aligned}"
+    wrong: {"00101001011": &deli "Okvir napiši po delih, med njimi vejice: START, osem bitov, P, STOP. Preveri, da noben del ne manjka.", "0 01010010 1 1": *deli, "(0, 01001010, 1, 1)": &papir "Podatki so v vrstnem redu s papirja. Na žico gre najprej čisto desni bit.", "(0, 101*10, 1, 1)": &skupaj "Osem podatkovnih bitov napiši skupaj, brez presledka."}
   steps:
-  - say: "74 zapiši dvojiško z osmimi biti. Piši jih skupaj, brez presledkov."
+  - say: |-
+      Začni z biti črke. J ima številko 74, ti pa jo zapišeš z osmimi biti. Mesta so od leve vredna 128, 64, 32, 16, 8, 4, 2 in 1, vsako dvakrat toliko kot desni sosed.
+
+      Sestavi 74 iz teh vrednosti. Kjer vrednost vzameš, napiši 1, drugje 0. Primer: B je 66, to je $64+2$, zato 01000010. Piši brez presledkov. Mala (2) pove, da je zapis z ničlami in enicami.
     line: "74=@_{\\,(2)}"
     answer: "01001010"
-    hint: "$74=64+8+2$. Mesta so 128, 64, 32, 16, 8, 4, 2, 1."
-    wrong: {"01010010": "To je že obrnjeno. Najprej običajni zapis, največja vrednost levo.", "101000": "Presledek tu pomeni krat. Napiši vseh osem bitov skupaj.", "01001001": "To je 73. Zadnji dve mesti sta vredni 2 in 1."}
+    hint: "$74=64+8+2$. Na ta tri mesta napiši 1."
+    wrong: {"01010010": "To je že obrnjeno. Najprej običajni zapis, največja vrednost levo.", "101000": "Presledek tu pomeni krat. Napiši vseh osem bitov skupaj.", "01001001": "To je 73. Zadnji dve mesti sta vredni 2 in 1.", "01000010": "To je B, torej 66. Do 74 manjka še 8."}
+    why: "Preveri: $64+8+2=74$. Zapisu z ničlami in enicami se reče **dvojiški zapis**."
+    more: |-
+      Začni pri največji vrednosti in se vsakič vprašaj: ali gre v to, kar je ostalo?
+      $$\begin{array}{r|c|r}\text{mesto}&\text{bit}&\text{ostane}\\\hline128&0&74\\64&1&10\\32&0&10\\16&0&10\\8&1&2\\4&0&2\\2&1&0\\1&0&0\end{array}$$
+      128 ne gre v 74, zato 0. 64 gre, ostane $74-64=10$. 32 in 16 ne gresta v 10. 8 gre, ostane 2. 4 ne gre, 2 gre in ne ostane nič.
+
+      Bite preberi od zgoraj navzdol:
+      $$01001010$$
+      **ASCII** je samo dogovorjena tabela: katera številka pomeni kateri znak. Ni ti je treba znati na pamet, številko dobiš v nalogi.
     check: "int(format(74, '08b'))"
-  - say: "RS-232 najprej pošlje najmanj vreden bit (**LSB**), torej $b_0$. V kakšnem vrstnem redu gredo podatki na žico?"
+  - say: |-
+      Zdaj vrstni red. Bite oštevilčimo z desne: $b_0$ je čisto desni, vreden 1, $b_7$ je čisto levi. RS-232 najprej pošlje $b_0$, na koncu $b_7$. Tak je dogovor.
+
+      V kakšnem vrstnem redu gredo biti črke J na žico?
     line: "b_0b_1\\dots b_7=@"
     answer: "01010010"
-    hint: "Prejšnji zapis preberi od desne proti levi."
-    wrong: {"01001010": "To je vrstni red na papirju. Na žico gre najprej skrajno desni bit.", "10110101": "Bite samo prebereš od zadaj. Vrednosti se ne zamenjajo.", "101*10": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."}
+    hint: "Zapis 01001010 preberi od desne proti levi."
+    wrong: {"01001010": "To je vrstni red na papirju. Na žico gre najprej čisto desni bit.", "10110101": "Bite samo prebereš od zadaj. Vrednosti se ne zamenjajo.", "101*10": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."}
+    why: "Najmanj vrednemu bitu se reče **LSB**, zato piše »LSB najprej«. Pri črki B tega ni bilo videti, ker je 01000010 z obeh strani enak. Na sliki so zdaj biti od $b_0$ do $b_7$."
+    more: |-
+      Podpiši bite s številkami:
+      $$\begin{array}{cccccccc}b_7&b_6&b_5&b_4&b_3&b_2&b_1&b_0\\0&1&0&0&1&0&1&0\end{array}$$
+      Na žico gre najprej $b_0$, zato vrstico prepiši od desne proti levi:
+      $$\begin{array}{cccccccc}b_0&b_1&b_2&b_3&b_4&b_5&b_6&b_7\\0&1&0&1&0&0&1&0\end{array}$$
+      Vsak bit ostane, kakršen je. Spremeni se samo vrstni red.
+
+      LSB je kratica za »least significant bit«, po slovensko najmanj pomemben bit. Če bi se pokvaril, bi se številka spremenila samo za 1.
     check: "int(format(74, '08b')[::-1])"
-  - say: "E (even) pomeni **sodo pariteto**: enic v podatkih in paritetnem bitu skupaj mora biti sodo mnogo. Kolikšen je paritetni bit?"
+  - say: |-
+      Naslednji je bit za iskanje napak, **paritetni bit** $P$. Motnja na žici lahko kak bit obrne, sprejemnik pa bi to rad opazil.
+
+      Črka E (angleško »even«) pomeni **sodo pariteto**: vseh enic, skupaj s $P$, mora biti sodo mnogo. Primer: B ima dve enici, to je že sodo, zato $P=0$. Kolikšen je $P$ pri J?
     line: "P=@"
     answer: "1"
-    hint: "Preštej enice v podatkih. Jih je liho ali sodo?"
-    wrong: {"0": "V podatkih so tri enice. S paritetnim bitom 0 bi jih ostalo liho mnogo.", "3": "Toliko je enic v podatkih. Paritetni bit pa je le 0 ali 1 in število dopolni do sodega."}
+    hint: "Preštej enice v 01010010. Jih je liho ali sodo?"
+    wrong: {"0": "V podatkih so tri enice. Če je $P=0$, jih ostane liho mnogo.", "3": "Toliko je enic v podatkih. $P$ je le 0 ali 1 in število dopolni do sodega."}
+    why: "Tri enice in še $P=1$, skupaj štiri. To je sodo. Na sliki je zdaj tudi $P$."
+    more: |-
+      Preštej enice v 01010010. Tri so, in 3 je liho število.
+
+      $P$ izbereš tako, da bo skupaj sodo:
+      $$3+0=3\quad\text{liho, ne gre}$$
+      $$3+1=4\quad\text{sodo, to je to}$$
+      Zato je $P=1$.
+
+      Kako to pomaga? Sprejemnik na drugi strani enice prešteje še enkrat. Če jih ni sodo mnogo, ve, da se je kaj pokvarilo.
+
+      V nastavitvah srečaš še črko O (angleško »odd«). Pomeni liho pariteto: enic mora biti skupaj liho mnogo. N pomeni, da paritetnega bita ni.
     check: "bin(74).count('1') % 2"
-  - say: "Sestavi okvir. START je vedno 0, STOP vedno 1. Štiri dele loči z vejicami: START, podatki kot na žici, P, STOP."
-    line: "\\text{START, podatki, P, STOP}=@"
+  - say: |-
+      Vse imaš, sestavi okvir. START je vedno 0, sledijo podatki v vrstnem redu z žice, potem $P$, na koncu STOP, ki je vedno 1.
+
+      Dele loči z vejicami.
+    line: "\\text{okvir}=@"
     answer: "(0, 01010010, 1, 1)"
-    hint: "Podatke prepiši iz drugega koraka. Oblika: 0, osem bitov, P, 1."
-    wrong: {"(1, 01010010, 1, 0)": "START in STOP sta zamenjana. Žica miruje na 1, zato začetek opaziš le, če gre na 0.", "(0, 01001010, 1, 1)": "Podatki so v vrstnem redu s papirja. Prvi gre $b_0$."}
-    why: "STOP vrne žico na 1, da se naslednji START spet vidi kot prehod."
+    also: ["(0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1)"]
+    hint: "Oblika: 0, osem bitov, $P$, 1. Podatke prepiši iz drugega koraka."
+    wrong: {"(1, 01010010, 1, 0)": "START in STOP sta zamenjana. Žica miruje na 1, zato začetek opaziš le, če gre na 0.", "(0, 01001010, 1, 1)": *papir, "(0, 101*10, 1, 1)": *skupaj, "00101001011": *deli, "0 01010010 1 1": *deli}
+    why: "V okviru je 11 bitov, eden več kot pri 8N1. Na sliki je zdaj cel."
+    more: |-
+      Okvir po delih, tako kot gre po žici:
+      $$\begin{array}{cccc}\text{START}&b_0\dots b_7&P&\text{STOP}\\0&01010010&1&1\end{array}$$
+      START je 0, ker žica prej miruje na 1 in se mora nekaj spremeniti. STOP je 1, da je žica spet v miru in se naslednji START opazi.
+
+      Preštej:
+      $$1+8+1+1=11\ \text{bitov}$$
     check: "(0, int(format(74, '08b')[::-1]), bin(74).count('1') % 2, 1)"
-  - say: "Zdaj napetost. Pri RS-232 je logična 1 **negativna**, logična 0 pa pozitivna. Kolikšna je napetost, ko je na žici START bit?"
+  - say: |-
+      Del a) zahteva še potek napetosti. Na žici v resnici ni ničel in enic, ampak napetost. RS-232 jo obrne na glavo: bit 1 je **negativna** napetost, tu $-12$ V, bit 0 pa pozitivna, tu $+12$ V.
+
+      Kolikšna je napetost, ko je na žici START?
     line: "U_{\\mathrm{START}}=@\\ \\mathrm{V}"
     answer: "12"
-    hint: "START je logična 0."
-    wrong: {"-12": "To je logična 1, torej mirovanje in STOP. START je 0.", "0": "Logična 0 ni 0 V. Območje med $-3$ V in $+3$ V je nedoločeno."}
-    why: "Na sliki je zdaj ves potek. Črta gre gor tam, kjer je bit 0."
-    check: "(12 if 0 == 0 else -12)"
-  - say: "RS-232 nima žice za uro, je **asinhrono** vodilo. Kako sprejemnik ve, kdaj prebrati $b_0$?"
+    hint: "START je bit 0."
+    wrong: {"-12": "To je bit 1, torej mir in STOP. START je 0.", "0": "Bit 0 ni napetost 0 V. Zanj je dogovorjena pozitivna napetost."}
+    why: "V miru je na žici 1, torej $-12$ V. Ob START napetost skoči na $+12$ V. Na sliki je zdaj ta skok, in ravno njega opazi sprejemnik."
+    more: |-
+      Ničla in enica sta samo imeni za dve različni napetosti. V predavanjih jima rečejo **logična 0** in **logična 1**, da se ne zamešata z volti:
+      $$\text{logična 0}\;\to\;+12\ \mathrm{V}$$
+      $$\text{logična 1}\;\to\;-12\ \mathrm{V}$$
+      START je 0, zato:
+      $$U_{\mathrm{START}}=+12\ \mathrm{V}$$
+      Ni nujno, da je točno 12 V. Za 0 velja vse od $+3$ do $+15$ V, za 1 vse od $-3$ do $-15$ V. Vmes, blizu ničle, ni ne eno ne drugo. Zato mala motnja na žici bita še ne pokvari.
+    check: "{'0': 12, '1': -12}[('0'+format(74,'08b')[::-1]+'11')[0]]"
+  - say: |-
+      Enako narediš z vsemi biti okvira 0 01010010 1 1: pri 0 je črta zgoraj, pri 1 spodaj. Vzemi papir in jo nariši.
+
+      Za preverjanje povej, v koliko od enajstih stolpcev je črta zgoraj.
+    line: "\\text{stolpcev na }+12\\ \\mathrm{V}=@"
+    answer: "6"
+    hint: "Preštej ničle v celem okviru, tudi START."
+    wrong: {"5": "Tu sta dve možnosti: to so enice, ki so spodaj, ali pa manjka START. Zgoraj so vse ničle v okviru.", "7": "En stolpec je preveč. Poglej $P$: ta bit je 1, zato je črta tam spodaj.", "3": "Toliko je enic v podatkih. Zgoraj so ničle."}
+    why: "Primerjaj svojo risbo s sliko: zdaj je na njej ves potek. Kjer je spodaj prazno polje, je črta zgoraj."
+    more: |-
+      Pojdi po okviru od leve proti desni:
+      $$\begin{array}{r|ccccccccccc}\text{bit}&0&0&1&0&1&0&0&1&0&1&1\\\hline\text{črta}&+&+&-&+&-&+&+&-&+&-&-\end{array}$$
+      Plusov je šest.
+
+      Tako narišeš na izpitu: pred okvirom črta spodaj (mir), ob START skok gor, potem po tabeli. Kjer sta dva enaka bita skupaj, črta ostane na isti višini, skoka vmes ni. Po STOP ostane spodaj, ker je žica spet v miru.
+
+      Ne pozabi podpisati stolpcev: START, $b_0$ do $b_7$, $P$, STOP.
+
+      Na prosojnici P3a, str. 15, je črta pri pariteti narisana zgoraj. To je napaka v risbi: po pravilu z iste prosojnice je $P=1$, torej $-12$ V.
+    check: "('0'+format(74,'08b')[::-1]+'11').count('0')"
+  - say: |-
+      Del b). Nekatera vodila imajo posebno žico za **uro**: signal, ki vsakič pove »zdaj preberi bit«. To so **sinhrona** vodila. RS-232 je nima, zato je **asinhrono**.
+
+      Oba računalnika pa imata nastavljeno isto hitrost, zato sprejemnik ve, koliko traja en bit. Najvarneje ga prebere na sredini, stran od skokov. Kako najde sredino $b_0$?
     pick:
-    - {a: "Prebere ga ob naslednjem prehodu napetosti", why: "Poglej sliko: START in $b_0$ sta oba 0, zato med njima prehoda sploh ni."}
+    - {a: "Prebere ga ob naslednjem skoku napetosti", why: "Poglej sliko: START in $b_0$ sta oba 0, zato med njima skoka sploh ni."}
     - {a: "Od začetka START bita počaka 1,5 dolžine bita", ok: true}
-    - {a: "Uro dobi po žici GND", why: "GND je samo skupna masa. Žico za uro imajo sinhrona vodila, na primer I2C in SPI."}
-    why: "Dolžino bita pozna iz nastavljene hitrosti, zato mora biti ta na obeh straneh enaka. Potegni drsnik na 1,5, 2,5, …: tam bere sredino bitov."
-  - say: "En bit traja $\\frac{1}{9600}$ s. Koliko milisekund traja cel okvir? Dve decimalki ali ulomek."
+    - {a: "Uro dobi po žici GND", why: "GND je samo skupna ničla za napetost. Ure po njej ni."}
+    why: "Ena dolžina mine za START, še pol do sredine $b_0$. Na sliki je nova pika, »branje«. Potegni drsnik, dokler pika ni nad sredino polja $b_0$: to je 1,5. Za vsak naslednji bit jo premakni za en stolpec."
+    more: |-
+      Mere so v dolžinah bita, šteje se od začetka START:
+      $$\begin{array}{ll}\text{od }0\text{ do }1&\text{START}\\\text{od }1\text{ do }2&b_0\\\text{od }2\text{ do }3&b_1\end{array}$$
+      Sredina $b_0$ je pri $1{,}5$. Sredina $b_1$ je eno dolžino naprej, pri $2{,}5$, in tako do konca okvira.
+
+      Zakaj sredina? Uri v računalnikih nista čisto enako hitri. Če bereš na sredini, te majhna razlika ne zanese v sosednji bit. Pri vsakem novem START se štetje začne od začetka, zato se napaka ne nabira.
+
+      Na izpitu napiši oboje: **START pove, kdaj se začne, enaka nastavljena hitrost pa, kdaj beremo**.
+  - say: |-
+      Del c). V eni sekundi gre po žici 9600 bitov, zato en bit traja $\frac1{9600}$ s. Koliko milisekund traja cel okvir? Ena sekunda je 1000 ms.
+
+      Dve decimalki ali ulomek.
     line: "t=@\\ \\mathrm{ms}"
     answer: "11000/9600"
     also: ["1.14"]
-    hint: "Preštej stolpce na sliki in rezultat v sekundah množi s 1000."
+    hint: "Okvir ima 11 bitov, torej $\\frac{11}{9600}$ s. Množi s 1000."
     wrong: {"10000/9600": "Toliko bi trajal 8N1. Tu je zraven še paritetni bit.", "8000/9600": "To so samo podatki. Štej vse stolpce.", "11/9600": "To so sekunde. Za milisekunde množi s 1000."}
+    why: "Celo črko pošlješ v malo več kot tisočinki sekunde."
+    more: |-
+      Čas je število bitov, deljeno s hitrostjo:
+      $$t=\frac{11}{9600}\ \mathrm{s}$$
+      V milisekundah množi s 1000 in pokrajšaj dve ničli:
+      $$t=\frac{11\,000}{9600}=\frac{110}{96}\ \mathrm{ms}$$
+      110 je malo več kot 96, torej malo več kot 1 ms. Ostanek je $110-96=14$:
+      $$\frac{14}{96}\approx0{,}15$$
+      $$t\approx1{,}15\ \mathrm{ms}$$
     check: "Rational((1+8+1+1)*1000, 9600)"
-  - say: "Motnja obrne $b_1$ iz 1 v 0. Kaj naredi sprejemnik?"
+  - say: |-
+      Še d). Motnja obrne $b_1$: oddan je bil kot 1, sprejet je kot 0. Sprejemnik vidi samo to, kar je prišlo, in prešteje enice skupaj s $P$.
+
+      Kaj ugotovi?
     pick:
-    - {a: "Opazi napako in $b_1$ popravi nazaj v 1", why: "Pariteta pove samo sodo ali liho. Enak znak bi dal katerikoli pokvarjen bit."}
+    - {a: "Opazi napako in $b_1$ popravi nazaj v 1", why: "Pariteta pove samo sodo ali liho. Katerikoli pokvarjen bit bi dal isto."}
     - {a: "Opazi napako, ne ve pa, kateri bit je napačen", ok: true}
     - {a: "Napake ne opazi, ker je STOP bit pravilen", why: "STOP pove le, kje je konec. Preštej enice v podatkih in paritetnem bitu."}
-    why: "Ostanejo tri enice, kar je liho. Če bi se obrnila dva bita, bi bilo enic spet sodo in napaka bi ostala skrita."
-- paper: "4. naloga poskusnega izpita (črka K v obratni smeri), 9600 bit/s in 100 kB kot v vaji 4 E, vodila iz P3a, str. 20 do 23"
+    why: "Ostanejo tri enice, to je liho. Če bi se obrnila dva bita, bi bilo enic spet sodo mnogo in napaka bi ostala skrita."
+    more: |-
+      Oddano in sprejeto:
+      $$\begin{array}{lccc}&\text{podatki}&P&\text{enic}\\\text{oddano}&0\,1\,0\,1\,0\,0\,1\,0&1&4\\\text{sprejeto}&0\,0\,0\,1\,0\,0\,1\,0&1&3\end{array}$$
+      Dogovor je bil sodo, prišle pa so tri enice. Nekaj je torej narobe.
+
+      Kateri bit? Tega ne more vedeti. Tudi če bi se namesto $b_1$ obrnil $b_3$, bi ostale tri enice. Zato napake ne more popraviti, znak je treba poslati še enkrat.
+
+      Obrneta se dva bita? Dve enici manj ali dve več ali ena gor in ena dol: število ostane sodo. Pariteta tega ne opazi.
+  written: |-
+    a) J je 74:
+    $$74=64+8+2=01001010_{(2)}$$
+    Najprej gre najmanj pomemben bit (LSB): $0\,1\,0\,1\,0\,0\,1\,0$.
+
+    Soda pariteta: v podatkih so 3 enice, zato $P=1$.
+
+    Okvir:
+    $$\begin{array}{cccc}\text{START}&b_0\dots b_7&P&\text{STOP}\\0&01010010&1&1\end{array}$$
+    Narišem potek napetosti, kot na sliki. Logična 0 je črta pri $+12$ V (v tabeli $+$), logična 1 pri $-12$ V (v tabeli $-$):
+    $$\begin{array}{c|cccccc}\text{mir}&\text{START}&b_0&b_1&b_2&b_3&b_4\\\hline-&+&+&-&+&-&+\end{array}$$
+    $$\begin{array}{ccccc|c}b_5&b_6&b_7&P&\text{STOP}&\text{mir}\\\hline+&-&+&-&-&-\end{array}$$
+    b) RS-232 je **asinhrono** vodilo, žice za uro nima. Začetek znaka sprejemnik zazna s prehodom v START bit. Hitrost je na obeh straneh nastavljena enako, zato pozna dolžino bita. Prvi bit prebere 1,5 dolžine bita po začetku START, vsakega naslednjega eno dolžino pozneje.
+
+    c) Okvir ima $1+8+1+1=11$ bitov:
+    $$t=\frac{11}{9600}\ \mathrm{s}\approx1{,}15\ \mathrm{ms}$$
+    d) Število enic skupaj s $P$ postane liho, zato sprejemnik **zazna napako**. Ne ve pa, kateri bit je napačen, zato je ne more popraviti.
+- paper: "Sestavljena naloga, ni uradna: po 4. nalogi poskusnega izpita v tej aplikaciji, vodila iz P3a, str. 20 do 23"
   name: Merilnik na osciloskopu
   ask: |-
     Merilnik pošilja podatke prek RS-232, **9600 bit/s, 8E1**. Osciloskop pokaže okvir, bit za bitom v voltih:
@@ -228,11 +672,12 @@ tasks:
     c) Koliko časa se prenaša datoteka velikosti 100 kB (1 kB = 1024 oktetov)?
 
     d) V merilnik dodaš 5 čipov s senzorji. Koliko signalnih žic potrebuješ z vodilom SPI in koliko z I2C?
-  idea: "Branje je pisanje okvira v obratni smeri: napetost v bite, odreži kontrolne bite, obrni. Pri hitrosti pazi, da 8E1 ni 8N1: na znak je **11** bitov."
+  plain: "**Osciloskop** nariše napetost na žici. Vsak plus ali minus je en bit: kateri znak je prišel in ali paritetni bit odkrije napako? Potem spet hitrost in čas, le da ima okvir zdaj 11 bitov. Na koncu v isto napravo dodaš pet čipov. **SPI** in **I2C** sta vodili zanje, **signalne žice** pa so vse razen napajanja in mase (GND)."
+  idea: "Branje je pisanje okvira v obratni smeri: napetost v bite, odreži START, $P$ in STOP, obrni. Pri hitrosti pazi, da 8E1 ni 8N1: na znak je **11** bitov."
   figure:
-    box: [-1, 12, -4, 3]
+    box: [-1.6, 12.6, -10, 1.9]
     axes: [t, U]
-    note: "Okvir na osciloskopu. Vsak stolpec je en bit."
+    note: "Zgoraj okvir na osciloskopu, vsak stolpec je en bit. Spodaj merilnik in pet čipov."
     items:
     - {curve: "(0, t)", t: [-1.3, 1.3], look: dash}
     - {curve: "(1, t)", t: [-1.3, 1.3], look: dash}
@@ -263,79 +708,253 @@ tasks:
     - {curve: "(8, t)", t: [-1, 1], look: main}
     - {curve: "(t, -1)", t: [10, 12], look: main}
     - {curve: "(10, t)", t: [-1, 1], look: main}
-    - {point: "(0.08, -2)", label: "0", after: 1}
-    - {point: "(1.08, -2)", label: "1", after: 1}
-    - {point: "(2.08, -2)", label: "1", after: 1}
-    - {point: "(3.08, -2)", label: "0", after: 1}
-    - {point: "(4.08, -2)", label: "1", after: 1}
-    - {point: "(5.08, -2)", label: "0", after: 1}
-    - {point: "(6.08, -2)", label: "0", after: 1}
-    - {point: "(7.08, -2)", label: "1", after: 1}
-    - {point: "(8.08, -2)", label: "0", after: 1}
-    - {point: "(9.08, -2)", label: "0", after: 1}
-    - {point: "(10.08, -2)", label: "1", after: 1}
-    - {point: "(0.08, 2)", label: START, after: 1}
-    - {point: "(9.08, 2)", label: P, after: 1}
-    - {point: "(10.05, 2)", label: STOP, after: 1}
-    - {curve: "(t, -2.4)", t: [1, 9], look: dark, after: 1}
-    - {point: "(2.6, -3.4)", label: "podatki, b₀ je levi", after: 1}
-    - {point: "(3.6, 2)", label: "75 = K", after: 3}
+    - {arrow: "(0, 0)", at: "(-1.6, 0.85)", label: "+12"}
+    - {arrow: "(0, 0)", at: "(-1.6, -1.2)", label: "−12"}
+    - {curve: "(5.5+3.889(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: soft, after: 1}
+    - {curve: "(1, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(2, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(3, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(4, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(5, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(6, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(7, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(8, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(9, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {curve: "(10, t)", t: [-3.6, -2.6], look: soft, after: 1}
+    - {area: "(2+0.707(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {area: "(4.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {area: "(7.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {area: "(10.5+0.354(abs(cos t+0.7071)-abs(cos t-0.7071)), -3.1+0.354(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], after: 1}
+    - {arrow: "(0, 0)", at: "(-0.08, -3.63)", label: "0", after: 1}
+    - {arrow: "(0, 0)", at: "(0.92, -3.63)", label: "1", after: 1}
+    - {arrow: "(0, 0)", at: "(1.92, -3.63)", label: "1", after: 1}
+    - {arrow: "(0, 0)", at: "(2.92, -3.63)", label: "0", after: 1}
+    - {arrow: "(0, 0)", at: "(3.92, -3.63)", label: "1", after: 1}
+    - {arrow: "(0, 0)", at: "(4.92, -3.63)", label: "0", after: 1}
+    - {arrow: "(0, 0)", at: "(5.92, -3.63)", label: "0", after: 1}
+    - {arrow: "(0, 0)", at: "(6.92, -3.63)", label: "1", after: 1}
+    - {arrow: "(0, 0)", at: "(7.92, -3.63)", label: "0", after: 1}
+    - {arrow: "(0, 0)", at: "(8.92, -3.63)", label: "0", after: 1}
+    - {arrow: "(0, 0)", at: "(9.92, -3.63)", label: "1", after: 1}
+    - {arrow: "(0, 0)", at: "(-0.85, -2.45)", label: "START", after: 1}
+    - {arrow: "(0, 0)", at: "(8.92, -2.45)", label: "P", after: 1}
+    - {arrow: "(0, 0)", at: "(9.72, -2.45)", label: "STOP", after: 1}
+    - {arrow: "(0, 0)", at: "(4.5, 1.3)", label: "75 = K", after: 4}
+    - {curve: "(1.6+0.99(abs(cos t+0.7071)-abs(cos t-0.7071)), -7.45+1.732(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(0.1, -7.8)", label: "merilnik"}
+    - {curve: "(4.575+0.477(abs(cos t+0.7071)-abs(cos t-0.7071)), -7.4+0.424(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(4.03, -7.95)", label: "1"}
+    - {curve: "(6.355+0.477(abs(cos t+0.7071)-abs(cos t-0.7071)), -7.4+0.424(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(5.81, -7.95)", label: "2"}
+    - {curve: "(8.135+0.477(abs(cos t+0.7071)-abs(cos t-0.7071)), -7.4+0.424(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(7.59, -7.95)", label: "3"}
+    - {curve: "(9.915+0.477(abs(cos t+0.7071)-abs(cos t-0.7071)), -7.4+0.424(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(9.37, -7.95)", label: "4"}
+    - {curve: "(11.695+0.477(abs(cos t+0.7071)-abs(cos t-0.7071)), -7.4+0.424(abs(sin t+0.7071)-abs(sin t-0.7071)))", t: [0, 2pi], look: dark}
+    - {arrow: "(0, 0)", at: "(11.15, -7.95)", label: "5"}
+    - {curve: "(t, -5.3)", t: [3, 11.32], look: soft, after: 8}
+    - {curve: "(4.2, t)", t: [-6.8, -5.3], look: soft, after: 8}
+    - {curve: "(5.98, t)", t: [-6.8, -5.3], look: soft, after: 8}
+    - {curve: "(7.76, t)", t: [-6.8, -5.3], look: soft, after: 8}
+    - {curve: "(9.54, t)", t: [-6.8, -5.3], look: soft, after: 8}
+    - {curve: "(11.32, t)", t: [-6.8, -5.3], look: soft, after: 8}
+    - {curve: "(t, -5.7)", t: [3, 11.695], look: soft, after: 8}
+    - {curve: "(4.575, t)", t: [-6.8, -5.7], look: soft, after: 8}
+    - {curve: "(6.355, t)", t: [-6.8, -5.7], look: soft, after: 8}
+    - {curve: "(8.135, t)", t: [-6.8, -5.7], look: soft, after: 8}
+    - {curve: "(9.915, t)", t: [-6.8, -5.7], look: soft, after: 8}
+    - {curve: "(11.695, t)", t: [-6.8, -5.7], look: soft, after: 8}
+    - {curve: "(t, -6.1)", t: [3, 12.07], look: soft, after: 8}
+    - {curve: "(4.95, t)", t: [-6.8, -6.1], look: soft, after: 8}
+    - {curve: "(6.73, t)", t: [-6.8, -6.1], look: soft, after: 8}
+    - {curve: "(8.51, t)", t: [-6.8, -6.1], look: soft, after: 8}
+    - {curve: "(10.29, t)", t: [-6.8, -6.1], look: soft, after: 8}
+    - {curve: "(12.07, t)", t: [-6.8, -6.1], look: soft, after: 8}
+    - {curve: "(t, -8.3)", t: [3, 4.575], look: main, after: 8}
+    - {curve: "(4.575, t)", t: [-8.3, -8], look: main, after: 8}
+    - {curve: "(t, -8.6)", t: [3, 6.355], look: main, after: 8}
+    - {curve: "(6.355, t)", t: [-8.6, -8], look: main, after: 8}
+    - {curve: "(t, -8.9)", t: [3, 8.135], look: main, after: 8}
+    - {curve: "(8.135, t)", t: [-8.9, -8], look: main, after: 8}
+    - {curve: "(t, -9.2)", t: [3, 9.915], look: main, after: 8}
+    - {curve: "(9.915, t)", t: [-9.2, -8], look: main, after: 8}
+    - {curve: "(t, -9.5)", t: [3, 11.695], look: main, after: 8}
+    - {curve: "(11.695, t)", t: [-9.5, -8], look: main, after: 8}
   steps:
-  - say: "Prvi stolpec je START. Naslednjih osem so podatki. Zapiši jih v vrstnem redu z žice, po štiri skupaj, vmes vejica."
+  - say: |-
+      V drugi nalogi je iz bitov nastala napetost, tu greš v obratno smer. Pri RS-232 je plus bit 0, minus pa bit 1.
+
+      Prvi stolpec je START, naslednjih osem so podatki. Zapiši jih v vrstnem redu z žice, po štiri skupaj, vmes vejica.
     line: "b_0\\dots b_3,\\;b_4\\dots b_7=@"
     answer: "(1101, 0010)"
     hint: "Plus je 0, minus je 1. Začni pri drugem stolpcu."
-    wrong: {"(0010, 1101)": "Obrnjeno: pri RS-232 je pozitivna napetost logična 0.", "(0110, 1001)": "Prvi stolpec je START in ne sodi k podatkom. Začni en stolpec pozneje.", "11010010": "Napiši po štiri bite skupaj, vmes vejica.", "(1001, 0110)": "Dvoje: plus je logična 0, prvi stolpec pa je START."}
+    wrong: {"(0010, 1101)": "Obrnjeno: pri RS-232 je pozitivna napetost bit 0.", "(0110, 1001)": "Prvi stolpec je START in ne sodi k podatkom. Začni en stolpec pozneje.", "11010010": "Napiši po štiri bite skupaj, vmes vejica.", "(1001, 0110)": "Dvoje: plus je bit 0, prvi stolpec pa je START."}
+    why: "Vsi biti so zdaj na sliki pod napetostjo."
+    more: |-
+      Pod vsak znak napiši bit in del okvira:
+      $$\begin{array}{ccl}+&0&\text{START}\\-&1&b_0\\-&1&b_1\\+&0&b_2\\-&1&b_3\\+&0&b_4\\+&0&b_5\\-&1&b_6\\+&0&b_7\\+&0&P\\-&1&\text{STOP}\end{array}$$
+      Preveri okvir: začne se z 0 in konča z 1. Tako mora biti, sicer je nekaj narobe že s štetjem.
+
+      Podatki od $b_0$ do $b_7$ so 1101 in 0010. Štirice so samo zato, da se ne izgubiš pri štetju.
     check: |-
       u = "+--+-++-++-"
       b = "".join("0" if c == "+" else "1" for c in u)
       (int(b[1:5]), int(b[5:9]))
-  - say: "Preveri **sodo pariteto** (E). Paritetni bit je deseti stolpec."
+  - say: "Zdaj preveri, ali je kaj pokvarjeno. E pomeni **sodo pariteto**: enic v podatkih in paritetnem bitu skupaj mora biti sodo mnogo. Paritetni bit je deseti stolpec. Kaj ugotoviš?"
     pick:
     - {a: "Paritetni bit je 0, torej je napaka", why: "Paritetni bit 0 je v redu, kadar je v podatkih že sodo mnogo enic. Preštej jih."}
     - {a: "Pet enic: napaka", why: "Peta enica je STOP bit. Ta se v pariteto ne šteje."}
     - {a: "Štiri enice s paritetnim bitom vred: napake ni zaznati", ok: true}
     why: "Previdno z besedami: »napake ni zaznati«, ne »napake ni«. Dve hkratni napaki bi se skrili."
-  - say: "Kateri znak je? Podatke obrni, da bo $b_7$ levo, in pretvori v desetiško."
-    line: "b_7\\dots b_0=@_{\\,(10)}"
+    more: |-
+      Enice štej samo v podatkih in $P$:
+      $$\underbrace{1\,1\,0\,1}_{3}\;\;\underbrace{0\,0\,1\,0}_{1}\;\;\underbrace{0}_{P}$$
+      $$3+1+0=4$$
+      Štiri je sodo, kot zahteva E. Sprejemnik zato ne opazi nobene napake.
+
+      START in STOP ne štejeta. Vedno sta enaka, zato o napaki v podatkih ne povesta nič.
+  - say: |-
+      Da izveš, kateri znak je to, rabiš njegovo številko. Podatki so prišli od $b_0$ naprej, v številu pa je $b_7$ čisto levo. Zato 1101 0010 obrni.
+
+      Piši vseh osem bitov skupaj.
+    line: "b_7\\dots b_0=@"
+    answer: "01001011"
+    hint: "1101 0010 preberi od desne proti levi."
+    wrong: {"11010010": "To je vrstni red z žice. Preberi ga od zadaj.", "00101101": "Zamenjala se je vrsta štiric, biti v njih pa ne. Obrni vseh osem naenkrat.", "10110100": "Obrnjene so tudi vrednosti. Zamenjaj samo vrstni red.", "100*1011": "Presledek pomeni krat. Napiši vseh osem bitov skupaj."}
+    more: |-
+      Podatki z žice in njihova imena:
+      $$\begin{array}{cccccccc}b_0&b_1&b_2&b_3&b_4&b_5&b_6&b_7\\1&1&0&1&0&0&1&0\end{array}$$
+      Prepiši od desne proti levi:
+      $$\begin{array}{cccccccc}b_7&b_6&b_5&b_4&b_3&b_2&b_1&b_0\\0&1&0&0&1&0&1&1\end{array}$$
+      To je isto kot drugi korak pri črki J, samo v drugo smer.
+    check: |-
+      u = "+--+-++-++-"
+      int("".join("0" if c == "+" else "1" for c in u[1:9])[::-1])
+  - say: "Koliko je to? Mesta so od leve vredna 128, 64, 32, 16, 8, 4, 2 in 1. Seštej vrednosti tam, kjer je 1. Mala (10) pomeni običajno, desetiško število."
+    line: "01001011_{(2)}=@_{\\,(10)}"
     answer: "75"
-    hint: "Obrnjeno je 0100 1011. Mesta so 128, 64, 32, 16, 8, 4, 2, 1."
-    wrong: {"210": "To je zapis v vrstnem redu z žice. Prvi bit na žici je vreden 1, ne 128.", "180": "Bite imaš obrnjene po vrednosti. Plus je 0, minus je 1.", "74": "Skrajno desni bit $b_0$ je 1. Prištej še 1."}
-    why: "A je 65, deset mest naprej je K."
+    hint: "Enice so na mestih 64, 8, 2 in 1."
+    wrong: {"210": "To je zapis v vrstnem redu z žice. Obrni ga, prvi bit na žici je vreden 1.", "74": "Čisto desni bit je 1. Prištej še 1.", "4": "Toliko je enic. Seštej njihove vrednosti.", "11": "Manjka še enica na mestu 64."}
+    why: "A je 65, B 66 in tako naprej. Do 75 je deset korakov: B, C, D, E, F, G, H, I, J, K. Znak je **K** in del a) je končan."
+    more: |-
+      Vrednosti napiši nad bite:
+      $$\begin{array}{cccccccc}128&64&32&16&8&4&2&1\\0&1&0&0&1&0&1&1\end{array}$$
+      Seštej, kjer je 1:
+      $$64+8+2+1=75$$
+      Zdaj črka. Naloga pove, da je A 65. Črke v tabeli ASCII gredo po angleški abecedi, torej brez č, š in ž:
+      $$75-65=10$$
+      Deset mest za A je K. Preveriš lahko tudi z drugo nalogo: J je bil 74, K je naslednji.
     check: |-
       u = "+--+-++-++-"
       sum(2**k for k in range(8) if u[1+k] == "-")
-  - say: "Koliko takih okvirov gre skozi v eni sekundi? Ulomek ali dve decimalki."
+  - say: |-
+      Del b). Po žici gre 9600 bitov na sekundo, en okvir pa je en znak. Koliko znakov gre skozi v eni sekundi?
+
+      Zaradi E ima okvir bit več kot pri 8N1. Ulomek ali dve decimalki.
     line: "v_z=@\\ \\mathrm{znakov/s}"
     answer: "9600/11"
-    also: ["872", "873", "872.7"]
-    hint: "Na žici je 9600 bitov na sekundo. Koliko stolpcev ima okvir?"
+    also: ["872", "873", "872.7", "872.72"]
+    hint: "Koliko stolpcev ima okvir? S tem deli 9600."
     wrong: {"960": "To velja za 8N1. Tukaj je na znak še paritetni bit.", "1200": "Deliš samo s podatkovnimi biti. Na žici jih je 11 na znak."}
+    why: "Približno 873 znakov na sekundo. Pri 8N1 bi jih bilo 960."
+    more: |-
+      Biti na znak pri 8E1:
+      $$1+8+1+1=11$$
+      Hitrost v znakih:
+      $$v_z=\frac{9600}{11}$$
+      Deli na roko. $11\cdot872=9592$, ostane 8:
+      $$v_z=872\tfrac8{11}\approx872{,}7\ \text{znakov na sekundo}$$
+      Račun se ne izide lepo, in to je tu prav.
     check: "Rational(9600, len('+--+-++-++-'))"
-  - say: "Koristna hitrost: vsak znak nosi 8 podatkovnih bitov."
+  - say: "Še koristna hitrost: koliko bitov na sekundo je res podatkov? V vsakem okviru jih je 8 od 11. Vpiši število ali ulomek."
     line: "v_k=@\\ \\mathrm{bit/s}"
     answer: "76800/11"
-    also: ["6982", "6981.8", "6981", "6981.81", "6981.6", "6976", "6984"]
+    also: ["6982", "6981.8", "6981", "6981.81", "6981.6", "6976", "6984", "6981.84", "6981.76", "872,7*8", "872,73*8"]
     hint: "$9600\\cdot\\frac{8}{11}$"
-    wrong: {"7680": "To je številka za 8N1, torej $\\frac{8}{10}$. Okvir 8E1 ima 11 bitov.", "86400/11": "Paritetni bit ni podatek, je kontrolni bit. Koristnih je 8."}
-    why: "Pariteta torej stane: pri 8N1 bi bilo 7680 bit/s."
+    wrong: {"7680": "To je številka za 8N1, torej $\\frac{8}{10}$. Okvir 8E1 ima 11 bitov.", "86400/11": &par "Paritetni bit ni podatek, je kontrolni bit. Koristnih je 8.", "7854.5": *par, "7855": *par}
+    why: "Paritetni bit torej stane: pri 8N1 bi bilo 7680 bit/s."
+    more: |-
+      Iste številke, samo ulomek je drug kot pri 8N1:
+      $$v_k=9600\cdot\frac8{11}=\frac{76\,800}{11}$$
+      $11\cdot6981=76\,791$, ostane 9:
+      $$v_k\approx6981{,}8\ \mathrm{bit/s}$$
+      Preveriš lahko z znaki. Vsak nosi 8 bitov:
+      $$872{,}7\cdot8\approx6982$$
+      Če zaokrožiš že znake, se zadnja mesta malo razlikujejo. Tudi to je v redu.
     check: "9600*Rational(8, 1+8+1+1)"
-  - say: "Čas za 100 kB. Koliko je znakov, koliko bitov na žici in kako hitro gredo? Napišeš lahko cel račun."
+  - say: |-
+      Del c), isti račun kot v prvi nalogi. Datoteka ima $100\cdot1024$ znakov, vsak stane 11 bitov, po žici pa gre 9600 bitov na sekundo.
+
+      Koliko sekund traja? Napišeš lahko kar cel račun.
     line: "t=@\\ \\mathrm{s}"
     answer: "352/3"
-    also: ["117.3", "117", "117.4"]
-    hint: "$100\\cdot1024$ znakov, vsak po 11 bitov, deljeno z 9600."
-    wrong: {"320/3": "To je za 10 bitov na znak. Okvir 8E1 jih ima 11.", "256/3": "Vsak znak stane na žici 11 bitov, ne 8.", "1375/12": "Pri datotekah je 1 kB = 1024 oktetov, ne 1000."}
+    also: ["117.3", "117", "117.4", "102400/872.73", "102400/872.72", "102400/872.7", "102400/872", "102400/873", "102400/872,73", "102400/872,7"]
+    hint: "$\\frac{100\\cdot1024\\cdot11}{9600}$"
+    wrong: {"320/3": &t10 "To je za 10 bitov na znak. Okvir 8E1 jih ima 11.", "106.7": *t10, "107": *t10, "256/3": &t8e "Vsak znak stane na žici 11 bitov, ne 8.", "85.3": *t8e, "85": *t8e, "1375/12": &kb "Pri datotekah je 1 kB = 1024 oktetov, ne 1000.", "114.6": *kb, "115": *kb}
+    why: "Skoraj dve minuti za datoteko, ki je manjša od ene fotografije. Zato RS-232 danes srečaš predvsem tam, kjer naprave pošiljajo kratka besedila."
+    more: |-
+      Po korakih. Znaki:
+      $$100\cdot1024=102\,400$$
+      Vsi biti na žici:
+      $$102\,400\cdot11=1\,126\,400$$
+      Čas:
+      $$t=\frac{1\,126\,400}{9600}=\frac{11\,264}{96}$$
+      Pokrajšaj z 32:
+      $$t=\frac{352}3=117\tfrac13\approx117{,}3\ \mathrm{s}$$
+      Brez kalkulatorja je lažje, če krajšaš sproti. $\frac{1024}{96}=\frac{32}3$, zato:
+      $$\frac{100\cdot1024\cdot11}{9600}=\frac{1024}{96}\cdot11=\frac{32}3\cdot11=\frac{352}3$$
     check: "Rational(100*1024*(1+8+1+1), 9600)"
-  - say: "Še senzorji. **SPI** ima uro SCLK in podatkovni žici MOSI in MISO, ki si jih čipi delijo. Vsak čip pa ima svojo izbirno žico CS. **Gospodar** je naprava, ki vodi prenos, tu merilnik. Koliko žic gre iz njega pri 5 čipih?"
+  - say: |-
+      Zadnji del. RS-232 poveže samo dve napravi, tu pa je čipov pet. **SPI** ima tri žice, ki so skupne vsem: SCLK je ura, MOSI nese podatke k čipom, MISO nazaj. Poleg tega ima vsak čip še svojo izbirno žico CS. Z njo merilnik pokaže, komu govori.
+
+      Koliko signalnih žic gre iz merilnika pri petih čipih? Napajanja in mase ne štej.
     line: "N_{\\mathrm{SPI}}=@"
     answer: "8"
     hint: "Tri skupne in po ena za vsak čip."
-    wrong: {"4": "Toliko jih je za en čip. Koliko žic CS je pri petih?", "20": "SCLK, MOSI in MISO so skupne vsem, ne šteješ jih petkrat.", "5": "To so samo žice CS."}
+    wrong: {"4": "Toliko jih je za en čip. Koliko žic CS je pri petih?", "20": "SCLK, MOSI in MISO so skupne vsem, ne šteješ jih petkrat.", "5": "To so samo žice CS.", "9": &masa "Napajanje in masa nista signalni žici. Štej samo SCLK, MOSI, MISO in žice CS.", "10": *masa, "15": "Skupne žice šteješ samo enkrat. Dodaj še po eno CS za vsak čip."}
+    why: "Na sliki so skupne žice sive, izbirne pa modre: vsaka gre k svojemu čipu. Naprava, ki vodi prenos, je **gospodar**. Tu je to merilnik."
+    more: |-
+      Tri žice gredo mimo vseh čipov:
+      $$\begin{array}{ll}\text{SCLK}&\text{ura}\\\text{MOSI}&\text{od gospodarja k čipu}\\\text{MISO}&\text{od čipa h gospodarju}\end{array}$$
+      Ker so skupne, vsi čipi vidijo iste signale. Da odgovori samo eden, gospodar vklopi samo njegovo žico **CS** (angleško »chip select«, izbira čipa). Ponekod piše SS.
+
+      Za pet čipov je takih žic pet:
+      $$N_{\mathrm{SPI}}=3+5=8$$
+      Splošno je za $n$ čipov $3+n$ žic. Vsak nov čip doda eno.
+
+      Imeni MOSI in MISO prideta iz »master out, slave in« in obratno. »Master« je gospodar, »slave« je podrejena naprava.
     check: "len(('SCLK','MOSI','MISO')) + 5"
-  - say: "**I2C** opravi isto z dvema žicama: SDA za podatke in SCL za uro. Kako potem ve, kateremu čipu govori?"
+  - say: |-
+      **I2C** isto opravi s samo **dvema** žicama, ki sta skupni vsem čipom: SDA za podatke in SCL za uro. Izbirnih žic ni.
+
+      Kako potem gospodar pove, kateremu čipu govori?
     pick:
     - {a: "Vsak čip dobi svojo žico SCL", why: "Potem žici ne bi bili več samo dve. Ura je skupna vsem."}
-    - {a: "Naslova ne rabi, ker podatke dobi le en čip", why: "Na vodilu vsi čipi vidijo isti signal. Nekaj mora povedati, komu je namenjen."}
-    - {a: "Gospodar po SDA najprej pošlje 7-bitni naslov čipa", ok: true}
-    why: "Za naslovom je še osmi bit: 0 pomeni pisanje, 1 branje. Zato je I2C dober za veliko počasnih senzorjev, SPI pa za hitre prenose. Obe vodili sta **sinhroni**."
+    - {a: "Ni treba, ker podatke dobi le en čip", why: "Na vodilu vsi čipi vidijo isti signal. Nekaj mora povedati, komu je namenjen."}
+    - {a: "Po SDA najprej pošlje naslov čipa", ok: true}
+    why: "Naslov ima 7 bitov, osmi bit pa pove smer: 0 je pisanje, 1 branje. Odgovor na d) je torej 8 žic z vodilom SPI in 2 z I2C."
+    more: |-
+      Predstavljaj si razred, v katerem vsi slišijo učitelja. Učitelj najprej reče ime, potem vprašanje. Odgovori samo tisti, ki je bil poklican.
+
+      Pri I2C je ime **naslov** čipa, dolg 7 bitov. Gospodar pošlje:
+      $$\underbrace{7\ \text{bitov}}_{\text{naslov}}\;\;\underbrace{1\ \text{bit}}_{0\text{ piši},\;1\text{ beri}}\;\;\text{podatki}$$
+      Zato I2C tudi pri petih čipih ostane pri dveh žicah:
+      $$\begin{array}{lcl}&\text{žic}&\text{izbira čipa}\\\hline\text{SPI}&3+5=8&\text{žica CS}\\\text{I2C}&2&\text{7-bitni naslov}\end{array}$$
+      Kdaj kateri? I2C za veliko počasnih senzorjev, ker je žic malo. SPI za zaslone in kartice SD, ker je hitrejši. Obe imata žico za uro, zato sta **sinhroni** vodili.
+  written: |-
+    a) Pri RS-232 je $+$ logična 0 in $-$ logična 1:
+    $$\begin{array}{cccc}\text{START}&b_0\dots b_7&P&\text{STOP}\\0&11010010&0&1\end{array}$$
+    Soda pariteta: v podatkih so 4 enice, $P=0$, skupaj 4, kar je sodo. **Napake ni zaznati.**
+
+    Prvi je prišel najmanj pomemben bit, zato podatke obrnem:
+    $$01001011_{(2)}=64+8+2+1=75$$
+    A je 65, torej je 75 črka **K**.
+
+    b) Okvir 8E1 ima $1+8+1+1=11$ bitov.
+    $$v_z=\frac{9600}{11}\approx872{,}7\ \text{znakov/s}$$
+    $$v_k=9600\cdot\tfrac8{11}\approx6981{,}8\ \mathrm{bit/s}$$
+    c) Datoteka ima $100\cdot1024=102\,400$ znakov:
+    $$t=\frac{102\,400\cdot11}{9600}\approx117{,}3\ \mathrm{s}$$
+    d) SPI: SCLK, MOSI in MISO so skupne, vsak čip ima še svojo žico CS:
+    $$3+5=8\ \text{žic}$$
+    I2C: **2 žici**, SDA (podatki) in SCL (ura). Čip izbere gospodar s 7-bitnim naslovom.

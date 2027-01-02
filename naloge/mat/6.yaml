@@ -3,6 +3,192 @@ title: Gradient, divergenca, rotor, potencial
 goal: Izračunaš smerni odvod, najdeš potencial in presodiš, ali izraz z grad, div in rot sploh obstaja.
 page: mat/2-2
 keys: ["^", sqrt, "_"]
+start:
+  about: "Na izpitu dobiš formulo za temperaturo v prostoru in točko, v kateri stojiš. Vprašajo te, **v kateri smeri se hitreje greje**. Poskusi najprej na tleh sobe, po en majhen korak naenkrat."
+  figure:
+    box: [0, 8, 0, 8]
+    axes: [x, y]
+    slide: {name: s, from: 0, to: 2.4, start: 2.2143, label: "smer hoje"}
+    note: "Gledaš od zgoraj. Na sivi krivulji je povsod enako toplo kot v T."
+    items:
+    - {curve: "(t, 12/t)", t: [1.5, 8], look: soft}
+    - {point: "(4, 3)"}
+    - {arrow: "(0, 0)", at: "(3.1, 2)", label: T}   # only the name, where no line covers it
+    - {arrow: "(1, 0)", at: "(4, 3)", after: 1}
+    - {arrow: "(0, 1)", at: "(4, 3)", after: 3}
+    - {arrow: "(3, 4)", at: "(4, 3)", label: "grad u", after: 5}
+    - {curve: "(4-3t, 3+4t)", t: [0, 0.9], look: dark, after: 5}   # the line and the tip apart, so that the blue line stays on top
+    - {arrow: "(-0.6, 0.8)", at: "(1.6, 6.2)", label: e, after: 5}
+    - {curve: "(4+4.5t cos(s), 3+4.5t sin(s))", t: [0, 1], look: soft, after: 7}
+    - {curve: "(7+t(4+(3cos(s)+4sin(s))cos(s)-7), 7+t(3+(3cos(s)+4sin(s))sin(s)-7))", t: [0, 1], look: dash, after: 7}
+    - {curve: "(4+t(3cos(s)+4sin(s))cos(s), 3+t(3cos(s)+4sin(s))sin(s))", t: [0, 1], look: main, after: 7}
+  steps:
+  - say: |-
+      Stojiš na tleh sobe in gledaš od zgoraj. $x$ pove, koliko korakov v desno si od kota, $y$ pa, koliko naprej. V točki $(x,y)$ je $u=xy$ stopinj.
+
+      Ti stojiš v točki $T(4,3)$. Koliko stopinj je tam?
+    line: "u=4\\cdot3=@"
+    answer: "12"
+    hint: "Namesto $x$ piše 4, namesto $y$ pa 3."
+    wrong: {"7": "Zapis $xy$ pomeni $x$ krat $y$. Števili zmnoži."}
+    why: "Vsaka točka tal ima svojo temperaturo, torej eno število. Temu se reče **skalarno polje**. Skalar je drugo ime za navadno število."
+    more: |-
+      Točka $T(4,3)$ je 4 korake desno in 3 korake naprej od kota sobe.
+
+      Formula za temperaturo je $u=xy$. Vstavi $x=4$ in $y=3$:
+      $$u=4\cdot3=12$$
+      Poskusi še kje drugje. V točki $(1,1)$ je
+      $$1\cdot1=1$$
+      stopinja, v točki $(2,6)$ pa
+      $$2\cdot6=12.$$
+      Tam je enako toplo kot v $T$, zato obe točki ležita na isti sivi krivulji.
+    check: "(x*y).subs({x:4, y:3})"
+  - say: "Naredi en korak v desno, iz $(4,3)$ v $(5,3)$. To je kratka puščica na sliki. Za koliko stopinj je tam topleje?"
+    line: "5\\cdot3-4\\cdot3=@"
+    answer: "3"
+    hint: "$15-12$"
+    wrong: {"15": "Toliko je stopinj na novem mestu. Odštej še prejšnjih 12.", "-3": "Nova temperatura minus stara: $15-12$."}
+    why: "Korak v desno prinese 3 stopinje. To je ravno $y$ točke, v kateri stojiš."
+    more: |-
+      V $T$ je:
+      $$4\cdot3=12$$
+      Korak v desno poveča samo $x$, zato je nova točka $(5,3)$:
+      $$5\cdot3=15$$
+      Razlika:
+      $$15-12=3$$
+      Dodana je bila ena trojka. Zato je povsod, kjer je $y=3$, vsak korak v desno vreden 3 stopinje.
+    check: "(x*y).subs({x:5, y:3})-(x*y).subs({x:4, y:3})"
+  - say: |-
+      Koliko prinese korak v desno, ko stojiš kjerkoli? To pove odvod. Spreminja se samo $x$, zato na $y$ glej kot na navadno število.
+
+      Odvod od $x\cdot3$ je 3. Kaj je torej odvod od $x\cdot y$? Zapis $u_x$ pomeni: $u$ odvajaj po $x$.
+    line: "u=xy\\;\\Rightarrow\\;u_x=@"
+    answer: "y"
+    hint: "Na mestu, kjer je bila trojka, je zdaj črka."
+    wrong: {"x": "To dobiš, če se spreminja $y$. Zdaj se spreminja $x$.", "1": "Odvod od $x$ je 1, število ob njem pa ostane: $1\\cdot y$.", "3": "V točki $T$ je to prav. Tu pa zapiši s črko, da bo veljalo povsod.", "0": "$y$ je število, ki množi $x$. Tako število pri odvodu ostane."}
+    why: "Takemu odvodu, pri katerem se spreminja samo ena črka, se reče **parcialni odvod**. Parcialni pomeni delni."
+    more: |-
+      V šoli je v formuli ena črka. Tu sta dve, zato se vprašaj: katera se spreminja?
+
+      Mala črka $x$ pri $u_x$ pove, da $x$. Na mestu $y$ si predstavljaj 3:
+      $$(x\cdot3)'=3$$
+      S 5 bi bilo enako:
+      $$(x\cdot5)'=5$$
+      Število ob $x$ vedno ostane. Zato:
+      $$u_x=(x\cdot y)'=y$$
+      Preveri v $T$: tam je $y=3$, korak v desno pa je prinesel 3 stopinje. Ujema se.
+
+      Zakaj odvod, če lahko kar odštevaš? Pri tej formuli je vseeno. Pri večini drugih pa se hitrost med korakom spremeni, odvod pa pove, kakšna je natanko v točki.
+    check: "diff(x*y, x)"
+  - say: "Zdaj korak naprej, proti večjim $y$. Spreminja se samo $y$, $x$ pa je navadno število. Odvajaj po $y$."
+    line: "u=xy\\;\\Rightarrow\\;u_y=@"
+    answer: "x"
+    hint: "Odvod od $4\\cdot y$ je 4. Na mestu štirice je zdaj $x$."
+    wrong: {"y": "To je $u_x$. Zdaj se spreminja $y$, zato ostane $x$.", "1": "Odvod od $y$ je 1, število ob njem pa ostane: $x\\cdot1$.", "4": "V točki $T$ je to prav. Tu pa zapiši s črko.", "0": "$x$ je število, ki množi $y$. Tako število pri odvodu ostane."}
+    why: "V $T$ je $x=4$. Korak naprej prinese 4 stopinje, korak v desno pa samo 3."
+    more: |-
+      Mala črka pri $u_y$ pove, da se zdaj spreminja $y$.
+
+      Na mestu $x$ si predstavljaj 4:
+      $$(4\cdot y)'=4$$
+      Zato:
+      $$u_y=(x\cdot y)'=x$$
+      Preveri z odštevanjem. Iz $(4,3)$ greš v $(4,4)$:
+      $$4\cdot4-4\cdot3=16-12=4$$
+      Ujema se.
+    check: "diff(x*y, y)"
+  - say: |-
+      Oba odvoda zapiši v en oklepaj, najprej po $x$, nato po $y$: $(u_x,\,u_y)=(y,\,x)$. To je **gradient**.
+
+      Koliko je v točki $T(4,3)$? Znak $\nabla u$ se bere »gradient u«, $T$ v oklepaju pa pomeni »v točki $T$«.
+    line: "\\nabla u(T)=@"
+    answer: "(3, 4)"
+    hint: "Prvo število je $y$ točke, drugo njen $x$. Napiši ju v oklepaj z vejico."
+    wrong: {"(4, 3)": "To je točka $T$. V gradientu je prvi $y$, torej 3.", "(y, x)": "Vstavi še števili točke: $x=4$ in $y=3$."}
+    why: "Gradient je puščica: 3 v desno in 4 naprej. Na sliki je nova, ob njej pa $\\vec e$, smer, v katero greš zdaj."
+    more: |-
+      Gradient samo zbere oba odvoda:
+      $$\nabla u=(u_x,\;u_y)=(y,\;x)$$
+      V $T$ je $x=4$ in $y=3$:
+      $$\nabla u(T)=(3,\;4)$$
+      Prvo število pove, koliko stopinj prinese korak v desno. Drugo pove, koliko jih prinese korak naprej.
+
+      Puščico narišeš tako, da iz $T$ greš 3 v desno in 4 naprej. Puščici s takimi števili se reče **vektor**.
+
+      Na izpitu piše včasih $\nabla u$, včasih $\operatorname{grad}u$. Pomeni isto.
+    check: "tuple(diff(x*y, c).subs({x:4, y:3}) for c in (x, y))"
+  - say: |-
+      Kaj pa, če greš poševno, 3 korake v levo in 4 naprej? To smer zapišemo s puščico $\vec e=(-3,4)$. Minus pomeni v levo.
+
+      Računaj, kot da je hitrost ves čas taka kot v $T$. V desno je korak vreden $+3$ stopinje, v levo zato $-3$. Korak naprej je vreden $+4$. Koliko je to skupaj?
+    line: "3\\cdot(-3)+4\\cdot4=@"
+    answer: "7"
+    hint: "$-9+16$"
+    wrong: {"25": "Prvi zmnožek je negativen: $3\\cdot(-3)=-9$.", "-7": "$-9+16$ je pozitivno."}
+    why: "Prvo število gradienta krat prvo število smeri, drugo krat drugo, nato seštej. Temu se reče **skalarni produkt**, piše se s piko: $(3,4)\\cdot(-3,4)=7$."
+    more: |-
+      Poglej vsako smer posebej.
+
+      Trije koraki v levo. Vsak odvzame 3 stopinje:
+      $$3\cdot(-3)=-9$$
+      Štirje koraki naprej. Vsak doda 4 stopinje:
+      $$4\cdot4=16$$
+      Skupaj:
+      $$-9+16=7$$
+      Isto zapisano s puščicama, po parih:
+      $$(3,4)\cdot(-3,4)=3\cdot(-3)+4\cdot4=7$$
+      Zakaj »kot da«? Ko se premakneš, se vrednost koraka spremeni. Ta puščica je dolga: na začetku poti se greje, na koncu, v $(1,7)$, pa je že hladneje kot v $T$.
+
+      Vprašanje na izpitu je vedno, kako hitro se spreminja **v tej točki**. Zanima te torej samo začetek poti.
+    check: "3*(-3)+4*4"
+  - say: |-
+      Teh 7 stopinj velja za vso puščico $(-3,4)$. Daljša puščica bi jih dala več, čeprav kaže v isto smer. Da lahko smeri primerjaš, izračunaj, koliko pride na en korak: deli z dolžino puščice.
+
+      Dolžino da Pitagorov izrek, piše pa se z navpičnima črtama: $|\vec e|=\sqrt{(-3)^2+4^2}$.
+    line: "\\frac{7}{\\sqrt{(-3)^2+4^2}}=@"
+    answer: "7/5"
+    hint: "$\\sqrt{9+16}=\\sqrt{25}$"
+    wrong: {"7/25": "Spodaj manjka koren: $\\sqrt{25}=5$.", "1": "Dolžina ni $3+4$. Najprej kvadrata, nato koren.", "7": "Deli še z dolžino puščice."}
+    why: "To je **smerni odvod**: hitrost spreminjanja v smeri $\\vec e$. Na izpitu ga zapišejo $\\frac{\\partial u}{\\partial\\vec e}(T)$. Na sliki je nova modra črta, dolga ravno $\\frac75$."
+    more: |-
+      Puščica $(-3,4)$ gre 3 v levo in 4 naprej. Poševna pot je hipotenuza:
+      $$|\vec e|=\sqrt{(-3)^2+4^2}=\sqrt{9+16}=\sqrt{25}=5$$
+      Dolga je torej 5 korakov. Če bi hitrost ves čas ostala taka kot v $T$, bi se na njej ogrelo za 7 stopinj. Na en korak pride:
+      $$\tfrac75=1{,}4$$
+      Poskusi z dvakrat daljšo puščico $(-6,8)$. Skalarni produkt je
+      $$3\cdot(-6)+4\cdot8=14,$$
+      dolžina pa 10. Dobiš
+      $$\tfrac{14}{10}=\tfrac75.$$
+      Smer je ista in rezultat je isti. Zato deliš z dolžino.
+
+      Zapis $\frac{\partial u}{\partial\vec e}$ ni ulomek za računanje. Beri ga »odvod $u$ v smeri $\vec e$«.
+    check: "(3*(-3)+4*4)/sqrt((-3)**2+4**2)"
+  - say: |-
+      Modra črta je **senca** gradienta na smer hoje. Njena dolžina je hitrost v tej smeri. Poskusi z drsnikom: čisto v desno je dolga 3, naravnost naprej pa 4.
+
+      Kdaj je senca najdaljša? Ko greš natanko po gradientu, torej v smeri $(3,4)$. Kako hitro se greje tam? Spet skalarni produkt, deljen z dolžino.
+    line: "\\frac{3\\cdot3+4\\cdot4}{\\sqrt{3^2+4^2}}=@"
+    answer: "5"
+    hint: "Zgoraj 25, spodaj $\\sqrt{25}$."
+    wrong: {"25": "Deli še z dolžino puščice.", "1": "Spodaj manjka koren: $\\sqrt{25}=5$.", "25/7": "Dolžina ni $3+4$. Najprej kvadrata, nato koren."}
+    why: "To je kar dolžina gradienta. Hitreje kot 5 stopinj na korak se v $T$ ne more greti. To je vse. Prva naloga gre enako, le da so števila tri."
+    more: |-
+      Zgoraj:
+      $$3\cdot3+4\cdot4=9+16=25$$
+      Spodaj:
+      $$\sqrt{3^2+4^2}=\sqrt{25}=5$$
+      Deli:
+      $$\tfrac{25}5=5$$
+      Zakaj hitreje ne gre? Gradient je dolg 5. Če kaže pod kotom $\alpha$, je
+      $$(3,4)=(5\cos\alpha,\;5\sin\alpha).$$
+      Puščica dolžine 1 pod kotom $\beta$ je
+      $$(\cos\beta,\;\sin\beta).$$
+      Njun skalarni produkt je hitrost v smeri $\beta$:
+      $$5\cos\alpha\cos\beta+5\sin\alpha\sin\beta=5\cos(\alpha-\beta)$$
+      Kosinus je največ 1, in sicer pri $\alpha=\beta$. Takrat greš natanko po gradientu in hitrost je 5.
+
+      Število $5\cos(\alpha-\beta)$ je tudi kateta pravokotnega trikotnika s hipotenuzo 5. To je senca na sliki.
+    check: "sum(c**2 for c in (3,4))/sqrt(3**2+4**2)"
 tasks:
 - paper: "K2_2024 no. 1"
   pts: 15
@@ -11,84 +197,238 @@ tasks:
     Naj bodo dani vektorja $\vec e_1=(3,4,0)$ in $\vec e_2=(-2,2,1)$, točka $T(2,0,1)$ in skalarno polje
     $$u=xyz^2-xz.$$
     Utemelji, ali se polje $u$ v točki $T$ hitreje spreminja v smeri $\vec e_1$ ali v smeri $\vec e_2$. Poišči še kak vektor, v smeri katerega se $u$ spreminja hitreje kot v obeh danih smereh.
-  idea: "Misli si, da je $u$ temperatura v prostoru, ti pa stojiš v $T$. **Gradient** v tej točki pove, kako hitro se greje v katerikoli smeri. Taka naloga je bila od leta 2018 na kolokvijih in izpitih že petkrat."
+  plain: "**Skalarno polje** $u$ je na primer temperatura v vsaki točki prostora. Stojiš v $T$. Vektorja $\\vec e_1$ in $\\vec e_2$ sta puščici, ki kažeta, kam lahko greš. Po kateri se temperatura hitreje spreminja? Na koncu najdi še smer, ki je hitrejša od obeh."
+  idea: "Iz **gradienta** v točki dobiš hitrost v katerikoli smeri: skalarni produkt, deljen z dolžino. Taka naloga je bila od leta 2018 na kolokvijih in izpitih že petkrat."
   figure:
     box: [0, 3, -1, 3, -1.5, 2]
+    turn: -1.35
     axes: [x, y, z]
     note: "Puščici e₁ in e₂ sta narisani z dolžino 1, ker šteje samo smer."
     items:
     - {point: "(2, 0, 1)", label: T}
-    - {arrow: "(3/5, 4/5, 0)", at: "(2, 0, 1)", label: "e₁"}
-    - {arrow: "(-2/3, 2/3, 1/3)", at: "(2, 0, 1)", label: "e₂"}
-    - {arrow: "(-1, 2, -2)", at: "(2, 0, 1)", label: "grad u", after: 2}
-    - {curve: "(1+1.6t, 2-1.2t, -1+2t)", t: [0, 1], look: dash, after: 3}
-    - {curve: "(2+3t/5, 4t/5, 1)", t: [0, 1], look: main, after: 3}
-    - {curve: "(1+t/9, 2-10t/9, -1+22t/9)", t: [0, 1], look: dash, after: 4}
-    - {curve: "(2-8t/9, 8t/9, 1+4t/9)", t: [0, 1], look: main, after: 4}
+    - {curve: "(2+0.6t, 0.8t, 1)", t: [0, 0.8], look: dark}   # line and tip apart, so that the blue line stays on top
+    - {arrow: "(0.15, 0.2, 0)", at: "(2.45, 0.6, 1)", label: "e₁"}
+    - {curve: "(2-2t/3, 2t/3, 1+t/3)", t: [0, 0.8], look: dark}
+    - {arrow: "(-1/6, 1/6, 1/12)", at: "(1.5, 0.5, 1.25)", label: "e₂"}
+    - {arrow: "(-1, 2, -2)", at: "(2, 0, 1)", label: "grad u", side: left, after: 4}
+    - {curve: "(1+1.6t, 2-1.2t, -1+2t)", t: [0, 1], look: dash, after: 5}
+    - {curve: "(2+3t/5, 4t/5, 1)", t: [0, 1], look: main, after: 5}
+    - {curve: "(1+t/9, 2-10t/9, -1+22t/9)", t: [0, 1], look: dash, after: 6}
+    - {curve: "(2-8t/9, 8t/9, 1+4t/9)", t: [0, 1], look: main, after: 6}
   steps:
-  - say: "Gradient so trije parcialni odvodi. Ko odvajaš po eni črki, sta drugi dve navadni števili."
-    line: "\\nabla u=(u_x,\\,u_y,\\,u_z)=@"
-    answer: "(yz^2-z, xz^2, 2xyz-x)"
-    hint: "Prva: v $xyz^2-xz$ pred $x$ stoji $yz^2-z$. Napiši kot vektor: (prva, druga, tretja)."
+  - say: |-
+      Najprej gradient, ker iz njega dobiš hitrost v vsaki smeri. Točka v prostoru ima tri števila, zato ima tudi gradient tri: odvode po $x$, po $y$ in po $z$ (višina).
+
+      Začni z $u_x$. Spreminja se samo $x$, na $y$ in $z$ pa glej kot na navadni števili. Odvod od $5x-2x$ je $5-2$. Kaj tu stoji ob $x$?
+    line: "u=xyz^2-xz\\;\\Rightarrow\\;u_x=@"
+    answer: "yz^2-z"
+    hint: "Ob $x$ stoji v prvem členu $yz^2$, v drugem pa $z$."
     wrong:
-      "(yz^2-z, xz^2-xz, 2xyz-x)": "Druga: v členu $xz$ ni $y$, zato je njegov odvod po $y$ enak 0."
-      "(yz^2-z, xz^2, xyz-x)": "Tretja: odvod od $z^2$ je $2z$."
-      "(yz^2-z, xz^2, 2xyz-xz)": "Tretja: odvod od $xz$ po $z$ je samo $x$."
-    check: "tuple(diff(x*y*z**2-x*z,c) for c in (x,y,z))"
-  - say: "Vstavi točko $T(2,0,1)$."
+      "yz^2-xz": "Tudi v drugem členu je treba odvajati. Od $xz$ ostane samo $z$."
+      "yz^2": "Manjka drugi člen. Odvod od $-xz$ po $x$ je $-z$."
+      "xz^2": "To je odvod po $y$. Zdaj se spreminja $x$."
+    more: |-
+      Mala črka $x$ pri $u_x$ pove, da odvajaš po $x$.
+
+      Prvi člen je $x\cdot yz^2$. Vse, kar množi $x$, je zdaj navadno število:
+      $$(x\cdot yz^2)'=yz^2$$
+      Drugi člen je $-x\cdot z$:
+      $$(-x\cdot z)'=-z$$
+      Skupaj:
+      $$u_x=yz^2-z$$
+      Števila točke $T$ vstaviš šele na koncu. Če $x$ takoj zamenjaš z 2, se ne more več spreminjati in nimaš česa odvajati.
+    check: "diff(x*y*z**2-x*z, x)"
+  - say: "Zdaj $u_y$. Spreminja se samo $y$. Člen, v katerem ni $y$, je navadno število, njegov odvod pa je 0."
+    line: "u=xyz^2-xz\\;\\Rightarrow\\;u_y=@"
+    answer: "xz^2"
+    hint: "V prvem členu stoji ob $y$ izraz $xz^2$. V drugem členu $y$ ni."
+    wrong:
+      "xz^2-xz": "V členu $xz$ ni $y$, zato je njegov odvod po $y$ enak 0."
+      "xz^2-z": "To je drugi člen, odvajan po $x$. Po $y$ je njegov odvod 0."
+      "z^2": "$x$ je število, ki množi $y$. Ostane zraven."
+      "2xyz": "To je prvi člen, odvajan po $z$. Zdaj se spreminja $y$."
+      "2xyz-x": "To je odvod po $z$. Zdaj se spreminja $y$."
+    more: |-
+      Prvi člen je $y\cdot xz^2$. Ob $y$ stoji $xz^2$:
+      $$(y\cdot xz^2)'=xz^2$$
+      V drugem členu $-xz$ ni nobenega $y$. Ko greš v smeri $y$, se ta del temperature ne spreminja:
+      $$(-xz)'=0$$
+      Skupaj:
+      $$u_y=xz^2$$
+    check: "diff(x*y*z**2-x*z, y)"
+  - say: "Še $u_z$. Tu je $z$ enkrat na kvadrat, zato rabiš $(z^2)'=2z$. Črki $x$ in $y$ sta števili."
+    line: "u=xyz^2-xz\\;\\Rightarrow\\;u_z=@"
+    answer: "2xyz-x"
+    hint: "Prvi člen: $xy\\cdot2z$. Drugi: ob $z$ stoji $-x$."
+    wrong:
+      "xyz-x": "Odvod od $z^2$ je $2z$. Manjka dvojka."
+      "2xyz-xz": "Tudi v drugem členu je treba odvajati. Od $xz$ po $z$ ostane $x$."
+      "2xyz": "Manjka drugi člen. Odvod od $-xz$ po $z$ je $-x$."
+      "xyz^2-x": "V prvem členu še ni odvoda: $(z^2)'=2z$."
+    more: |-
+      Prvi člen je $xy\cdot z^2$. Število $xy$ ostane, potenca se odvaja kot v šoli:
+      $$(z^2)'=2z$$
+      $$(xy\cdot z^2)'=xy\cdot2z=2xyz$$
+      Drugi člen je $-x\cdot z$:
+      $$(-x\cdot z)'=-x$$
+      Skupaj:
+      $$u_z=2xyz-x$$
+    check: "diff(x*y*z**2-x*z, z)"
+  - say: |-
+      Vse tri odvode zbereš v **gradient**: $\nabla u=(yz^2-z,\;xz^2,\;2xyz-x)$.
+
+      Zanima te samo točka $T(2,0,1)$, torej $x=2$, $y=0$ in $z=1$. Vstavi.
     line: "\\nabla u(T)=@"
     answer: "(-1, 2, -2)"
-    hint: "$x=2$, $y=0$, $z=1$. Vsak člen z $y$ odpade."
+    hint: "Kjer je zraven $y$, je cel člen 0."
     wrong:
-      "(0, 2, -2)": "Prva: $yz^2$ je 0, ostane pa še $-z$."
-      "(-1, 2, 2)": "Tretja: $2xyz$ je 0, ostane $-x$."
-      "(-1, 2, 0)": "Tretja: $y=0$, zato odpade cel člen $2xyz$."
+      "(0, 2, -2)": "Prvo število: $yz^2$ je 0, ostane pa še $-z$."
+      "(-1, 2, 2)": "Tretje število: $2xyz$ je 0, ostane $-x$."
+      "(-1, 2, 0)": "Tretje število: odpade samo člen $2xyz$, ostane pa še $-x$."
+      "(1, 2, 2)": "Pazi na minusa: prvo je $0-1$, tretje $0-2$."
+    why: "Na sliki je to nova puščica. Korak v smeri $x$ odvzame 1 stopinjo, v smeri $y$ doda 2, navzgor pa odvzame 2."
+    more: |-
+      $T(2,0,1)$ pomeni $x=2$, $y=0$, $z=1$.
+
+      Prvo število:
+      $$yz^2-z=0\cdot1-1=-1$$
+      Drugo:
+      $$xz^2=2\cdot1=2$$
+      Tretje:
+      $$2xyz-x=2\cdot2\cdot0\cdot1-2=-2$$
+      Skupaj:
+      $$\nabla u(T)=(-1,\;2,\;-2)$$
+      Na izpitu pišejo tudi $\operatorname{grad}u(T)$. Pomeni isto.
     check: "tuple(diff(x*y*z**2-x*z,c).subs({x:2,y:0,z:1}) for c in (x,y,z))"
-  - say: "**Smerni odvod** je skalarni produkt gradienta s smerjo, deljen z dolžino smeri. Na sliki je to senca gradienta na $\\vec e_1$."
-    line: "\\frac{\\partial u}{\\partial\\vec e_1}(T)=\\nabla u(T)\\cdot\\frac{(3,4,0)}{|\\vec e_1|}=@"
+  - say: |-
+      Zdaj hitrost v smeri $\vec e_1=(3,4,0)$, **smerni odvod**. Zmnoži gradient in smer po parih ter seštej. To so stopinje na vso puščico. Ker je lahko poljubno dolga, deliš z njeno dolžino.
+
+      Dolžina gre po Pitagori, le s tremi števili: $|\vec e_1|=\sqrt{3^2+4^2+0^2}=5$.
+    line: "\\frac{\\partial u}{\\partial\\vec e_1}(T)=\\frac{(-1,2,-2)\\cdot(3,4,0)}{|\\vec e_1|}=@"
     answer: "1"
-    hint: "Zgoraj $(-1)\\cdot3+2\\cdot4+(-2)\\cdot0$, spodaj $\\sqrt{9+16}$."
+    hint: "Zgoraj $(-1)\\cdot3+2\\cdot4+(-2)\\cdot0$."
     wrong:
       "5": "Deli še z dolžino $|\\vec e_1|$. Šteje smer, ne dolžina puščice."
       "1/5": "Spodaj manjka koren: $|\\vec e_1|=\\sqrt{25}$."
       "11/5": "Predznak: $(-1)\\cdot3=-3$."
       "5/7": "Dolžina ni $3+4$, ampak $\\sqrt{3^2+4^2}$."
+    why: "V smeri $\\vec e_1$ se greje za 1 stopinjo na korak. Modra črta na sliki je senca gradienta na to smer, dolga je 1."
+    more: |-
+      Zapis $\frac{\partial u}{\partial\vec e_1}(T)$ beri »odvod $u$ v smeri $\vec e_1$ v točki $T$«.
+
+      Zgoraj je **skalarni produkt**. Prvo krat prvo, drugo krat drugo, tretje krat tretje:
+      $$(-1)\cdot3=-3$$
+      $$2\cdot4=8$$
+      $$(-2)\cdot0=0$$
+      Seštej:
+      $$-3+8+0=5$$
+      Spodaj je dolžina puščice:
+      $$|\vec e_1|=\sqrt{9+16+0}=\sqrt{25}=5$$
+      Deli:
+      $$\tfrac55=1$$
     check: "sum(diff(x*y*z**2-x*z,c).subs({x:2,y:0,z:1})*k for c,k in zip((x,y,z),(3,4,0)))/sqrt(3**2+4**2)"
-  - say: "Enako za $\\vec e_2$."
-    line: "\\frac{\\partial u}{\\partial\\vec e_2}(T)=\\nabla u(T)\\cdot\\frac{(-2,2,1)}{|\\vec e_2|}=@"
+  - say: "Enako za $\\vec e_2=(-2,2,1)$. Tokrat izračunaj tudi dolžino. Pazi na predznake: minus krat minus je plus."
+    line: "\\frac{\\partial u}{\\partial\\vec e_2}(T)=\\frac{(-1,2,-2)\\cdot(-2,2,1)}{|\\vec e_2|}=@"
     answer: "4/3"
     hint: "Zgoraj $(-1)(-2)+2\\cdot2+(-2)\\cdot1$, spodaj $\\sqrt{4+4+1}$."
     wrong:
-      "4": "Deli še z $|\\vec e_2|$."
+      "4": "Deliti je treba z $|\\vec e_2|=\\sqrt{4+4+1}=3$. Kvadrat od $-2$ je $+4$."
       "4/9": "Spodaj manjka koren: $|\\vec e_2|=\\sqrt9$."
       "0": "Predznak: $(-1)(-2)=+2$."
       "8/3": "Predznak: $(-2)\\cdot1=-2$."
+      "4/5": "Dolžina ni $2+2+1$, ampak $\\sqrt{4+4+1}$."
+    why: "Na sliki je nova še druga senca. Malo daljša je od prve."
+    more: |-
+      Zgoraj po parih:
+      $$(-1)\cdot(-2)=2$$
+      $$2\cdot2=4$$
+      $$(-2)\cdot1=-2$$
+      Seštej:
+      $$2+4-2=4$$
+      Spodaj dolžina. Minus pri kvadratu izgine:
+      $$|\vec e_2|=\sqrt{(-2)^2+2^2+1^2}=\sqrt{4+4+1}=\sqrt9=3$$
+      Deli:
+      $$\tfrac43\approx1{,}33$$
     check: "sum(diff(x*y*z**2-x*z,c).subs({x:2,y:0,z:1})*k for c,k in zip((x,y,z),(-2,2,1)))/sqrt(2**2+2**2+1)"
-  - say: "Kateri odgovor napišeš na prvo vprašanje?"
+  - say: "Hitrosti sta $1$ v smeri $\\vec e_1$ in $\\frac43$ v smeri $\\vec e_2$. Kateri odgovor napišeš na prvo vprašanje?"
     pick:
+    - {a: "Hitreje v smeri $\\vec e_1$, ker je $|\\vec e_1|=5>3$", why: "Dolžina danega vektorja ne šteje, zato z njo deliš. Primerjaj smerna odvoda."}
     - {a: "Hitreje v smeri $\\vec e_2$, ker je $\\frac43>1$", ok: true}
-    - {a: "Hitreje v smeri $\\vec e_1$, ker je $|\\vec e_1|=5>3$", why: "Dolžina danega vektorja ne šteje, zato delimo z njo. Primerjaj smerna odvoda."}
     - {a: "Hitreje v smeri $\\vec e_1$, ker je skalarni produkt $5>4$", why: "To je pred deljenjem z dolžino. Primerjaj $1$ in $\\frac43$."}
-  - say: "Zdaj še hitrejša smer. Dobrih je več, vzemi kar najhitrejšo od vseh: senca gradienta je najdaljša, ko greš natanko v njegovi smeri. Zapiši kar gradient."
+    more: |-
+      »Utemelji« pomeni, da napišeš razlog. Tu je razlog primerjava obeh smernih odvodov:
+      $$\tfrac43>1$$
+      Števili 5 in 4, ki sta bili v števcih, nista razlog. Veljata za puščici, ki nista enako dolgi.
+  - say: |-
+      Zdaj še hitrejša smer. Dobrih je več, vzemi kar najhitrejšo od vseh. Hitrost v neki smeri je senca gradienta na to smer. Senca je najdaljša, ko greš natanko v smeri gradienta.
+
+      Kateri vektor torej zapišeš?
     line: "\\vec e=@"
     answer: "(-1, 2, -2)"
-    also: ["(-1/3, 2/3, -2/3)", "(-2, 4, -4)", "(-1/2, 1, -1)"]
-    hint: "To je kar $\\nabla u(T)$ iz drugega koraka."
+    also: ["(-1/3, 2/3, -2/3)", "(-1/2, 1, -1)", "(-2, 4, -4)", "(-3, 6, -6)", "(-4, 8, -8)", "(-5, 10, -10)", "(-10, 20, -20)"]
+    hint: "To je kar $\\nabla u(T)$ iz četrtega koraka."
     wrong:
-      "(1, -2, 2)": "To je nasprotna smer. V njej polje najhitreje pada, odvod je $-3$."
+      "(1, -2, 2)": "To je nasprotna smer. V njej se najhitreje ohlaja, odvod je $-3$."
       "(1, 6, 1)": "Vsota $\\vec e_1+\\vec e_2$ je tu res hitrejša ($\\frac{9}{\\sqrt{38}}\\approx1{,}46$), a to je naključje in rabi še en račun. Najhitrejša smer je gradient."
+      "(0, 1, 0)": "Ta smer je res hitrejša od obeh in bi na izpitu veljala. Tu vzemi najhitrejšo od vseh."
+      "(0, 0, -1)": "Ta smer je res hitrejša od obeh in bi na izpitu veljala. Tu vzemi najhitrejšo od vseh."
+      "(0, 1, -1)": "Ta smer je res hitrejša od obeh in bi na izpitu veljala. Tu vzemi najhitrejšo od vseh."
       "(yz^2-z, xz^2, 2xyz-x)": "Smer rabiš v točki $T$, torej z vstavljenimi števili."
+    more: |-
+      Senca puščice na neko črto je dolga največ toliko kot puščica. Tako dolga je takrat, ko puščica leži na črti.
+
+      Puščica je gradient, črta je smer, v katero greš. Zato izbereš:
+      $$\vec e=\nabla u(T)=(-1,\;2,\;-2)$$
+      Daljša puščica v isto smer, na primer $(-2,4,-4)$, je enako dober odgovor. Dolžina ne šteje.
+
+      To velja za vsako tako nalogo. Zato na drugo vprašanje vedno odgovoriš z gradientom.
     check: "tuple(diff(x*y*z**2-x*z,c).subs({x:2,y:0,z:1}) for c in (x,y,z))"
-  - say: "Utemelji s številom: koliko je smerni odvod v tej smeri? Gradient krat gradient je $|\\nabla u|^2$, deljeno z dolžino ostane $|\\nabla u|$."
+  - say: |-
+      Utemelji še s številom: kolikšen je smerni odvod v tej smeri?
+
+      Zgoraj je gradient krat gradient, torej $(-1)^2+2^2+(-2)^2$. Spodaj je koren istega števila. Ko število deliš z njegovim korenom, ostane koren. Smerni odvod je torej kar dolžina gradienta.
     line: "\\frac{\\partial u}{\\partial\\vec e}(T)=|\\nabla u(T)|=@"
     answer: "3"
-    hint: "$\\sqrt{(-1)^2+2^2+(-2)^2}$"
+    hint: "$\\sqrt{1+4+4}$"
     wrong:
       "9": "To je še pod korenom."
-      "1": "Kvadrati so vsi pozitivni: $1+4+4$."
-      "5": "Komponent ne seštevaš. Najprej kvadrati, na koncu en koren."
+      "1": "Kvadrat od $-2$ je $+4$, zato je vsota $1+4+4=9$. Spodaj je njen koren: $\\frac{9}{\\sqrt9}$."
+      "5": "Števil ne seštevaš. Najprej kvadrati, na koncu en koren."
     why: "$3>\\frac43>1$. Večjega smernega odvoda v tej točki ni."
+    more: |-
+      Računaj enako kot pri $\vec e_1$ in $\vec e_2$. Zgoraj skalarni produkt:
+      $$(-1)\cdot(-1)=1$$
+      $$2\cdot2=4$$
+      $$(-2)\cdot(-2)=4$$
+      $$1+4+4=9$$
+      Spodaj dolžina:
+      $$\sqrt{1+4+4}=\sqrt9=3$$
+      Deli:
+      $$\tfrac93=3$$
+      Navpični črti v $|\nabla u(T)|$ pomenita dolžino. Ker je smer hoje gradient, se vedno izide njegova dolžina.
+
+      Primerjaj:
+      $$3>\tfrac43>1$$
+      Smer je res hitrejša od obeh danih.
     check: "sqrt(sum(diff(x*y*z**2-x*z,c).subs({x:2,y:0,z:1})**2 for c in (x,y,z)))"
+  written: |-
+    Gradient polja:
+    $$\nabla u=(yz^2-z,\;xz^2,\;2xyz-x)$$
+    V točki $T(2,0,1)$:
+    $$\nabla u(T)=(-1,\;2,\;-2)$$
+    Smerni odvod v smeri $\vec e_1$:
+    $$\frac{\partial u}{\partial\vec e_1}(T)=\nabla u(T)\cdot\frac{\vec e_1}{|\vec e_1|}$$
+    $$=\frac{(-1,2,-2)\cdot(3,4,0)}{\sqrt{9+16}}=\frac{-3+8}5=1$$
+    Smerni odvod v smeri $\vec e_2$:
+    $$\frac{\partial u}{\partial\vec e_2}(T)=\frac{(-1,2,-2)\cdot(-2,2,1)}{\sqrt{4+4+1}}$$
+    $$=\frac{2+4-2}3=\frac43$$
+    Ker je $\frac43>1$, se polje $u$ v točki $T$ **hitreje spreminja v smeri $\vec e_2$**.
+
+    Polje se najhitreje spreminja v smeri gradienta, zato vzamem
+    $$\vec e=\nabla u(T)=(-1,\;2,\;-2).$$
+    Smerni odvod v tej smeri je
+    $$|\nabla u(T)|=\sqrt{1+4+4}=3,$$
+    kar je več kot $\frac43$ in več kot $1$.
 - paper: "2026_2 no. 3"
   pts: 15
   name: Potencial polja
@@ -96,11 +436,13 @@ tasks:
     Ali je vektorsko polje
     $$\vec V=\Big(yz-xy,\;\;xz-\tfrac{x^2}{2}+yz^2,\;\;xy+y^2z\Big)$$
     potencialno? Odgovor utemelji računsko. Če je, poišči njegov potencial.
-  idea: "**Potencial** je funkcija $u$, katere gradient je ravno $\\vec V$. Zato delaš dvoje: z **rotorjem** preveriš, ali tak $u$ obstaja, nato odvode razveljaviš z integrali. Isti $u$ ti pozneje skrajša krivuljne integrale."
+  plain: "**Vektorsko polje** ima v vsaki točki prostora puščico. Tri formule v oklepaju so njena tri števila. Ali so vse te puščice gradient ene same funkcije $u$? Če so, je polje **potencialno**, $u$ pa je njegov **potencial**. Poišči ga."
+  idea: "V prvi nalogi je iz $u$ nastal gradient. Zdaj gre obratno: odvode razveljaviš z integrali. Še prej s kratkim preizkusom preveriš, ali tak $u$ sploh obstaja."
   figure:
     box: [-1, 3, -3, 3.5]
     axes: [x, y]
-    note: "Prerez pri z = 1. Puščice so polje V. Ko najdeš u, se narišejo še črte, kjer je u stalen: polje je povsod pravokotno nanje."
+    slide: {name: s, from: -0.5, to: 2.5, start: 0.3, label: "točka na črti"}
+    note: "Polje V pri z = 1, gledano od zgoraj. Puščice so narisane štirikrat krajše."
     items:
     - {arrow: "(0.25, 0.25)", at: "(0, 1)"}
     - {arrow: "(0.5, 0.5)", at: "(0, 2)"}
@@ -118,89 +460,251 @@ tasks:
     - {curve: "(t, t^2/2-t+sqrt((t-t^2/2)^2+4))", t: [-0.5, 2.5], look: main, after: 9}
     - {curve: "(t, t^2/2-t-sqrt((t-t^2/2)^2+1))", t: [-0.5, 2.5], look: main, after: 9}
     - {curve: "(t, t^2/2-t-sqrt((t-t^2/2)^2+4))", t: [-0.5, 2.5], look: main, after: 9}
-  final: {answer: "xyz-x^2y/2+y^2z^2/2", line: "u=@+K"}
+    - {point: "(s, s^2/2-s+sqrt((s-s^2/2)^2+4))", after: 9}
+    - {arrow: "((1-s)(s^2/2-s+sqrt((s-s^2/2)^2+4))/4, sqrt((s-s^2/2)^2+4)/4)", at: "(s, s^2/2-s+sqrt((s-s^2/2)^2+4))", after: 9}
+  final: {answer: "xyz-x^2y/2+y^2z^2/2", also: ["xyz-x^2y/2+y^2z^2/2+C", "xyz-x^2y/2+y^2z^2/2+c", "xyz-x^2y/2+y^2z^2/2+K", "xyz-x^2y/2+y^2z^2/2+k"], line: "u=@+K"}   # the K typed once more is fine
   steps:
-  - say: "Komponente naj bodo $\\vec V=(P,Q,R)$. Polje je potencialno, če je $\\operatorname{rot}\\vec V=(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$ enak nič. Začni z $R_y$."
+  - say: |-
+      Niso vsake tri formule gradient kake funkcije. Kako to preveriš? Poskusi na funkciji, ki jo poznaš: $u=x^2y$.
+
+      Odvajaj jo dvakrat. Najprej po $y$, nato po $x$: $x^2$, nato $2x$. Zdaj obrni vrstni red. Najprej po $x$ dobiš $2xy$. Kaj dobiš, ko to odvajaš še po $y$? Zapis $\frac{\partial}{\partial y}$ pomeni »odvajaj po $y$«.
+    line: "\\frac{\\partial}{\\partial y}\\left(2xy\\right)=@"
+    answer: "2x"
+    hint: "$x$ je navadno število. Ob $y$ stoji $2x$."
+    wrong: {"2y": "To je odvod po $x$. Odvajaj po $y$.", "2": "$x$ je število, ki množi $y$. Ostane zraven.", "2xy": "Odvajaj še po $y$: ostane tisto, kar stoji ob njem."}
+    why: "Obakrat $2x$. Vrstni red odvajanja ni pomemben. Na tem stoji ves preizkus."
+    more: |-
+      Prva pot, najprej po $y$:
+      $$x^2y\;\to\;x^2$$
+      Nato po $x$:
+      $$x^2\;\to\;2x$$
+      Druga pot, najprej po $x$:
+      $$x^2y\;\to\;2xy$$
+      Nato po $y$, kjer je $2x$ navadno število:
+      $$2xy\;\to\;2x$$
+      Zakaj se vedno ujema? Odvod po $x$ spremeni samo del z $x$, odvod po $y$ samo del z $y$. Drug drugega ne motita, zato je vseeno, kateri je prvi.
+    check: "diff(diff(x**2*y, x), y)"
+  - say: |-
+      Tri formule poimenuj po vrsti: $\vec V=(P,\,Q,\,R)$. Če je $\vec V$ gradient funkcije $u$, je $P=u_x$ in $Q=u_y$.
+
+      Potem moraš dobiti isto, če $Q$ odvajaš po $x$ ali $P$ po $y$. Obakrat je namreč $u$ odvajan po obeh črkah. Začni s $Q_x$.
+    line: "Q_x=\\frac{\\partial}{\\partial x}\\left(xz-\\tfrac{x^2}{2}+yz^2\\right)=@"
+    answer: "z-x"
+    hint: "Ob prvem $x$ stoji $z$, odvod od $\\frac{x^2}2$ je $x$. V zadnjem členu $x$ ni."
+    wrong:
+      "z-x+z^2": "V členu $yz^2$ ni $x$, zato je njegov odvod po $x$ enak 0."
+      "z-x/2": "Odvod od $\\frac{x^2}{2}$ je $\\frac{2x}2=x$."
+      "z-2x": "Deli še z 2: odvod od $\\frac{x^2}{2}$ je $\\frac{2x}2=x$."
+      "x+2yz": "To je odvod po $z$. Odvajaj po $x$."
+    why: "Zdaj še $P_y$: v $yz-xy$ stoji ob $y$ najprej $z$, nato $-x$, torej $z-x$. Ujema se, zato je $Q_x-P_y=0$."
+    more: |-
+      Po vrsti so:
+      $$P=yz-xy$$
+      $$Q=xz-\tfrac{x^2}2+yz^2$$
+      $$R=xy+y^2z$$
+      $Q_x$ pomeni: $Q$ odvajaj po $x$. Vsak člen posebej:
+      $$(x\cdot z)'=z$$
+      $$\left(-\tfrac{x^2}2\right)'=-\tfrac{2x}2=-x$$
+      $$(yz^2)'=0$$
+      Skupaj:
+      $$Q_x=z-x$$
+      $P_y$ pomeni: $P$ odvajaj po $y$.
+      $$(y\cdot z)'=z$$
+      $$(-x\cdot y)'=-x$$
+      $$P_y=z-x$$
+      Razlika je
+      $$Q_x-P_y=(z-x)-(z-x)=0.$$
+      Če ne bi bila 0, potenciala ne bi bilo in naloga bi bila končana.
+    check: "diff(x*z-x**2/2+y*z**2, x)"
+  - say: |-
+      Enako mora veljati za vsak par. Na vrsti sta $P$ in $R$. Ker je $R=u_z$, primerjaš $P$ po $z$ in $R$ po $x$.
+
+      Izračunaj oba odvoda in ju odštej.
+    line: "P_z-R_x=\\frac{\\partial}{\\partial z}(yz-xy)-\\frac{\\partial}{\\partial x}(xy+y^2z)=@"
+    answer: "0"
+    hint: "V prvem oklepaju je $z$ samo v $yz$, v drugem je $x$ samo v $xy$."
+    wrong:
+      "2y": "Odvoda odšteješ, ne sešteješ."
+      "y": "To je samo eden od odvodov. Izračunaj oba in ju odštej."
+      "-x": "$xy$ v prvem oklepaju nima $z$, zato je njegov odvod 0."
+      "-y^2": "$y^2z$ nima $x$, zato je njegov odvod po $x$ enak 0."
+    more: |-
+      Prvi odvod. Spreminja se $z$:
+      $$(y\cdot z)'=y$$
+      $$(-xy)'=0$$
+      $$P_z=y$$
+      Drugi odvod. Spreminja se $x$:
+      $$(x\cdot y)'=y$$
+      $$(y^2z)'=0$$
+      $$R_x=y$$
+      Odštej:
+      $$P_z-R_x=y-y=0$$
+      Tudi ta par se ujema.
+    check: "diff(y*z-x*y, z)-diff(x*y+y**2*z, x)"
+  - say: "Ostane še par $Q$ in $R$. Primerjaš $R$ po $y$ in $Q$ po $z$. Začni z $R_y$."
     line: "R_y=\\frac{\\partial}{\\partial y}\\left(xy+y^2z\\right)=@"
     answer: "x+2yz"
     hint: "$x$ in $z$ sta števili, odvod od $y^2$ je $2y$."
     wrong:
-      "x+y^2": "To ni odvod po $y$. Drugi člen: $y^2$ odvajaš, $z$ ostane."
-      "x+2y": "$z$ je število pred $y^2$, zato ostane zraven."
+      "x+y^2": "Drugi člen je tu odvajan po $z$. Po $y$ je odvod od $y^2$ enak $2y$, $z$ pa ostane."
+      "x+2y": "$z$ je število ob $y^2$, zato ostane zraven."
       "y": "To je odvod po $x$. Tukaj odvajaš po $y$."
+      "x+yz": "Odvod od $y^2$ je $2y$. Manjka dvojka."
+    why: "Še $Q_z$: iz $xz$ ostane $x$, $\\frac{x^2}2$ nima $z$, iz $yz^2$ nastane $2yz$. Skupaj $x+2yz$, zato je $R_y-Q_z=0$."
+    more: |-
+      $R=xy+y^2z$, spreminja se $y$:
+      $$(x\cdot y)'=x$$
+      $$(y^2\cdot z)'=2y\cdot z=2yz$$
+      $$R_y=x+2yz$$
+      $Q=xz-\frac{x^2}2+yz^2$, spreminja se $z$:
+      $$(x\cdot z)'=x$$
+      $$\left(-\tfrac{x^2}2\right)'=0$$
+      $$(y\cdot z^2)'=y\cdot2z=2yz$$
+      $$Q_z=x+2yz$$
+      Odštej:
+      $$R_y-Q_z=0$$
+      Vsi trije pari se ujemajo.
     check: "diff(x*y+y**2*z, y)"
-  - say: "Še $Q_z$. Prvo število v rotorju je razlika obeh."
-    line: "Q_z=\\frac{\\partial}{\\partial z}\\left(xz-\\tfrac{x^2}{2}+yz^2\\right)=@"
-    answer: "x+2yz"
-    hint: "V členu $\\frac{x^2}{2}$ ni $z$, zato odpade."
-    wrong:
-      "x-x^2/2+2yz": "$\\frac{x^2}{2}$ nima $z$, torej je njegov odvod po $z$ enak 0."
-      "x+z^2": "Zadnji člen je odvajan po $y$. Odvajaj po $z$."
-      "z-x": "To je odvod po $x$. Tukaj odvajaš po $z$."
-    why: "$R_y-Q_z=0$. Prva komponenta rotorja je v redu."
-    check: "diff(x*z-x**2/2+y*z**2, z)"
-  - say: "Druga komponenta. Pazi na vrstni red: tu je $P$ pred $R$."
-    line: "P_z-R_x=\\frac{\\partial}{\\partial z}(yz-xy)-\\frac{\\partial}{\\partial x}(xy+y^2z)=@"
-    answer: "0"
-    hint: "Vsak od obeh odvodov je $y$."
-    wrong:
-      "2y": "Odvoda odšteješ, ne sešteješ."
-      "y": "To je samo eden od odvodov. Izračunaj oba in ju odštej."
-      "-x": "$xy$ v prvem oklepaju nima $z$, zato odpade."
-      "-y^2": "$y^2z$ nima $x$, zato je njegov odvod po $x$ enak 0."
-    check: "diff(y*z-x*y, z)-diff(x*y+y**2*z, x)"
-  - say: "In tretja."
-    line: "Q_x-P_y=\\frac{\\partial}{\\partial x}\\left(xz-\\tfrac{x^2}{2}+yz^2\\right)-\\frac{\\partial}{\\partial y}(yz-xy)=@"
-    answer: "0"
-    hint: "$Q_x=z-x$. Koliko je $P_y$?"
-    wrong:
-      "-2x": "Minus velja za cel drugi odvod: $-(z-x)=-z+x$."
-      "z-x": "To je samo $Q_x$. Odštej še $P_y$."
-      "x/2": "Odvod od $\\frac{x^2}{2}$ je $x$, ne $\\frac x2$."
-    check: "diff(x*z-x**2/2+y*z**2, x)-diff(y*z-x*y, y)"
-  - say: "Kaj zapišeš kot odgovor na prvo vprašanje?"
+  - say: |-
+      Vse tri razlike zapišeš v en oklepaj: $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$. To je **rotor**, piše se $\operatorname{rot}\vec V$. Pove, kako močno se polje vrtinči.
+
+      Če so vse tri razlike 0, potencial obstaja. Ničla s puščico, $\vec0$, pomeni $(0,0,0)$. Kaj zapišeš kot odgovor na prvo vprašanje?
     pick:
+    - {a: "Polje ni potencialno, ker je $\\operatorname{rot}\\vec V=\\vec 0$", why: "Ravno obratno. Ničle pomenijo, da se vsi trije pari ujemajo, kot pri pravem gradientu."}
+    - {a: "Polje je potencialno, ker ima tri komponente", why: "Tri komponente ima vsako polje v prostoru. Razlog je, da so vse tri razlike odvodov enake 0."}
     - {a: "Polje je potencialno, ker je $\\operatorname{rot}\\vec V=\\vec 0$", ok: true}
-    - {a: "Polje ni potencialno, ker je $\\operatorname{rot}\\vec V=\\vec 0$", why: "Ravno obratno. Za vsak gradient velja $\\operatorname{rot}(\\nabla u)=\\vec 0$, zato je ničla dober znak."}
-    - {a: "Polje je potencialno, ker je $\\operatorname{div}\\vec V=0$", why: "Divergenca o potencialu ne pove ničesar. Preverjamo rotor."}
-  - say: "Zdaj poišči $u$. Ker je $u_x=P$, integriraj $P$ po $x$. Črki $y$ in $z$ sta števili."
+    why: "Za točke zapiši tudi vse tri razlike, ne samo sklepa."
+    more: |-
+      Vrstni red v rotorju si zapomniš v krogu:
+      $$x\to y\to z\to x$$
+      $$P\to Q\to R\to P$$
+      Na prvem mestu sta $R$ in $Q$, na drugem $P$ in $R$, na tretjem $Q$ in $P$. Pazi na srednjega: začne se s $P_z$, ne z $R_x$.
+
+      Tvoji rezultati:
+      $$R_y-Q_z=0$$
+      $$P_z-R_x=0$$
+      $$Q_x-P_y=0$$
+      Zakaj »vrtinči«? Predstavljaj si, da so puščice tok vode. Majhno vodno kolesce bi se vrtelo tam, kjer rotor ni nič.
+
+      Da ničle zadoščajo, pove izrek s predavanj. Tukaj to vidiš tudi z računom: v naslednjih korakih $u$ res najdeš.
+  - say: |-
+      Zdaj poišči $u$. Veš, da je $u_x=P$. Integral je obratno od odvoda, zato $P$ integriraj po $x$.
+
+      Črki $y$ in $z$ sta navadni števili. Integral od 5 po $x$ je $5x$, zato je integral od $yz$ po $x$ kar $yz\cdot x$. Konstante še ne piši, dodaš jo na koncu.
     line: "\\int(yz-xy)\\,dx=@"
     answer: "xyz-x^2y/2"
-    hint: "$\\int yz\\,dx=xyz$, pri drugem členu pa $\\int x\\,dx=\\frac{x^2}{2}$."
+    also: ["xyz-x^2y/2+C", "xyz-x^2y/2+c", "xyz-x^2y/2+K", "xyz-x^2y/2+k"]
+    hint: "V drugem členu je $\\int x\\,dx=\\frac{x^2}{2}$, $y$ pa ostane zraven."
     wrong:
       "-y": "To je odvod. Tu integriraš."
       "y^2z/2-xy^2/2": "To je integral po $y$. Tukaj integriraš po $x$."
       "xyz-xy": "Drugi člen: $\\int x\\,dx=\\frac{x^2}{2}$."
-      "xyz-x^2y": "Manjka deljenje z 2."
-    why: "Lahko manjka še kaj, v čemer ni $x$. To pokažeta druga dva integrala."
+      "xyz-x^2y": "Manjka deljenje z 2: $\\int x\\,dx=\\frac{x^2}2$."
+    why: "To še ni nujno cel $u$. Člen brez $x$ bi pri odvajanju po $x$ izginil, zato ga tu ne vidiš. Pokažeta ga druga dva integrala."
+    more: |-
+      Oznaka $dx$ pove, da integriraš po $x$. Vse drugo je število.
+
+      Prvi člen:
+      $$\int yz\,dx=yz\cdot x=xyz$$
+      Drugi člen, $y$ stoji ob strani:
+      $$\int xy\,dx=y\cdot\tfrac{x^2}2=\tfrac{x^2y}2$$
+      Skupaj:
+      $$xyz-\tfrac{x^2y}2$$
+      Preveri z odvajanjem po $x$:
+      $$yz-\tfrac{2xy}2=yz-xy$$
+      To je $P$.
+
+      Če bi bil v $u$ še člen $y^2$, bi bil njegov odvod po $x$ enak 0. Iz $P$ zanj ne moreš vedeti.
     check: "integrate(y*z-x*y, x)"
-  - say: "Enako $Q$ po $y$."
+  - say: "Veš tudi, da je $u_y=Q$. Integriraj $Q$ po $y$. Zdaj sta števili $x$ in $z$."
     line: "\\int\\left(xz-\\tfrac{x^2}{2}+yz^2\\right)dy=@"
     answer: "xyz-x^2y/2+y^2z^2/2"
-    hint: "Prva dva člena samo dobita $y$. Tretji: $\\int y\\,dy=\\frac{y^2}{2}$."
+    also: ["xyz-x^2y/2+y^2z^2/2+C", "xyz-x^2y/2+y^2z^2/2+c", "xyz-x^2y/2+y^2z^2/2+K", "xyz-x^2y/2+y^2z^2/2+k"]
+    hint: "V prvih dveh členih ni $y$, zato ga samo dodaš. Tretji: $\\int y\\,dy=\\frac{y^2}{2}$."
     wrong:
-      "xyz-x^3/6+y^2z^2/2": "Po $y$ je $\\frac{x^2}{2}$ samo število. Dobi faktor $y$."
+      "xyz-x^3/6+y^2z^2/2": "Po $y$ je $\\frac{x^2}{2}$ samo število. Pomnoži ga z $y$."
       "xyz-x^2y/2+yz^3/3": "Zadnji člen je integriran po $z$. Integriraš po $y$."
       "xyz-x^2y/2+y^2z^2": "Zadnji člen: $\\int y\\,dy=\\frac{y^2}{2}$."
+    more: |-
+      Prvi člen $xz$ je število, zato samo dobi $y$:
+      $$\int xz\,dy=xyz$$
+      Tudi drugi je število:
+      $$\int\tfrac{x^2}2\,dy=\tfrac{x^2y}2$$
+      V tretjem je $y$, ob njem pa $z^2$:
+      $$\int yz^2\,dy=z^2\cdot\tfrac{y^2}2=\tfrac{y^2z^2}2$$
+      Skupaj:
+      $$xyz-\tfrac{x^2y}2+\tfrac{y^2z^2}2$$
+      Zadnji člen je nov. V njem ni $x$, zato ga prvi integral ni mogel pokazati.
     check: "integrate(x*z-x**2/2+y*z**2, y)"
-  - say: "In $R$ po $z$."
+  - say: "Še $u_z=R$. Integriraj $R$ po $z$, števili sta $x$ in $y$."
     line: "\\int\\left(xy+y^2z\\right)dz=@"
     answer: "xyz+y^2z^2/2"
-    hint: "$xy$ je število, $\\int z\\,dz=\\frac{z^2}{2}$."
+    also: ["xyz+y^2z^2/2+C", "xyz+y^2z^2/2+c", "xyz+y^2z^2/2+K", "xyz+y^2z^2/2+k"]
+    hint: "$xy$ samo dobi $z$, pri drugem pa je $\\int z\\,dz=\\frac{z^2}{2}$."
     wrong:
       "xyz+y^3z/3": "Drugi člen je integriran po $y$. Integriraš po $z$."
-      "xyz+y^2z^2": "$\\int z\\,dz=\\frac{z^2}{2}$."
+      "xyz+y^2z^2": "$\\int z\\,dz=\\frac{z^2}{2}$. Manjka deljenje z 2."
+    more: |-
+      Prvi člen je število:
+      $$\int xy\,dz=xyz$$
+      V drugem je $z$, ob njem pa $y^2$:
+      $$\int y^2z\,dz=y^2\cdot\tfrac{z^2}2=\tfrac{y^2z^2}2$$
+      Skupaj:
+      $$xyz+\tfrac{y^2z^2}2$$
+      Člena $-\frac{x^2y}2$ tu ni, ker v njem ni $z$.
     check: "integrate(x*y+y**2*z, z)"
-  - say: "Poglej vse tri rezultate. Vsak različen člen vzemi **natanko enkrat**."
+  - say: |-
+      Vsak od zadnjih treh rezultatov je pokazal del iste funkcije $u$. Člen, ki se ponovi, je isti kos $u$. Zato vsak različen člen vzemi **natanko enkrat**.
+
+      Konstanta $K$ je že zapisana. Lahko je katerokoli število, ker pri odvajanju izgine.
     line: "u=@+K"
     answer: "xyz-x^2y/2+y^2z^2/2"
+    also: ["xyz-x^2y/2+y^2z^2/2+C", "xyz-x^2y/2+y^2z^2/2+c", "xyz-x^2y/2+y^2z^2/2+K", "xyz-x^2y/2+y^2z^2/2+k"]
     hint: "Različni členi so trije: $xyz$, $-\\frac{x^2y}{2}$ in $\\frac{y^2z^2}{2}$."
     wrong:
       "3xyz-x^2y+y^2z^2": "Integralov ne seštevaš. Člen, ki se ponovi, je vedno isti kos $u$, zato ga vzameš enkrat."
       "xyz": "Ne samo skupni členi, ampak vsi različni."
       "xyz-x^2y/2": "Manjka člen iz drugega in tretjega integrala."
-    why: "Preizkus: $u_x=yz-xy$, $u_y=xz-\\frac{x^2}{2}+yz^2$, $u_z=xy+y^2z$. To je res $\\vec V$."
+      "xyz+y^2z^2/2": "Manjka člen iz prvega in drugega integrala."
+    why: "Na sliki so nove črte, na katerih je $u$ povsod enak. Povleci drsnik: puščica polja je v vsaki točki pravokotna nanje. Vzdolž črte se $u$ ne spreminja, zato gradient nima sence nanjo."
+    more: |-
+      Zadnji trije rezultati so bili:
+      $$xyz-\tfrac{x^2y}2$$
+      $$xyz-\tfrac{x^2y}2+\tfrac{y^2z^2}2$$
+      $$xyz+\tfrac{y^2z^2}2$$
+      Poglej, kje se pojavi vsak člen:
+
+      $xyz$ je v vseh treh integralih, ker vsebuje vse tri črke.
+
+      $-\frac{x^2y}2$ je v prvih dveh, ker v njem ni $z$.
+
+      $\frac{y^2z^2}2$ je v zadnjih dveh, ker v njem ni $x$.
+
+      Vsakega vzemi enkrat:
+      $$u=xyz-\tfrac{x^2y}2+\tfrac{y^2z^2}2+K$$
+      Preizkus je kratek in te na izpitu reši. Odvajaj $u$:
+      $$u_x=yz-xy$$
+      $$u_y=xz-\tfrac{x^2}2+yz^2$$
+      $$u_z=xy+y^2z$$
+      To so $P$, $Q$ in $R$. Potencial je pravi.
     check: "h=integrate(y*z-x*y,x); k=h+integrate(expand(x*z-x**2/2+y*z**2-diff(h,y)),y); k+integrate(expand(x*y+y**2*z-diff(k,z)),z)"
+  written: |-
+    Označim $\vec V=(P,Q,R)$ in izračunam rotor:
+    $$\operatorname{rot}\vec V=(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$$
+    $$R_y-Q_z=(x+2yz)-(x+2yz)=0$$
+    $$P_z-R_x=y-y=0$$
+    $$Q_x-P_y=(z-x)-(z-x)=0$$
+    Ker je $\operatorname{rot}\vec V=\vec0$, je polje **potencialno**. Obstaja torej $u$, da je $\nabla u=\vec V$.
+
+    Integriram komponente. Iz $u_x=P$:
+    $$u=\int(yz-xy)\,dx=xyz-\tfrac{x^2y}2+C(y,z)$$
+    Iz $u_y=Q$:
+    $$u=\int\left(xz-\tfrac{x^2}2+yz^2\right)dy$$
+    $$=xyz-\tfrac{x^2y}2+\tfrac{y^2z^2}2+D(x,z)$$
+    Iz $u_z=R$:
+    $$u=\int(xy+y^2z)\,dz=xyz+\tfrac{y^2z^2}2+E(x,y)$$
+    $C$, $D$ in $E$ so deli, ki jih posamezni integral ne pokaže. Vzamem vse različne člene, vsakega enkrat. Potencial je:
+    $$u=xyz-\tfrac{x^2y}2+\tfrac{y^2z^2}2+K$$
 - paper: "K2_2025 no. 1"
   pts: 15
   name: Ali izraz obstaja
@@ -210,38 +714,120 @@ tasks:
     (a) $\operatorname{rot}\big(\nabla f\cdot\nabla g\big)$
 
     (b) $\nabla f\cdot\nabla g+f\,\nabla^2g-\operatorname{div}\big(f\,\nabla g\big)$
-  idea: "Najprej brez računanja preveri, kaj je **število** in kaj **vektor**: div in rot sprejmeta samo vektorsko polje. Če se izraz izide, je ves račun eno samo pravilo za odvod produkta."
+  plain: "**Skalarna funkcija** ima v vsaki točki eno število, na primer temperaturo. $f$ in $g$ sta katerikoli taki funkciji, **dvakrat odvedljivi** pa pomeni, da ju smeš odvajati dvakrat. Za vsak izraz povej, ali je smiseln (**obstaja**). Če je, ga poenostavi."
+  idea: "Vsak znak je kot stroj: sprejme ali **eno število** ali **puščico**, torej tri. Najprej brez računanja preveri, ali dobi pravo. Če se izide, rabiš samo še pravilo za odvod produkta."
   steps:
-  - say: "Začni z (a). $\\nabla f$ in $\\nabla g$ sta gradienta, torej vektorja. Kaj nastane, ko ju skalarno zmnožiš, in ali to rotor sprejme?"
+  - say: |-
+      Začni z (a) in poglej, kaj je v oklepaju. $\nabla f$ je gradient, torej puščica iz treh odvodov: $(f_x,f_y,f_z)$. Enako $\nabla g$. Pika med njima je skalarni produkt: zmnoži po parih in seštej.
+
+      **Rotor** sprejme puščico $(P,Q,R)$ in odšteva njene odvode. Mu lahko daš $\nabla f\cdot\nabla g$?
     pick:
     - {a: "Ne obstaja: $\\nabla f\\cdot\\nabla g$ je skalarno polje, rotor pa je definiran samo za vektorsko", ok: true}
-    - {a: "Obstaja in je $\\vec 0$, ker je rotor gradienta vedno nič", why: "To velja za $\\operatorname{rot}(\\nabla f)$. Tukaj pa je v oklepaju skalarni produkt dveh gradientov, torej število."}
-    - {a: "Obstaja in je $\\nabla f\\times\\nabla g$", why: "Poglej piko: skalarni produkt iz dveh vektorjev naredi število. Rotorja števila ni."}
-    why: "Ta stavek je na izpitu že cel odgovor pri (a)."
-  - say: "Pri (b) preveri vse tri člene. Pri tem je $\\nabla^2g=g_{xx}+g_{yy}+g_{zz}$."
+    - {a: "Obstaja in je $\\vec 0$, ker je rotor gradienta vedno nič", why: "To velja za $\\operatorname{rot}(\\nabla f)$. Tukaj pa je v oklepaju skalarni produkt dveh gradientov, torej eno samo število."}
+    - {a: "Ne obstaja, ker sta $f$ in $g$ poljubni", why: "Poljubni pomeni katerikoli. Odvajati ju smeš, zato $\\nabla f$ in $\\nabla g$ obstajata. Poglej, kaj nastane, ko ju skalarno zmnožiš."}
+    why: "**Skalarno polje** je v vsaki točki eno število, **vektorsko** pa puščica. Ta stavek je na izpitu že cel odgovor pri (a)."
+    more: |-
+      Poskusi s preprostima funkcijama, $f=x^2$ in $g=xy$.
+
+      Gradienta:
+      $$\nabla f=(2x,\;0,\;0)$$
+      $$\nabla g=(y,\;x,\;0)$$
+      Skalarni produkt po parih:
+      $$2x\cdot y+0\cdot x+0\cdot0=2xy$$
+      Ostala je samo ena formula. Rotor pa potrebuje tri, $P$, $Q$ in $R$, saj računa na primer $R_y-Q_z$. Nima česa odvajati.
+
+      Zato izraz nima pomena. Ne reče se, da je enak 0, ampak da **ne obstaja**.
+  - say: |-
+      V (b) je nov znak, div. **Divergenca** sprejme puščico $(P,Q,R)$ in vrne eno število: $P_x+Q_y+R_z$. Prvo odvajaj po $x$, drugo po $y$, tretjo po $z$, nato seštej. Pove, koliko v točki izvira, kot voda iz pipe.
+
+      Poskusi na puščici $(x^2,\;xy,\;5)$.
+    line: "\\operatorname{div}(x^2,\\;xy,\\;5)=@"
+    answer: "3x"
+    hint: "$2x$ iz prve, $x$ iz druge, 0 iz tretje."
+    wrong: {"2x+y": "Drugo komponento odvajaj po $y$, ne po $x$: od $xy$ ostane $x$.", "(2x, x, 0)": "Te tri odvode še seštej. Divergenca je eno število.", "3x+5": "5 je navadno število, njegov odvod je 0.", "2x+x+y": "Vsako komponento odvajaš samo enkrat, po njeni črki."}
+    why: "Noter je šla puščica, ven je prišla ena formula, torej število v vsaki točki."
+    more: |-
+      Komponente so $P=x^2$, $Q=xy$ in $R=5$. Vsaka ima svojo črko.
+
+      Prva po $x$:
+      $$P_x=(x^2)'=2x$$
+      Druga po $y$, ob njem stoji $x$:
+      $$Q_y=(x\cdot y)'=x$$
+      Tretja po $z$, v njej $z$ ni:
+      $$R_z=0$$
+      Seštej:
+      $$\operatorname{div}=2x+x+0=3x$$
+      Zakaj »izvira«? Predstavljaj si, da so puščice tok vode. Kjer je divergenca pozitivna, iz točke odteče več, kot priteče vanjo.
+    check: "diff(x**2,x)+diff(x*y,y)+diff(Integer(5),z)"
+  - say: |-
+      Še zadnji znak. $\nabla^2g=g_{xx}+g_{yy}+g_{zz}$, pri čemer $g_{xx}$ pomeni: $g$ dvakrat odvajaj po $x$. To je vsota, torej eno število.
+
+      Število krat puščica je spet puščica: $2\cdot(3,4,0)=(6,8,0)$. Seštevaš in odštevaš pa lahko samo enako z enakim, števila s števili. Poglej vse tri člene. Ali izraz (b) obstaja?
     pick:
+    - {a: "Ne obstaja: $f\\,\\nabla^2g$ je vektor", why: "$\\nabla^2g$ je vsota treh drugih odvodov, torej število. Vektor je samo $\\nabla g$, brez dvojke."}
     - {a: "Obstaja: vsi trije členi so števila", ok: true}
-    - {a: "Ne obstaja: $f\\,\\nabla^2g$ je vektor", why: "$\\nabla^2g$ je vsota treh drugih odvodov, torej število. Vektor je samo $\\nabla g$."}
-    - {a: "Ne obstaja: $\\operatorname{div}$ ne sprejme $f\\,\\nabla g$", why: "$f\\,\\nabla g$ je število krat vektor, torej vektor. Div ga sprejme in vrne število."}
-  - say: "Računati je treba samo zadnji člen. Katera je prva komponenta vektorja $f\\,\\nabla g$? Odvod $g_x$ natipkaš s podčrtajem: g_x."
+    - {a: "Ne obstaja: $\\operatorname{div}$ ne sprejme $f\\,\\nabla g$", why: "$f\\,\\nabla g$ je število krat puščica, torej puščica. Div jo sprejme in vrne število."}
+    why: "Izraz obstaja, zato ga zdaj izračunaj."
+    more: |-
+      Preglej člen za členom.
+
+      $\nabla f\cdot\nabla g$: skalarni produkt dveh puščic. To je število, kot pri (a).
+
+      $f\,\nabla^2g$: število krat število. Spet število.
+
+      $\operatorname{div}(f\,\nabla g)$: v oklepaju je število krat puščica, torej puščica. Divergenca jo sprejme in vrne število.
+
+      Število plus število minus število je smiselno, zato izraz obstaja.
+
+      Dvojka v $\nabla^2$ pove, da dvakrat odvajaš. Primer z $g=x^3$: najprej $3x^2$, nato
+      $$g_{xx}=6x.$$
+      Operaciji $\nabla^2$ se reče **Laplaceov operator**.
+  - say: |-
+      Zadnji člen je edini, kjer moraš res računati. Najprej puščica v njem, $f\,\nabla g$. Kot prej število pomnoži vsako komponento posebej.
+
+      Katera je prva komponenta? Odvod $g_x$ natipkaš s podčrtajem: g_x.
     line: "f\\,\\nabla g=\\big(@,\\;\\dots,\\;\\dots\\big)"
     answer: "f g_x"
-    hint: "$\\nabla g=(g_x,g_y,g_z)$, $f$ pa pomnoži vsako komponento."
+    hint: "$\\nabla g=(g_x,g_y,g_z)$. Pred prvo komponento postavi $f$."
     wrong:
       "f_x g_x": "$\\nabla$ stoji samo pred $g$. Funkcija $f$ samo množi."
       "f_x g": "Odvajana je $g$, ne $f$."
       "g_x": "Pomnoži še s $f$."
+    why: "Drugi dve sta enaki, le s svojo črko: $f\\,\\nabla g=(f\\,g_x,\\;f\\,g_y,\\;f\\,g_z)$."
+    more: |-
+      Gradient funkcije $g$ so njeni trije odvodi:
+      $$\nabla g=(g_x,\;g_y,\;g_z)$$
+      Pred njim stoji $f$, ki je v vsaki točki eno število. Pomnoži vse tri:
+      $$f\,\nabla g=(f\,g_x,\;f\,g_y,\;f\,g_z)$$
+      Ker sta $f$ in $g$ poljubni, ostanejo črke. Zapis $g_x$ je tu dokončen, naprej se ne da računati.
     check: "g_x=Symbol('g_x'); G=Function('g')(x,y,z); (f*diff(G,x)).subs(diff(G,x),g_x)"
-  - say: "**Divergenca** je prva komponenta odvajana po $x$ plus druga po $y$ plus tretja po $z$. Začni s prvo. Od $x$ sta odvisni obe, $f$ in $g_x$, zato dobiš dva člena. Kateri manjka?"
+  - say: |-
+      Zdaj divergenca. Prvo komponento $f\,g_x$ odvajaj po $x$. Od $x$ sta odvisna oba dela, zato rabiš pravilo za produkt: $(ab)'=a'b+ab'$. Preizkus na $x\cdot x^2$: $1\cdot x^2+x\cdot2x=3x^2$, kar je res odvod od $x^3$.
+
+      Tu je $a=f$ in $b=g_x$. Drugi člen je že zapisan: $g_x$, odvajan še enkrat, je $g_{xx}$. Kateri je prvi?
     line: "\\frac{\\partial}{\\partial x}\\left(f\\,g_x\\right)=@+f\\,g_{xx}"
     answer: "f_x g_x"
-    hint: "$(ab)'=a'b+ab'$. Zapisan je že člen, kjer je odvajan $g_x$."
+    hint: "Prvi člen je $a'b$: odvajaš $f$, $g_x$ pa prepišeš."
     wrong:
       "f g_x": "Tu mora biti odvajana $f$."
       "f_x": "$g_x$ ostane zraven: $a'b$."
-      "f_x g": "Drugi faktor je $g_x$, ne $g$."
+      "f_x g": "Drugi del je $g_x$, ne $g$."
+    more: |-
+      Produkt ima dva dela:
+      $$a=f,\qquad b=g_x$$
+      Njuna odvoda po $x$:
+      $$a'=f_x,\qquad b'=g_{xx}$$
+      Vstavi v pravilo:
+      $$(ab)'=a'b+ab'=f_x\,g_x+f\,g_{xx}$$
+      Prvi člen je tisti, ki ga vpišeš, drugi že stoji na desni.
+
+      Preveri na $f=x$ in $g=x^3$. Takrat je $g_x=3x^2$ in $g_{xx}=6x$:
+      $$f\,g_x=x\cdot3x^2=3x^3$$
+      Njegov odvod je $9x^2$. Po pravilu:
+      $$1\cdot3x^2+x\cdot6x=9x^2$$
+      Ujema se.
     check: "f_x,g_x,h=symbols('f_x g_x h'); F=Function('f')(x,y,z); G=Function('g')(x,y,z); (diff(F*diff(G,x),x)-F*diff(G,x,2)).subs({diff(F,x):f_x,diff(G,x):g_x})"
-  - say: "Enako drugo komponento $f\\,g_y$ po $y$."
+  - say: "Druga komponenta je $f\\,g_y$. Divergenca jo odvaja po $y$. Pravilo za produkt je isto."
     line: "\\frac{\\partial}{\\partial y}\\left(f\\,g_y\\right)=@+f\\,g_{yy}"
     answer: "f_y g_y"
     hint: "Isto kot prej, le da je povsod $y$."
@@ -249,23 +835,82 @@ tasks:
       "f_x g_y": "To komponento odvajaš po $y$, torej tudi $f$."
       "f_x g_x": "To je bil prvi člen. Zdaj je povsod $y$."
       "f g_y": "Tu mora biti odvajana $f$."
+    why: "Tretja gre enako, povsod je $z$: $f_zg_z+f\\,g_{zz}$."
+    more: |-
+      Zdaj je $a=f$ in $b=g_y$, odvajaš pa po $y$:
+      $$a'=f_y,\qquad b'=g_{yy}$$
+      $$(ab)'=f_y\,g_y+f\,g_{yy}$$
+      Tretja komponenta je $f\,g_z$, odvajaš po $z$:
+      $$f_z\,g_z+f\,g_{zz}$$
+      V vsaki vrstici sta obakrat isti črki. Divergenca namreč vsako komponento odvaja po njeni črki.
     check: "f_y,g_y=symbols('f_y g_y'); F=Function('f')(x,y,z); G=Function('g')(x,y,z); (diff(F*diff(G,y),y)-F*diff(G,y,2)).subs({diff(F,y):f_y,diff(G,y):g_y})"
-  - say: "Tretja gre enako. Zdaj vse seštej. Za krajši zapis naj bo $A=\\nabla f\\cdot\\nabla g$ in $B=f\\,\\nabla^2g$. Poišči ju v vsoti."
-    line: "\\operatorname{div}(f\\,\\nabla g)=\\underbrace{f_xg_x+f_yg_y+f_zg_z}+\\underbrace{f\\,(g_{xx}+g_{yy}+g_{zz})}=@"
+  - say: |-
+      Seštej vse tri vrstice. Prvi členi skupaj so $f_xg_x+f_yg_y+f_zg_z$, kar je ravno $\nabla f\cdot\nabla g$. Reci jim $A$.
+
+      Drugi členi skupaj so $f\,g_{xx}+f\,g_{yy}+f\,g_{zz}$. Izpostavi $f$ in dobiš $f\,\nabla^2g$. Reci jim $B$. Koliko je torej divergenca, zapisana z $A$ in $B$?
+    line: "\\operatorname{div}(f\\,\\nabla g)=@"
     answer: "A+B"
-    hint: "Prvi oklepaj je skalarni produkt $(f_x,f_y,f_z)\\cdot(g_x,g_y,g_z)$."
+    also: ["a+b"]
+    hint: "Obe skupini skupaj."
     wrong:
-      "A": "Ostane še drugi del, kjer so drugi odvodi $g$."
-      "B": "Ostane še prvi del, kjer je odvajana $f$."
-      "AB": "Dela sta sešteta, ne zmnožena."
-    why: "To pravilo velja vedno: $\\operatorname{div}(f\\,\\nabla g)=\\nabla f\\cdot\\nabla g+f\\,\\nabla^2g$."
+      "A": "Ostane še druga skupina, kjer so drugi odvodi $g$."
+      "B": "Ostane še prva skupina, kjer je odvajana $f$."
+      "AB": "Skupini sta sešteti, ne zmnoženi."
+      "a": "Ostane še druga skupina, kjer so drugi odvodi $g$."
+      "b": "Ostane še prva skupina, kjer je odvajana $f$."
+      "ab": "Skupini sta sešteti, ne zmnoženi."
+    why: "To velja za vsaka $f$ in $g$: $\\operatorname{div}(f\\,\\nabla g)=\\nabla f\\cdot\\nabla g+f\\,\\nabla^2g$."
+    more: |-
+      Divergenca je vsota treh vrstic:
+      $$f_xg_x+f\,g_{xx}$$
+      $$f_yg_y+f\,g_{yy}$$
+      $$f_zg_z+f\,g_{zz}$$
+      Najprej vzemi levi stolpec. To je skalarni produkt gradientov, po parih:
+      $$A=f_xg_x+f_yg_y+f_zg_z=\nabla f\cdot\nabla g$$
+      V desnem stolpcu je povsod $f$. Izpostavi ga:
+      $$B=f\,(g_{xx}+g_{yy}+g_{zz})=f\,\nabla^2g$$
+      Skupaj:
+      $$\operatorname{div}(f\,\nabla g)=A+B$$
+      Črki $A$ in $B$ sta samo okrajšavi, da ni treba tipkati vseh členov.
     check: "F=Function('f')(x,y,z); G=Function('g')(x,y,z); d=sum(diff(F*diff(G,c),c) for c in (x,y,z)); m=sum(diff(F,c)*diff(G,c) for c in (x,y,z)); n=F*sum(diff(G,c,2) for c in (x,y,z)); A+B if expand(d-m-n)==0 else nan"
-  - say: "Vstavi v cel izraz (b)."
+  - say: "Zdaj cel izraz (b). Prva dva člena sta ravno $A$ in $B$, od njiju pa odšteješ divergenco. Koliko ostane?"
     line: "A+B-\\operatorname{div}(f\\,\\nabla g)=@"
     answer: "0"
     hint: "$A+B-(A+B)$"
     wrong:
       "2B": "Minus velja za oba člena divergence: $-(A+B)=-A-B$."
       "2A+2B": "Divergenco odšteješ, ne prišteješ."
-    why: "Izraz (b) obstaja in je enak 0 za vsaka $f$ in $g$. Z istim pravilom za produkt dobiš tudi $\\operatorname{rot}(f\\,\\nabla g)=\\nabla f\\times\\nabla g$, kar je bilo na K2 2021."
+      "2b": "Minus velja za oba člena divergence: $-(A+B)=-A-B$."
+      "2a+2b": "Divergenco odšteješ, ne prišteješ."
+    why: "Izraz (b) obstaja in je enak 0 za vsaka $f$ in $g$. Skoraj enako vprašanje je bilo že na drugem kolokviju 2017."
+    more: |-
+      Izraz iz naloge je
+      $$\nabla f\cdot\nabla g+f\,\nabla^2g-\operatorname{div}(f\,\nabla g).$$
+      Prvi člen je $A$, drugi $B$. Divergenca je $A+B$:
+      $$A+B-(A+B)=0$$
+      Oklepaj je pomemben, ker minus velja za oba dela.
+
+      Preveri na $f=x$ in $g=x^2$. Gradienta sta $(1,0,0)$ in $(2x,0,0)$:
+      $$\nabla f\cdot\nabla g=2x$$
+      $$f\,\nabla^2g=x\cdot2=2x$$
+      $$\operatorname{div}(2x^2,0,0)=4x$$
+      $$2x+2x-4x=0$$
     check: "F=Function('f')(x,y,z); G=Function('g')(x,y,z); expand(sum(diff(F,c)*diff(G,c) for c in (x,y,z))+F*sum(diff(G,c,2) for c in (x,y,z))-sum(diff(F*diff(G,c),c) for c in (x,y,z)))"
+  written: |-
+    **(a)** $\nabla f\cdot\nabla g$ je skalarni produkt dveh vektorjev, torej skalarno polje. Rotor je definiran samo za vektorska polja, zato izraz **ne obstaja**.
+
+    **(b)** $\nabla f\cdot\nabla g$ in $f\,\nabla^2g$ sta skalarni polji. $f\,\nabla g$ je vektorsko polje, zato je njegova divergenca definirana in je skalarno polje. Izraz **obstaja**.
+
+    Komponente:
+    $$f\,\nabla g=(f\,g_x,\;f\,g_y,\;f\,g_z)$$
+    Divergenca po pravilu za odvod produkta:
+    $$\operatorname{div}(f\,\nabla g)=(f\,g_x)_x+(f\,g_y)_y+(f\,g_z)_z$$
+    $$=f_xg_x+f\,g_{xx}+f_yg_y+f\,g_{yy}$$
+    $$\quad{}+f_zg_z+f\,g_{zz}$$
+    Združim člene:
+    $$f_xg_x+f_yg_y+f_zg_z=\nabla f\cdot\nabla g$$
+    $$f\,(g_{xx}+g_{yy}+g_{zz})=f\,\nabla^2g$$
+    Zato je
+    $$\operatorname{div}(f\,\nabla g)=\nabla f\cdot\nabla g+f\,\nabla^2g$$
+    in cel izraz je
+    $$\nabla f\cdot\nabla g+f\,\nabla^2g-\operatorname{div}(f\,\nabla g)=0.$$

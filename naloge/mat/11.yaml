@@ -3,103 +3,486 @@ title: Stokes
 goal: Krivuljni integral po zanki v prostoru zamenjaš z integralom čez ravno ploskev in določiš pravi predznak.
 page: mat/2-8
 keys: [pi, phi, sin, cos, ^, sqrt]
+start:
+  about: "Na izpitu dobiš zanko v prostoru, kot žico, in veter, ki piha okoli nje. Vprašajo te, koliko ti veter pomaga na celem krogu. Lažje je sešteti po **opni**, napeti čez zanko. Temu se reče **Stokesov izrek**. Poskusi najprej z muho v kotu sobe, po en majhen korak naenkrat."
+  figure:
+    box: [0, 2.3, 0, 2.3, 0, 2.3]
+    turn: 0.5
+    slide: {name: s, from: 0, to: 3, start: 1.5, label: "muhina pot"}
+    items:
+    - {area: "((t-abs(t-1)-abs(t-2)+abs(t-3))/2, (abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2, 0)", t: [0, 4]}
+    - {curve: "((t-abs(t-1)-abs(t-2)+abs(t-3))/2, (abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2, 0)", t: [0, 4], look: dark}
+    - {arrow: "(0.3, 0, 0)", at: "(0.35, 0, 0)"}
+    - {arrow: "(0, 0.3, 0)", at: "(1, 0.35, 0)"}
+    - {arrow: "(-0.3, 0, 0)", at: "(0.65, 1, 0)"}
+    - {arrow: "(0, -0.3, 0)", at: "(0, 0.65, 0)"}
+    - {arrow: "(0, 0.4, 0)", at: "(1.6, 0.6, 0)", label: "veter 3x"}
+    - {arrow: "(0.35, 0, 0)", at: "(0.08, 0.85, 0)", label: "veter y", side: left, after: 1}
+    - {area: "(0, (t-abs(t-1)-abs(t-2)+abs(t-3))/2, (abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 3}
+    - {curve: "(0, (t-abs(t-1)-abs(t-2)+abs(t-3))/2, (abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], look: dark, after: 3}
+    - {arrow: "(0, 0, 0.3)", at: "(0, 1, 0.35)", after: 3}
+    - {arrow: "(0, -0.3, 0)", at: "(0, 0.65, 1)", after: 3}
+    - {area: "((abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2, 0, (t-abs(t-1)-abs(t-2)+abs(t-3))/2)", t: [0, 4], after: 4}
+    - {curve: "((abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2, 0, (t-abs(t-1)-abs(t-2)+abs(t-3))/2)", t: [0, 4], look: dark, after: 4}
+    - {arrow: "(0.3, 0, 0)", at: "(0.35, 0, 1)", after: 4}
+    - {arrow: "(0, 0, -0.3)", at: "(1, 0, 0.65)", after: 4}
+    - {area: "(1-abs(t-1)+abs(1-abs(t-1)), 1-abs(t-2)+abs(1-abs(t-2)), 0)", t: [0, 3], after: 5}
+    - {area: "(0, 1-abs(t-1)+abs(1-abs(t-1)), 1-abs(t-2)+abs(1-abs(t-2)))", t: [0, 3], after: 5}
+    - {area: "(1-abs(t-1)+abs(1-abs(t-1)), 0, 1-abs(t-2)+abs(1-abs(t-2)))", t: [0, 3], after: 5}
+    - {curve: "(2-t, t, 0)", t: [0, 2], look: main, after: 5}
+    - {curve: "(0, 2-t, t)", t: [0, 2], look: main, after: 5}
+    - {curve: "(t, 0, 2-t)", t: [0, 2], look: main, after: 5}
+    - {point: "(2, 0, 0)", label: T₁, after: 5}
+    - {point: "(0, 2, 0)", label: T₂, after: 5}
+    - {point: "(0, 0, 2)", label: T₃, after: 5}
+    - {point: "(abs(s-1)+abs(s-2)-1, abs(s)-2abs(s-1)+abs(s-2), abs(s-1)-2abs(s-2)+abs(s-3))", label: muha, after: 5}
+    - {surface: "(u, v(2-u), (2-u)(1-v))", u: [0, 2], v: [0, 1], after: 6}
+    - {arrow: "(0.6, 0.6, 0.6)", at: "(2/3, 2/3, 2/3)", label: n, after: 6}
+    - {point: "(0, 0, 0)", label: oko, side: left, after: 7}
+  steps:
+  - say: |-
+      Muha leti po tleh okoli ploščice s stranico 1. Začne v kotu sobe: v smeri $x$, v smeri $y$, nazaj in spet v kot. To kažejo kratke puščice na sliki.
+
+      Veter piha v smeri $y$ z močjo $3x$, torej dlje od kota močneje. Na drugi stranici je povsod $x=1$ in veter muho potiska naprej. Prispevek stranice je moč krat dolžina.
+    line: '3\cdot1\cdot1=@'
+    answer: "3"
+    hint: 'Moč je $3\cdot1=3$, dolžina je 1.'
+    wrong: {"1": 'To je samo dolžina. Moč vetra je tam $3\cdot1=3$.'}
+    why: 'Nasprotna stranica je pri $x=0$ in tam ne piha. Na ostalih dveh piha muhi s strani: ne pomaga ji in je ne ovira.'
+    more: |-
+      Druga stranica gre od točke $(1,0)$ do $(1,1)$. Prvo število v oklepaju je $x$, drugo $y$. Na celi stranici je $x=1$, spreminja se samo $y$.
+
+      Moč vetra:
+      $$3x=3\cdot1=3$$
+      Stranica je dolga 1:
+      $$3\cdot1=3$$
+      Četrta stranica leži pri $x=0$, moč vetra je tam:
+      $$3\cdot0=0$$
+      Na prvi in tretji stranici leti muha v smeri $x$, veter pa piha v smeri $y$. To je pravokotno na njen let, zato je prispevek 0.
+    check: "integrate((3*x).subs(x,1), (y,0,1))"
+  - say: |-
+      Zraven piha še v smeri $x$, z močjo $y$. Ob prvi stranici je $y=0$, zato tam ta veter ne piha.
+
+      Na tretji je $y=1$ in moč je 1. Muha pa tam leti nazaj, torej proti vetru. Takrat ima prispevek minus. Kolikšen je?
+    line: '\text{tretja stranica: }\;@'
+    answer: "-1"
+    hint: "Moč 1 krat dolžina 1, spredaj minus."
+    wrong: {"1": "Muha leti proti vetru, zato je prispevek negativen.", "0": "0 je na prvi stranici. Na tretji je $y=1$."}
+    why: |-
+      Cel krog prinese $3-1=2$. To je **krivuljni integral** $\int_CP\,dx+Q\,dy$. Črka $C$ je pot, $P=y$ moč vetra v smeri $x$ in $Q=3x$ moč v smeri $y$. $dx$ in $dy$ sta kratka koraka v teh smereh, nazaj sta negativna.
+    more: |-
+      Tretja stranica gre od $(1,1)$ do $(0,1)$. Na njej je ves čas $y=1$, zato je moč vetra v smeri $x$ enaka 1.
+
+      Veter v hrbet šteje plus, veter v prsi minus. Muha leti proti manjšim $x$, veter piha proti večjim:
+      $$-1\cdot1=-1$$
+      Seštej vse štiri stranice:
+      $$0+3-1+0=2$$
+      Znak $\int$ pomeni »seštej«. Pot razrežeš na kratke korake in pri vsakem zmnožiš moč vetra in korak. Vse to skupaj zapišeš kot:
+      $$\int_CP\,dx+Q\,dy$$
+    check: "integrate(y.subs(y,1), (x,1,0))"
+  - say: |-
+      Isto dobiš z odvodi. Šteje samo razlika med nasprotnima stranicama, to pa pove odvod: kako hitro moč raste.
+
+      $Q_x$ je odvod $Q$ po $x$. Mala črka spodaj pove, po čem odvajaš, druge črke so takrat kot navadna števila. Tu je $Q=3x$ in $Q_x=3$. Enako $P=y$ odvajaš po $y$. Ta odvod ima minus, ker muha pri večjem $y$ leti nazaj.
+    line: 'Q_x-P_y=@'
+    answer: "2"
+    hint: "Odvod $y$ po $y$ je 1. Torej $3-1$."
+    wrong: {"4": "Drugi odvod odštej, ker muha tam leti proti vetru.", "3": "To je samo $Q_x$. Odštej še $P_y$.", "-2": "Vrstni red je obrnjen. Prvi je $Q_x$."}
+    why: "Spet 2, kot pri letu naokrog. To je **vrtinčenje**: toliko prinese 1 enota ploščine. Pri dvakrat večji ploščini je prispevek dvakrat večji."
+    more: |-
+      Od stranice pri $x=0$ do stranice pri $x=1$ moč $Q$ zraste od 0 do 3. Odvod pove isto:
+      $$Q_x=(3x)'=3$$
+      Od $y=0$ do $y=1$ moč $P$ zraste od 0 do 1:
+      $$P_y=(y)'=1$$
+      Skupaj:
+      $$Q_x-P_y=3-1=2$$
+      Odvodu samo po eni črki se reče **parcialni odvod**.
+
+      Zakaj krat ploščina? Ploščica s stranico $h$ ima razliko moči $3h$ in stranico, dolgo $h$. Prispevek je $3h\cdot h=3h^2$, torej 3 krat ploščina. Pri $P$ je enako.
+    check: "diff(3*x,x)-diff(y,y)"
+  - say: |-
+      Zdaj ploščica na steni, ob oseh $y$ in $z$. Črka $z$ je višina. Muha leti v smeri $y$, gor, nazaj in dol.
+
+      Navzgor piha z močjo $R=4y$. Smeri sta zdaj $y$ in $z$ namesto $x$ in $y$, pravilo pa je isto: moč v drugi smeri odvajaš po prvi in odšteješ obratno. To je $R_y-Q_z$. V $Q=3x$ ni črke $z$, zato je $Q_z=0$.
+    line: 'R_y-Q_z=@'
+    answer: "4"
+    hint: "Odvod $4y$ po $y$ je 4, odšteješ 0."
+    wrong: {"0": "0 je samo $Q_z$. Odvod $4y$ po $y$ ni 0.", "1": "Odvajaš $R=4y$ po $y$: $R_y=4$. $Q_z$ je 0, ne 3."}
+    why: "Preveri z letom: gor leti pri $y=1$ in veter z močjo 4 ji pomaga. Drugje na tej steni ji nič ne pomaga in je nič ne ovira. Res je 4."
+    more: |-
+      Veter ima tri moči:
+
+      $P$ v smeri $x$, $Q$ v smeri $y$ in $R$ navzgor.
+
+      Pri ploščici na steni muha ne leti v smeri $x$, zato $P$ tu ne šteje.
+
+      Odvoda:
+      $$R_y=(4y)'=4$$
+      $$Q_z=0$$
+      V $3x$ ni nobenega $z$. Ko se $z$ spremeni, se $3x$ ne spremeni, zato je odvod 0.
+      $$R_y-Q_z=4-0=4$$
+      Preveri vse štiri stranice. V smeri $y$ piha z močjo $3x$, na steni je $x=0$, torej nič. Gor pri $y=1$ dobiš $4\cdot1=4$. Nazaj spet nič. Dol pri $y=0$ je moč $4\cdot0=0$. Skupaj 4.
+    check: "diff(4*y,y)-diff(3*x,z)"
+  - say: |-
+      Še druga stena, ob oseh $z$ in $x$. Tu muha leti najprej gor, nato v smeri $x$, dol in nazaj v kot.
+
+      Višje v sobi piha v smeri $x$ močneje. Cela formula je $P=y+2z$. Na tleh je $z=0$, zato je bil tam samo $y$. Prva smer je zdaj $z$, druga $x$, torej rabiš $P_z-R_x$. V $R=4y$ ni črke $x$.
+    line: 'P_z-R_x=@'
+    answer: "2"
+    hint: "Odvod $y+2z$ po $z$ je 2, ker je $y$ kot navadno število. $R_x$ je 0."
+    wrong: {"3": "Pri odvodu po $z$ je $y$ navadno število. Njegov odvod je 0, ne 1.", "-2": "Prvi je $P_z=2$, od njega odšteješ $R_x$. V $R=4y$ ni črke $x$, zato je $R_x=0$, ne 4.", "-4": "$R_x$ je odvod po $x$. V $4y$ ni črke $x$, zato je 0. Ostane $P_z$."}
+    why: |-
+      Vse tri številke zapišeš v en oklepaj: $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)=(4,2,2)$. To je **rotor** vetra, piše se $\operatorname{rot}\vec V$. Zapis $\vec V=(P,Q,R)$ pomeni vse tri moči skupaj. Smeri se vrstijo v krogu: $x$, $y$, $z$ in spet $x$.
+    more: |-
+      Odvoda:
+      $$P_z=(y+2z)'=0+2=2$$
+      $$R_x=(4y)'=0$$
+      Pri prvem se spreminja samo $z$, pri drugem samo $x$.
+      $$P_z-R_x=2-0=2$$
+      Preveri z letom. Gor pri $x=0$: na tej steni je $y=0$, zato navzgor ne piha. V smeri $x$ leti na višini $z=1$ in moč je $0+2\cdot1=2$. Dol spet nič. Nazaj po tleh je $z=0$ in moč 0. Skupaj 2.
+
+      Kako si zapomniš vrstni red? Smeri gredo v krogu:
+      $$x\to y\to z\to x\to y$$
+      Na tleh sta $x,y$, na prvi steni $y,z$, na drugi $z,x$. V rotorju je prva tista ploskev, na kateri ni smeri $x$, druga tista brez $y$ in tretja tista brez $z$.
+    check: "diff(y+2*z,z)-diff(4*y,x)"
+  - say: |-
+      Zdaj prava zanka (modra): $T_1\to T_2\to T_3\to T_1$. Oglišča so 2 od kota. Namesto po njej naj muha obleti tri trikotnike: na tleh in na obeh stenah.
+
+      Po vsakem robu sobe leti takrat enkrat tja in enkrat nazaj. To se izniči in ostane samo modra zanka. Enako se v trikotnikih izničijo robovi med drobnimi ploščicami.
+
+      Vsak trikotnik ima ploščino $\frac{2\cdot2}2=2$. Pomnoži jo z vrtinčenjem na njem in seštej.
+    line: '4\cdot2+2\cdot2+2\cdot2=@'
+    answer: "16"
+    hint: "$8+4+4$"
+    wrong: {"8": "To je vsota vrtinčenj. Vsako pomnoži še s ploščino 2."}
+    why: "Toliko prinese cela modra zanka. Povleci drsnik in muha jo obleti."
+    more: |-
+      Poglej rob sobe od kota do $T_1$. Pri trikotniku na tleh leti muha od kota do $T_1$, pri trikotniku na steni od $T_1$ nazaj v kot. Veter ji enkrat pomaga, drugič jo enako močno ovira. Skupaj 0.
+
+      Enako je na robovih do $T_2$ in do $T_3$. Ostanejo samo tri poševne stranice. To je modra zanka.
+
+      Trikotnik na tleh ima kateti dolgi 2:
+      $$\tfrac{2\cdot2}2=2$$
+      Druga dva sta enaka. Vrtinčenja so števila iz rotorja $(4,2,2)$:
+      $$4\cdot2=8$$
+      $$2\cdot2=4$$
+      $$2\cdot2=4$$
+      Seštej:
+      $$8+4+4=16$$
+    check: |-
+      side = lambda a, b, c: integrate(b*diff(a,t) + 3*a*diff(b,t) + 2*c*diff(a,t) + 4*b*diff(c,t), (t,0,2))
+      side(2-t, t, 0*t) + side(0*t, 2-t, t) + side(t, 0*t, 2-t)
+  - say: |-
+      Čez modro zanko napni milno opno. Trije trikotniki so njene sence, vse enako velike. Na 1 enoto tal pride zato po 1 enota na vsaki steni: $(1,1,1)$.
+
+      Ta puščica je **normala** $\vec n$, pravokotna na opno. Vsa tri oglišča so od kota enako daleč, zato se ne nagiba k nobenemu.
+
+      Koliko vrtinčenja gre skozi opno na 1 enoto tal? Istoležna števila zmnoži in seštej. To je **skalarni produkt**, piše se s piko.
+    line: '(4,\,2,\,2)\cdot(1,\,1,\,1)=@'
+    answer: "8"
+    hint: '$4\cdot1+2\cdot1+2\cdot1$'
+    wrong: {"(4, 2, 2)": "Tri produkte še seštej. Rezultat je eno število.", "16": "To je že za celo opno. Tu računaš na 1 enoto tal."}
+    why: |-
+      Senca na tleh ima ploščino 2, zato je skupaj $8\cdot2=16$. Isto kot prej! To je **Stokesov izrek**: krivuljni integral po zanki $C$ je enak vrtinčenju skozi opno $S$.
+      $$\int_C\vec V\cdot d\vec r=\iint_S\operatorname{rot}\vec V\cdot d\vec S$$
+      $d\vec r$ je kratek korak po zanki, $d\vec S$ normala drobnega koščka opne, $\iint_S$ pa pomeni: seštej po celi opni. Na sliki je $\vec n$ malo krajša.
+    more: |-
+      Zmnoži po parih in seštej:
+      $$4\cdot1+2\cdot1+2\cdot1=8$$
+      Prvo število je vrtinčenje na steni ob $y$ in $z$, pomnoženo s senco na tej steni. Drugo in tretje enako za drugo steno in za tla.
+
+      Zakaj je $(1,1,1)$ pravokotna na opno? Kot sobe je od vseh treh oglišč oddaljen enako, za 2. Če greš iz kota v smeri $(1,1,1)$, ostaneš od vseh treh enako daleč in prideš v sredino opne. Puščica se torej ne nagiba k nobenemu oglišču. To gre samo, če stoji pravokotno.
+
+      Kako prebereš izrek:
+
+      $\vec V\cdot d\vec r$ je skalarni produkt vetra $(P,Q,R)$ in kratkega koraka $(dx,dy,dz)$, torej $P\,dx+Q\,dy+R\,dz$.
+
+      $d\vec S$ je pri nas $(1,1,1)\,dx\,dy$, kjer je $dx\,dy$ ploščina sence enega koščka na tleh.
+    check: "sum(a*b for a,b in zip((diff(4*y,y)-diff(3*x,z), diff(y+2*z,z)-diff(4*y,x), diff(3*x,x)-diff(y+2*z,y)), (1,1,1)))"
+  - say: |-
+      Še predznak. Opna ima dve normali: $(1,1,1)$ in $(-1,-1,-1)$. Pravo pove **desna roka**: prsti gredo po zanki, palec je normala.
+
+      Za oko v kotu sobe leti muha tako kot kazalci ure na steni. Palec zato kaže v steno, stran od očesa: $(1,1,1)$. Na sliki gledaš z druge strani opne, zato se zdi smer ravno obratna.
+
+      Kaj dobiš, če muha zares leti v obratno smer?
+    line: '(4,\,2,\,2)\cdot(-1,\,-1,\,-1)\cdot2=@'
+    answer: "-16"
+    hint: "Skalarni produkt je zdaj $-8$. Pomnoži ga s ploščino sence 2."
+    wrong: {"16": "Vsi trije produkti so zdaj negativni.", "-8": "Pomnoži še s ploščino sence, 2."}
+    why: "Kar je prej pomagalo, zdaj enako ovira. Zamenja se samo predznak. Zdaj imaš vse za prvo nalogo: rotor, normala, smer, ploščina sence."
+    more: |-
+      Zmnoži po parih:
+      $$4\cdot(-1)+2\cdot(-1)+2\cdot(-1)=-8$$
+      Krat ploščina sence na tleh:
+      $$-8\cdot2=-16$$
+      Pravilo v dveh vrsticah:
+
+      Vidiš gibanje **v smeri urinega kazalca**: normala kaže stran od tebe.
+
+      Vidiš gibanje **v nasprotni smeri urinega kazalca**: normala kaže proti tebi.
+
+      Preizkusi z desno roko. Prste ukrivi v smeri gibanja, palec iztegni. Palec je normala.
+    check: "-2*sum((diff(4*y,y)-diff(3*x,z), diff(y+2*z,z)-diff(4*y,x), diff(3*x,x)-diff(y+2*z,y)))"
 tasks:
 - paper: "2022_4 no. 5"
   pts: 30
   name: Ravnina in valj
   ask: |-
     Z uporabo ustreznega integralskega izreka izračunaj
-    $$\int_{\mathcal C}(y^2-z^2-y+2z)\,dx+(z^2-x^2-3z+4x)\,dy+(x^2-y^2-5x+6y)\,dz,$$
+    $$\int_{\mathcal C}(y^2-z^2-y+2z)\,dx$$
+    $$+\,(z^2-x^2-3z+4x)\,dy$$
+    $$+\,(x^2-y^2-5x+6y)\,dz,$$
     kjer je $\mathcal C$ presek ploskev $x+y+z=4$ in $x^2+y^2=4$, orientiran v smeri urinega kazalca, gledano iz izhodišča.
-  idea: "$\\mathcal C$ je žica, čeznjo napneš milno opno $S$. **Stokesov izrek**: $\\oint_{\\mathcal C}\\vec V\\cdot d\\vec r=\\iint_S\\operatorname{rot}\\vec V\\cdot d\\vec S$. Namesto hoje po žici sešteješ vrtinčenje skozi opno, to pa je tu skoraj brez integriranja."
+  plain: 'Navpično cev $x^2+y^2=4$ s polmerom 2 (**valj**) poševno prereže ravnina $x+y+z=4$. Rob reza je zanka $\mathcal C$ (**presek**). Koliko prinese veter na celem krogu? V oklepajih so njegove tri moči. **Orientiran** pove, v katero smer greš, **izhodišče** je točka $(0,0,0)$, **integralski izrek** pa je tu Stokesov.'
+  idea: "Po zanki bi bilo računa veliko. Čez opno ga skoraj ni: vse črke se na koncu pokrajšajo in ostane število krat ploščina."
   figure:
     box: [-3, 3, -3, 3, 0, 7.3]
-    slide: {name: s, from: 0, to: 2pi, start: 0.6, label: "pot po krivulji"}
+    turn: -0.3
+    slide: {name: s, from: 0, to: 2pi, start: 0.6, label: "pot po zanki"}
     items:
     - {surface: "(2cos(v), 2sin(v), u)", u: [0, 7], v: [0, 2pi]}
-    - {point: "(0, 0, 0)", label: oko}
+    - {point: "(0, 0, 0)", label: oko, side: left}
     - {curve: "(2cos t, 2sin t, 4-2cos t-2sin t)", t: [0, 2pi], look: main}
     - {point: "(2cos(s), 2sin(s), 4-2cos(s)-2sin(s))"}
-    - {surface: "(u cos(v), u sin(v), 4-u cos(v)-u sin(v))", u: [0, 2], v: [0, 2pi], after: 1}
+    - {surface: "(u cos(v), u sin(v), 4-u cos(v)-u sin(v))", u: [0, 2], v: [0, 2pi], look: main, after: 1}
     - {arrow: "(1, 1, 1)", at: "(0, 0, 4)", label: n, after: 6}
     - {arrow: "(-sin(s), cos(s), sin(s)-cos(s))", at: "(2cos(s), 2sin(s), 4-2cos(s)-2sin(s))", after: 6}
-    - {area: "(2cos t, 2sin t, 0)", t: [0, 2pi], after: 7}
+    - {area: "(2cos t, 2sin t, 0)", t: [0, 2pi], after: 8}
   final: {answer: "20pi", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
   steps:
-  - say: "Izrek velja za vsako ploskev, ki ima za rob točno $\\mathcal C$. Katera je najlažja?"
+  - say: |-
+      Po Stokesovem izreku namesto po zanki sešteješ po opni. Opna je lahko ravna ali izbočena, samo da je njen rob točno $\mathcal C$ in nič drugega. Zato izbereš najlažjo.
+
+      Katera je to?
     pick:
-    - {a: "Del ravnine $x+y+z=4$ znotraj valja", ok: true}
-    - {a: "Plašč valja pod krivuljo", why: "Ta ima še spodnji rob. Rob ploskve mora biti samo $\\mathcal C$."}
-    - {a: "Krog $x^2+y^2\\le4$ na tleh", why: "Njegov rob je krožnica pri $z=0$, $\\mathcal C$ pa leži višje in poševno."}
-    why: "Ravna opna ima povsod isto normalo. Zato skoraj vedno vzameš kos ravnine."
-  - say: "Pred $dx$, $dy$, $dz$ stojijo $P$, $Q$, $R$. **Rotor** je $(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$, kjer indeks pove, po čem odvajaš. Začni s prvo komponento."
-    line: "R_y-Q_z=@"
-    answer: "9-2y-2z"
-    hint: "$R_y=-2y+6$ in $Q_z=2z-3$. Drugo odštej v oklepaju."
+    - {a: "Del ravnine $x+y+z=4$ znotraj cevi", ok: true}
+    - {a: "Del cevi od tal do zanke", why: "Ta ima še en rob, spodaj na tleh. Rob opne mora biti samo $\\mathcal C$."}
+    - {a: "Krog $x^2+y^2\\le4$ na tleh", why: "Njegov rob je krožnica na tleh, $\\mathcal C$ pa leži višje in poševno."}
+    why: "Ravna opna je povsod enako nagnjena, zato je ena normala dovolj. Na sliki je modra mreža."
+    more: |-
+      Zanka leži na obeh ploskvah hkrati, na cevi in na ravnini. Zato iz ravnine izrežeš kos, ki ima za rob ravno njo.
+
+      Zakaj oblika opne ni pomembna? Opno razrežeš na drobne ploščice. Vsak rob med dvema ploščicama preletiš enkrat tja in enkrat nazaj, zato se izniči. Ostane samo zunanji rob. Če je rob isti, je isti tudi rezultat.
+
+      Zakaj ravnina? Na ukrivljeni opni bi se normala od točke do točke spreminjala. Na ravnini je povsod ista.
+
+      Na izpitu skoraj vedno velja: če zanka leži v ravnini, vzemi kos te ravnine.
+  - say: |-
+      Rabiš vrtinčenje, torej rotor: $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$. Moči vetra prebereš iz integrala: $P$ stoji pred $dx$, $Q$ pred $dy$, $R$ pred $dz$.
+
+      Začni z $R_y$. Odvajaš $R=x^2-y^2-5x+6y$ po $y$. Spreminja se samo $y$, zato sta $x^2$ in $5x$ navadni števili z odvodom 0.
+    line: 'R_y=@'
+    answer: "6-2y"
+    hint: "Odvod $-y^2$ je $-2y$, odvod $6y$ je 6."
     wrong:
-      "3-2y-2z": "Minus pred oklepajem obrne oba člena: $-(2z-3)=-2z+3$."
-      "2y+2z-9": "Obrnjen vrstni red. Prvi je $R_y$, odšteješ $Q_z$."
+      "2x-5": "To je odvod po $x$. Mala črka spodaj je $y$."
+      "2y+6": "Pred $y^2$ je minus: $-2y$."
+      "2x-2y+1": "Odvajaj samo člena z $y$. $x^2$ in $5x$ sta tu navadni števili."
+    more: |-
+      Pred $dz$ stoji:
+      $$R=x^2-y^2-5x+6y$$
+      Predstavljaj si, da je $x=3$. Potem je $x^2=9$ in $5x=15$:
+      $$R=9-y^2-15+6y$$
+      Odvajaj po $y$. Števili 9 in 15 dasta 0:
+      $$0-2y-0+6$$
+      Pri vsakem drugem $x$ je enako, zato:
+      $$R_y=-2y+6$$
+    check: "diff(x**2-y**2-5*x+6*y, y)"
+  - say: |-
+      Odšteješ še $Q_z$. Pred $dy$ stoji $Q=z^2-x^2-3z+4x$. Po $z$ odvajaš samo člena z $z$: $Q_z=2z-3$.
+
+      Daj ga v oklepaj. Minus pred oklepajem obrne oba predznaka.
+    line: 'R_y-Q_z=(6-2y)-(2z-3)=@'
+    answer: "9-2y-2z"
+    hint: "$-(2z-3)=-2z+3$, nato $6+3$."
+    wrong:
+      "3-2y-2z": "Minus obrne tudi $-3$: $-(2z-3)=-2z+3$."
+      "3-2y+2z": "Drugi oklepaj odštej, ne prištej."
+      "9-2y+2z": "Minus obrne tudi $2z$, ne samo $-3$."
+    why: "To je prva komponenta rotorja."
+    more: |-
+      Odvod $Q$ po $z$. Člena $-x^2$ in $4x$ sta brez $z$, zato dasta 0:
+      $$Q_z=(z^2)'-(3z)'=2z-3$$
+      Odštej cel oklepaj:
+      $$(6-2y)-(2z-3)$$
+      $$=6-2y-2z+3$$
+      $$=9-2y-2z$$
+      Oklepaj vedno zapiši, šele nato ga odpravi. Tako se minus ne izgubi.
     check: |-
       Q = z**2-x**2-3*z+4*x
       R = x**2-y**2-5*x+6*y
       diff(R,y)-diff(Q,z)
-  - say: "Druga komponenta. Pazi, tu je $P$ prvi in $R$ drugi."
-    line: "P_z-R_x=@"
+  - say: |-
+      Druga komponenta, na enak način. Najprej $P=y^2-z^2-y+2z$ odvajaj po $z$, nato $R=x^2-y^2-5x+6y$ po $x$. Drugega odštej v oklepaju.
+    line: 'P_z-R_x=@'
     answer: "7-2x-2z"
     hint: "$P_z=-2z+2$ in $R_x=2x-5$."
     wrong:
-      "2x+2z-7": "To je $R_x-P_z$. Pri drugi komponenti je vrstni red $P_z-R_x$."
-      "-3-2x-2z": "$-(2x-5)=-2x+5$, torej $+5$."
+      "2x+2z-7": "To je $R_x-P_z$. Pri drugi komponenti je prvi $P_z$."
+      "-3-2x-2z": "$-(2x-5)=-2x+5$, torej $2+5$."
+      "-3+2x-2z": "Drugi odvod odštej, ne prištej."
+    more: |-
+      Odvod $P$ po $z$. Brez $z$ sta $y^2$ in $-y$:
+      $$P_z=-2z+2$$
+      Odvod $R$ po $x$. Brez $x$ sta $-y^2$ in $6y$:
+      $$R_x=2x-5$$
+      Odštej:
+      $$(-2z+2)-(2x-5)$$
+      $$=-2z+2-2x+5$$
+      $$=7-2x-2z$$
+      Zakaj je tu prvi $P$? Smeri gredo v krogu: $x$, $y$, $z$, $x$. Druga komponenta pripada steni ob $z$ in $x$, prva smer je torej $z$.
     check: |-
       P = y**2-z**2-y+2*z
       R = x**2-y**2-5*x+6*y
       diff(P,z)-diff(R,x)
-  - say: Še tretja, enaka kot pri Greenu.
-    line: "Q_x-P_y=@"
+  - say: "Še tretja, tista za ploščice na tleh. $Q=z^2-x^2-3z+4x$ odvajaj po $x$, $P=y^2-z^2-y+2z$ pa po $y$."
+    line: 'Q_x-P_y=@'
     answer: "5-2x-2y"
     hint: "$Q_x=-2x+4$ in $P_y=2y-1$."
-    wrong: {"3-2x-2y": "$-(2y-1)=-2y+1$, torej $4+1$."}
+    wrong:
+      "3-2x-2y": "$-(2y-1)=-2y+1$, torej $4+1$."
+      "3-2x+2y": "Drugi odvod odštej, ne prištej."
+      "2x+2y-5": "To je $P_y-Q_x$. Prvi je $Q_x$."
+    why: |-
+      Rotor je $(9-2y-2z,\;7-2x-2z,\;5-2x-2y)$.
+    more: |-
+      Odvod $Q$ po $x$:
+      $$Q_x=-2x+4$$
+      Odvod $P$ po $y$:
+      $$P_y=2y-1$$
+      Odštej:
+      $$(-2x+4)-(2y-1)$$
+      $$=-2x+4-2y+1$$
+      $$=5-2x-2y$$
+      Hitra kontrola: v prvi komponenti ni $x$, v drugi ni $y$, v tretji ni $z$. Tako je, ker v nalogi ni mešanih členov, kot je $xy$.
     check: |-
       P = y**2-z**2-y+2*z
       Q = z**2-x**2-3*z+4*x
       diff(Q,x)-diff(P,y)
-  - say: "Opna je $z=f(x,y)=4-x-y$. Ko spremeniš samo $x$ ali samo $y$, greš po njej v smeri $\\vec r_x=(1,0,f_x)$ ali $\\vec r_y=(0,1,f_y)$. Pravokotno na obe stoji **normala** $\\vec r_x\\times\\vec r_y=(-f_x,\\,-f_y,\\,1)$."
-    line: "\\vec r_x\\times\\vec r_y=@"
+  - say: |-
+      Zdaj normala opne. Njena tri števila so sence na obeh stenah in na tleh, za 1 enoto tal. Iz $x+y+z=4$ izrazi višino: $z=4-x-y$. Ko greš za 1 v smeri $x$, se opna spusti za 1, zato je tudi senca na steni visoka 1.
+
+      Za vsako ploskev $z=f(x,y)$ velja enako pravilo: $\vec n=(-f_x,\,-f_y,\,1)$. Zadnja 1 je enota tal. Kaj dobiš pri $f=4-x-y$?
+    line: '\vec n=@'
     answer: "(1, 1, 1)"
-    hint: "$f_x=-1$, $f_y=-1$. Pred obema je še minus."
+    hint: "$f_x=-1$ in $f_y=-1$. Pred obema je še minus."
     wrong:
       "(-1, -1, 1)": "Prvi dve sta $f_x$ in $f_y$. V normali imata nasproten predznak."
-      "(1/sqrt(3), 1/sqrt(3), 1/sqrt(3))": "Ne krajšaj na dolžino 1. Ta dolžina popravi ploščino, ko integriraš po $dx\\,dy$."
-    why: "Ta vektor gre naravnost v izrek: $d\\vec S=(1,1,1)\\,dx\\,dy$, le stran mora biti prava. To preveriš zdaj."
+      "(1/sqrt(3), 1/sqrt(3), 1/sqrt(3))": "Smer je prava, a dolžine ne spreminjaj. Števila morajo ostati ploščine senc."
+    why: |-
+      Števila so ista kot pred $x$, $y$ in $z$ v enačbi ravnine. Na izpitu zapišeš $\vec n=\vec r_x\times\vec r_y$ (**vektorski produkt**). To sta koraka po opni, $\vec r_x=(1,0,-1)$ in $\vec r_y=(0,1,-1)$, normala pa je pravokotna na oba.
+    more: |-
+      Črka $f$ je formula za višino opne nad točko $(x,y)$:
+      $$f=4-x-y$$
+      Odvoda povesta, kako se višina spreminja:
+      $$f_x=-1,\qquad f_y=-1$$
+      Vstavi v pravilo:
+      $$\vec n=(-(-1),\,-(-1),\,1)=(1,1,1)$$
+      Zakaj minus? Opna v smeri $x$ pada. Normala se zato nagne naprej, v smeri $x$. Če bi se opna dvigala, bi se nagnila nazaj.
+
+      Od kod $\vec r_x$? Greš 1 v smeri $x$, nič v smeri $y$, višina pa se spremeni za $f_x=-1$:
+      $$\vec r_x=(1,0,-1)$$
+      V smeri $y$ enako:
+      $$\vec r_y=(0,1,-1)$$
+      Preveri, da je normala pravokotna na oba. Skalarni produkt mora biti 0:
+      $$1\cdot1+1\cdot0+1\cdot(-1)=0$$
+      $$1\cdot0+1\cdot1+1\cdot(-1)=0$$
+      Vektorski produkt $\vec r_x\times\vec r_y$ je račun, ki iz dveh puščic naredi pravokotno nanju. Za ploskev $z=f(x,y)$ vedno da $(-f_x,-f_y,1)$, zato ga ni treba računati posebej.
+
+      Uradna rešitev v računu normale ne izpiše posebej. V njem je determinanta $(\operatorname{rot}\vec V,\,\vec r_x,\,\vec r_y)$. Ta v enem koraku da skalarni produkt rotorja in $\vec r_x\times\vec r_y$, torej isto število kot ti v koraku 8.
     check: "tuple(Matrix([1,0,diff(4-x-y,x)]).cross(Matrix([0,1,diff(4-x-y,y)])))"
-  - say: "Zdaj predznak. Oko je v izhodišču in vidi krivuljo teči **v smeri urinega kazalca**. Uporabi desno roko: prsti gredo po krivulji, palec je normala. Kam kaže?"
+  - say: |-
+      Kaže $(1,1,1)$ na pravo stran? Od $(0,0,0)$ gre stran, proti večjim $x$, $y$ in $z$.
+
+      Naloga pravi: oko v izhodišču vidi pot **v smeri urinega kazalca**. Na sliki jo gledaš z druge strani, zato puščica ob točki teče obratno.
+
+      Prsti desne roke sledijo kazalcem ure na steni, palec je normala. Kam mora kazati?
     pick:
     - {a: "Stran od izhodišča: $(1,1,1)$", ok: true}
-    - {a: "Proti izhodišču: $(-1,-1,-1)$", why: "Palec kaže proti očesu, kadar oko vidi **nasprotno** smer urinega kazalca."}
-    - {a: "Vseeno je, rezultat bo enak", why: "Z obrnjeno normalo dobiš nasproten predznak."}
-    why: "Pomisli na uro na steni: prsti sledijo kazalcem, palec kaže v steno, stran od tebe."
-  - say: "Skalarno pomnoži rotor z $(1,1,1)$, torej seštej komponente. Rezultat poenostavi z enačbo ravnine."
-    line: "\\operatorname{rot}\\vec V\\cdot(1,1,1)=@"
+    - {a: "Proti izhodišču: $(-1,-1,-1)$", why: "Tako je, kadar oko vidi **nasprotno** smer urinega kazalca."}
+    - {a: "Vseeno je, rezultat bo enak", why: "Z obrnjeno normalo ima rezultat nasproten predznak."}
+    why: "Izračunana normala je prava, zato ni dodatnega minusa. Na izpitu ta razlog zapiši."
+    more: |-
+      Predstavljaj si, da sediš v izhodišču in gledaš gor proti opni. Ta je pred tabo kot ura na steni.
+
+      Pot gre tako kot kazalci. Prste desne roke ukrivi v smeri kazalcev. Palec kaže v uro, torej stran od tebe.
+
+      Kako veš, da $(1,1,1)$ kaže stran? Ravnina je $x+y+z=4$. V izhodišču je vsota $0$, na opni je 4. Če greš v smeri $(1,1,1)$, vsota raste. Gre torej od izhodišča proti opni in naprej.
+
+      Če bi pisalo »v nasprotni smeri urinega kazalca«, vsem trem številom obrneš predznak:
+      $$(-1,-1,-1)$$
+  - say: |-
+      Koliko vrtinčenja gre skozi opno na 1 enoto tal? To je skalarni produkt rotorja in normale $(1,1,1)$, torej kar vsota vseh treh komponent.
+
+      Seštej jih in izpostavi, da nastane $x+y+z$. Na opni je ta vsota povsod 4, zato jo zamenjaj s številom.
+    line: '\operatorname{rot}\vec V\cdot(1,1,1)=@'
     answer: "5"
     hint: "Vsota je $21-4(x+y+z)$. Koliko je na opni $x+y+z$?"
     wrong:
       "21-4x-4y-4z": "Vsota je prava. Vstavi še $x+y+z=4$, ker si na tej ravnini."
-      "17": "$x+y+z=4$ moraš pomnožiti še s 4."
-    why: "Vse črke izginejo in ostane konstanta. Pri teh nalogah se to zgodi pogosto."
+      "17": "Vsoto $x+y+z=4$ moraš pomnožiti še s 4."
+      "21": "Členi s črkami niso 0. Skupaj so $-4(x+y+z)$."
+    why: "Vse črke so izginile. Skozi vsako enoto opne, merjeno na tleh, gre enako."
+    more: |-
+      Seštej komponente:
+      $$(9-2y-2z)+(7-2x-2z)+(5-2x-2y)$$
+      Števila:
+      $$9+7+5=21$$
+      Vsaka črka nastopi dvakrat, vsakič z $-2$:
+      $$-4x-4y-4z$$
+      Skupaj:
+      $$21-4(x+y+z)$$
+      Seštevaš po opni, ta pa leži na ravnini $x+y+z=4$. Zato:
+      $$21-4\cdot4=21-16=5$$
+      Če se kdaj ne izide tako lepo, zamenjaj samo $z$ z $4-x-y$. Ostaneta $x$ in $y$, po njiju pa znaš integrirati.
     check: |-
       P = y**2-z**2-y+2*z
       Q = z**2-x**2-3*z+4*x
       R = x**2-y**2-5*x+6*y
       simplify((diff(R,y)-diff(Q,z)+diff(P,z)-diff(R,x)+diff(Q,x)-diff(P,y)).subs(z,4-x-y))
-  - say: "Integriraš po $dx\\,dy$, torej čez senco opne na tleh. To je krog $x^2+y^2\\le4$."
-    line: "\\iint_D 5\\,dx\\,dy=@"
+  - say: |-
+      Na vsako enoto tal pride 5. Sešteješ po senci opne na tleh. Cev stoji navpično, zato je senca $D$ kar krog $x^2+y^2\le4$ (zdaj na sliki).
+
+      Zapis $dx\,dy$ je ploščina drobnega kvadratka na tleh. Integral števila 5 je 5 krat ploščina kroga, ta pa je $\pi$ krat polmer na kvadrat.
+    line: '\iint_D5\,dx\,dy=@'
     answer: "20pi"
-    hint: "Integral konstante je konstanta krat ploščina. Polmer je 2."
+    hint: "Polmer je 2, torej je ploščina $\\pi\\cdot2^2=4\\pi$."
     wrong:
       "20sqrt(3)pi": "Tu je vzeta ploščina nagnjene opne. Nagib je že v normali $(1,1,1)$, zato vzemi samo senco."
       "4pi": "To je ploščina sence. Pomnoži jo še s 5."
-      "80pi": "$x^2+y^2=4$ pomeni polmer 2, ne 4."
+      "80pi": "V $x^2+y^2=4$ je 4 že polmer na kvadrat. Polmer je 2, ne 4."
+      "10pi": "V ploščini je polmer na kvadrat: $\\pi\\cdot2^2$."
+    why: "Račun po zanki bi dal isto, le da bi bil dosti daljši."
+    more: |-
+      $D$ je ime za senco. V enačbi kroga $x^2+y^2=4$ je na desni polmer na kvadrat, zato je polmer $\sqrt4=2$.
+
+      Ploščina:
+      $$\pi\cdot2^2=4\pi$$
+      Krat vrtinčenje na enoto:
+      $$5\cdot4\pi=20\pi$$
+      Zakaj senca in ne opna? Opna je nagnjena in ima zato večjo ploščino. A števila v normali $(1,1,1)$ povedo sence **na 1 enoto tal**. Zato moraš prešteti enote na tleh.
+
+      Rezultat je pozitiven: veter na celem krogu bolj pomaga, kot ovira.
     check: "integrate(5*r,(r,0,2),(t,0,2*pi))"
+  written: |-
+    Stokesov izrek:
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=\iint_S\operatorname{rot}\vec V\cdot d\vec S$$
+    Za $S$ vzamem del ravnine $x+y+z=4$ znotraj valja, ker je njegov rob ravno $\mathcal C$.
+
+    Rotor $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$ po komponentah:
+    $$R_y-Q_z=(6-2y)-(2z-3)=9-2y-2z$$
+    $$P_z-R_x=(2-2z)-(2x-5)=7-2x-2z$$
+    $$Q_x-P_y=(4-2x)-(2y-1)=5-2x-2y$$
+    Parametrizacija ploskve:
+    $$\vec r(x,y)=(x,\,y,\,4-x-y)$$
+    $$\vec r_x=(1,0,-1),\qquad\vec r_y=(0,1,-1)$$
+    $$\vec n=\vec r_x\times\vec r_y=(1,1,1)$$
+    Gledano iz izhodišča je $\mathcal C$ orientirana v smeri urinega kazalca. Po pravilu desne roke kaže normala stran od izhodišča, torej je $\vec n=(1,1,1)$ prava.
+
+    Skalarni produkt, na ploskvi je $x+y+z=4$:
+    $$\operatorname{rot}\vec V\cdot\vec n=21-4(x+y+z)=21-16=5$$
+    Projekcija $D$ na ravnino $xy$ je krog $x^2+y^2\le4$ s ploščino $4\pi$:
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=\iint_D5\,dx\,dy=5\cdot4\pi=20\pi$$
 - paper: "2025_4 no. 5"
   pts: 30
   name: Trikotnik v prostoru
@@ -107,95 +490,283 @@ tasks:
     S pomočjo ustreznega integralskega izreka izračunaj $\int_{\mathcal C}\vec V\cdot d\vec r$, kjer je
     $$\vec V=\left(e^{x^3}-2x^2z,\;\sin(y^4)-8xy,\;x+2y+3z\right)$$
     in so $\mathcal C$ stranice trikotnika z oglišči $T_1(1,0,0)$, $T_2(0,1,0)$, $T_3(0,0,1)$, orientirane v nasprotni smeri urinega kazalca, gledano iz izhodišča.
-  idea: "$e^{x^3}$ in $\\sin(y^4)$ nimata lepega integrala, zato se ti po stranicah zatakne. Rotor ju izbriše. Novo v tej nalogi: normala je **obrnjena** in na koncu ostane pravi dvojni integral."
+  plain: 'Zanka je spet trikotnik v kotu sobe, **oglišča** so njegovi vogali. Koliko prinese veter na celem krogu? Tri števila v $\vec V$ so moči vetra $P$, $Q$ in $R$, zapis $\vec V\cdot d\vec r$ pa pomeni isto kot $P\,dx+Q\,dy+R\,dz$.'
+  idea: "Členov $e^{x^3}$ in $\\sin(y^4)$ se ne da lepo integrirati, a v rotorju izgineta. Novo je dvoje: normala kaže **proti** izhodišču, na koncu pa ostane pravi dvojni integral."
   figure:
     box: [-0.2, 1.3, -0.2, 1.3, 0, 1.2]
+    turn: 0.35
     slide: {name: s, from: 0, to: 1, start: 0.3, label: "izbrani x"}
     items:
-    - {point: "(0, 0, 0)", label: oko}
+    - {point: "(0, 0, 0)", label: oko, side: left}
     - {point: "(1, 0, 0)", label: T₁}
     - {point: "(0, 1, 0)", label: T₂}
     - {point: "(0, 0, 1)", label: T₃}
     - {curve: "(1-t, t, 0)", t: [0, 1], look: main}
     - {curve: "(0, 1-t, t)", t: [0, 1], look: main}
     - {curve: "(t, 0, 1-t)", t: [0, 1], look: main}
-    - {point: "(s, 0, 0)", label: x}
+    - {arrow: "(-0.25, 0, 0.25)", at: "(0.6, 0, 0.4)"}
+    - {arrow: "(0, 0.25, -0.25)", at: "(0, 0.4, 0.6)"}
+    - {arrow: "(0.25, -0.25, 0)", at: "(0.4, 0.6, 0)"}
     - {surface: "(u, v(1-u), (1-u)(1-v))", u: [0, 1], v: [0, 1], after: 2}
-    - {arrow: "(-0.3, -0.3, -0.3)", at: "(1/3, 1/3, 1/3)", label: n, after: 3}
-    - {arrow: "(-0.25, 0, 0.25)", at: "(0.6, 0, 0.4)", after: 3}
-    - {arrow: "(0, 0.25, -0.25)", at: "(0, 0.4, 0.6)", after: 3}
-    - {arrow: "(0.25, -0.25, 0)", at: "(0.4, 0.6, 0)", after: 3}
-    - {area: "((1-abs(t-1)+abs(1-abs(t-1)))/2, (1-abs(t-2)+abs(1-abs(t-2)))/2, 0)", t: [0, 3], after: 4}
-    - {curve: "(s, t, 0)", t: [0, "1-s"], look: dark, after: 4}
+    - {arrow: "(-0.2, -0.2, -0.2)", at: "(1/3, 1/3, 1/3)", label: n, side: left, after: 4}
+    - {area: "((1-abs(t-1)+abs(1-abs(t-1)))/2, (1-abs(t-2)+abs(1-abs(t-2)))/2, 0)", t: [0, 3], after: 5}
+    - {point: "(s, 0, 0)", label: x, after: 5}
+    - {curve: "(s, t, 0)", t: [0, "1-s"], look: dark, after: 5}
   final: {answer: "1", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
   steps:
-  - say: "Rotor v enem kosu: $(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$. Grda člena odpadeta: $e^{x^3}$ je v $P$, ki ga odvajaš samo po $y$ in $z$, $\\sin(y^4)$ pa v $Q$, ki ga odvajaš samo po $x$ in $z$."
-    line: "\\operatorname{rot}\\vec V=@"
+  - say: |-
+      Zanka je sklenjena in leži v prostoru, zato spet Stokes: najprej rotor $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$.
+
+      Prva komponenta. $R=x+2y+3z$ odvajaj po $y$. V $Q=\sin(y^4)-8xy$ ni črke $z$, zato je njegov odvod po $z$ enak 0.
+    line: 'R_y-Q_z=@'
+    answer: "2"
+    hint: "$R_y=2$ in $Q_z=0$."
+    wrong: {"3": "3 je odvod $R$ po $z$. Mala črka spodaj je $y$.", "6": "$x$ in $3z$ sta pri odvodu po $y$ navadni števili. Njun odvod je 0."}
+    why: "Grdi $\\sin(y^4)$ je brez računanja izginil."
+    more: |-
+      Moči vetra prebereš iz oklepaja po vrsti:
+      $$P=e^{x^3}-2x^2z$$
+      $$Q=\sin(y^4)-8xy$$
+      $$R=x+2y+3z$$
+      Odvod $R$ po $y$. Spreminja se samo $y$:
+      $$R_y=0+2+0=2$$
+      Odvod $Q$ po $z$. Črke $z$ v njem sploh ni. Ko se $z$ spremeni, ostane $Q$ enak:
+      $$Q_z=0$$
+      Skupaj:
+      $$R_y-Q_z=2-0=2$$
+    check: |-
+      Q = sin(y**4)-8*x*y
+      R = x+2*y+3*z
+      diff(R,y)-diff(Q,z)
+  - say: |-
+      Še drugi dve. $P=e^{x^3}-2x^2z$ odvajaš po $z$ in po $y$, nikoli po $x$. Zato je $e^{x^3}$ vsakič navadno število in izgine. Člen $-2x^2z$ je po $z$ kot $-5z$: ostane število pred $z$.
+
+      Enako $\sin(y^4)$ v $Q=\sin(y^4)-8xy$ izgine pri odvodu po $x$. Spomni se še na $R=x+2y+3z$ in zapiši cel rotor.
+    line: '(2,\;P_z-R_x,\;Q_x-P_y)=@'
     answer: "(2, -2x^2-1, -8y)"
-    hint: "$R_y=2$, $Q_z=0$. $P_z=-2x^2$, $R_x=1$. $Q_x=-8y$, $P_y=0$."
+    hint: "$P_z=-2x^2$, $R_x=1$. $Q_x=-8y$, $P_y=0$."
     wrong:
       "(2, 2x^2+1, -8y)": "Druga komponenta je $P_z-R_x$, ne obratno."
       "(2, -2x^2+1, -8y)": "$R_x=1$ odšteješ, ne prišteješ."
       "(2, -2x^2-1, 8y)": "Tretja je $Q_x-P_y$. Člen $-8xy$ je v $Q$, zato minus ostane."
+      "(2, -2x^2, -8y)": "Manjka $R_x$. V $R$ je člen $x$, njegov odvod je 1."
+    why: "To je $\\operatorname{rot}\\vec V$. Če na izpitu v rotorju ostane kaj grdega, odvode preveri še enkrat."
+    more: |-
+      Druga komponenta. Pri odvodu po $z$ je $e^{x^3}$ navadno število, zato da 0. Pred $z$ stoji $-2x^2$:
+      $$P_z=0-2x^2=-2x^2$$
+      $R=x+2y+3z$ odvajaj po $x$:
+      $$R_x=1$$
+      $$P_z-R_x=-2x^2-1$$
+      Tretja komponenta. Pri odvodu po $x$ je $\sin(y^4)$ število, pred $x$ pa stoji $-8y$:
+      $$Q_x=0-8y=-8y$$
+      V $P$ ni črke $y$:
+      $$P_y=0$$
+      $$Q_x-P_y=-8y$$
+      Skupaj:
+      $$\operatorname{rot}\vec V=(2,\;-2x^2-1,\;-8y)$$
     check: |-
       P = exp(x**3)-2*x**2*z
       Q = sin(y**4)-8*x*y
       R = x+2*y+3*z
       (diff(R,y)-diff(Q,z), diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y))
-  - say: "Za opno vzemi kar trikotnik. Poišči ravnino skozi vsa tri oglišča in izrazi $z$."
-    line: "z=@"
+  - say: |-
+      Za opno vzemi kar notranjost trikotnika (mreža na sliki). Za normalo rabiš njeno višino $z$ nad točko $(x,y)$.
+
+      Skozi tri oglišča gre natanko ena ravnina. Seštej koordinate vsakega oglišča: $1+0+0$, $0+1+0$, $0+0+1$. Vsakič je 1, zato je ravnina $x+y+z=1$. Izrazi $z$.
+    line: 'z=@'
     answer: "1-x-y"
-    hint: "V vseh treh točkah je vsota koordinat enaka. Koliko?"
-    wrong: {"x+y-1": "Vstavi $T_3(0,0,1)$: dobiš $z=-1$. Predznaki so obrnjeni."}
-    why: "Vsako oglišče ima vsoto koordinat 1, torej $x+y+z=1$."
+    hint: "Prestavi $x$ in $y$ na desno stran."
+    wrong:
+      "x+y-1": "Vstavi $T_3(0,0,1)$: dobiš $z=-1$. Predznaka sta obrnjena."
+      "1-x+y": "Tudi $y$ ob prestavitvi dobi minus."
+    more: |-
+      Preveri, ali vsa tri oglišča ustrezajo enačbi $x+y+z=1$:
+      $$T_1:\;1+0+0=1$$
+      $$T_2:\;0+1+0=1$$
+      $$T_3:\;0+0+1=1$$
+      Izrazi $z$:
+      $$z=1-x-y$$
+      Kaj pa, če vsota ni povsod ista? Pri ogliščih $(2,0,0)$, $(0,3,0)$, $(0,0,4)$ vsako koordinato deli z njenim ogliščem:
+      $$\tfrac x2+\tfrac y3+\tfrac z4=1$$
+      V vsakem oglišču je potem en člen 1, druga dva pa 0.
     check: "expand(z-Matrix([[x-1,y,z],[-1,1,0],[-1,0,1]]).det())"
-  - say: "$\\vec r_x\\times\\vec r_y=(1,1,1)$ kaže stran od izhodišča. Oko v izhodišču pa vidi **nasprotno** smer urinega kazalca. Zapiši normalo, ki ustreza."
-    line: "\\vec n=@"
+  - say: |-
+      Pravilo $\vec n=(-z_x,\,-z_y,\,1)$ da $(1,1,1)$, ker je odvod $z=1-x-y$ po $x$ in po $y$ enak $-1$. Ta normala kaže stran od izhodišča.
+
+      Zdaj smer. Oko v izhodišču vidi pot v **nasprotni** smeri urinega kazalca, zato palec desne roke kaže proti očesu. Na sliki gledaš z druge strani, zato puščice tečejo ravno obratno. Zapiši pravo normalo.
+    line: '\vec n=@'
     answer: "(-1, -1, -1)"
-    hint: "Desna roka: pri nasprotni smeri urinega kazalca kaže palec proti očesu."
+    hint: "Puščica v nasprotno smer ima vsa tri števila z obrnjenim predznakom."
     wrong:
       "(1, 1, 1)": "Ta kaže stran od očesa. Prava je pri smeri urinega kazalca, tu pa piše nasprotna."
       "(1, 1, -1)": "Obrniti moraš cel vektor, vse tri komponente."
-      "(-1/sqrt(3), -1/sqrt(3), -1/sqrt(3))": "Smer je prava. Na dolžino 1 pa ne krajšaj, ker integriraš po $dx\\,dy$."
-    why: "Na izpitu zapiši $\\vec n=\\vec r_y\\times\\vec r_x$. Zamenjan vrstni red je isto kot minus."
+      "(-1, -1, 1)": "Obrniti moraš cel vektor, tudi zadnjo komponento."
+      "(-1/sqrt(3), -1/sqrt(3), -1/sqrt(3))": "Smer je prava, a dolžine ne spreminjaj. Števila morajo ostati ploščine senc."
+    why: "V uradni rešitvi piše $\\vec n=\\vec r_y\\times\\vec r_x$. Zamenjan vrstni red pri vektorskem produktu pomeni isto kot minus. Na sliki je $\\vec n$ narisana petkrat krajša."
+    more: |-
+      Odvoda višine $z=1-x-y$:
+      $$z_x=-1,\qquad z_y=-1$$
+      Pravilo:
+      $$(-z_x,\,-z_y,\,1)=(1,1,1)$$
+      To pravilo da vedno normalo, ki kaže navzgor, ker je zadnje število $+1$. Ali je prava, pove šele besedilo.
+
+      Ura na steni: kazalci gredo v smeri urinega kazalca, palec kaže v steno, stran od tebe. Tu je obratno, zato palec kaže proti tebi, v izhodišče.
+
+      Od opne proti izhodišču greš proti manjšim $x$, $y$ in $z$:
+      $$\vec n=(-1,-1,-1)$$
+      Preveri na sliki: puščice na stranicah objemi s prsti desne roke.
     check: "tuple(Matrix([0,1,-1]).cross(Matrix([1,0,-1])))"
-  - say: "Skalarno pomnoži rotor in normalo. Rezultat gre potem pod integral po $dx\\,dy$."
-    line: "\\operatorname{rot}\\vec V\\cdot\\vec n=@"
+  - say: |-
+      Skalarni produkt rotorja in normale: zmnoži istoležna števila in seštej. Ker so v normali same $-1$, komponentam rotorja samo obrneš predznak.
+
+      Rezultat pove, koliko vrtinčenja pride na 1 enoto tal pri točki $(x,y)$.
+    line: '(2,\,-2x^2-1,\,-8y)\cdot(-1,\,-1,\,-1)=@'
     answer: "2x^2+8y-1"
-    hint: "$2\\cdot(-1)+(-2x^2-1)(-1)+(-8y)(-1)$"
+    hint: "$-2+(2x^2+1)+8y$"
     wrong:
       "1-2x^2-8y": "To je z normalo $(1,1,1)$. Vzemi obrnjeno."
       "2x^2+8y+3": "Prvi člen je $2\\cdot(-1)=-2$."
       "2x^2+8y+1": "Konstanti sta $-2$ in $+1$. Seštej ju znova."
+      "2x^2+8y-3": "Minus obrne tudi $-1$ v drugi komponenti: $+1$."
+    why: "Tokrat ostaneta $x$ in $y$, zato bo treba zares integrirati. Če bi ostal tudi $z$, ga zamenjaš z $1-x-y$."
+    more: |-
+      Zmnoži po parih:
+      $$2\cdot(-1)=-2$$
+      $$(-2x^2-1)\cdot(-1)=2x^2+1$$
+      $$(-8y)\cdot(-1)=8y$$
+      Seštej:
+      $$-2+2x^2+1+8y=2x^2+8y-1$$
+      V prvi nalogi je bilo na vsaki enoti tal 5. Tu se število od točke do točke spreminja. Pri $(0,0)$ je $-1$, pri $(0,1)$ pa $8-1=7$.
     check: |-
       P = exp(x**3)-2*x**2*z
       Q = sin(y**4)-8*x*y
       R = x+2*y+3*z
       -(diff(R,y)-diff(Q,z))-(diff(P,z)-diff(R,x))-(diff(Q,x)-diff(P,y))
-  - say: "Senca opne na tleh je trikotnik. Izberi $x$ med 0 in 1 in poglej temno črto na sliki: $y$ gre od 0 do kod?"
-    line: "0\\le y\\le @"
+  - say: |-
+      Seštevaš po senci opne na tleh. To je trikotnik med obema osema in stranico $T_1T_2$.
+
+      Razreži ga na črte. Izberi $x$ med 0 in 1 in pojdi v smeri $y$ (temna črta na sliki). Začneš pri $y=0$ in končaš na stranici $T_1T_2$. Tam je opna na tleh, torej $z=0$ v enačbi $z=1-x-y$. Koliko je $y$?
+    line: '0\le y\le @'
     answer: "1-x"
-    hint: "Poševna stranica je tam, kjer je $z=0$: $x+y=1$."
+    hint: "Iz $0=1-x-y$ izrazi $y$."
     wrong:
-      "1": "To bi bil kvadrat. Pri večjem $x$ je črta krajša."
+      "1": "Tako dolga je samo črta pri $x=0$. Pri večjem $x$ je krajša."
       "1-x-y": "To je višina $z$. Na robu sence je $z=0$, iz tega izrazi $y$."
+      "x": "Pri $x=0$ bi bila črta dolga 0, na sliki pa je takrat najdaljša."
+    why: "Povleci drsnik: pri $x=0$ je črta dolga 1, pri $x=1$ izgine."
+    more: |-
+      Stranica $T_1T_2$ leži na tleh, zato je tam $z=0$:
+      $$1-x-y=0$$
+      $$y=1-x$$
+      Preveri z ogliščema. Pri $T_1$ je $x=1$:
+      $$y=1-1=0$$
+      Pri $T_2$ je $x=0$:
+      $$y=1-0=1$$
+      Oboje drži. Meje celega trikotnika so:
+      $$0\le x\le1$$
+      $$0\le y\le1-x$$
+      Zakaj ne od 0 do 1 pri obeh? To bi bil cel kvadrat, senca pa je samo njegova polovica.
     check: "solve(1-x-y, y)[0]"
-  - say: "Notranji integral. Integriraš po $y$, zato je $2x^2-1$ konstanta."
-    line: "\\int_0^{1-x}(2x^2+8y-1)\\,dy=@"
-    answer: "(2x^2-1)(1-x)+4(1-x)^2"
-    hint: "Primitivna funkcija je $(2x^2-1)y+4y^2$. Vstavi $y=1-x$. Oklepajev ni treba odpraviti."
+  - say: |-
+      Dvojni integral je $\int_0^1dx\int_0^{1-x}(2x^2+8y-1)\,dy$. Najprej sešteješ po eni črti, to je desni del.
+
+      Na črti se spreminja samo $y$, $x$ miruje. Zato je $2x^2-1$ navadno število, in integral števila 5 po $y$ je $5y$. Za začetek brez mej.
+    line: '\int(2x^2-1+8y)\,dy=@'
+    answer: "(2x^2-1)y+4y^2"
+    also: ["(2x^2-1)y+4y^2+C", "(2x^2-1)y+4y^2+c", "(2x^2-1)y+4y^2+K", "(2x^2-1)y+4y^2+k"]
+    hint: "Število $(2x^2-1)$ dobi $y$, $8y$ pa postane $8\\cdot\\frac{y^2}2$."
     wrong:
+      "(2x^2-1)y+8y^2": "Integral od $8y$ je $8\\cdot\\frac{y^2}2=4y^2$."
+      "2x^3/3+8xy-x": "To je integral po $x$. Znak $dy$ pove, da teče $y$."
+      "2x^2-1+4y^2": "Tudi število integriraš po $y$: dobi faktor $y$."
+      "(2x^2-1)y+8": "8 je odvod od $8y$, rabiš integral."
+    more: |-
+      Predstavljaj si, da je $x=1$. Potem je $2x^2-1=1$ in integral je:
+      $$\int(1+8y)\,dy=y+4y^2$$
+      Pri poljubnem $x$ namesto 1 stoji $2x^2-1$:
+      $$\int(2x^2-1)\,dy=(2x^2-1)\,y$$
+      Drugi člen:
+      $$\int8y\,dy=8\cdot\tfrac{y^2}2=4y^2$$
+      Skupaj:
+      $$(2x^2-1)\,y+4y^2$$
+      Preveri z odvodom po $y$: $2x^2-1+8y$. Drži.
+    check: "integrate(2*x**2+8*y-1, y)"
+  - say: |-
+      Vstavi zgornjo mejo: povsod namesto $y$ napiši $(1-x)$. Spodnja meja $y=0$ da 0.
+
+      Oklepaje lahko pustiš. Pomni samo, da je v drugem členu kvadrat.
+    line: '\text{ena črta: }\;@'
+    answer: "(2x^2-1)(1-x)+4(1-x)^2"
+    hint: "V $(2x^2-1)y+4y^2$ zamenjaj $y$ z $(1-x)$."
+    wrong:
+      "(2x^2-1)(1-x)+4(1-x)": "V $4y^2$ moraš mejo kvadrirati."
+      "(2x^2-1)(1-x)+4(1-x^2)": "$(1-x)^2$ ni $1-x^2$. Kvadriraš cel oklepaj."
       "(2x^2-1)(1-x)+8(1-x)^2": "Integral od $8y$ je $4y^2$."
-      "(2x^2-1)(1-x)+4(1-x)": "Ko vstaviš mejo v $4y^2$, jo moraš kvadrirati."
-    why: "Brez oklepajev: $-2x^3+6x^2-7x+3$."
+      "2x^2-1+8(1-x)": "Mejo vstavi v integral, ne v to, kar stoji pod njim."
+    why: |-
+      Brez oklepajev je to $-2x^3+6x^2-7x+3$. Kako oklepaje odpraviš, piše v »Razloži počasi«.
+    more: |-
+      Vstavi $y=1-x$:
+      $$(2x^2-1)(1-x)+4(1-x)^2$$
+      Prvi produkt, vsak člen z vsakim:
+      $$(2x^2-1)(1-x)=2x^2-2x^3-1+x$$
+      Kvadrat po $(a-b)^2=a^2-2ab+b^2$:
+      $$4(1-x)^2=4(1-2x+x^2)$$
+      $$=4-8x+4x^2$$
+      Seštej in uredi po potencah:
+      $$x^3:\;-2$$
+      $$x^2:\;2+4=6$$
+      $$x:\;1-8=-7$$
+      $$\text{brez }x:\;-1+4=3$$
+      Rezultat:
+      $$-2x^3+6x^2-7x+3$$
     check: "integrate(2*x**2+8*y-1,(y,0,1-x))"
-  - say: "Še zunanji integral po $x$. Vsak člen posebej."
-    line: "\\int_0^1(-2x^3+6x^2-7x+3)\\,dx=@"
+  - say: |-
+      Toliko prinese ena črta pri izbranem $x$. Seštej še vse črte, od $x=0$ do $x=1$.
+
+      Vsak člen integriraj posebej, nato vstavi 1. Pri $x=0$ je vse 0.
+    line: '\int_0^1(-2x^3+6x^2-7x+3)\,dx=@'
     answer: "1"
-    hint: "$-\\frac{x^4}{2}+2x^3-\\frac{7x^2}{2}+3x$ pri $x=1$."
-    wrong: {"0": "To je vrednost pod integralom pri $x=1$. Najprej vsak člen integriraj."}
-    why: "Z napačno normalo dobiš $-1$. Ves račun je enak, zato smer preveri na koncu še enkrat."
+    hint: '$-\frac{x^4}2+2x^3-\frac{7x^2}2+3x$ pri $x=1$.'
+    wrong:
+      "0": "To je vrednost pod integralom pri $x=1$. Najprej vsak člen integriraj."
+      "-1": "Preveri predznake: $-\\frac12+2-\\frac72+3$."
+    why: "Z normalo $(1,1,1)$ dobiš $-1$. Ves račun je enak, zato smer na koncu preveri še enkrat."
+    more: |-
+      Eksponent povečaš za 1 in z njim deliš:
+      $$\int-2x^3\,dx=-2\cdot\tfrac{x^4}4=-\tfrac{x^4}2$$
+      $$\int6x^2\,dx=6\cdot\tfrac{x^3}3=2x^3$$
+      $$\int-7x\,dx=-\tfrac{7x^2}2$$
+      $$\int3\,dx=3x$$
+      Vstavi $x=1$. Vse potence so 1:
+      $$-\tfrac12+2-\tfrac72+3$$
+      Ulomka skupaj:
+      $$-\tfrac12-\tfrac72=-4$$
+      $$-4+2+3=1$$
     check: "integrate(integrate(2*x**2+8*y-1,(y,0,1-x)),(x,0,1))"
+  written: |-
+    Stokesov izrek:
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=\iint_S\operatorname{rot}\vec V\cdot d\vec S$$
+    Rotor $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$:
+    $$\operatorname{rot}\vec V=(2,\;-2x^2-1,\;-8y)$$
+    Za $S$ vzamem trikotnik $T_1T_2T_3$. Vsa tri oglišča ležijo na ravnini $x+y+z=1$, zato je
+    $$\vec r(x,y)=(x,\,y,\,1-x-y).$$
+    $$\vec r_x=(1,0,-1),\qquad\vec r_y=(0,1,-1)$$
+    Gledano iz izhodišča je $\mathcal C$ orientirana v nasprotni smeri urinega kazalca. Po pravilu desne roke kaže normala proti izhodišču:
+    $$\vec n=\vec r_y\times\vec r_x=(-1,-1,-1)$$
+    Skalarni produkt:
+    $$\operatorname{rot}\vec V\cdot\vec n=-2+2x^2+1+8y$$
+    $$=2x^2+8y-1$$
+    Projekcija $D$ na ravnino $xy$ je trikotnik $0\le x\le1$, $0\le y\le1-x$:
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=\int_0^1dx\int_0^{1-x}(2x^2+8y-1)\,dy$$
+    Notranji integral:
+    $$\left((2x^2-1)y+4y^2\right)\Big|_0^{1-x}$$
+    $$=(2x^2-1)(1-x)+4(1-x)^2$$
+    $$=-2x^3+6x^2-7x+3$$
+    Zunanji integral:
+    $$\int_0^1(-2x^3+6x^2-7x+3)\,dx$$
+    $$=\left(-\tfrac{x^4}2+2x^3-\tfrac{7x^2}2+3x\right)\Big|_0^1=1$$
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=1$$
 - paper: "2024_2 no. 5"
   pts: 30
   name: Ravnina in paraboloid
@@ -205,106 +776,267 @@ tasks:
     in je $\mathcal C$ presek paraboloida $x^2+y^2-2z=0$ in ravnine $y+2z=0$, orientiran v smeri urinega kazalca, gledano iz izhodišča.
 
     Ravnina gre skozi izhodišče, zato opis smeri ni enoličen. Vzemi normalo **navzdol**, tako kot uradna rešitev.
-  idea: "Začni z normalo, ne z rotorjem. Pokaže ti, katerega dela rotorja sploh ne rabiš. Nato poiščeš senco krivulje, ki tokrat ni podana in nima središča v izhodišču."
+  plain: 'Skledo $x^2+y^2=2z$ (**paraboloid**) poševno prereže ravnina. Rob reza je zanka $\mathcal C$. Koliko prinese veter na celem krogu? **Ni enoličen** pomeni: oko v izhodišču leži kar na ravnini, zato ne vidi ne ene ne druge strani. Uradna rešitev vzame pot, ki gre gledano od zgoraj v smeri urinega kazalca.'
+  idea: "Začni z normalo, ne z rotorjem. Pokaže ti, katerega dela rotorja sploh ne rabiš. Nato poiščeš senco zanke, ki tokrat ni podana in nima središča v izhodišču."
   figure:
     box: [-1.2, 1.2, -1.3, 1.2, -0.3, 1]
-    slide: {name: s, from: 0, to: 2pi, start: 0.8, label: "pot po krivulji"}
+    turn: 0.3
+    slide: {name: s, from: 0, to: 2pi, start: 1.7, label: "pot po zanki"}
     items:
     - {surface: "(u cos(v), u sin(v), u^2/2)", u: [0, 1.2], v: [0, 2pi]}
-    - {surface: "(u, v, -v/2)", u: [-0.8, 0.8], v: [-1.3, 0.3]}
+    - {surface: "(u, v, -v/2)", u: [-0.8, 0.8], v: [-1.3, 0.3], look: main}
     - {curve: "(cos t/2, sin t/2-1/2, 1/4-sin t/4)", t: [0, 2pi], look: main}
     - {point: "(cos(s)/2, -sin(s)/2-1/2, 1/4+sin(s)/4)"}
-    - {arrow: "(0, 0.25, 0.5)", at: "(0, -1/2, 1/4)", label: "rₓ × r_y", after: 1}
-    - {arrow: "(0, -0.25, -0.5)", at: "(0, -1/2, 1/4)", label: n, after: 4}
-    - {arrow: "(-0.35sin(s), -0.35cos(s), 0.175cos(s))", at: "(cos(s)/2, -sin(s)/2-1/2, 1/4+sin(s)/4)", after: 4}
+    - {arrow: "(0, 0.25, 0.5)", at: "(0, -1/2, 1/4)", label: gor, after: 1}
+    - {arrow: "(0, -0.25, -0.5)", at: "(0, -1/2, 1/4)", label: n, side: left, after: 4}
+    - {arrow: "(-0.35sin(s), -0.35cos(s), 0.175cos(s))", at: "(cos(s)/2, -sin(s)/2-1/2, 1/4+sin(s)/4)", after: 3}
     - {area: "(cos t/2, sin t/2-1/2, 0)", t: [0, 2pi], after: 6}
     - {point: "(0, -1/2, 0)", label: "središče sence", after: 6}
+    - {curve: "(t cos(s), -t sin(s)-1/2, 0)", t: [0, 0.5], look: dark, after: 6}
   final: {answer: "2pi", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
   steps:
-  - say: "Opna je kos ravnine $y+2z=0$, torej $z=-\\frac y2$. Zapiši njeno normalo $\\vec r_x\\times\\vec r_y=(-z_x,\\,-z_y,\\,1)$."
-    line: "\\vec r_x\\times\\vec r_y=@"
+  - say: |-
+      Zanka leži v ravnini, zato je opna kos te ravnine. Iz $y+2z=0$ izrazi višino: $z=-\frac y2$.
+
+      Normalo dobiš po istem pravilu kot prej: $(-z_x,\,-z_y,\,1)$. V formuli za $z$ ni $x$, zato je $z_x=0$.
+    line: '(-z_x,\,-z_y,\,1)=@'
     answer: "(0, 1/2, 1)"
-    hint: "$z_x=0$ in $z_y=-\\frac12$."
+    hint: '$z_y=-\frac12$. Pred njim je še minus.'
     wrong:
       "(0, -1/2, 1)": "Na drugem mestu je $z_y$. V normali stoji $-z_y$."
-      "(0, 1, 2)": "Smer je prava, dolžina pa ne. Za $dx\\,dy$ mora biti tretja komponenta 1."
+      "(0, 1, 2)": "Smer je prava, dolžina pa ne. Tretje število mora biti 1, za 1 enoto tal."
+      "(0, y/2, 1)": "$z_y$ je odvod, ne cel $z$. Odvod $-\\frac y2$ po $y$ je $-\\frac12$."
+    why: "Ta normala kaže navzgor. Ali je prava, preveriš pozneje. Na sliki je pol krajša."
+    more: |-
+      Izrazi $z$ iz enačbe ravnine:
+      $$2z=-y$$
+      $$z=-\tfrac y2$$
+      V smeri $x$ se višina ne spreminja:
+      $$z_x=0$$
+      V smeri $y$ se na 1 enoto spusti za pol:
+      $$z_y=-\tfrac12$$
+      Vstavi v pravilo:
+      $$(-z_x,\,-z_y,\,1)=\left(0,\tfrac12,1\right)$$
+      V uradnem zapisu je to $\vec r_x\times\vec r_y$, kjer sta koraka po opni:
+      $$\vec r_x=(1,\,0,\,0)$$
+      $$\vec r_y=\left(0,\,1,\,-\tfrac12\right)$$
+      Preveri pravi kot z $\vec r_y$, skalarni produkt mora biti 0:
+      $$0\cdot0+\tfrac12\cdot1+1\cdot\left(-\tfrac12\right)=0$$
     check: "tuple(Matrix([1,0,diff(-y/2,x)]).cross(Matrix([0,1,diff(-y/2,y)])))"
-  - say: "Rotor pride v skalarni produkt s tem vektorjem. Katere komponente rotorja ti zato ni treba računati?"
+  - say: |-
+      Na koncu pride skalarni produkt rotorja in normale: prvo število s prvim, drugo z drugim, tretje s tretjim.
+
+      Poglej normalo $\left(0,\frac12,1\right)$. Katere komponente rotorja zato ni treba računati?
     pick:
     - {a: "Prve, $R_y-Q_z$", ok: true}
     - {a: "Druge, $P_z-R_x$", why: "Ta se množi z $\\frac12$, zato ostane."}
     - {a: "Tretje, $Q_x-P_y$", why: "Ta se množi z 1, zato ostane."}
-    why: "Množi se z 0. Ravno v njej bi bila $2y\\cos(y^2)$ in $2z\\,e^{z^2}$, torej vse grdo."
-  - say: "Izračunaj samo drugo in tretjo komponento ter ju zapiši kot par."
-    line: "(P_z-R_x,\\;Q_x-P_y)=@"
+    why: "Množi se z 0. Ravno v njej bi bila odvoda od $\\sin(y^2)$ in $e^{z^2}$, torej vse grdo."
+    more: |-
+      Zapiši skalarni produkt z neznanim rotorjem. Njegove komponente naj bodo $a$, $b$ in $c$:
+      $$(a,b,c)\cdot\left(0,\tfrac12,1\right)=0\cdot a+\tfrac12b+c$$
+      Karkoli je $a$, prispeva 0.
+
+      Tudi če normalo obrneš, v $\left(0,-\frac12,-1\right)$, prva komponenta ostane 0.
+
+      Zato se splača začeti z normalo. Na izpitu lahko prvo komponento vseeno izračunaš, kot v uradni rešitvi, a je ne rabiš.
+  - say: |-
+      Izračunaj torej samo drugo in tretjo komponento. Moči so $P=2xz$, $Q=e^{z^2}-x^2$ in $R=\sin(y^2)-32xy$.
+
+      $R$ odvajaš po $x$, zato $\sin(y^2)$ izgine. $Q$ odvajaš po $x$, zato izgine $e^{z^2}$. Zapiši oba rezultata v oklepaj.
+    line: '(P_z-R_x,\;Q_x-P_y)=@'
     answer: "(2x+32y, -2x)"
     hint: "$P_z=2x$, $R_x=-32y$, $Q_x=-2x$, $P_y=0$."
     wrong:
       "(2x-32y, -2x)": "$R_x=-32y$ odšteješ, zato dobiš plus."
       "(2x+32y, 2x)": "V $Q$ je $-x^2$, zato je $Q_x=-2x$."
       "(2x+32y, -2x-2z)": "$P=2xz$ nima $y$, zato je $P_y=0$."
+    more: |-
+      $P=2xz$ po $z$. Pred $z$ stoji $2x$:
+      $$P_z=2x$$
+      $R=\sin(y^2)-32xy$ po $x$. Prvi člen je brez $x$, v drugem pred $x$ stoji $-32y$:
+      $$R_x=-32y$$
+      Druga komponenta, minus krat minus je plus:
+      $$P_z-R_x=2x-(-32y)=2x+32y$$
+      $Q=e^{z^2}-x^2$ po $x$. Prvi člen je brez $x$:
+      $$Q_x=-2x$$
+      $P=2xz$ po $y$. Črke $y$ ni:
+      $$P_y=0$$
+      Tretja komponenta:
+      $$Q_x-P_y=-2x-0=-2x$$
     check: |-
       P = 2*x*z
       Q = exp(z**2)-x**2
       R = sin(y**2)-32*x*y
       (diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y))
-  - say: "Normala naj kaže navzdol: $\\vec n=\\left(0,-\\frac12,-1\\right)$. Na izpitu izbiro zapiši z enim stavkom. Zdaj skalarni produkt."
-    line: "\\operatorname{rot}\\vec V\\cdot\\vec n=@"
+  - say: |-
+      Zdaj smer. Od zgoraj gledano gre pot v smeri urinega kazalca, kot na uri na tleh. Palec desne roke kaže v tla, torej navzdol. Zato obrni normalo: $\vec n=\left(0,-\frac12,-1\right)$.
+
+      Skalarni produkt ima samo dva člena: drugo komponento $2x+32y$ množiš z $-\frac12$, tretjo $-2x$ pa z $-1$.
+    line: '\operatorname{rot}\vec V\cdot\vec n=@'
     answer: "x-16y"
-    hint: "$-\\frac12(2x+32y)+(-1)(-2x)$"
+    hint: '$-\frac12(2x+32y)+(-1)(-2x)=-x-16y+2x$'
     wrong:
       "16y-x": "To je z normalo navzgor. Obrni predznak."
       "-3x-16y": "$(-1)\\cdot(-2x)=+2x$."
       "-32y": "Druga komponenta normale je $-\\frac12$, ne $-1$."
-    why: "V izrazu ni $z$, zato ni treba ničesar nadomestiti."
+      "x+16y": "Minus velja za cel oklepaj: $-\\frac12\\cdot32y=-16y$."
+    why: "Na izpitu izbiro normale zapiši z enim stavkom. V izrazu ni $z$, zato ni treba ničesar zamenjati."
+    more: |-
+      Obrnjena normala:
+      $$-\left(0,\tfrac12,1\right)=\left(0,-\tfrac12,-1\right)$$
+      Drugi par:
+      $$(2x+32y)\cdot\left(-\tfrac12\right)=-x-16y$$
+      Tretji par:
+      $$(-2x)\cdot(-1)=2x$$
+      Seštej, prvi par je 0:
+      $$-x-16y+2x=x-16y$$
+      Zakaj tu besedilo ne pove smeri? Pri $(0,0,0)$ je $y+2z=0$, torej oko leži na ravnini. Opno vidi z roba kot črto, zato ne loči smeri urinega kazalca od nasprotne.
+
+      Z normalo navzgor dobiš $-2\pi$ namesto $2\pi$. Zato k rezultatu vedno napiši, katera normala je tvoja.
     check: |-
       P = 2*x*z
       Q = exp(z**2)-x**2
       R = sin(y**2)-32*x*y
       n = Matrix([0,1,-Rational(1,2)]).cross(Matrix([1,0,0]))
       expand(Matrix([diff(R,y)-diff(Q,z), diff(P,z)-diff(R,x), diff(Q,x)-diff(P,y)]).dot(n))
-  - say: "Čez katero območje? Senco krivulje dobiš, ko iz obeh enačb izločiš $z$. Iz ravnine je $2z=-y$, vstavi v paraboloid."
-    line: "x^2+y^2=@"
+  - say: |-
+      $x-16y$ je vrtinčenje na 1 enoto tal. Sešteti ga moraš po senci opne, zato rabiš rob sence.
+
+      Na zanki veljata obe enačbi hkrati: paraboloid $x^2+y^2=2z$ in ravnina $2z=-y$. Zamenjaj $2z$ in $z$ izgine. Ostaneta $x$ in $y$, torej pogled naravnost od zgoraj.
+    line: 'x^2+y^2=@'
     answer: "-y"
-    hint: "Paraboloid pravi $x^2+y^2=2z$."
+    hint: "Namesto $2z$ napiši $-y$."
     wrong:
       "-y/2": "To je $z$. V paraboloidu stoji $2z$."
       "y": "Iz $y+2z=0$ sledi $2z=-y$."
+      "2z": "Ravno $z$ želiš odstraniti. Zamenjaj $2z$ z $-y$."
+    more: |-
+      Enačbi ploskev:
+      $$x^2+y^2-2z=0\;\Rightarrow\;x^2+y^2=2z$$
+      $$y+2z=0\;\Rightarrow\;2z=-y$$
+      Točka na zanki leži na obeh, zato sta $2z$ v obeh enačbah isto število:
+      $$x^2+y^2=-y$$
+      Ali je to mogoče, ko je levo vedno pozitivno? Da, če je $y$ negativen. Senca torej leži pri negativnih $y$. To vidiš tudi na sliki.
     check: "(2*z).subs(z, -y/2)"
-  - say: "Prestavi $y$ na levo in dopolni do popolnega kvadrata, da vidiš krog."
-    line: "x^2+\\left(y+\\tfrac12\\right)^2=@"
+  - say: |-
+      To je krog, a mu še ne vidiš središča. Krog s središčem $(a,b)$ ima enačbo $(x-a)^2+(y-b)^2=\text{polmer}^2$, zato spravi svojo v to obliko.
+
+      Prestavi $y$ na levo: $x^2+y^2+y=0$. V oklepaj gre polovica števila pred $y$, torej $\frac12$. Velja $\left(y+\frac12\right)^2=y^2+y+\frac14$. Koliko moraš prišteti na obeh straneh?
+    line: 'x^2+\left(y+\tfrac12\right)^2=@'
     answer: "1/4"
-    hint: "$y^2+y=\\left(y+\\frac12\\right)^2-\\frac14$"
+    hint: 'Na levi je zdaj $\frac14$ več kot prej, zato mora biti tudi na desni.'
     wrong:
-      "1/2": "$\\left(\\frac12\\right)^2=\\frac14$. To je kvadrat polmera."
-      "-1/4": "Ko $-\\frac14$ prestaviš na desno, postane plus."
+      "1/2": "$\\left(\\frac12\\right)^2=\\frac14$."
+      "-1/4": "$\\frac14$ prišteješ na obeh straneh, torej je na desni pozitivna."
       "0": "Kvadrat doda $\\frac14$ na levi, zato ga prištej še na desni."
-    why: "Krog s središčem $\\left(0,-\\frac12\\right)$ in polmerom $\\frac12$."
+    why: 'Središče sence je $\left(0,-\frac12\right)$. Desno je polmer na kvadrat, zato je polmer $\frac12$. Na sliki sta zdaj senca in njen polmer (temna črta).'
+    more: |-
+      Začni z enačbo, vse z $y$ na levi:
+      $$x^2+y^2+y=0$$
+      Zakaj polovica? Pri kvadratu se število iz oklepaja podvoji:
+      $$(y+b)^2=y^2+2by+b^2$$
+      Pred $y$ stoji 1, zato je $2b=1$ in $b=\frac12$:
+      $$\left(y+\tfrac12\right)^2=y^2+y+\tfrac14$$
+      Prištej $\frac14$ na obeh straneh:
+      $$x^2+y^2+y+\tfrac14=\tfrac14$$
+      $$x^2+\left(y+\tfrac12\right)^2=\tfrac14$$
+      Središče je tam, kjer sta oba kvadrata 0: $x=0$ in $y=-\frac12$. Polmer je
+      $$\sqrt{\tfrac14}=\tfrac12.$$
+      Temu se reče **dopolnitev do popolnega kvadrata**.
     check: "expand(x**2+(y+Rational(1,2))**2-(x**2+y**2+y))"
-  - say: "**Polarne koordinate** postavi v središče kroga. $x=r\\cos\\varphi$ ostane, $y$ pa se premakne."
-    line: "y=@"
+  - say: |-
+      Po krogu najlažje seštevaš, če točko opišeš z razdaljo od središča $r$ (po temni črti na sliki) in kotom $\varphi$ (»fi«). To so **polarne koordinate**. Za krog okoli $(0,0)$ je $x=r\cos\varphi$ in $y=r\sin\varphi$.
+
+      Tvoj krog ima središče v $\left(0,-\frac12\right)$. $x$ zato ostane enak, $y$ pa je za $\frac12$ nižji.
+    line: 'y=@'
     answer: "r sin phi-1/2"
-    hint: "V središču, pri $r=0$, mora biti $y=-\\frac12$."
+    hint: 'V središču, pri $r=0$, mora biti $y=-\frac12$.'
     wrong:
       "r sin phi": "S tem je središče v izhodišču. Dodaj še premik."
       "r sin phi+1/2": "Središče je pri $y=-\\frac12$. Preveri z $r=0$."
-    why: "Zdaj so meje lepe: $0\\le r\\le\\frac12$ in $0\\le\\varphi\\le2\\pi$."
+      "r cos phi-1/2": "Pri $y$ stoji sinus, kosinus je že v $x$."
+    why: 'Zdaj so meje preproste: $r$ od 0 do polmera $\frac12$ in $\varphi$ enkrat naokrog, od 0 do $2\pi$.'
+    more: |-
+      Iz središča greš za $r$ stran pod kotom $\varphi$. Nastane pravokotni trikotnik s hipotenuzo $r$. Kateti sta:
+      $$r\cos\varphi\quad\text{v smeri }x$$
+      $$r\sin\varphi\quad\text{v smeri }y$$
+      Prišteješ ju k središču $\left(0,-\frac12\right)$:
+      $$x=0+r\cos\varphi$$
+      $$y=-\tfrac12+r\sin\varphi$$
+      Preveri v enačbi kroga:
+      $$x^2+\left(y+\tfrac12\right)^2=r^2\cos^2\varphi+r^2\sin^2\varphi=r^2$$
+      Na robu je $r=\frac12$ in $r^2=\frac14$. Ujema se.
     check: "-Rational(1,2)+r*sin(phi)"
-  - say: "Vstavi $x$ in $y$ v $x-16y$."
-    line: "x-16y=@"
+  - say: 'Zapiši še vrtinčenje s črkama $r$ in $\varphi$. V $x-16y$ vstavi $x=r\cos\varphi$ in $y=r\sin\varphi-\frac12$. Ves $y$ daj v oklepaj, ker ga množiš s $-16$.'
+    line: 'x-16y=@'
     answer: "r cos phi-16r sin phi+8"
-    hint: "$-16\\cdot\\left(-\\frac12\\right)$ je pozitivno."
+    hint: '$-16\cdot\left(-\frac12\right)=8$'
     wrong:
       "r cos phi-16r sin phi-8": "Minus krat minus je plus: $-16\\cdot\\left(-\\frac12\\right)=8$."
-      "r cos phi-16r sin phi-1/2": "S 16 pomnoži tudi premik."
+      "r cos phi-16r sin phi-1/2": "S $-16$ pomnoži tudi premik."
+      "r cos phi-16r sin phi": "Manjka še premik: $-16\\cdot\\left(-\\frac12\\right)$."
+    more: |-
+      Vstavi:
+      $$x-16y=r\cos\varphi-16\left(r\sin\varphi-\tfrac12\right)$$
+      Odpravi oklepaj, vsak člen posebej:
+      $$-16\cdot r\sin\varphi=-16r\sin\varphi$$
+      $$-16\cdot\left(-\tfrac12\right)=8$$
+      Skupaj:
+      $$r\cos\varphi-16r\sin\varphi+8$$
+      Kontrola v središču: pri $r=0$ je $y=-\frac12$ in $x-16y=0+8=8$. Drži.
     check: "expand((x-16*y).subs({x: r*cos(phi), y: r*sin(phi)-Rational(1,2)}))"
-  - say: "Integral kosinusa in sinusa čez cel krog je 0, ostane samo 8. Ne pozabi, da je $dx\\,dy=r\\,dr\\,d\\varphi$."
-    line: "\\int_0^{2\\pi}\\!\\!\\int_0^{1/2}8\\,r\\,dr\\,d\\varphi=@"
+  - say: |-
+      Zdaj seštej. Drobna ploščica med dvema kotoma ima eno stranico $dr$, druga pa je lok: polmer krat kot, $r\,d\varphi$. Zato je $dx\,dy=r\,dr\,d\varphi$ in vse pomnožiš še z $r$.
+
+      Kosinus in sinus sta na celem krogu enako dolgo pozitivna kot negativna, zato njuna člena dasta 0. Ostane samo 8. Integriraj $8r$ od 0 do $\frac12$, nato pomnoži z $2\pi$, ker v ostanku ni kota.
+    line: '\int_0^{2\pi}d\varphi\int_0^{1/2}8\,r\,dr=@'
     answer: "2pi"
-    hint: "$8\\cdot\\frac{r^2}{2}$ od 0 do $\\frac12$ je 1."
+    hint: 'Integral od $8r$ je $4r^2$. Pri $r=\frac12$ je to 1.'
     wrong:
       "8pi": "Integriraj $8r$, ne $8$. Faktor $r$ ti da $\\frac{r^2}{2}$."
       "pi": "$4r^2$ pri $r=\\frac12$ je 1, kot pa teče do $2\\pi$."
-      "4pi": "Integral od $8r$ je $4r^2$, ne $8r^2$."
-    why: "Hitra kontrola: 8 krat ploščina kroga $\\frac\\pi4$ je $2\\pi$. Z normalo navzgor bi bilo $-2\\pi$."
+      "4pi": "Integral od $8r$ je $4r^2$, meja pa gre na kvadrat: $4\\cdot\\left(\\frac12\\right)^2=1$."
+      "1": "To je samo notranji integral. Pomnoži ga še z $2\\pi$."
+    why: 'Hitra kontrola: 8 krat ploščina kroga $\frac\pi4$ je $2\pi$. Z normalo navzgor bi bilo $-2\pi$.'
+    more: |-
+      Cel integral je:
+      $$\int_0^{2\pi}d\varphi\int_0^{1/2}(r\cos\varphi-16r\sin\varphi+8)\,r\,dr$$
+      Člena s kotom na celem krogu:
+      $$\int_0^{2\pi}\cos\varphi\,d\varphi=\sin2\pi-\sin0=0$$
+      $$\int_0^{2\pi}\sin\varphi\,d\varphi=-\cos2\pi+\cos0=0$$
+      Ostane $8\cdot r$. Najprej po $r$:
+      $$\int8r\,dr=8\cdot\tfrac{r^2}2=4r^2$$
+      $$4\cdot\left(\tfrac12\right)^2=4\cdot\tfrac14=1$$
+      Nato po kotu. Integral števila 1 je dolžina intervala:
+      $$\int_0^{2\pi}1\,d\varphi=2\pi$$
+      Od kod lok? Cel krog ima kot $2\pi$ in obseg $2\pi r$. Kos s kotom $d\varphi$ je zato dolg $r\,d\varphi$.
     check: "integrate(expand((x-16*y).subs({x: r*cos(phi), y: r*sin(phi)-Rational(1,2)})*r),(r,0,Rational(1,2)),(phi,0,2*pi))"
+  written: |-
+    Stokesov izrek:
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=\iint_S\operatorname{rot}\vec V\cdot d\vec S$$
+    Za $S$ vzamem del ravnine $y+2z=0$ znotraj paraboloida:
+    $$\vec r(x,y)=\left(x,\,y,\,-\tfrac y2\right)$$
+    $$\vec r_x=(1,0,0),\qquad\vec r_y=\left(0,1,-\tfrac12\right)$$
+    Izhodišče leži na ravnini, zato smer »gledano iz izhodišča« ni enolična. Vzamem normalo navzdol, to je smer urinega kazalca, gledano od zgoraj:
+    $$\vec n=\vec r_y\times\vec r_x=\left(0,-\tfrac12,-1\right)$$
+    Prva komponenta normale je 0, zato prve komponente rotorja ne potrebujem. Drugi dve:
+    $$P_z-R_x=2x+32y$$
+    $$Q_x-P_y=-2x$$
+    Skalarni produkt:
+    $$\operatorname{rot}\vec V\cdot\vec n=-\tfrac12(2x+32y)+2x$$
+    $$=x-16y$$
+    Projekcija $D$ na ravnino $xy$. Iz obeh enačb izločim $z$:
+    $$x^2+y^2=-y$$
+    Dopolnim do popolnega kvadrata:
+    $$x^2+\left(y+\tfrac12\right)^2=\tfrac14$$
+    $D$ je krog s središčem $\left(0,-\frac12\right)$ in polmerom $\frac12$. Premaknjene polarne koordinate:
+    $$x=r\cos\varphi,\qquad y=r\sin\varphi-\tfrac12$$
+    $$0\le r\le\tfrac12,\qquad0\le\varphi\le2\pi$$
+    $$dx\,dy=r\,dr\,d\varphi$$
+    Integral:
+    $$\iint_D(x-16y)\,dx\,dy$$
+    $$=\int_0^{2\pi}d\varphi\int_0^{1/2}(r\cos\varphi-16r\sin\varphi+8)\,r\,dr$$
+    Člena s $\cos\varphi$ in $\sin\varphi$ dasta na celem krogu 0:
+    $$=\int_0^{2\pi}d\varphi\int_0^{1/2}8r\,dr=2\pi\cdot1=2\pi$$
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=2\pi$$
