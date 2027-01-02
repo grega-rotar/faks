@@ -3,6 +3,223 @@ title: Green
 goal: Krivuljni integral po sklenjeni krivulji v ravnini spremeniš v dvojni integral in ga izračunaš.
 page: mat/2-5
 keys: [cos, sin, phi, pi, "^"]
+start:
+  about: "Na izpitu dobiš pot, ki se konča tam, kjer se začne, in moraš nekaj sešteti po njej. Lažje je sešteti **po notranjosti**. Temu se reče **Greenova formula**. Poskusi najprej s kolesom okoli bloka, po en majhen korak naenkrat."
+  figure:
+    box: [-0.4, 2.7, -0.4, 1.6]
+    axes: [x, y]
+    slide: {name: s, from: 0, to: 6, start: 0.7, label: "prevožena pot"}
+    items:
+    - {area: "((t-abs(t-1)-abs(t-2)+abs(t-3))/2, (abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 3}
+    - {area: "(1+(t-abs(t-1)-abs(t-2)+abs(t-3))/2, (abs(t-1)-abs(t-2)-abs(t-3)+abs(t-4))/2)", t: [0, 4], after: 4}
+    - {curve: "(t, 0)", t: [0, 2], look: dark}
+    - {curve: "(2, t)", t: [0, 1], look: dark}
+    - {curve: "(t, 1)", t: [0, 2], look: dark}
+    - {curve: "(0, t)", t: [0, 1], look: dark}
+    - {arrow: "(0.35, 0)", at: "(1.3, 0)"}
+    - {arrow: "(0, 0.3)", at: "(2, 0.4)"}
+    - {arrow: "(-0.35, 0)", at: "(0.7, 1)"}
+    - {arrow: "(0, -0.3)", at: "(0, 0.6)"}
+    - {arrow: "(0, 0.75)", at: "(2.4, 0.4)", label: veter, side: left}
+    - {arrow: "(0.5, 0)", at: "(0.8, 1.2)", label: veter, after: 1}
+    - {curve: "(1, t)", t: [0, 1], look: dash, after: 3}
+    - {arrow: "(0, 0.35)", at: "(0.93, 0.15)", after: 4}
+    - {arrow: "(0, -0.35)", at: "(1.07, 0.85)", after: 4}
+    - {point: "(0.5, 0.5)", label: sredina, side: left, after: 6}
+    - {point: "(1.5, 0.5)", after: 6}
+    - {curve: "((abs(s)-abs(s-2)-abs(s-3)+abs(s-5))/2, t)", t: [0, 1], look: main, after: 7}
+    - {point: "((abs(s)-abs(s-2)-abs(s-3)+abs(s-5))/2, (abs(s-2)-abs(s-3)-abs(s-5)+abs(s-6))/2)", label: kolo}
+  steps:
+  - say: |-
+      Voziš kolo okoli bloka: iz $(0,0)$ v desno do $(2,0)$, gor do $(2,1)$, v levo do $(0,1)$ in dol na začetek. Prvo število v oklepaju je $x$ (v desno), drugo $y$ (gor).
+
+      Piha veter. Gor piha z močjo $3x^2$, torej na desni močneje. Desna ulica gre gor pri $x=2$ in je dolga 1. Veter ti tam pomaga: prispevek ulice je moč krat dolžina.
+    line: "3\\cdot2^2\\cdot1=@"
+    answer: "12"
+    hint: "Najprej $2^2=4$, nato krat 3."
+    wrong: {"36": "Kvadrat velja samo za 2, ne za $3\\cdot2$.", "6": "$2^2$ je $2\\cdot2=4$."}
+    why: "Na levi ulici je $x=0$. Tam gor sploh ne piha, zato je njen prispevek 0."
+    more: |-
+      Na desni ulici je vsaka točka 2 v desno od začetka. Zato je tam povsod $x=2$.
+
+      Moč vetra v smeri gor:
+      $$3x^2=3\cdot2^2=3\cdot4=12$$
+      Ulica gre od $(2,0)$ do $(2,1)$, torej je dolga 1. Ves čas te poriva z enako močjo:
+      $$12\cdot1=12$$
+      Leva ulica je pri $x=0$:
+      $$3\cdot0^2=0$$
+      Če veter ne piha, ne pomaga in ne ovira.
+    check: "integrate((3*x**2).subs(x,2), (y,0,1))"
+  - say: |-
+      V desno piha z močjo $y^2$. Na spodnji ulici je $y=0$, zato je prispevek 0. Na zgornji je $y=1$ in moč je $1^2=1$.
+
+      Zgornja ulica je dolga 2, a voziš v levo, torej proti vetru. Takrat ima prispevek minus. Kolikšen je?
+    line: "\\text{zgornja ulica: }\\;@"
+    answer: "-2"
+    hint: "Moč 1 krat dolžina 2, spredaj minus."
+    wrong: {"2": "Veter piha v desno, ti pa voziš v levo. Ovira te, zato je prispevek negativen.", "-1": "To je samo moč vetra. Pomnoži jo še z dolžino ulice."}
+    why: "Veter, ki piha od strani, ne pomaga in ne ovira. Zato na vsaki ulici šteje samo ena smer."
+    more: |-
+      Na zgornji ulici je vsaka točka na višini 1, torej $y=1$. Moč vetra v desno:
+      $$y^2=1^2=1$$
+      Ulica gre od $(2,1)$ do $(0,1)$. Dolga je 2.
+
+      Veter v hrbet šteje plus, veter v prsi minus. Tu piha v prsi:
+      $$-1\cdot2=-2$$
+      Na zgornji ulici piha tudi gor, z močjo $3x^2$. A ta te potiska samo od strani, naprej ali nazaj pa nič.
+    check: "integrate((y**2).subs(y,1), (x,2,0))"
+  - say: "Seštej vse štiri ulice: spodnja da 0, desna 12, zgornja $-2$, leva 0."
+    line: "0+12-2+0=@"
+    answer: "10"
+    hint: "$12-2$"
+    wrong: {"14": "Zgornja ulica ima minus, ker tam voziš proti vetru."}
+    why: "To je **krivuljni integral** po poti $C$: $\\int_Cy^2\\,dx+3x^2\\,dy$. Znak $\\int$ pomeni »seštej«, $dx$ je kratek korak v desno (v levo je negativen), $dy$ kratek korak gor. Pred vsakim stoji moč vetra v tisti smeri. Pot, ki se konča na začetku, je **sklenjena**."
+    more: |-
+      $$0+12+(-2)+0=10$$
+      Veter ti je na celem krogu več pomagal kot oviral, zato je vsota pozitivna.
+
+      Zapis
+      $$\int_Cy^2\,dx+3x^2\,dy$$
+      prebereš takole. Črka $C$ je ime poti. Pot razrežeš na kratke korake. Vsak gre malo v desno ($dx$) in malo gor ($dy$).
+
+      Na spodnji in zgornji ulici greš samo vodoravno, zato je $dy=0$. Na levi in desni greš samo navpično, zato je $dx=0$.
+    check: "integrate(0,(x,0,2)) + integrate(3*2**2,(y,0,1)) + integrate(1,(x,2,0)) + integrate(0,(y,1,0))"
+  - say: |-
+      Isto število dobiš tudi iz notranjosti. Blok s srednjo ulico pri $x=1$ prereži na dva kvadrata s stranico 1. Najprej se zapelji samo okoli levega: v desno, gor, v levo, dol.
+
+      Njegova desna ulica je pri $x=1$ in prinese $3\cdot1^2\cdot1=3$. Zgornja je dolga 1, voziš pa proti vetru z močjo 1. Spodnja in leva prineseta 0. Koliko prinese cel krog?
+    line: "\\text{levi kvadrat: }\\;@"
+    answer: "2"
+    hint: "Desna ulica prinese 3, zgornja $-1$."
+    wrong: {"4": "Na zgornji ulici voziš proti vetru, zato 1 odšteješ.", "3": "To je samo desna ulica. Dodaj še zgornjo.", "1": "Zgornja ulica tega kvadrata je dolga samo 1, zato prinese $-1$."}
+    more: |-
+      Obhodi levi kvadrat po vrsti.
+
+      Spodaj v desno: $y=0$, veter v desno ima moč $0^2=0$. Prispevek je 0.
+
+      Desno gor: $x=1$, veter gor ima moč $3\cdot1^2=3$. Dolžina je 1, prispevek 3.
+
+      Zgoraj v levo: $y=1$, veter v desno ima moč 1. Voziš proti njemu, prispevek je $-1$.
+
+      Levo dol: $x=0$, veter gor ima moč 0. Prispevek je 0.
+
+      Seštej:
+      $$0+3-1+0=2$$
+    check: "integrate(3*1**2,(y,0,1)) + integrate(1,(x,1,0))"
+  - say: |-
+      Desni kvadrat prinese 8: desna ulica 12, zgornja $-1$, leva $-3$, ker po njej voziš dol, proti vetru. Oba kvadrata skupaj dasta $2+8=10$, ravno toliko kot cel blok.
+
+      Zakaj se ujema? Srednjo ulico prevoziš dvakrat: pri levem kvadratu gor (3), pri desnem dol ($-3$). Koliko prinese skupaj?
+    line: "3+(-3)=@"
+    answer: "0"
+    hint: "Enkrat ti veter pomaga, enkrat te enako močno ovira."
+    wrong: {"6": "Drugič voziš po njej v nasprotno smer, zato ima minus.", "-6": "Prvič ima prispevek plus, samo drugič minus."}
+    why: "Ulice v notranjosti se vedno izničijo, ostane samo zunanji rob. Zato lahko blok razrežeš na zelo majhne kvadrate in samo sešteješ, kar prinese vsak."
+    more: |-
+      Poglej srednjo ulico na sliki. Ob njej sta dve puščici, ena gor in ena dol.
+
+      Pri levem kvadratu je to desna ulica, zato po njej voziš gor:
+      $$3\cdot1^2\cdot1=3$$
+      Pri desnem kvadratu je to leva ulica, zato po njej voziš dol:
+      $$-3\cdot1^2\cdot1=-3$$
+      Skupaj je 0. Ostale ulice so zunanje in vsako prevoziš samo enkrat. Zato je vsota obeh kvadratov ista kot pot okoli celega bloka:
+      $$2+8=10$$
+      Če blok razrežeš na sto kvadratov, je enako. Vsaka notranja ulica se izniči.
+    check: "integrate(3*1**2,(y,0,1)) + integrate(3*1**2,(y,1,0))"
+  - say: |-
+      Koliko prinese zelo majhen kvadrat? Na desni stranici piha gor malo močneje kot na levi. Kako hitro moč raste, ko greš v desno, pove njen odvod po $x$.
+
+      Poimenuj moč gor $Q=3x^2$, moč v desno pa $P=y^2$. Odvod $Q$ po $x$ zapišemo $Q_x$ in je $6x$: mala črka spodaj pove, po čem odvajaš. Enako rabiš, kako hitro $P$ raste, ko greš gor. To je odvod po $y$.
+    line: "P=y^2\\;\\Rightarrow\\;P_y=@"
+    answer: "2y"
+    hint: "Odvod kvadrata: dvojka pride dol kot faktor."
+    wrong: {"0": "0 je odvod po $x$. Tu odvajaš po $y$.", "y": "Pri odvodu kvadrata pride dol še faktor 2.", "2": "Črka $y$ ostane: $(y^2)'=2y$."}
+    more: |-
+      Črke:
+
+      $P$ je moč vetra v desno. V integralu stoji pred $dx$.
+
+      $Q$ je moč vetra gor. V integralu stoji pred $dy$.
+
+      Odvod pove, kako hitro nekaj raste. Pri majhnem kvadratu te zanima samo razlika med nasprotnima stranicama.
+
+      Leva in desna stranica: razlika v vetru gor, ko greš v desno.
+      $$Q_x=(3x^2)'=3\cdot2x=6x$$
+      Spodnja in zgornja stranica: razlika v vetru v desno, ko greš gor.
+      $$P_y=(y^2)'=2y$$
+      Takemu odvodu samo po eni črki se reče **parcialni odvod**.
+    check: "diff(y**2, y)"
+  - say: |-
+      Majhen kvadrat ima stranico $h$. Od leve do desne stranice moč gor zraste za približno $Q_x\cdot h$. Po desni voziš gor, po levi dol, zato šteje samo ta razlika, krat dolžina $h$. Ostane $Q_x\cdot h\cdot h$, torej $Q_x$ krat ploščina.
+
+      Pri $P_y$ je enako, le z minusom, ker zgoraj voziš v levo, proti vetru. Kvadrat prinese $Q_x-P_y=6x-2y$, krat ploščina. Preveri na levem kvadratu s ploščino 1. Koliko je $6x-2y$ v njegovi sredini, $\left(\frac12,\frac12\right)$?
+    line: "6\\cdot\\tfrac12-2\\cdot\\tfrac12=@"
+    answer: "2"
+    hint: "$3-1$"
+    wrong: {"4": "Drugi člen odšteješ.", "1": "$6\\cdot\\frac12=3$ in $2\\cdot\\frac12=1$."}
+    why: "Točno toliko je prinesla vožnja okoli levega kvadrata. V sredini desnega, $\\left(\\frac32,\\frac12\\right)$, dobiš 8. Tudi to se ujema."
+    more: |-
+      Zakaj krat ploščina? Vzemi kvadrat s stranico $h=0{,}1$. Leva stranica je pri $x=1$, desna pri $x=1{,}1$. Razlika v moči gor:
+      $$3\cdot1{,}1^2-3\cdot1^2=3{,}63-3=0{,}63$$
+      Isto da odvod v sredini, pri $x=1{,}05$, krat $h$:
+      $$6\cdot1{,}05\cdot0{,}1=0{,}63$$
+      Stranica je dolga 0,1, zato prineseta obe skupaj:
+      $$0{,}63\cdot0{,}1=0{,}063$$
+      Z $0{,}1$ množiš dvakrat, torej s ploščino $0{,}1\cdot0{,}1=0{,}01$.
+
+      Zakaj minus pred $P_y$? Spodaj voziš v desno, zgoraj v levo. Če zgoraj veter v desno piha močneje kot spodaj, te na celem krogu bolj ovira kot poganja.
+
+      Levi kvadrat, sredina $x=\frac12$, $y=\frac12$:
+      $$6\cdot\tfrac12-2\cdot\tfrac12=3-1=2$$
+      Desni kvadrat, sredina $x=\frac32$, $y=\frac12$:
+      $$6\cdot\tfrac32-2\cdot\tfrac12=9-1=8$$
+      Po ulicah smo dobili isti števili, 2 in 8.
+
+      Pri velikih kvadratih se s sredino ne izide vedno tako lepo. Zato na izpitu vzameš zelo majhne in jih sešteješ z integralom.
+    check: "(diff(3*x**2,x)-diff(y**2,y)).subs({x: Rational(1,2), y: Rational(1,2)})"
+  - say: |-
+      Zdaj seštej vse majhne kvadrate v notranjosti $D$, vsak ima ploščino $dx\,dy$. To je **dvojni integral**, celo pravilo pa **Greenova formula**: $\int_CP\,dx+Q\,dy={\iint_D(Q_x-P_y)\,dx\,dy}$.
+
+      Začni z enim navpičnim rezom (modra črta), od $y=0$ do $y=1$. Na njem se spreminja samo $y$, $x$ pa miruje, zato je kot navadno število. Integral od 5 po $y$ je $5y$, od $6x$ pa $6x\cdot y$.
+    line: "\\int_0^1(6x-2y)\\,dy=@"
+    answer: "6x-1"
+    hint: "Integral je $6x\\cdot y-y^2$. Vstavi $y=1$ in odštej, kar dobiš pri $y=0$."
+    wrong: {"6x-2": "Mejo vstavi v integral. Integral od $2y$ je $y^2$.", "6x y-y^2": "To je še brez mej. Namesto $y$ vstavi 1.", "3x^2-2xy": "To je integral po $x$. Znak $dy$ pove, da teče $y$.", "5": "$x$ ostane $x$. Meji sta samo za $y$."}
+    why: "Povleci drsnik: dokler je kolo na spodnji ulici, gre rez z njim. Vsak rez ima svoj $x$, zato $x$ v rezultatu ostane."
+    more: |-
+      Zapis $\iint_D$ pomeni: seštej po celi notranjosti $D$. Integrala sta dva, ker seštevaš v dve smeri. Najprej navzgor po rezu, potem po vseh rezih v desno.
+
+      Na rezu je $x$ ves čas isto število:
+      $$\int6x\,dy=6x\cdot y$$
+      $$\int2y\,dy=2\cdot\tfrac{y^2}2=y^2$$
+      Skupaj:
+      $$6x\cdot y-y^2$$
+      Vstavi $y=1$:
+      $$6x\cdot1-1^2=6x-1$$
+      Vstavi $y=0$:
+      $$6x\cdot0-0^2=0$$
+      Odštej:
+      $$(6x-1)-0=6x-1$$
+    check: "integrate(6*x-2*y, (y,0,1))"
+  - say: "Seštej še vse reze, od prvega pri $x=0$ do zadnjega pri $x=2$."
+    line: "\\int_0^2(6x-1)\\,dx=@"
+    answer: "10"
+    hint: "Integral je $3x^2-x$. Vstavi 2."
+    wrong: {"11": "Mejo vstavi v integral $3x^2-x$, ne v $6x-1$.", "12": "Mejo vstaviš v oba člena: odštej še 2.", "14": "Drugi člen odšteješ.", "22": "Integral od $6x$ je $6\\cdot\\frac{x^2}2=3x^2$."}
+    why: "Spet 10, tokrat brez vožnje po ulicah. Prva naloga gre enako. Tam sta v poti še $e^x$ in $\\sin(3y)$, iz notranjosti pa ju sploh ne srečaš."
+    more: |-
+      Vsak člen integriraj posebej:
+      $$\int6x\,dx=6\cdot\tfrac{x^2}2=3x^2$$
+      $$\int1\,dx=x$$
+      Vstavi $x=2$:
+      $$3\cdot2^2-2=12-2=10$$
+      Pri $x=0$ je vse 0, zato je rezultat 10.
+
+      Ves postopek v treh vrsticah:
+      $$Q_x-P_y=6x-2y$$
+      $$\int_0^1(6x-2y)\,dy=6x-1$$
+      $$\int_0^2(6x-1)\,dx=10$$
+    check: "integrate(diff(3*x**2,x)-diff(y**2,y), (y,0,1), (x,0,2))"
 tasks:
 - paper: "2025_2 no. 4"
   pts: 25
@@ -12,14 +229,15 @@ tasks:
     $$\int_C(y^2+e^x)\,dx+(xy+x^2-\sin(3y))\,dy,$$
     kjer je krivulja $C$ sestavljena iz daljic v smeri
     $$T_1(2,1)\to T_2(3,1)\to T_3(3,5)\to T_4(2,4)\to T_1(2,1).$$
-  idea: "Štiri daljice bi pomenile štiri integrale z $e^x$ in $\\sin(3y)$. Pot pa je sklenjena, zato velja **Greenova formula**: $\\int_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dx\\,dy$, kjer je $D$ notranjost. Grda člena pri odvajanju izgineta, ostane en lahek dvojni integral."
+  plain: "Od $T_1$ greš po štirih ravnih črtah (**daljicah**) naokrog in nazaj v $T_1$. Po poti seštevaš, kot prej veter na kolesu. **Integralski izrek** je pravilo, ki seštevanje po poti zamenja s seštevanjem po notranjosti. Tu je to Greenova formula."
+  idea: "Po poti bi bili to štirje integrali z $e^x$ in $\\sin(3y)$. Pot pa je sklenjena, zato seštevaš raje po notranjosti. Grda člena pri odvajanju izgineta."
   figure:
     box: [0, 5, 0, 6]
     axes: [x, y]
-    slide: {name: s, from: 2, to: 3, start: 2.5, label: "izbrani x"}
+    slide: {name: s, from: 2, to: 3, start: 2.8, label: "izbrani x"}
     items:
-    - {area: "(2+(abs(t)-abs(t-1)-abs(t-2)+abs(t-3))/2, 1+2(abs(t-1)-abs(t-2)+1)-(abs(t-2)-abs(t-3)+1)/2-3(abs(t-3)-abs(t-4)+1)/2)", t: [0, 4], after: 2}
-    - {curve: "(t, t+2)", t: [0, 4], look: dash, after: 4}
+    - {area: "(2+(abs(t)-abs(t-1)-abs(t-2)+abs(t-3))/2, 1+2(abs(t-1)-abs(t-2)+1)-(abs(t-2)-abs(t-3)+1)/2-3(abs(t-3)-abs(t-4)+1)/2)", t: [0, 4], after: 1}
+    - {curve: "(t, t+2)", t: [0, 3], look: dash, after: 5}
     - {curve: "(2+t, 1)", t: [0, 1], look: dark}
     - {curve: "(3, 1+4t)", t: [0, 1], look: dark}
     - {curve: "(3-t, 5-t)", t: [0, 1], look: dark}
@@ -28,74 +246,235 @@ tasks:
     - {arrow: "(0, 1)", at: "(3, 2.5)"}
     - {arrow: "(-0.6, -0.6)", at: "(3, 5)"}
     - {arrow: "(0, -1)", at: "(2, 3)"}
-    - {point: "(2, 1)", label: T₁}
+    - {point: "(2, 1)", label: T₁, side: left}
     - {point: "(3, 1)", label: T₂}
     - {point: "(3, 5)", label: T₃}
-    - {point: "(2, 4)", label: T₄}
-    - {point: "(s, 1)"}
+    - {point: "(2, 4)", label: T₄, side: left}
+    - {point: "(s, 1)", after: 4}
     - {curve: "(s, t)", t: [1, "s+2"], look: main, after: 4}
     - {point: "(s, s+2)", after: 4}
   final: {answer: "8", line: "\\int_C P\\,dx+Q\\,dy=@"}
   steps:
-  - say: "$P=y^2+e^x$ stoji pred $dx$, $Q=xy+x^2-\\sin(3y)$ pred $dy$. Odvajaš navzkriž: $Q_x$ je odvod $Q$ po $x$, $P_y$ pa odvod $P$ po $y$. Druga črka pri tem miruje. Napiši oba odvoda v oklepaj."
-    line: "(Q_x,\\;P_y)=@"
-    answer: "(y+2x, 2y)"
-    hint: "Pri $Q_x$ je $y$ navadno število, zato je $\\sin(3y)$ konstanta. Pri $P_y$ je konstanta $e^x$."
-    wrong:
-      "(x-3cos(3y), e^x)": "To sta $Q_y$ in $P_x$. Green gre navzkriž: $Q$ po $x$, $P$ po $y$."
-      "(y+2x, 2y+e^x)": "$e^x$ ne vsebuje $y$, zato je njegov odvod po $y$ enak 0."
-      "(2y, y+2x)": "Odvoda sta prava, vrstni red je zamenjan. Najprej $Q_x$."
-    why: "$e^x$ in $\\sin(3y)$ sta izginila. Če na izpitu po odvajanju ostane kaj grdega, je odvod skoraj gotovo napačen."
-    check: |-
-      P = y**2 + exp(x)
-      Q = x*y + x**2 - sin(3*y)
-      (diff(Q, x), diff(P, y))
-  - say: "Odštej. Ta razlika gre v dvojni integral po notranjosti."
-    line: "Q_x-P_y=@"
-    answer: "2x-y"
-    hint: "$y+2x-2y$"
-    wrong:
-      "2x+3y": "Tu je minus, ne plus."
-      "y-2x": "Vrstni red je obrnjen. Prvi je $Q_x$."
-    check: "diff(x*y+x**2-sin(3*y), x) - diff(y**2+exp(x), y)"
-  - say: "Preveri smer. Sprehodi se po puščicah na sliki od $T_1$ proti $T_2$ in $T_3$. Kje je območje in kaj to pomeni?"
+  - say: |-
+      Preden uporabiš Greenovo formulo, preveri dvoje. Pot mora biti sklenjena: ta se začne in konča v $T_1$, torej je. Notranjost pa mora biti ves čas na tvoji levi, kot pri vožnji okoli bloka. Če je na desni, greš ravno v obratno smer in ves integral dobi minus.
+
+      Sprehodi se po puščicah na sliki: od $T_1$ v desno do $T_2$, nato gor do $T_3$. Kje je notranjost?
     pick:
     - {a: "Na levi, zato formula velja brez dodatnega minusa", ok: true}
-    - {a: "Na levi, zato dodaš minus", why: "Ravno obratno. Območje na levi je **pozitivna orientacija** in zanjo je formula zapisana."}
-    - {a: "Na desni, zato dodaš minus", why: "Od $T_1$ do $T_2$ greš po spodnjem robu v desno. Območje je nad tabo, torej na levi."}
-    why: "To napiši tudi na izpitu: »$C$ je sklenjena in pozitivno orientirana«."
-  - say: "Zdaj meje. $x$ gre od 2 do 3, $y$ pa se začne pri 1 in konča na poševni daljici $T_4T_3$. Kakšna je njena enačba?"
+    - {a: "Na levi, zato dodaš minus", why: "Ravno obratno. Formula je zapisana za pot, ki ima notranjost na levi. Minus dodaš, če je na desni."}
+    - {a: "Na desni, zato dodaš minus", why: "Od $T_1$ do $T_2$ greš po spodnjem robu v desno. Lik je nad tabo, torej na levi."}
+    why: "Temu se reče **pozitivna orientacija**. Na izpitu napiši: »$C$ je sklenjena in pozitivno orientirana.« Notranjost $D$ je zdaj na sliki pobarvana."
+    more: |-
+      Predstavljaj si, da hodiš po tleh in na sliko gledaš od zgoraj.
+
+      Od $T_1$ do $T_2$ greš v desno. Iztegni levo roko: kaže navzgor po sliki, tja, kjer je lik.
+
+      Od $T_2$ do $T_3$ greš gor. Leva roka kaže v levo, spet proti liku.
+
+      Od $T_3$ do $T_4$ greš v levo in malo dol. Leva roka kaže navzdol, spet v lik.
+
+      Od $T_4$ do $T_1$ greš dol. Leva roka kaže v desno, spet v lik.
+
+      To je hoja v **nasprotni smeri urinega kazalca**. Dovolj je, da preveriš eno daljico.
+
+      Zakaj bi obratna smer dala minus? Vsak korak bi bil nasproten. Kjer je veter prej pomagal, bi zdaj enako oviral.
+  - say: |-
+      Greenova formula je $\int_CP\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dx\,dy$. Rabiš torej dva odvoda. $P$ je vse, kar stoji pred $dx$: $P=y^2+e^x$.
+
+      $P_y$ je odvod po $y$. Pri tem je $x$ navadno število. Potem je število tudi $e^x$, saj je $e$ samo število, približno 2,72. Odvod števila je 0.
+    line: "P_y=@"
+    answer: "2y"
+    hint: "Ostane samo odvod od $y^2$ po $y$."
+    wrong: {"2y+e^x": "V $e^x$ ni $y$, zato je njegov odvod po $y$ enak 0.", "e^x": "To je odvod po $x$. Mala črka spodaj je $y$."}
+    why: "$e^x$ je izginil. Pri istem $x$ greš spodaj v desno in zgoraj v levo, zato se njegova prispevka izničita."
+    more: |-
+      Pred $dx$ stoji oklepaj:
+      $$P=y^2+e^x$$
+      Odvajaš po $y$, $x$ miruje. Predstavljaj si, da je $x=1$. Potem je $e^x=e^1\approx2{,}72$:
+      $$(y^2+2{,}72)'=2y+0$$
+      Pri vsakem drugem $x$ je enako, le število je drugo. Zato:
+      $$P_y=2y$$
+      Zakaj odvajaš $P$ ravno po $y$? Ker primerjaš spodnji in zgornji rob. Od enega do drugega se spremeni $y$.
+    check: "diff(y**2+exp(x), y)"
+  - say: |-
+      Zdaj $Q$, torej vse, kar stoji pred $dy$: $Q=xy+x^2-\sin(3y)$. Odvajaj ga po $x$, zdaj je $y$ navadno število.
+
+      Člen $xy$ je potem kot $5x$: odvod je število, ki stoji pri $x$. Člen $\sin(3y)$ pa je brez $x$.
+    line: "Q_x=@"
+    answer: "y+2x"
+    hint: "Odvod $xy$ po $x$ je $y$, odvod $x^2$ je $2x$, odvod $\\sin(3y)$ po $x$ je 0."
+    wrong:
+      "x-3cos(3y)": "To je odvod po $y$. Mala črka spodaj je $x$."
+      "y+2x-3cos(3y)": "V $\\sin(3y)$ ni $x$, zato je njegov odvod po $x$ enak 0."
+      "2x": "Manjka odvod člena $xy$. Če bi bil $y=5$, bi bil to $5x$ z odvodom 5."
+      "1+2x": "Pri $xy$ stoji ob $x$ število $y$ in to ostane: odvod je $y$."
+      "x+2x": "Pri $xy$ ostane $y$, izgine pa $x$."
+    why: "Izginil je tudi $\\sin(3y)$. Če na izpitu po odvajanju ostane kaj grdega, je odvod skoraj gotovo napačen."
+    more: |-
+      Pred $dy$ stoji:
+      $$Q=xy+x^2-\sin(3y)$$
+      Vzemi za primer $y=5$. Potem je:
+      $$Q=5x+x^2-\sin15$$
+      Zadnji člen je navadno število. Odvod po $x$ je:
+      $$5+2x-0$$
+      Petica je bila $y$, zato na splošno:
+      $$Q_x=y+2x$$
+      Vrstni red členov ni pomemben, $2x+y$ je isto.
+    check: "diff(x*y+x**2-sin(3*y), x)"
+  - say: "Kaj sešteješ po notranjosti? Razliko $Q_x-P_y$. Vrstni red je pomemben: prvi je odvod tistega, kar stoji pred $dy$."
+    line: "(y+2x)-2y=@"
+    answer: "2x-y"
+    hint: "Člena z $y$ združi: $y-2y=-y$."
+    wrong:
+      "2x+3y": "Drugi odvod odšteješ, ne prišteješ."
+      "y-2x": "Predznaka sta obrnjena. $2x$ nima minusa."
+      "2x+y": "$y-2y=-y$."
+    why: "Iz štirih grdih integralov je nastal $\\iint_D(2x-y)\\,dx\\,dy$. Na sliki je zdaj navpični rez: z drsnikom ga premakneš."
+    more: |-
+      Vzemi oba odvoda iz prejšnjih korakov:
+      $$Q_x=y+2x,\qquad P_y=2y$$
+      Odštej:
+      $$Q_x-P_y=y+2x-2y$$
+      $$=2x-y$$
+      Greenova formula odvaja **navzkriž**: $Q$ stoji pred $dy$ in ga odvajaš po $x$, $P$ stoji pred $dx$ in ga odvajaš po $y$. Tako primerjaš nasprotna robova.
+
+      Zakaj je $P_y$ tisti z minusom? Zgoraj greš v levo, torej v nasprotno smer kot spodaj.
+    check: "diff(x*y+x**2-sin(3*y), x) - diff(y**2+exp(x), y)"
+  - say: |-
+      Zdaj meje. Lik leži med $x=2$ in $x=3$. Navpični rez (modra črta) se začne spodaj pri $y=1$ in se konča na poševni daljici med $T_4(2,4)$ in $T_3(3,5)$.
+
+      Pri $x=2$ se konča na višini 4, pri $x=3$ na višini 5. Na kateri višini se konča pri poljubnem $x$?
     line: "y=@"
     answer: "x+2"
-    hint: "Gre skozi $(2,4)$ in $(3,5)$: ko gre $x$ za 1 v desno, gre $y$ za 1 gor."
+    hint: "Primerjaj: pri 2 je 4, pri 3 je 5. Koliko moraš vsakič prišteti k $x$?"
     wrong:
       "x+4": "Pri $x=2$ bi to dalo 6, točka $T_4$ pa ima $y=4$."
-      "5": "Zgornji rob ni vodoraven: pri $x=2$ je na višini 4, pri $x=3$ na 5."
+      "5": "Tako visoko se konča samo rez pri $x=3$. Zgornji rob je poševen."
+      "4": "Tako visoko se konča samo rez pri $x=2$. Zgornji rob je poševen."
+      "2x": "Pri $x=2$ se ujema, pri $x=3$ pa da 6 namesto 5."
+    why: "Črtkana premica na sliki je $y=x+2$. Vsak rez gre torej od $y=1$ do $y=x+2$."
+    more: |-
+      Od $T_4$ do $T_3$ greš za 1 v desno in za 1 gor. Ko $x$ zraste za 1, torej tudi $y$ zraste za 1. Zato je premica oblike:
+      $$y=x+\text{nekaj}$$
+      Koliko je nekaj, pove točka $T_4(2,4)$:
+      $$4=2+2$$
+      Torej:
+      $$y=x+2$$
+      Preveri s $T_3(3,5)$:
+      $$5=3+2$$
+      Če bi bila premica bolj strma, bi pred $x$ stalo število. Dobiš ga tako, da spremembo $y$ deliš s spremembo $x$. Tu je $\frac{5-4}{3-2}=1$.
+
+      Zdaj imaš vse meje:
+      $$2\le x\le3,\qquad1\le y\le x+2$$
     check: "4 + Rational(5-4, 3-2)*(x-2)"
-  - say: "Navpična črta na sliki je notranji integral: $x$ stoji, teče samo $y$. Poišči nedoločeni integral po $y$."
+  - say: |-
+      Dvojni integral je $\int_2^3dx\int_1^{x+2}(2x-y)\,dy$. Tu $dx$ spredaj pove samo, da zunanji integral teče po $x$. Njegova vsebina je vse, kar stoji desno, to je en rez. Zato začneš z njim.
+
+      Na rezu teče samo $y$, $x$ pa je kot navadno število. Pri $x=3$ bi pod integralom pisalo $6-y$ in integral bi bil $6y-\frac{y^2}2$. Naredi enako z $2x$ namesto 6. Meje pridejo v naslednjem koraku.
     line: "\\int(2x-y)\\,dy=@"
     answer: "2xy-y^2/2"
-    hint: "$2x$ je tu število, npr. kot 6. Integral od 6 po $y$ je $6y$."
+    hint: "Integral od števila po $y$ je število krat $y$. Število je tu $2x$."
     wrong:
-      "x^2-xy": "To je integral po $x$. Tu teče $y$."
-      "2x-y^2/2": "Tudi $2x$ se integrira po $y$, dobi faktor $y$."
+      "x^2-xy": "To je integral po $x$. Znak $dy$ pove, da teče $y$."
+      "2x-y^2/2": "Tudi $2x$ integriraš po $y$: dobi faktor $y$."
+      "2xy-y^2": "Integral od $y$ je $\\frac{y^2}2$, deliti moraš še z 2."
+      "x^2-y^2/2": "$2x$ je tu število, ker integriraš po $y$. Dobi faktor $y$."
+    more: |-
+      Zadaj piše $dy$, zato se spreminja samo $y$. Vsak člen posebej:
+      $$\int2x\,dy=2x\cdot y$$
+      $$\int y\,dy=\tfrac{y^2}2$$
+      Skupaj:
+      $$2xy-\tfrac{y^2}2$$
+      Preveri z odvodom po $y$, $x$ naj miruje:
+      $$\left(2xy-\tfrac{y^2}2\right)'=2x-\tfrac{2y}2=2x-y$$
+      To je res tisto, kar stoji pod integralom.
     check: "integrate(2*x-y, y)"
-  - say: "Vstavi zgornjo mejo $y=x+2$, odštej vrednost pri $y=1$ in poenostavi."
-    line: "\\Big(2xy-\\tfrac{y^2}{2}\\Big)\\Big|_{1}^{x+2}=@"
-    answer: "3x^2/2-3/2"
-    hint: "$2x(x+2)-\\frac{(x+2)^2}{2}-\\left(2x-\\frac12\\right)$. Členi z $x$ se pokrajšajo."
+  - say: |-
+      Vstavi zgornjo mejo: povsod namesto $y$ napiši $(x+2)$. Dobiš $2x(x+2)-\frac{(x+2)^2}2$.
+
+      Odpravi oklepaje in uredi. Pomagaj si s $(x+2)^2=x^2+4x+4$ in z 2 deli vse tri člene.
+    line: "2x(x+2)-\\tfrac{(x+2)^2}2=@"
+    answer: "3x^2/2+2x-2"
+    hint: "$2x^2+4x-\\left(\\frac{x^2}2+2x+2\\right)$"
     wrong:
-      "3x^2/2+2x-2": "To je samo zgornja meja. Odštej še vrednost pri $y=1$, to je $2x-\\frac12$."
-      "3x^2/2-5/2": "Pri spodnji meji minus obrne oba predznaka: $-(2x-\\frac12)=-2x+\\frac12$."
+      "3x^2/2+2x+2": "Minus pred ulomkom velja za vse člene, tudi za zadnjega."
+      "3x^2/2-4": "Z 2 deli vse tri člene kvadrata, ne samo $x^2$."
+      "3x^2/2+4x-2": "$(x+2)^2$ ni $x^2+4$. Manjka srednji člen $4x$."
+      "3x^2/2+6x+2": "Minus pred ulomkom obrne predznak vsem trem členom."
+    more: |-
+      Prvi del:
+      $$2x(x+2)=2x^2+4x$$
+      Kvadrat po $(a+b)^2=a^2+2ab+b^2$:
+      $$(x+2)^2=x^2+4x+4$$
+      Deli z 2, vsak člen posebej:
+      $$\tfrac{(x+2)^2}2=\tfrac{x^2}2+2x+2$$
+      Odštej. Vsi trije členi dobijo minus:
+      $$2x^2+4x-\tfrac{x^2}2-2x-2$$
+      Združi kvadrata: $2-\frac12=\frac32$. Združi člena z $x$: $4-2=2$.
+      $$\tfrac32x^2+2x-2$$
+    check: "expand((2*x*y-y**2/2).subs(y, x+2))"
+  - say: "Še spodnja meja. Pri $y=1$ je $2xy-\\frac{y^2}2$ enako $2x-\\frac12$. Odštej jo celo, zato ostane v oklepaju."
+    line: "\\left(\\tfrac32x^2+2x-2\\right)-\\left(2x-\\tfrac12\\right)=@"
+    answer: "3x^2/2-3/2"
+    hint: "Minus obrne oba predznaka v oklepaju: $-2x+\\frac12$."
+    wrong:
+      "3x^2/2-5/2": "Minus obrne oba predznaka: $-(2x-\\frac12)=-2x+\\frac12$."
+      "3x^2/2+4x-5/2": "Spodnjo mejo odšteješ, ne prišteješ."
+      "3x^2/2+4x-3/2": "Tudi $2x$ dobi minus: $2x-2x=0$."
+    why: "Toliko prinese en rez. Člena z $x$ sta se izničila."
+    more: |-
+      Zgornja meja $y=x+2$ je dala:
+      $$\tfrac32x^2+2x-2$$
+      Spodnja meja $y=1$ da:
+      $$2x\cdot1-\tfrac{1^2}2=2x-\tfrac12$$
+      Odštej:
+      $$\tfrac32x^2+2x-2-2x+\tfrac12$$
+      $2x$ in $-2x$ se izničita, števili pa dasta $-2+\frac12=-\frac32$:
+      $$\tfrac32x^2-\tfrac32$$
+      Preveri pri $x=2$. Rez gre od 1 do 4, pod integralom je $4-y$:
+      $$\left(16-\tfrac{16}2\right)-\left(4-\tfrac12\right)=8-3{,}5=4{,}5$$
+      Formula da isto:
+      $$\tfrac32\cdot4-\tfrac32=6-1{,}5=4{,}5$$
     check: "expand(integrate(2*x-y, (y, 1, x+2)))"
-  - say: "Ostane še zunanji integral po $x$."
-    line: "\\int_2^3\\Big(\\tfrac32x^2-\\tfrac32\\Big)dx=@"
+  - say: "Seštej še vse reze, od $x=2$ do $x=3$. Integral od $\\frac32x^2-\\frac32$ je $\\frac{x^3}2-\\frac{3x}2$. Vstavi 3 in odštej, kar dobiš pri 2."
+    line: "\\int_2^3\\left(\\tfrac32x^2-\\tfrac32\\right)dx=@"
     answer: "8"
-    hint: "$\\left(\\frac{x^3}{2}-\\frac{3x}{2}\\right)\\Big|_2^3$"
+    hint: "Pri 3 dobiš $\\frac{27}2-\\frac92=9$. Izračunaj še pri 2."
     wrong:
       "9": "To je vrednost pri $x=3$. Odštej še vrednost pri $x=2$."
       "10": "Spodnjo mejo odšteješ, ne prišteješ."
+      "15/2": "Meji vstavi v integral $\\frac{x^3}2-\\frac{3x}2$, ne v to, kar stoji pod njim."
+    why: "To je tudi uradni rezultat. Po štirih daljicah bi prišlo isto, le veliko počasneje."
+    more: |-
+      Vsak člen posebej:
+      $$\int\tfrac32x^2\,dx=\tfrac32\cdot\tfrac{x^3}3=\tfrac{x^3}2$$
+      $$\int\tfrac32\,dx=\tfrac{3x}2$$
+      Vstavi $x=3$:
+      $$\tfrac{27}2-\tfrac92=\tfrac{18}2=9$$
+      Vstavi $x=2$:
+      $$\tfrac82-\tfrac62=4-3=1$$
+      Odštej:
+      $$9-1=8$$
+      Pri takih nalogah greš vedno po isti poti: smer, odvoda, razlika, meje s skice, dva integrala.
     check: "integrate(2*x-y, (y, 1, x+2), (x, 2, 3))"
+  written: |-
+    Krivulja $C$ je sklenjena in pozitivno orientirana (območje $D$ je na levi), zato uporabim Greenovo formulo:
+    $$\int_CP\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dx\,dy$$
+    Odvoda:
+    $$P=y^2+e^x\;\Rightarrow\;P_y=2y$$
+    $$Q=xy+x^2-\sin(3y)\;\Rightarrow\;Q_x=y+2x$$
+    $$Q_x-P_y=2x-y$$
+    Premica skozi $T_4(2,4)$ in $T_3(3,5)$ je $y=x+2$, zato je območje $D$:
+    $$2\le x\le3,\qquad1\le y\le x+2$$
+    Dvojni integral:
+    $$\int_2^3dx\int_1^{x+2}(2x-y)\,dy$$
+    $$=\int_2^3\left(2xy-\tfrac{y^2}2\right)\Big|_{y=1}^{y=x+2}dx$$
+    Zgornja meja: $2x(x+2)-\frac{(x+2)^2}2=\frac32x^2+2x-2$.
+
+    Spodnja meja: $2x-\frac12$.
+    $$=\int_2^3\left(\tfrac32x^2-\tfrac32\right)dx$$
+    $$=\left(\tfrac{x^3}2-\tfrac{3x}2\right)\Big|_2^3=9-1=8$$
+    Vrednost integrala je **8**.
 - paper: "2021_2 no. 2"
   pts: 25
   name: Premaknjena krožnica, obrnjena smer
@@ -105,90 +484,255 @@ tasks:
     in $\mathcal C$ v smeri urinega kazalca orientirana ravninska krivulja $x^2+y^2+4x=0$.
 
     Izračunaj krivuljni integral $\int_{\mathcal C}\vec V\cdot d\vec r$ tako, da ga z ustrezno integralsko formulo prevedeš na dvojni integral.
-  idea: "Spet Green, le da sta tu skriti dve pasti: **smer** je obrnjena in krog **ni okoli izhodišča**. Prvo rešiš z minusom, drugo s polarnimi koordinatami iz središča kroga."
+  plain: "Enkrat obkrožiš krožnico, ki jo določa enačba $x^2+y^2+4x=0$. Krožiš tako, kot se vrti kazalec na uri: to pomeni **orientirana v smeri urinega kazalca**. **Ravninska** pomeni, da leži na ravnem listu. Po poti spet seštevaš veter: $\\vec V$ sta njegovi moči v desno in gor."
+  idea: "Spet Greenova formula, le z dvema pastema. **Smer** je obrnjena, zato pride spredaj minus. **Krog** ni okoli izhodišča, zato razdaljo in kot meriš od njegovega središča."
   figure:
-    box: [-5, 1.5, -3, 3]
+    box: [-5, 1.5, -2.8, 2.8]
     axes: [x, y]
     slide: {name: s, from: 0, to: 2pi, start: 0.9, label: "kot φ"}
     items:
-    - {area: "(-2+2cos t, 2sin t)", t: [0, 2pi], after: 1}
+    - {area: "(-2+2cos t, 2sin t)", t: [0, 2pi], after: 2}
     - {curve: "(-2+2cos t, 2sin t)", t: [0, 2pi], look: dark}
-    - {arrow: "(1, 0)", at: "(-2, 2)", label: C}
-    - {arrow: "(-1, 0)", at: "(-2, -2)"}
-    - {point: "(-2+2cos(s), 2sin(s))"}
-    - {point: "(-2, 0)", label: "središče", after: 3}
-    - {curve: "(-2+t, 0)", t: [0, 2], look: dash, after: 3}
+    - {arrow: "(1, 0)", at: "(-2.5, 2)", label: C}
+    - {arrow: "(-1, 0)", at: "(-1.5, -2)"}
+    - {point: "(-2, 0)", label: "središče", side: left, after: 4}
+    - {curve: "(-2+t, 0)", t: [0, 2], look: dash, after: 4}
     - {curve: "(-2+t cos(s), t sin(s))", t: [0, 2], look: main, after: 4}
-    - {curve: "(-2+0.5cos t, 0.5sin t)", t: [0, s], look: soft, after: 4}
+    - {curve: "(-2+0.5cos t, 0.5sin t)", t: [0, s], look: dark, after: 4}
+    - {point: "(-2+1.4cos(s), 1.4sin(s))", after: 4}
+    - {curve: "(-2+t cos(3.7), t sin(3.7))", t: [0, 2], look: dash, after: 5}
+    - {curve: "(-2+t cos(4.1), t sin(4.1))", t: [0, 2], look: dash, after: 5}
+    - {curve: "(-2+0.7cos t, 0.7sin t)", t: [3.7, 4.1], look: dark, after: 5}
+    - {curve: "(-2+1.0cos t, 1.0sin t)", t: [3.7, 4.1], look: dark, after: 5}
+    - {curve: "(-2+1.6cos t, 1.6sin t)", t: [3.7, 4.1], look: dark, after: 5}
+    - {curve: "(-2+1.9cos t, 1.9sin t)", t: [3.7, 4.1], look: dark, after: 5}
   final: {answer: "56pi", line: "\\int_{\\mathcal C}\\vec V\\cdot d\\vec r=@"}
   steps:
-  - say: "$P$ je prva komponenta, $Q$ druga. Izračunaj razliko. Pazi, odšteješ cel $P_y$."
-    line: "Q_x-P_y=@"
+  - say: |-
+      Zapis $\vec V\cdot d\vec r$ je samo krajši zapis za $P\,dx+Q\,dy$. Prvi del v oklepaju pri $\vec V$ je $P$, drugi je $Q$:
+      $P=\cos(x^2)+2y^2+3xy$ in $Q=4e^y+5x^2+6xy$.
+
+      Za Greenovo formulo rabiš oba odvoda, navzkriž kot prej. Pri $Q_x$ je $y$ navadno število, pri $P_y$ pa $x$.
+    line: "(Q_x,\\;P_y)=@"
+    answer: "(10x+6y, 4y+3x)"
+    hint: "V $4e^y$ ni $x$ in v $\\cos(x^2)$ ni $y$, zato odpadeta. Odvod $6xy$ po $x$ je $6y$."
+    wrong:
+      "(4y+3x, 10x+6y)": "Odvoda sta prava, vrstni red je zamenjan. Najprej $Q_x$."
+      "(4e^y+6x, 3y-2x sin(x^2))": "To sta $Q_y$ in $P_x$. Greenova formula gre navzkriž: $Q$ po $x$, $P$ po $y$."
+      "(4e^y+10x+6y, 4y+3x)": "V $4e^y$ ni $x$, zato je njegov odvod po $x$ enak 0."
+      "(10x+6x, 4y+3y)": "Pri $6xy$ odvajaš po $x$, zato $x$ izgine in $y$ ostane. Pri $3xy$ je ravno obratno."
+    why: "$\\cos(x^2)$ in $4e^y$ sta izginila, kot mora biti."
+    more: |-
+      Kaj pomeni pika? $\vec V=(P,Q)$ sta moči vetra v desno in gor. $d\vec r=(dx,dy)$ je kratek korak v desno in gor. Zmnožiš prvo s prvim, drugo z drugim in sešteješ:
+      $$\vec V\cdot d\vec r=P\,dx+Q\,dy$$
+      To je isto kot prej.
+
+      $Q_x$: odvajaj po $x$, $y$ je število.
+      $$(4e^y)'=0$$
+      $$(5x^2)'=10x$$
+      $$(6xy)'=6y$$
+      $$Q_x=10x+6y$$
+      $P_y$: odvajaj po $y$, $x$ je število.
+      $$(\cos(x^2))'=0$$
+      $$(2y^2)'=4y$$
+      $$(3xy)'=3x$$
+      $$P_y=4y+3x$$
+    check: |-
+      P = cos(x**2) + 2*y**2 + 3*x*y
+      Q = 4*exp(y) + 5*x**2 + 6*x*y
+      (diff(Q, x), diff(P, y))
+  - say: "Po notranjosti seštevaš razliko $Q_x-P_y$. Odšteješ cel $P_y$, zato je v oklepaju."
+    line: "Q_x-P_y=(10x+6y)-(4y+3x)=@"
     answer: "7x+2y"
-    hint: "$Q_x=10x+6y$. $P_y$ izračunaj iz $2y^2+3xy$ in ga daj v oklepaj."
+    hint: "$10x+6y-4y-3x$"
     wrong:
       "13x+2y": "Minus velja za cel oklepaj: $-(4y+3x)=-4y-3x$."
       "13x+10y": "Odvoda odšteješ, ne sešteješ."
       "-7x-2y": "Obrnjen vrstni red. Prvi je $Q_x$."
-    why: "$\\cos(x^2)$ in $4e^y$ sta izginila, kot mora biti."
+    more: |-
+      Minus pred oklepajem obrne predznak obema členoma:
+      $$10x+6y-4y-3x$$
+      Združi člena z $x$ in člena z $y$:
+      $$10x-3x=7x$$
+      $$6y-4y=2y$$
+      Torej:
+      $$Q_x-P_y=7x+2y$$
+      Tu ni nič več grdega. To je znak, da sta odvoda verjetno prava.
     check: |-
       P = cos(x**2) + 2*y**2 + 3*x*y
       Q = 4*exp(y) + 5*x**2 + 6*x*y
       expand(diff(Q, x) - diff(P, y))
-  - say: "Poglej puščici na sliki. Kateri dvojni integral je enak iskanemu?"
+  - say: |-
+      Zdaj smer. Greenova formula je zapisana za pot, ki ima notranjost na levi. Če jo ima na desni, greš ravno v obratno smer: vsak korak je nasproten in ves integral zamenja predznak.
+
+      Poglej zgornjo puščico na sliki. Greš v desno, krog je pod tabo. Kateri dvojni integral je enak iskanemu?
     pick:
     - {a: "$-\\iint_D(7x+2y)\\,dx\\,dy$", ok: true}
     - {a: "$\\iint_D(7x+2y)\\,dx\\,dy$", why: "To velja, če je območje na levi. Zgoraj greš v desno in krog je pod tabo, torej na desni."}
     - {a: "$\\iint_D|7x+2y|\\,dx\\,dy$", why: "Absolutne vrednosti tu ni. Obrnjena smer samo zamenja predznak celega integrala."}
     why: "Smer urinega kazalca je **negativna orientacija**. Minus zapiši takoj, na koncu se ga hitro pozabi."
-  - say: "Zdaj krog. Dopolni $x^2+4x$ do popolnega kvadrata, da vidiš središče in polmer."
-    line: "x^2+y^2+4x=0\\;\\Rightarrow\\;(x+2)^2+y^2=@"
+    more: |-
+      Kazalec na uri gre od 12 proti 3. To je na vrhu kroga v desno in potem dol.
+
+      Ko greš na vrhu v desno, kaže leva roka gor, ven iz kroga. Desna kaže dol, v krog. Notranjost je torej na desni.
+
+      Za pot v nasprotni smeri bi veljalo:
+      $$\int P\,dx+Q\,dy=\iint_D(7x+2y)\,dx\,dy$$
+      Naša pot je ista krožnica, prevožena nazaj. Kjer je veter prej pomagal, zdaj enako ovira. Zato:
+      $$\int_{\mathcal C}\vec V\cdot d\vec r=-\iint_D(7x+2y)\,dx\,dy$$
+  - say: |-
+      Zdaj območje $D$. Kje je ta krog in kako velik je? Krog s središčem $(a,b)$ in polmerom $R$ ima rob $(x-a)^2+(y-b)^2=R^2$. Spravi svojo enačbo v to obliko.
+
+      V oklepaj gre polovica števila pred $x$. Polovica od 4 je 2 in $(x+2)^2=x^2+4x+4$. V tvoji enačbi $x^2+4x+y^2=0$ torej manjka 4. Prištej jo na obeh straneh.
+    line: "(x+2)^2+y^2=@"
     answer: "4"
-    hint: "$x^2+4x=(x+2)^2-4$"
+    hint: "Na desni je bila 0. Kar na levi prišteješ, prištej tudi na desni."
     wrong:
-      "0": "$(x+2)^2$ prinese še $+4$. Prištej ga tudi na desni."
-      "-4": "Ko $-4$ prestaviš na desno, postane $+4$."
+      "0": "$(x+2)^2$ vsebuje še $+4$. Prištej ga tudi na desni."
+      "-4": "4 na obeh straneh prišteješ, zato je na desni plus."
       "2": "To je polmer. Na desni stoji polmer na kvadrat."
-    why: "Središče $(-2,0)$, polmer 2."
+    why: "Središče je $(-2,0)$, ker je $x+2=x-(-2)$. Polmer je 2, ker je $2^2=4$. Na sliki je zdaj središče, iz njega pa gre črta do roba."
+    more: |-
+      Začni z enačbo krivulje in člena z $x$ postavi skupaj:
+      $$x^2+4x+y^2=0$$
+      Poglej, kaj da kvadrat:
+      $$(x+2)^2=x^2+4x+4$$
+      Prva dva člena že imaš. Manjka 4, zato jo prištej na obeh straneh:
+      $$x^2+4x+4+y^2=4$$
+      $$(x+2)^2+y^2=4$$
+      Zakaj polovica? Ker se število iz oklepaja pri kvadriranju podvoji: $2\cdot2x=4x$. Pri $x^2-6x$ bi šlo v oklepaj $-3$.
+
+      Primerjaj z $(x-a)^2+(y-b)^2=R^2$:
+      $$a=-2,\quad b=0,\quad R=2$$
+      Preveri: točka $(0,0)$ je na krožnici, ker je $2^2+0^2=4$. Temu postopku se reče **dopolnitev do popolnega kvadrata**.
     check: "expand((x+2)**2+y**2-(x**2+y**2+4*x))"
-  - say: "**Polarne koordinate** meri od središča kroga: $r$ je oddaljenost od njega, $\\varphi$ pa kot od smeri osi $x$. Potem so meje najlažje možne: $0\\le r\\le2$, $0\\le\\varphi\\le2\\pi$. Kako se izražata $x$ in $y$?"
+  - say: |-
+      Pri navpičnih rezih bi bili v mejah koreni, ker je rob okrogel. Zato krog raje opiši kot radar v njegovem središču: $r$ je razdalja od središča, $\varphi$ (beri »fi«) pa kot, merjen od desne strani naokrog. To so **polarne koordinate**.
+
+      Od središča greš pri kotu $\varphi$ za $r\cos\varphi$ v desno in za $r\sin\varphi$ gor. Začneš v $(-2,0)$. Kje si potem?
     line: "(x,\\,y)=@"
     answer: "(-2+r cos(phi), r sin(phi))"
-    hint: "Središče $(-2,0)$ plus $r\\cdot(\\cos\\varphi,\\sin\\varphi)$."
+    hint: "K vsaki koordinati središča prištej svoj premik: $x=-2+\\dots$, $y=0+\\dots$"
     wrong:
       "(r cos(phi), r sin(phi))": "To meri od izhodišča. Krog pa ima središče v $(-2,0)$."
-      "(2+r cos(phi), r sin(phi))": "$(x+2)^2$ pomeni središče pri $x=-2$."
-      "(-2+2cos(phi), 2sin(phi))": "To je samo rob. Za notranjost mora teči tudi razdalja $r$."
+      "(2+r cos(phi), r sin(phi))": "Središče je pri $x=-2$, ne pri $+2$."
+      "(-2+2cos(phi), 2sin(phi))": "To je samo rob. Za notranjost mora biti razdalja $r$ poljubna."
+    why: "Meje so zdaj najlažje možne. Razdalja gre od središča do roba, $0\\le r\\le2$, kot pa enkrat naokrog, $0\\le\\varphi\\le2\\pi$. Na sliki sta še dve ploščici za naslednji korak."
+    more: |-
+      Najprej s številom. Pri $r=1$ in $\varphi=0$ greš iz središča za 1 v desno:
+      $$(-2+1,\;0)=(-1,0)$$
+      Pri $r=1$ in $\varphi=\frac\pi2$ (90°) greš za 1 gor:
+      $$(-2,\;1)$$
+      Vmes greš poševno. Črta dolžine $r$ je hipotenuza pravokotnega trikotnika. Kateti sta premik v desno in premik gor:
+      $$\text{v desno: }r\cos\varphi$$
+      $$\text{gor: }r\sin\varphi$$
+      Prištej ju središču $(-2,0)$:
+      $$x=-2+r\cos\varphi$$
+      $$y=0+r\sin\varphi$$
+      Povleci drsnik in poglej, kako se črta vrti. Ko obide vse kote od 0 do $2\pi$, je pometla cel krog.
     check: "tuple(c + r*d for c, d in zip((-2, 0), (cos(phi), sin(phi))))"
-  - say: "Vstavi v $7x+2y$ in ne pozabi na **Jacobijevo determinanto**: $dx\\,dy=r\\,dr\\,d\\varphi$. Kaj je pod integralom?"
-    line: "(7x+2y)\\,dx\\,dy=\\big(@\\big)\\,dr\\,d\\varphi"
-    answer: "(7r cos(phi)-14+2r sin(phi))r"
-    hint: "$7(-2+r\\cos\\varphi)+2r\\sin\\varphi$, vse skupaj krat $r$."
+  - say: |-
+      Še ploščina majhne ploščice. Prej je bila $dx\,dy$, zdaj pa ploščica leži med dvema črtama iz središča, kot na sliki.
+
+      V smeri črte je dolga $dr$. Počez je košček kroga: cel krog ima kot $2\pi$ in obseg $2\pi r$, zato ima majhen kot $d\varphi$ lok $r\,d\varphi$. Zmnoži stranici: kaj stoji pred $dr\,d\varphi$?
+    line: "dx\\,dy=@\\;dr\\,d\\varphi"
+    answer: "r"
+    hint: "$dr\\cdot r\\,d\\varphi$"
+    wrong: {"1": "Ploščici na sliki ležita med istima črtama in sta enako dolgi, pa je zunanja večja. Manjka $r$.", "r^2": "Samo ena stranica je odvisna od $r$.", "2pi r": "To je obseg celega kroga. Ti rabiš samo lok pri kotu $d\\varphi$."}
+    why: "Faktorju $r$ na izpitu rečejo **Jacobijeva determinanta** in pišejo $J=r$. Če ga pozabiš, je rezultat napačen."
+    more: |-
+      Poglej obe ploščici na sliki. Zunanja je večja, ker se črti od središča razmikata.
+
+      Kako širok je razmik na razdalji $r$? Lok je del obsega:
+      $$\text{kot }2\pi\;\to\;\text{lok }2\pi r$$
+      Lok je torej vedno kot krat $r$:
+      $$\text{kot }d\varphi\;\to\;\text{lok }r\,d\varphi$$
+      Ploščica je tako majhna, da je skoraj pravokotnik:
+      $$dx\,dy=dr\cdot r\,d\varphi=r\,dr\,d\varphi$$
+      Premik središča v $(-2,0)$ tega ne spremeni. Ploščica je enako velika, samo drugje leži.
+    check: "X, Y = -2 + r*cos(phi), r*sin(phi)\nsimplify(diff(X, r)*diff(Y, phi) - diff(X, phi)*diff(Y, r))"
+  - say: "V $7x+2y$ zamenjaj $x$ in $y$: $x=-2+r\\cos\\varphi$ in $y=r\\sin\\varphi$. S 7 pomnoži oba člena. Faktor $r$ iz ploščice dodaš v naslednjem koraku."
+    line: "7x+2y=@"
+    answer: "7r cos(phi)-14+2r sin(phi)"
+    hint: "$7(-2+r\\cos\\varphi)+2r\\sin\\varphi$"
     wrong:
-      "7r cos(phi)-14+2r sin(phi)": "Manjka faktor $r$ iz $dx\\,dy=r\\,dr\\,d\\varphi$."
-      "(7r cos(phi)-2+2r sin(phi))r": "S 7 pomnoži tudi $-2$."
-    check: |-
-      X, Y = -2 + r*cos(phi), r*sin(phi)
-      J = simplify(diff(X, r)*diff(Y, phi) - diff(X, phi)*diff(Y, r))
-      (7*X + 2*Y)*J
-  - say: "Najprej integriraj po $\\varphi$, ker tam skoraj vse izgine: $\\cos\\varphi$ in $\\sin\\varphi$ imata čez cel krog integral 0."
-    line: "\\int_0^{2\\pi}(7r\\cos\\varphi-14+2r\\sin\\varphi)\\,r\\,d\\varphi=@"
-    answer: "-28 pi r"
-    hint: "Ostane samo $-14r$, krat dolžina intervala $2\\pi$."
+      "7r cos(phi)-2+2r sin(phi)": "S 7 pomnoži tudi $-2$."
+      "7r cos(phi)+14+2r sin(phi)": "$7\\cdot(-2)=-14$."
+      "7r cos(phi)+2r sin(phi)": "Izgubilo se je središče: $x$ je $-2+r\\cos\\varphi$."
+    more: |-
+      Začni z:
+      $$7x+2y$$
+      Namesto $x$ napiši cel izraz v oklepaju:
+      $$7(-2+r\cos\varphi)+2\cdot r\sin\varphi$$
+      Zmnoži:
+      $$-14+7r\cos\varphi+2r\sin\varphi$$
+      Preveri v središču, kjer je $r=0$. Ostane $-14$. Tudi $7x+2y$ v točki $(-2,0)$ je $7\cdot(-2)+0=-14$.
+    check: "expand((7*x+2*y).subs({x: -2+r*cos(phi), y: r*sin(phi)}))"
+  - say: |-
+      Sestavi: $-\int_0^2dr\int_0^{2\pi}(7r\cos\varphi-14+2r\sin\varphi)\,r\,d\varphi$. Vse meje so števila, zato je vseeno, kateri integral je prvi. Začni s kotom, ker tam skoraj vse izgine.
+
+      Kosinus je pol kroga pozitiven in pol enako negativen, zato je njegov integral čez cel krog 0. Enako velja za sinus. Ostane samo $-14r$, ki se s kotom ne spreminja. Koliko je torej pred $r$ v rezultatu?
+    line: "\\int_0^{2\\pi}(7r\\cos\\varphi-14+2r\\sin\\varphi)\\,r\\,d\\varphi=@\\cdot r"
+    answer: "-28pi"
+    hint: "$-14r$ krat dolžina intervala. Ta je $2\\pi$. Faktor $r$ je že zapisan."
     wrong:
       "0": "Člen $-14r$ nima ne sinusa ne kosinusa, zato ostane."
-      "-14r": "Konstanta se pri integriranju množi z dolžino intervala, to je $2\\pi$."
-      "-28pi": "Izgubil se je $r$ iz $dx\\,dy=r\\,dr\\,d\\varphi$."
-    check: "integrate(expand((7*(-2+r*cos(phi))+2*r*sin(phi))*r), (phi, 0, 2*pi))"
-  - say: "Še po $r$ od 0 do 2. Minus spredaj je tisti zaradi smeri."
+      "-14": "Število integriraš tako, da ga množiš z dolžino intervala, to je $2\\pi$."
+      "28pi": "Člen je $-14r$, zato minus ostane."
+      "-28pi r": "Račun je pravi. Faktor $r$ je že zapisan za okencem, vpiši samo, kar stoji pred njim."
+      "-14pi": "Cel krog je $2\\pi$, ne $\\pi$."
+    more: |-
+      Pomnoži oklepaj z $r$:
+      $$7r^2\cos\varphi-14r+2r^2\sin\varphi$$
+      Integriraš po $\varphi$, zato je $r$ navadno število. Vsak člen posebej.
+
+      Kosinus. Njegov integral je sinus, ta pa je pri 0 in pri $2\pi$ enak 0:
+      $$\int_0^{2\pi}\cos\varphi\,d\varphi=0-0=0$$
+      Sinus. Njegov integral je $-\cos\varphi$, kosinus pa je pri 0 in pri $2\pi$ enak 1:
+      $$\int_0^{2\pi}\sin\varphi\,d\varphi=-1-(-1)=0$$
+      Srednji člen:
+      $$\int_0^{2\pi}-14r\,d\varphi=-14r\cdot2\pi=-28\pi r$$
+      Seštej:
+      $$0-28\pi r+0=-28\pi r$$
+      Zapomni si: čez cel krog sta integrala sinusa in kosinusa vedno 0. Če imajo meje samo del kroga, to ne velja.
+    check: "integrate(expand((7*(-2+r*cos(phi))+2*r*sin(phi))*r), (phi, 0, 2*pi))/r"
+  - say: "Ostane še $r$, od 0 do 2. Integral od $r$ je $\\frac{r^2}2$. Minus čisto spredaj je tisti zaradi smeri."
     line: "-\\int_0^2(-28\\pi r)\\,dr=@"
     answer: "56pi"
-    hint: "$\\int_0^2 r\\,dr=2$"
+    hint: "$\\int_0^2 r\\,dr=2$, minus krat minus pa je plus."
     wrong:
       "-56pi": "To je dvojni integral. Spredaj je še minus, ker gre $\\mathcal C$ v smeri urinega kazalca."
-      "112pi": "$\\int_0^2r\\,dr=\\frac{r^2}{2}\\Big|_0^2=2$, ne 4."
-    why: "Hitra kontrola: povprečje $7x+2y$ na krogu je vrednost v središču, $7\\cdot(-2)=-14$. Krat ploščina $4\\pi$ je $-56\\pi$, z minusom $56\\pi$."
+      "112pi": "$\\int_0^2r\\,dr=\\frac{2^2}2=2$, ne 4."
+      "28pi": "$\\int_0^2r\\,dr=\\frac{2^2}2=2$, ne 1."
+    why: "Hitra kontrola: povprečje $7x+2y$ na krogu je vrednost v središču, torej $-14$. Krat ploščina $4\\pi$ je $-56\\pi$, z minusom spredaj $56\\pi$."
+    more: |-
+      Minusa se izničita:
+      $$-\int_0^2(-28\pi r)\,dr=28\pi\int_0^2r\,dr$$
+      Integral od $r$:
+      $$\int_0^2r\,dr=\tfrac{2^2}2-\tfrac{0^2}2=2$$
+      Zmnoži:
+      $$28\pi\cdot2=56\pi$$
+      Zakaj drži kontrola s središčem? $7x+2y$ na eni strani središča ravno toliko zraste, kot na drugi strani pade. Povprečje je zato vrednost v središču. Ta bližnjica deluje samo pri izrazih brez kvadratov in samo za cel krog.
     check: "-integrate(expand((7*(-2+r*cos(phi))+2*r*sin(phi))*r), (phi, 0, 2*pi), (r, 0, 2))"
+  written: |-
+    Označim $\vec V=(P,Q)$. Krivulja $\mathcal C$ je sklenjena, zato uporabim Greenovo formulo:
+    $$Q_x=10x+6y,\qquad P_y=4y+3x$$
+    $$Q_x-P_y=7x+2y$$
+    $\mathcal C$ je orientirana v smeri urinega kazalca, torej negativno, zato dodam minus:
+    $$\int_{\mathcal C}\vec V\cdot d\vec r=-\iint_D(7x+2y)\,dx\,dy$$
+    Območje $D$. Dopolnim do popolnega kvadrata:
+    $$x^2+4x+4+y^2=4$$
+    $$(x+2)^2+y^2=2^2$$
+    $D$ je krog s središčem $(-2,0)$ in polmerom 2. Uvedem premaknjene polarne koordinate:
+    $$x=-2+r\cos\varphi,\qquad y=r\sin\varphi$$
+    $$J=r,\quad0\le r\le2,\quad0\le\varphi\le2\pi$$
+    Vstavim:
+    $$7x+2y=7r\cos\varphi-14+2r\sin\varphi$$
+    $$-\int_0^2dr\int_0^{2\pi}(7r\cos\varphi-14+2r\sin\varphi)\,r\,d\varphi$$
+    Integrala $\cos\varphi$ in $\sin\varphi$ sta čez cel krog 0, zato:
+    $$=-\int_0^2(-28\pi r)\,dr$$
+    $$=28\pi\cdot\tfrac{r^2}2\Big|_0^2=56\pi$$
+    Vrednost integrala je $56\pi$.
 - paper: "2026_3 no. 4"
   pts: 25
   name: Med kardioido in krožnico
@@ -196,103 +740,292 @@ tasks:
     Z uporabo ustreznega integralskega izreka in prevedbo na dvojni integral izračunaj krivuljni integral druge vrste
     $$\int_{\mathcal C}\Big(x^2y-2y^3+2xy+\sin x,\;\tfrac73x^3+x^2-81x+e^{\cos y}\Big)\cdot d\vec r,$$
     kjer je $\mathcal C$ pozitivno orientirana zaključena krivulja, sestavljena iz tistega dela kardioide $r=2(1+\cos\varphi)$, kjer je $\tfrac\pi2\le\varphi\le\tfrac{3\pi}2$, in tistega dela krožnice $x^2+y^2=4$, kjer je $x<0$.
-  idea: "Ta naloga se ponavlja: 2019, 2021 in 2026, vsakič z drugimi števili. Števila so izbrana tako, da imata $x^2$ in $y^2$ v $Q_x-P_y$ isti koeficient, skupaj sta torej $r^2$. Zato vzameš polarne koordinate in vse je odvisno od mej za $r$."
+  plain: "Pot sestavljata dva loka: leva polovica krožnice in levi del srčaste krivulje (**kardioida**). Skupaj se zapreta (**zaključena krivulja**), notranjost pa imaš na levi (**pozitivno orientirana**). **Krivuljni integral druge vrste** je seštevanje $P\\,dx+Q\\,dy$ po poti, torej isto kot prej."
+  idea: "V $Q_x-P_y$ se pojavi $x^2+y^2$, to pa je razdalja od izhodišča na kvadrat. Zato vzameš **polarne koordinate**. Ista naloga z drugimi števili je bila že na izpitih 2019 in 2021."
   figure:
     box: [-3, 5, -3.2, 3.2]
     axes: [x, y]
     slide: {name: s, from: "pi/2", to: "3pi/2", start: 2.4, label: "kot φ"}
     items:
-    - {area: "((2+cos(pi/2+pi(1-abs(t-1)))(1+(t-1.0001)/abs(t-1.0001)))cos(pi/2+pi(1-abs(t-1))), (2+cos(pi/2+pi(1-abs(t-1)))(1+(t-1.0001)/abs(t-1.0001)))sin(pi/2+pi(1-abs(t-1))))", t: [0, 2], after: 1}
+    - {area: "((2+cos(pi/2+pi(1-abs(t-1)))(1+(t-1.0001)/abs(t-1.0001)))cos(pi/2+pi(1-abs(t-1))), (2+cos(pi/2+pi(1-abs(t-1)))(1+(t-1.0001)/abs(t-1.0001)))sin(pi/2+pi(1-abs(t-1))))", t: [0, 2]}
     - {curve: "(2(1+cos t)cos t, 2(1+cos t)sin t)", t: ["-pi/2", "pi/2"], look: soft}
     - {curve: "(2cos t, 2sin t)", t: ["-pi/2", "pi/2"], look: soft}
     - {curve: "(2(1+cos t)cos t, 2(1+cos t)sin t)", t: ["pi/2", "3pi/2"], look: dark}
     - {curve: "(2cos t, 2sin t)", t: ["pi/2", "3pi/2"], look: dark}
     - {point: "(1.5, 2.598)", label: "kardioida"}
     - {point: "(1.414, -1.414)", label: "krožnica"}
-    - {arrow: "(-0.6, -0.6)", at: "(-sqrt(2), sqrt(2))", label: C}
+    - {arrow: "(-0.6, -0.6)", at: "(-sqrt(2), sqrt(2))", label: C, side: left}
     - {arrow: "(0, 0.6)", at: "(-0.5, 0.866)"}
-    - {curve: "(t cos(s), t sin(s))", t: [0, 2.8], look: dash}
+    - {curve: "(t cos(s), t sin(s))", t: [0, 2.8], look: dash, after: 1}
     - {curve: "(t cos(s), t sin(s))", t: ["2+2cos(s)", 2], look: main, after: 2}
     - {point: "((2+2cos(s))cos(s), (2+2cos(s))sin(s))", after: 2}
     - {point: "(2cos(s), 2sin(s))", after: 2}
   final: {answer: "-328", line: "\\int_{\\mathcal C}\\ldots=@"}
   steps:
-  - say: "Krivulja je zaključena in pozitivno orientirana, torej Green brez minusa. Izračunaj razliko. $\\sin x$ in $e^{\\cos y}$ kar preskoči: v prvem ni $y$, v drugem ni $x$."
+  - say: |-
+      Pot je zaključena in pozitivno orientirana, zato Greenova formula velja brez minusa. Prvi del v oklepaju je $P$, drugi $Q$.
+
+      Na papir zapiši $Q_x$ in $P_y$, potem ju odštej. $\sin x$ in $e^{\cos y}$ preskoči: v prvem ni $y$, v drugem ni $x$. Pri $P_y$ je $x^2y$ kot $5y$, odvod je torej število pred $y$, to je $x^2$.
     line: "Q_x-P_y=@"
     answer: "6x^2+6y^2-81"
-    hint: "$Q_x=7x^2+2x-81$ in $P_y=x^2-6y^2+2x$."
+    hint: "$Q_x=7x^2+2x-81$ in $P_y=x^2-6y^2+2x$. Drugega odštej v oklepaju."
     wrong:
       "6x^2-6y^2-81": "$-(-6y^2)=+6y^2$. Odšteješ cel oklepaj."
       "6x^2-6y^2+4x-81": "Minus velja za vse člene v $P_y$, tudi za $-6y^2$ in $2x$."
       "8x^2-6y^2+4x-81": "Odvoda odšteješ, ne sešteješ."
-    why: "To je $6r^2-81$. Če $x^2$ in $y^2$ ne dobita istega koeficienta, še enkrat preveri odvoda."
+      "6x^2+6y^2+4x-81": "Tudi $2x$ iz $P_y$ dobi minus: $2x-2x=0$."
+    why: "$x^2$ in $y^2$ imata pred sabo isto število. Zato lahko zapišeš $6(x^2+y^2)-81$. Če se ti to na izpitu ne izide, še enkrat preveri odvoda."
+    more: |-
+      Najprej izpiši oba dela:
+      $$P=x^2y-2y^3+2xy+\sin x$$
+      $$Q=\tfrac73x^3+x^2-81x+e^{\cos y}$$
+      $Q$ odvajaj po $x$, $y$ je število:
+      $$\left(\tfrac73x^3\right)'=\tfrac73\cdot3x^2=7x^2$$
+      $$(x^2)'=2x,\qquad(-81x)'=-81$$
+      $$Q_x=7x^2+2x-81$$
+      $P$ odvajaj po $y$, $x$ je število:
+      $$(x^2y)'=x^2$$
+      $$(-2y^3)'=-6y^2$$
+      $$(2xy)'=2x$$
+      $$P_y=x^2-6y^2+2x$$
+      Odštej. Vsi trije členi v drugem oklepaju zamenjajo predznak:
+      $$7x^2+2x-81-x^2+6y^2-2x$$
+      $$=6x^2+6y^2-81$$
     check: |-
       P = x**2*y - 2*y**3 + 2*x*y + sin(x)
       Q = Rational(7, 3)*x**3 + x**2 - 81*x + exp(cos(y))
       expand(diff(Q, x) - diff(P, y))
-  - say: "**Kardioida** je srčasta krivulja: v smeri kota $\\varphi$ je od izhodišča oddaljena $2(1+\\cos\\varphi)$. Krožnica je povsod oddaljena 2. Premikaj kot $\\varphi$ na sliki in glej žarek iz izhodišča. Od katerega do katerega $r$ je v območju?"
+  - say: |-
+      Zdaj meje. Točko opišeš z razdaljo $r$ od izhodišča in s kotom $\varphi$, merjenim od desne naokrog. Na krožnici je $r$ vedno 2. Na **kardioidi** je $r=2(1+\cos\varphi)$, odvisen od kota.
+
+      Primer: pri $\varphi=\frac{2\pi}3$ (120°, levo gor) je kosinus $-\frac12$, zato je kardioida na razdalji $2\cdot\frac12=1$. Krožnica je na 2. Žarek iz izhodišča je na sliki črtkan. Od katerega do katerega $r$ je v pobarvanem območju?
     pick:
     - {a: "od $2(1+\\cos\\varphi)$ do $2$", ok: true}
     - {a: "od $2$ do $2(1+\\cos\\varphi)$", why: "Levo od osi $y$ je $\\cos\\varphi<0$, zato je $2(1+\\cos\\varphi)$ manj od 2. Kardioida je tam bližje izhodišču."}
     - {a: "od $0$ do $2(1+\\cos\\varphi)$", why: "To je notranjost kardioide. Območje je med obema krivuljama."}
     - {a: "od $0$ do $2$", why: "To je cel polkrog. Del znotraj kardioide ne spada zraven."}
-    why: "Kot gre od $\\frac\\pi2$ do $\\frac{3\\pi}2$."
-  - say: "Prepiši $6x^2+6y^2-81$ v polarne koordinate, skupaj z Jacobijevo determinanto."
+    why: "Modri del žarka na sliki je v območju. Povleci drsnik: žarek začne naravnost gor pri $\\frac\\pi2$ in konča naravnost dol pri $\\frac{3\\pi}2$."
+    more: |-
+      Kosinus pove, kje je kardioida. Vstavi nekaj kotov:
+      $$\varphi=\tfrac\pi2:\quad r=2(1+0)=2$$
+      $$\varphi=\tfrac{2\pi}3:\quad r=2\left(1-\tfrac12\right)=1$$
+      $$\varphi=\pi:\quad r=2(1-1)=0$$
+      Naravnost gor sta kardioida in krožnica skupaj, obe na razdalji 2. Naravnost v levo je kardioida v izhodišču. Od tam do krožnice je območje najširše.
+
+      Žarek torej najprej preči notranjost kardioide, ki ne šteje. Ko pride do kardioide, vstopi v območje. Na krožnici iz njega izstopi:
+      $$2(1+\cos\varphi)\le r\le2$$
+      Koti levo od osi $y$:
+      $$\tfrac\pi2\le\varphi\le\tfrac{3\pi}2$$
+      To piše tudi v nalogi.
+  - say: |-
+      V polarnih koordinatah je $x=r\cos\varphi$ in $y=r\sin\varphi$. Ker je $\cos^2\varphi+\sin^2\varphi=1$, je $x^2+y^2=r^2$.
+
+      Ploščica je spet $dx\,dy=r\,dr\,d\varphi$, kot pri krogu v prejšnji nalogi. Zapiši $6(x^2+y^2)-81$ z $r$ in dodaj faktor $r$.
     line: "\\int_{\\pi/2}^{3\\pi/2}d\\varphi\\int_{2(1+\\cos\\varphi)}^{2}\\big(@\\big)\\,dr"
     answer: "(6r^2-81)r"
-    hint: "$x^2+y^2=r^2$ in $dx\\,dy=r\\,dr\\,d\\varphi$."
+    hint: "$6(x^2+y^2)=6r^2$, vse skupaj pa krat $r$."
     wrong:
       "6r^2-81": "Manjka še faktor $r$ iz $dx\\,dy=r\\,dr\\,d\\varphi$."
       "(12r^2-81)r": "$6x^2+6y^2=6(x^2+y^2)=6r^2$."
+      "6r^3-81": "Z $r$ pomnoži oba člena."
+    why: "Kota v oklepaju ni več. Skrit je samo še v spodnji meji."
+    more: |-
+      Razdalja na kvadrat po Pitagorovem izreku:
+      $$x^2+y^2=r^2\cos^2\varphi+r^2\sin^2\varphi$$
+      $$=r^2(\cos^2\varphi+\sin^2\varphi)=r^2$$
+      Zato:
+      $$6x^2+6y^2-81=6r^2-81$$
+      Majhna ploščica ima stranici $dr$ in $r\,d\varphi$:
+      $$dx\,dy=r\,dr\,d\varphi$$
+      Skupaj:
+      $$(6r^2-81)\,r=6r^3-81r$$
+      Meja za $r$ vsebuje $\varphi$, zato je integral po $r$ notranji in ga računaš najprej.
     check: "simplify((6*(r*cos(phi))**2+6*(r*sin(phi))**2-81)*r)"
-  - say: "Integriraj po $r$, za zdaj brez mej."
+  - say: |-
+      Tokrat začneš z $r$. V njegovi meji je kot $\varphi$, zato mora integral po kotu priti zadnji. Pri prejšnji nalogi so bile vse meje števila in je bilo vseeno.
+
+      Meje vstaviš v naslednjem koraku, zdaj samo integriraj. Rezultat poimenuj $F(r)$.
     line: "F(r)=\\int(6r^3-81r)\\,dr=@"
     answer: "3r^4/2-81r^2/2"
-    hint: "$\\int r^3\\,dr=\\frac{r^4}{4}$"
+    hint: "$\\int r^3\\,dr=\\frac{r^4}{4}$ in $\\int r\\,dr=\\frac{r^2}2$"
     wrong:
-      "18r^2-81": "To je odvod. Tu integriraš."
+      "18r^2-81": "To je odvod. Tu integriraš: eksponent povečaš za 1."
       "6r^4-81r^2": "Deliti je treba še z novim eksponentom: s 4 in z 2."
+      "3r^4/2-81r": "Integral od $r$ je $\\frac{r^2}2$."
+    more: |-
+      Eksponent povečaš za 1 in z njim deliš:
+      $$\int6r^3\,dr=6\cdot\tfrac{r^4}4=\tfrac32r^4$$
+      $$\int81r\,dr=81\cdot\tfrac{r^2}2=\tfrac{81}2r^2$$
+      Skupaj:
+      $$F(r)=\tfrac32r^4-\tfrac{81}2r^2$$
+      Preveri z odvodom:
+      $$F'(r)=\tfrac32\cdot4r^3-\tfrac{81}2\cdot2r=6r^3-81r$$
     check: "integrate(6*r**3-81*r, r)"
-  - say: "Zgornja meja da $F(2)=24-162=-138$. Vstavi še spodnjo. Namesto $\\cos\\varphi$ piši $c$ in oklepaja $(1+c)$ še ne množi."
+  - say: |-
+      Zgornja meja je $r=2$: $F(2)=\frac32\cdot16-\frac{81}2\cdot4=24-162=-138$.
+
+      Spodnja meja je $r=2(1+\cos\varphi)$. Da bo krajše, namesto $\cos\varphi$ piši $c$. V $F$ vstavi $2(1+c)$. Na potenco gre tudi dvojka: $2^4=16$ in $2^2=4$. Oklepaja $(1+c)$ še ne množi.
     line: "F\\big(2(1+c)\\big)=@"
     answer: "24(1+c)^4-162(1+c)^2"
-    hint: "$\\big(2(1+c)\\big)^4=16(1+c)^4$ in $\\big(2(1+c)\\big)^2=4(1+c)^2$."
+    also: ["24(1+cos(phi))^4-162(1+cos(phi))^2"]
+    hint: "$\\frac32\\cdot16(1+c)^4-\\frac{81}2\\cdot4(1+c)^2$"
     wrong:
       "3(1+c)^4-81(1+c)^2": "Na potenco gre tudi dvojka: $2^4=16$ in $2^2=4$."
       "3(1+c)^4/2-81(1+c)^2/2": "Manjka dvojka iz $2(1+c)$. Tudi ona gre na potenco."
+    more: |-
+      Začni z:
+      $$F(r)=\tfrac32r^4-\tfrac{81}2r^2$$
+      Potenca produkta je produkt potenc:
+      $$\big(2(1+c)\big)^4=2^4(1+c)^4=16(1+c)^4$$
+      $$\big(2(1+c)\big)^2=2^2(1+c)^2=4(1+c)^2$$
+      Vstavi:
+      $$\tfrac32\cdot16(1+c)^4=24(1+c)^4$$
+      $$\tfrac{81}2\cdot4(1+c)^2=162(1+c)^2$$
+      Skupaj:
+      $$24(1+c)^4-162(1+c)^2$$
+      Števili 24 in 162 sta isti kot pri $F(2)$. Pri $c=0$ (naravnost gor) sta namreč obe meji enaki 2.
     check: "integrate(6*r**3-81*r, r).subs(r, 2*(1+c))"
-  - say: "Zgornja minus spodnja. Zmnoži in uredi po potencah $c$."
-    line: "-138-24(1+c)^4+162(1+c)^2=@"
+  - say: |-
+      Zgornja meja minus spodnja. Posamezne potence bo lažje integrirati, zato oklepaje zmnoži:
+      $(1+c)^2=1+2c+c^2$,
+      $(1+c)^4=1+4c+6c^2+4c^3+c^4$.
+
+      Razlika je $-138-24(1+c)^4+162(1+c)^2$. Uredi jo po potencah $c$. Pazi na minus pred $24(1+c)^4$.
+    line: "\\text{razlika}=@"
     answer: "228c+18c^2-96c^3-24c^4"
-    hint: "$(1+c)^4=1+4c+6c^2+4c^3+c^4$ in $(1+c)^2=1+2c+c^2$."
+    also: ["228cos(phi)+18cos(phi)^2-96cos(phi)^3-24cos(phi)^4"]
+    hint: "Pri $c$ je $-24\\cdot4+162\\cdot2$. Pri $c^2$ je $-24\\cdot6+162$."
     wrong:
       "162c^2-24c^4": "$(1+c)^4$ ni $1+c^4$. Manjkajo mešani členi."
       "420c+306c^2+96c^3+24c^4": "Pred $24(1+c)^4$ je minus, velja za vseh pet členov."
-    why: "Konstante se pokrajšajo: $-138-24+162=0$."
+      "228c+18c^2-96c^3+24c^4": "Tudi zadnji člen ima minus: $-24c^4$."
+      "228c+18c^2+96c^3-24c^4": "Tudi $c^3$ ima minus: $-24\\cdot4c^3$."
+    why: "Števila brez $c$ so se izničila: $-138-24+162=0$."
+    more: |-
+      Od kod $(1+c)^4$? Kvadrat kvadrata:
+      $$(1+2c+c^2)^2=1+4c+6c^2+4c^3+c^4$$
+      Pomnoži vsak člen z $-24$:
+      $$-24-96c-144c^2-96c^3-24c^4$$
+      Pomnoži $(1+c)^2$ s 162:
+      $$162+324c+162c^2$$
+      Seštej po vrsti, skupaj z $-138$.
+
+      Brez $c$:
+      $$-138-24+162=0$$
+      Pri $c$:
+      $$-96+324=228$$
+      Pri $c^2$:
+      $$-144+162=18$$
+      Pri $c^3$ in $c^4$ ostaneta $-96$ in $-24$:
+      $$228c+18c^2-96c^3-24c^4$$
     check: "expand(integrate(6*r**3-81*r, (r, 2*(1+c), 2)))"
-  - say: "Zdaj je $c$ spet $\\cos\\varphi$. Ostanejo integrali njegovih potenc od $\\frac\\pi2$ do $\\frac{3\\pi}2$. Najprej lihi potenci: $\\cos\\varphi$ in $\\cos^3\\varphi=(1-\\sin^2\\varphi)\\cos\\varphi$."
-    line: "\\Big(\\int\\cos\\varphi\\,d\\varphi,\\;\\int\\cos^3\\varphi\\,d\\varphi\\Big)=@"
-    answer: "(-2, -4/3)"
-    hint: "Integrala sta $\\sin\\varphi$ in $\\sin\\varphi-\\frac{\\sin^3\\varphi}{3}$. Sinus gre od $1$ do $-1$."
+  - say: |-
+      Zdaj je $c$ spet $\cos\varphi$. Rabiš štiri integrale, od $\frac\pi2$ do $\frac{3\pi}2$. Sinus gre tam od 1 do $-1$.
+
+      Prvi: integral kosinusa je sinus, zato $\int\cos\varphi\,d\varphi=-1-1=-2$.
+
+      Drugi je $\cos^3\varphi=(1-\sin^2\varphi)\cos\varphi$. Uvedi novo črko $u=\sin\varphi$. Njen odvod je kosinus, zato je $\cos\varphi\,d\varphi=du$. Ostane $1-u^2$, meji za $u$ pa sta 1 in $-1$.
+    line: "\\int_{\\pi/2}^{3\\pi/2}\\cos^3\\varphi\\,d\\varphi=\\int_1^{-1}(1-u^2)\\,du=@"
+    answer: "-4/3"
+    hint: "Integral je $u-\\frac{u^3}3$. Pri $-1$ je $-\\frac23$, pri $1$ je $\\frac23$."
     wrong:
-      "(0, 0)": "To velja čez cel krog. Tu greš samo čez levo polovico, kjer je $\\cos\\varphi$ negativen."
-      "(2, 4/3)": "Meji sta obrnjeni: zgornja je $\\frac{3\\pi}2$, tam je sinus $-1$."
-      "(-2, -2/3)": "Pri drugem vstavi obe meji: $-\\frac23-\\frac23$."
-    check: "(integrate(cos(phi), (phi, pi/2, 3*pi/2)), integrate(cos(phi)**3, (phi, pi/2, 3*pi/2)))"
-  - say: "Še sodi potenci, v istih mejah. Povprečje $\\cos^2$ je $\\frac12$, povprečje $\\cos^4$ je $\\frac38$ (iz priročnika). To velja tudi čez pol kroga. Množi z dolžino intervala."
-    line: "\\Big(\\int\\cos^2\\varphi\\,d\\varphi,\\;\\int\\cos^4\\varphi\\,d\\varphi\\Big)=@"
-    answer: "(pi/2, 3pi/8)"
-    hint: "Interval od $\\frac\\pi2$ do $\\frac{3\\pi}2$ je dolg $\\pi$."
+      "0": "To velja čez cel krog. Tu greš samo čez levo polovico, kjer je $\\cos\\varphi$ negativen."
+      "4/3": "Meji sta obrnjeni. Zgornja je $-1$, zato najprej vstavi njo."
+      "-2/3": "To je samo vrednost pri $-1$. Odštej še vrednost pri 1, to je $\\frac23$."
+      "-2": "Manjka še drugi člen, $-\\frac{u^3}3$."
+    why: "Oba integrala sta negativna, ker je kosinus na levi polovici negativen."
+    more: |-
+      Zakaj nova črka? Kosinusa na tretjo ne znaš integrirati naravnost, potenco $u^2$ pa znaš. Trik deluje pri vsaki lihi potenci. En kosinus daš na stran, preostala dva zapišeš s sinusom:
+      $$\cos^3\varphi=\cos^2\varphi\cdot\cos\varphi$$
+      $$=(1-\sin^2\varphi)\cos\varphi$$
+      Nova črka in njen odvod:
+      $$u=\sin\varphi,\qquad du=\cos\varphi\,d\varphi$$
+      Meji:
+      $$\varphi=\tfrac\pi2:\quad u=1$$
+      $$\varphi=\tfrac{3\pi}2:\quad u=-1$$
+      Integral:
+      $$\int_1^{-1}(1-u^2)\,du=\left(u-\tfrac{u^3}3\right)\Big|_1^{-1}$$
+      Pri $u=-1$:
+      $$-1-\tfrac{-1}3=-1+\tfrac13=-\tfrac23$$
+      Pri $u=1$:
+      $$1-\tfrac13=\tfrac23$$
+      Odštej:
+      $$-\tfrac23-\tfrac23=-\tfrac43$$
+    check: "integrate(cos(phi)**3, (phi, pi/2, 3*pi/2))"
+  - say: |-
+      Še sodi potenci. Integral je povprečje krat dolžina intervala, ta pa je $\frac{3\pi}2-\frac\pi2=\pi$.
+
+      $\cos^2$ in $\sin^2$ skupaj dasta 1. Njuna grafa sta enaka, le zamaknjena, zato ima vsak povprečje $\frac12$. Integral $\cos^2\varphi$ je torej $\frac\pi2$.
+
+      Za $\cos^4$ kvadriraj $\cos^2\varphi=\frac{1+\cos2\varphi}2$ iz priročnika: $\frac14\left(1+2\cos2\varphi+\cos^22\varphi\right)$. Kot $2\varphi$ naredi tu cel krog, zato je povprečje $\cos2\varphi$ enako 0, povprečje $\cos^22\varphi$ pa spet $\frac12$. Koliko je integral?
+    line: "\\int_{\\pi/2}^{3\\pi/2}\\cos^4\\varphi\\,d\\varphi=@"
+    answer: "3pi/8"
+    hint: "Povprečje je $\\frac14\\cdot\\frac32=\\frac38$. Pomnoži ga z dolžino intervala $\\pi$."
     wrong:
-      "(pi, 3pi/4)": "To je čez cel krog, $2\\pi$. Tu je interval dolg samo $\\pi$."
-      "(1/2, 3/8)": "To sta povprečji. Množi ju še z dolžino intervala."
-    check: "(integrate(cos(phi)**2, (phi, pi/2, 3*pi/2)), integrate(cos(phi)**4, (phi, pi/2, 3*pi/2)))"
-  - say: "Vstavi vse štiri in seštej."
+      "3pi/4": "Dvakrat preveč. Interval je dolg samo $\\pi$ (ne $2\\pi$), pred oklepajem pa je $\\frac14$ (ne $\\frac12$)."
+      "3/8": "To je povprečje. Pomnoži ga še z dolžino intervala."
+      "pi/4": "Povprečje četrte potence ni $\\frac12\\cdot\\frac12$. Prištej še $\\frac12$ iz $\\cos^22\\varphi$."
+      "3pi/2": "Pred oklepajem je še $\\frac14$."
+    why: "Povprečji $\\frac12$ in $\\frac38$ si zapiši na list za izpit. Pri krogih ju rabiš ves čas."
+    more: |-
+      Zakaj $\frac12$? Za vsak kot velja:
+      $$\cos^2\varphi+\sin^2\varphi=1$$
+      Grafa $\cos^2$ in $\sin^2$ imata isto obliko, le zamaknjena sta. Na dolžini $\pi$ se ta oblika ravno enkrat ponovi, zato imata enako povprečje. Vsak dobi pol:
+      $$\int_{\pi/2}^{3\pi/2}\cos^2\varphi\,d\varphi=\tfrac12\cdot\pi=\tfrac\pi2$$
+      Četrta potenca je kvadrat kvadrata:
+      $$\cos^4\varphi=\left(\tfrac{1+\cos2\varphi}2\right)^2$$
+      $$=\tfrac14\left(1+2\cos2\varphi+\cos^22\varphi\right)$$
+      Povprečja na intervalu dolžine $\pi$:
+
+      $1$ ima povprečje 1.
+
+      $\cos2\varphi$ ima povprečje 0, ker $2\varphi$ v tem času naredi cel krog.
+
+      $\cos^22\varphi$ ima povprečje $\frac12$, kot vsak kosinus na kvadrat čez cel krog.
+
+      Skupaj:
+      $$\tfrac14\left(1+0+\tfrac12\right)=\tfrac38$$
+      Krat dolžina intervala:
+      $$\tfrac38\cdot\pi=\tfrac{3\pi}8$$
+    check: "integrate(cos(phi)**4, (phi, pi/2, 3*pi/2))"
+  - say: "Vsak člen v $228c+18c^2-96c^3-24c^4$ dobi svoj integral: $-2$, $\\frac\\pi2$, $-\\frac43$ in $\\frac{3\\pi}8$. Zmnoži in seštej."
     line: "228\\cdot(-2)+18\\cdot\\tfrac\\pi2-96\\cdot\\left(-\\tfrac43\\right)-24\\cdot\\tfrac{3\\pi}8=@"
     answer: "-328"
-    hint: "Člena s $\\pi$ sta $9\\pi$ in $-9\\pi$."
+    hint: "$-456+9\\pi+128-9\\pi$"
     wrong:
       "-584": "$-96\\cdot\\left(-\\frac43\\right)=+128$, ne $-128$."
-      "-328+18pi": "Drugi člen s $\\pi$ ima minus, zato se pokrajšata."
+      "-328+18pi": "Drugi člen s $\\pi$ ima minus, zato se izničita."
     why: "Negativen rezultat je smiseln: v območju je $r\\le2$, zato je $6r^2-81$ povsod negativno."
+    more: |-
+      Vsak zmnožek posebej:
+      $$228\cdot(-2)=-456$$
+      $$18\cdot\tfrac\pi2=9\pi$$
+      $$-96\cdot\left(-\tfrac43\right)=\tfrac{384}3=128$$
+      $$-24\cdot\tfrac{3\pi}8=-9\pi$$
+      Člena s $\pi$ se izničita:
+      $$-456+128=-328$$
+      Ali je velikost smiselna? V območju je $6r^2-81$ med $-81$ (pri $r=0$) in $-57$ (pri $r=2$). Območje je manjše od polkroga, ki ima ploščino $2\pi\approx6{,}3$. Njegova ploščina je približno 4,9. Rezultat mora biti zato med $-81\cdot4{,}9\approx-397$ in $-57\cdot4{,}9\approx-279$. Je.
     check: "integrate(expand(integrate(expand((6*r**2-81)*r), (r, 2*(1+cos(phi)), 2))), (phi, pi/2, 3*pi/2))"
+  written: |-
+    Krivulja $\mathcal C$ je zaključena in pozitivno orientirana, zato uporabim Greenovo formulo:
+    $$\int_{\mathcal C}(P,Q)\cdot d\vec r=\iint_D(Q_x-P_y)\,dx\,dy$$
+    $$Q_x=7x^2+2x-81$$
+    $$P_y=x^2-6y^2+2x$$
+    $$Q_x-P_y=6x^2+6y^2-81$$
+    Polarne koordinate $x=r\cos\varphi$, $y=r\sin\varphi$, $J=r$. Območje $D$ je med kardioido in krožnico:
+    $$\tfrac\pi2\le\varphi\le\tfrac{3\pi}2$$
+    $$2(1+\cos\varphi)\le r\le2$$
+    Dvojni integral:
+    $$I=\int_{\pi/2}^{3\pi/2}d\varphi\int_{2(1+\cos\varphi)}^2(6r^2-81)\,r\,dr$$
+    Notranji integral, kjer je $c=\cos\varphi$:
+    $$\left(\tfrac32r^4-\tfrac{81}2r^2\right)\Big|_{2(1+c)}^2$$
+    $$=-138-24(1+c)^4+162(1+c)^2$$
+    $$=228c+18c^2-96c^3-24c^4$$
+    Integrali od $\frac\pi2$ do $\frac{3\pi}2$:
+    $$\int\cos\varphi\,d\varphi=\sin\varphi\,\Big|_{\pi/2}^{3\pi/2}=-2$$
+    $$\int\cos^3\varphi\,d\varphi=\left(\sin\varphi-\tfrac{\sin^3\varphi}3\right)\Big|_{\pi/2}^{3\pi/2}=-\tfrac43$$
+    Iz priročnika:
+    $$\int\cos^2\varphi\,d\varphi=\tfrac\pi2,\qquad\int\cos^4\varphi\,d\varphi=\tfrac{3\pi}8$$
+    Vstavim:
+    $$I=-456+9\pi+128-9\pi=-328$$
+    Vrednost integrala je $-328$.
