@@ -2,7 +2,229 @@ id: mat-16
 title: Preslikave
 goal: Poiščeš in skiciraš, kam lomljena linearna preslikava preslika krog, polkrog ali klin.
 page: mat/3-6
-keys: [i, sqrt, abs]
+keys: [i, sqrt]
+start:
+  about: "Na izpitu je od leta 2023 vsako leto naloga, v kateri funkcija **premakne vse točke** nekega območja, ti pa narišeš, kam pridejo. Poskusi najprej z nalogo z izpita 2026, po en majhen korak naenkrat."
+  figure:
+    box: [-1.7, 4.3, -2.1, 2.4]
+    axes: [Re, Im]
+    slide: {name: s, from: -1.7, to: 2.4, start: 0.6, label: "točka z na robu"}
+    note: "Siva mreža in črte so pred preslikavo, modre črte po njej. Vse je na isti risbi."
+    items:
+    - {surface: "(u, -2.1+((u+2.4-abs(u-2.4))/2+2.1)v)", u: [-1.7, 4.3], v: [0, 1], after: 1}
+    - {surface: "(1/2+u cos v, -1/2+u sin v)", u: ["sqrt(2)/2", 1.6], v: [0, 2pi], look: main, after: 9}
+    - {curve: "(t, t)", t: [-1.7, 2.4], look: soft, after: 1}
+    - {curve: "(1/2+sqrt(2)/2 cos t, -1/2+sqrt(2)/2 sin t)", t: [0, 2pi], look: main, after: 6}
+    - {point: "(4, 0)", label: "4"}
+    - {point: "(2, 0)", label: "f(4)", after: 1}
+    - {point: "(2, 2)", label: "2+2i", after: 2}
+    - {point: "(1, 1)", label: "1+i", after: 2}
+    - {point: "(1, -1)", label: "1−i", after: 3}
+    - {point: "(0, -1)", label: "−i", after: 5}
+    - {point: "(0, 0)", label: "0", side: left, after: 5}
+    - {point: "(s, s)", label: z, side: left, after: 6}
+    - {point: "(Re((s+i s)/(s+i s-2)), Im((s+i s)/(s+i s-2)))", label: "f(z)", after: 6}
+    - {point: "(1/2, -1/2)", label: S, after: 7}
+  steps:
+  - say: |-
+      Točko v ravnini lahko zapišeš z enim samim številom: $2+3i$ je 2 desno in 3 gor. Črka $i$ je novo število, zanj velja $i\cdot i=-1$. Točka $z=4$ je torej 4 desno in nič gor.
+
+      Funkcija v nalogi je $f(z)=\frac z{z-2}$. Vanjo vstaviš točko, ven pride druga točka. Kam gre $z=4$?
+    line: "f(4)=\\frac{4}{4-2}=@"
+    answer: "2"
+    hint: "Spodaj je $4-2=2$."
+    wrong: {"1/2": "Ulomek je obrnjen: zgoraj je 4, spodaj 2.", "-1": "Najprej izračunaj cel spodnji del, $4-2$, šele potem deli."}
+    why: "Iz točke $4$ nastane točka $2$. Rečemo, da je $2$ **slika** točke $4$. Funkciji, ki premika točke, rečemo **preslikava**. Na risbi je zdaj še siva mreža, ta pride na vrsto takoj."
+    more: |-
+      Navadna števila ležijo na premici. Z $i$ dobiš še smer gor:
+      $$z=x+iy$$
+      $x$ pove, koliko greš desno, $y$ pa, koliko greš gor. Takemu številu rečemo **kompleksno število**.
+
+      Vodoravna os na risbi je Re (del brez $i$), navpična Im (del ob $i$).
+
+      Točka $4$ nima dela z $i$, zato leži na vodoravni osi. Vstavi jo povsod, kjer piše $z$:
+      $$f(4)=\frac4{4-2}=\frac42=2$$
+      Tudi $2$ nima dela z $i$. Ta točka je 2 desno od izhodišča.
+    check: |-
+      f = lambda q: q/(q-2)
+      f(Integer(4))
+  - say: |-
+      Preslikati moraš celo območje $y\le x$, to je siva mreža. Pri točki $x+iy$ je $x$ desno, $y$ pa gor. Točka $4$ je v območju, ker je $0\le4$.
+
+      Vseh točk ne moreš vstaviti, zato začneš na **robu**. Tam je $y$ natanko enak $x$. Katera točka leži na robu?
+    pick:
+    - {a: "$2+2i$", ok: true}
+    - {a: "$2-2i$", why: "Tu je $x=2$ in $y=-2$. Točka je v območju, ni pa na robu."}
+    - {a: "$2i$", why: "Tu je $x=0$ in $y=2$. Točka je nad premico, torej zunaj območja."}
+    why: "Rob je poševna premica $y=x$. Na njej so tudi $0$, $1+i$ in vse podobne točke."
+    more: |-
+      Pogoj $y\le x$ beri takole: višina točke ni večja od tega, kolikor je točka desno.
+
+      Poskusi z nekaj točkami:
+      $$2-2i:\quad-2\le2\quad\text{drži, v območju}$$
+      $$2+2i:\quad2\le2\quad\text{drži, ravno še}$$
+      $$2i:\quad2\le0\quad\text{ne drži, zunaj}$$
+      Kjer je leva stran enaka desni, je meja območja. To je premica, na kateri greš vsakič enako desno in gor:
+      $$y=x$$
+      Zakaj začneš na robu? Ko veš, kam gre rob, ti manjka samo še, na kateri strani je območje.
+  - say: |-
+      Preslikaj $2+2i$. Spodaj je $2+2i-2=2i$, zgoraj $2+2i$. Dvojke se pokrajšajo in ostane $\frac{1+i}{i}$.
+
+      Kako deliš z $i$? Velja $i\cdot(-i)=-(i\cdot i)=1$. Zato je deljenje z $i$ isto kot množenje z $-i$.
+    line: "f(2+2i)=(1+i)\\cdot(-i)=@"
+    answer: "1-i"
+    hint: "$1\\cdot(-i)=-i$ in $i\\cdot(-i)=1$. Seštej."
+    wrong: {"-1-i": "$i\\cdot(-i)=-(i\\cdot i)$. Ker je $i\\cdot i=-1$, je to $+1$.", "1+i": "Drugi zmnožek je pravi. Poglej prvega: $1\\cdot(-i)=-i$."}
+    why: "Točka $2+2i$ gre v točko $1-i$, torej 1 desno in 1 dol."
+    more: |-
+      Vstavi $z=2+2i$ v $\frac z{z-2}$:
+      $$f(2+2i)=\frac{2+2i}{2+2i-2}=\frac{2+2i}{2i}$$
+      Zgoraj izpostavi 2 in krajšaj:
+      $$\frac{2(1+i)}{2i}=\frac{1+i}i$$
+      Zdaj želiš, da $i$ spodaj izgine. Zgoraj in spodaj množi z $-i$. Spodaj dobiš:
+      $$i\cdot(-i)=-(i\cdot i)=-(-1)=1$$
+      Zato ostane samo zgornji del. Zmnoži vsak člen posebej:
+      $$1\cdot(-i)=-i$$
+      $$i\cdot(-i)=1$$
+      Seštej:
+      $$f(2+2i)=1-i$$
+    check: |-
+      f = lambda q: q/(q-2)
+      simplify(f(2+2*I))
+  - say: |-
+      Na robu leži tudi $1+i$. Spodaj je zdaj $1+i-2=-1+i$, zato množenje z $-i$ ne zadošča več.
+
+      Pomaga pa število, ki ima pred $i$ obrnjen predznak: $-1-i$. Zmnoži ju, vsak člen z vsakim, in poglej, kaj se zgodi z $i$.
+    line: "(-1+i)(-1-i)=@"
+    answer: "2"
+    hint: "$1+i-i-i\\cdot i$. Srednja člena se izničita."
+    wrong: {"0": "Zadnji člen je $-i\\cdot i=-(-1)=+1$, zato se z enko sešteje.", "2+2i": "Srednja člena sta $+i$ in $-i$, zato se izničita.", "2-2i": "Srednja člena sta $+i$ in $-i$, zato se izničita."}
+    why: "Črke $i$ ni več. Številu z obrnjenim predznakom pred $i$ rečemo **konjugirano število**."
+    more: |-
+      Zmnoži vsak člen prvega oklepaja z vsakim členom drugega:
+      $$(-1)\cdot(-1)=1$$
+      $$(-1)\cdot(-i)=i$$
+      $$i\cdot(-1)=-i$$
+      $$i\cdot(-i)=-(i\cdot i)=1$$
+      Seštej:
+      $$1+i-i+1=2$$
+      To deluje vedno. Če imaš $a+bi$, množi z $a-bi$:
+      $$(a+bi)(a-bi)=a^2+b^2$$
+      Pri nas je $a=-1$ in $b=1$:
+      $$(-1)^2+1^2=2$$
+    check: "expand((-1+I)*conjugate(-1+I))"
+  - say: "Ulomek ostane isti, če zgoraj in spodaj množiš z istim številom. Spodaj imaš že 2. Zgoraj je $z=1+i$, zato ga množi z $-1-i$. Na koncu deli z 2."
+    line: "f(1+i)=\\frac{(1+i)(-1-i)}{2}=@"
+    answer: "-i"
+    hint: "Zgoraj: $-1-i-i-i\\cdot i$. Zadnji člen je $+1$, zato ostane $-2i$."
+    wrong: {"-2i": "To je zgornji del. Deli ga še z 2.", "-1-i": "Zadnji člen je $-i\\cdot i=+1$ in se z $-1$ izniči.", "i": "Izgubil se je minus. Oba člena v $-1-i$ sta negativna."}
+    why: "Tretja točka z roba gre hitro: $f(0)=\\frac{0}{-2}=0$. Na risbi so zdaj vse tri slike: $1-i$, $-i$ in $0$."
+    more: |-
+      Začni z ulomkom:
+      $$f(1+i)=\frac{1+i}{-1+i}$$
+      Množi zgoraj in spodaj z $-1-i$:
+      $$\frac{(1+i)(-1-i)}{(-1+i)(-1-i)}$$
+      Spodaj je 2, to je prejšnji korak. Zgoraj zmnoži vsak člen z vsakim:
+      $$1\cdot(-1)=-1$$
+      $$1\cdot(-i)=-i$$
+      $$i\cdot(-1)=-i$$
+      $$i\cdot(-i)=1$$
+      Seštej:
+      $$-1-i-i+1=-2i$$
+      Deli z 2:
+      $$f(1+i)=\frac{-2i}2=-i$$
+      Točka $-i$ je 1 dol od izhodišča.
+    check: |-
+      f = lambda q: q/(q-2)
+      simplify(f(1+I))
+  - say: |-
+      Naš $f$ je ulomek, v katerem je $z$ zgoraj in spodaj brez potence. Temu rečemo **lomljena linearna preslikava**. Zanjo velja pravilo: iz premice ali krožnice vedno nastane **premica ali krožnica**.
+
+      Rob gre v točke $0$, $-i$ in $1-i$. Kaj je slika roba?
+    pick:
+    - {a: "Krožnica", ok: true}
+    - {a: "Premica", why: "Skozi $0$ in $-i$ gre samo navpična os. Točka $1-i$ je 1 desno od nje."}
+    - {a: "Trikotnik", why: "Po pravilu nastane samo premica ali krožnica, torej nič z ogliščem."}
+    why: "Skozi tri točke, ki niso na isti premici, gre natanko ena krožnica. Zato zadoščajo tri. Povleci drsnik: $z$ gre po ravni premici, $f(z)$ pa po krožnici."
+    more: |-
+      Kako veš, ali je premica ali krožnica? Poglej, ali so vse tri točke na isti premici.
+      $$0:\quad\text{nič desno, nič gor}$$
+      $$-i:\quad\text{nič desno, 1 dol}$$
+      $$1-i:\quad\text{1 desno, 1 dol}$$
+      Prvi dve sta na navpični osi, tretja ni. Torej ni premica in ostane krožnica.
+
+      Od kod pravilo? Našo funkcijo lahko zapišeš takole:
+      $$\frac z{z-2}=1+\frac2{z-2}$$
+      Odštevanje in prištevanje točke samo premakneta, množenje z 2 jih raztegne. Oblika pri tem ostane. Ravno premico lahko zvije samo deljenje $\frac1z$, to pa iz premic in krožnic spet naredi premice ali krožnice. To dokažejo na predavanjih, na izpitu pa pravilo samo navedeš.
+  - say: |-
+      Zdaj središče krožnice. Od vseh treh točk je enako daleč. Točka $-i$ je naravnost pod $0$, zato je središče na pol višine med njima, $\frac12$ dol. Koliko je desno, še ne veš. Temu reci $p$.
+
+      Do $0$ greš $p$ vodoravno, do $1-i$ pa $1-p$, obakrat $\frac12$ navpično. Po Pitagori izenači kvadrata razdalj.
+    line: "p^2+\\tfrac14=(1-p)^2+\\tfrac14\\;\\Rightarrow\\;p=@"
+    answer: "1/2"
+    hint: "$(1-p)^2=1-2p+p^2$. Ko odšteješ $p^2$ in $\\frac14$, ostane $0=1-2p$."
+    wrong: {"1": "Potem bi bilo središče naravnost nad $1-i$ in od nje oddaljeno samo $\\frac12$, od $0$ pa več. Reši $0=1-2p$.", "-1/2": "Srednji člen je $-2p$. Iz $0=1-2p$ dobiš pozitiven $p$.", "2": "Iz $2p=1$ dobiš $p$, ko deliš z 2."}
+    why: "Središče $S$ je $\\frac12$ desno in $\\frac12$ dol, torej $S=\\frac12-\\frac12i$."
+    more: |-
+      Kvadrata razdalj izenačiš zato, da ni treba pisati korenov. Če sta enaka kvadrata, sta enaki tudi razdalji.
+
+      Središče je v točki, ki je $p$ desno in $\frac12$ dol.
+
+      Do $0$ greš $p$ vodoravno in $\frac12$ navpično:
+      $$p^2+\left(\tfrac12\right)^2=p^2+\tfrac14$$
+      Do $1-i$ greš vodoravno od $p$ do 1, navpično od $\frac12$ dol do 1 dol:
+      $$(1-p)^2+\left(\tfrac12\right)^2=(1-p)^2+\tfrac14$$
+      Izenači in odštej $\frac14$:
+      $$p^2=(1-p)^2$$
+      $$p^2=1-2p+p^2$$
+      Odštej $p^2$:
+      $$0=1-2p$$
+      $$p=\tfrac12$$
+    check: |-
+      r = Symbol("r", real=True)
+      f = lambda q: simplify(q/(q-2))
+      A, C = f(0), f(2+2*I)
+      d = lambda P: (re(P)-r)**2+(im(P)+Rational(1,2))**2
+      solve(expand(d(A)-d(C)), r)[0]
+  - say: "Polmer je razdalja od središča do katerekoli od treh točk. Do $0$ greš $\\frac12$ levo in $\\frac12$ gor. Spet Pitagora."
+    line: "\\sqrt{\\left(\\tfrac12\\right)^2+\\left(\\tfrac12\\right)^2}=@"
+    answer: "sqrt(2)/2"
+    hint: "Pod korenom je $\\frac14+\\frac14=\\frac12$. Vpišeš lahko kar sqrt(1/2)."
+    wrong: {"0.7": "Število je pravo, le preveč je zaokroženo. Pusti koren ali zapiši še eno decimalko.", "1/2": "To je še pod korenom.", "1": "Ne seštevaš stranic, ampak njuna kvadrata."}
+    why: "To je približno 0,7. Točko po preslikavi označimo z $w$, torej $w=f(z)$. Razdaljo med $w$ in središčem pišemo z navpičnima črtama: $|w-S|$."
+    more: |-
+      Kvadriraj obe stranici:
+      $$\left(\tfrac12\right)^2=\tfrac14$$
+      Seštej:
+      $$\tfrac14+\tfrac14=\tfrac12$$
+      Koren:
+      $$\sqrt{\tfrac12}=\frac1{\sqrt2}=\frac{\sqrt2}2\approx0{,}7$$
+      Vsi trije zapisi so isto število.
+
+      Krožnica so vse točke $w$, ki so od središča oddaljene ravno toliko:
+      $$\left|w-\left(\tfrac12-\tfrac12i\right)\right|=\tfrac{\sqrt2}2$$
+      Preveri do $1-i$: od središča greš $\frac12$ desno in $\frac12$ dol. Razdalja je ista.
+    check: |-
+      f = lambda q: simplify(q/(q-2))
+      A, B, C = f(0), f(1+I), f(2+2*I)
+      Abs(A-B)*Abs(B-C)*Abs(C-A)/(2*Abs(im(expand((B-A)*conjugate(C-A)))))
+  - say: |-
+      Rob imaš. Ali pride območje znotraj krožnice ali zunaj nje? Na krožnico gre samo rob, zato območje ne more biti malo znotraj in malo zunaj. Dovolj je ena **testna točka** iz območja.
+
+      Eno že imaš: točka $4$ leži v območju in gre v $2$. Kam gre torej celo območje?
+    pick:
+    - {a: "Zunaj krožnice, skupaj z njo", ok: true}
+    - {a: "Znotraj krožnice, skupaj z njo", why: "Od središča do $2$ je že samo v desno 1,5. To je več od polmera 0,7."}
+    - {a: "Samo na krožnico", why: "Na krožnico gre rob. Točka $4$ ni na robu in njena slika $2$ ni na krožnici."}
+    why: "To je bila cela naloga z izpita 2026, vredna 15 točk. Na risbi je samo kos območja, v resnici gre naprej v vse smeri. V prvi nalogi narediš isto: tri točke z roba, krožnica, testna točka."
+    more: |-
+      Zakaj je dovolj ena točka? Recimo, da bi šla ena točka območja ven, druga pa noter. Poveži ju s črto, ki ostane v območju. Slika te črte bi morala nekje prečkati krožnico. Na krožnico pa gre samo rob, in tega se črta ni dotaknila. Zato gredo vse točke na isto stran.
+
+      Kje je $2$? Središče je v $\frac12-\frac12i$. Do $2$ greš 1,5 desno in 0,5 gor:
+      $$\sqrt{1{,}5^2+0{,}5^2}=\sqrt{2{,}5}\approx1{,}6$$
+      To je več od 0,7, torej zunaj. Območje po preslikavi je:
+      $$\left|w-\left(\tfrac12-\tfrac12i\right)\right|\ge\tfrac{\sqrt2}2$$
+      Znak $\ge$ vzameš zato, ker je v $y\le x$ zraven tudi rob.
 tasks:
 - paper: "2024_1 no. 3"
   pts: 15
@@ -11,148 +233,403 @@ tasks:
     Poišči in skiciraj območje, v katerega lomljena linearna preslikava
     $$f(z)=\frac{10z}{z+2i}$$
     preslika območje $|z-i|\le1$.
-  idea: "**Lomljena linearna preslikava** je ulomek oblike $\\frac{az+b}{cz+d}$. Točki $z$ priredi sliko $w=f(z)$, iz krožnic in premic pa vedno naredi krožnice in premice. Zato je dovolj, da preslikaš **tri točke z roba in eno iz notranjosti**."
+  plain: "Siv krog na risbi je **območje** $|z-i|\\le1$. Vsako njegovo točko vstaviš v ulomek $f$ (**lomljena linearna preslikava**) in dobiš novo točko. Kateri lik sestavijo vse nove točke skupaj?"
+  idea: "Takšna preslikava iz krožnic in premic vedno naredi krožnice ali premice. Zato je dovolj, da preslikaš **tri točke z roba in eno iz notranjosti**."
   figure:
-    box: [-2, 6, -3, 3]
+    box: [-1.6, 5.5, -3, 3.1]
     axes: [Re, Im]
-    slide: {name: s, from: 0, to: 2pi, start: 0.7, label: "točka z na robu"}
-    note: "Siva krožnica je rob danega območja, modro je slika. Obe ravnini sta narisani ena čez drugo."
+    slide: {name: s, from: 0, to: 2pi, start: 2.6, label: "točka z na robu"}
+    note: "Siva mreža in črte so pred preslikavo, modre črte po njej. Vse je na isti risbi."
     items:
-    - {area: "(5/2+5/2 cos t, 5/2 sin t)", t: [0, 2pi], after: 7}
+    - {surface: "(u cos v, 1+u sin v)", u: [0, 1], v: [0, 2pi]}
+    - {area: "(5/2+5/2 cos t, 5/2 sin t)", t: [0, 2pi], after: 8}
     - {curve: "(cos t, 1+sin t)", t: [0, 2pi], look: soft}
-    - {curve: "(5/2+5/2 cos t, 5/2 sin t)", t: [0, 2pi], look: main, after: 5}
-    - {point: "(0, 0)", label: "0"}
-    - {point: "(5, 0)", label: "5", after: 1}
-    - {point: "(4, -2)", label: "4−2i", after: 2}
-    - {point: "(10/3, 0)", label: "f(i)", after: 6}
-    - {point: "(cos(s), 1+sin(s))", label: z}
-    - {point: "(Re(10(cos(s)+i+i sin(s))/(cos(s)+3i+i sin(s))), Im(10(cos(s)+i+i sin(s))/(cos(s)+3i+i sin(s))))", label: "f(z)", after: 5}
-  final: {answer: "(5/2, 5/2)", line: "(\\text{središče},\\ \\text{polmer})=@"}
+    - {curve: "(5/2+5/2 cos t, 5/2 sin t)", t: [0, 2pi], look: main, after: 6}
+    - {point: "(0, 0)", label: "0", side: left, after: 1}
+    - {point: "(0, 2)", label: "2i", after: 1}
+    - {point: "(1, 1)", label: "1+i", after: 1}
+    - {point: "(5, 0)", label: "5", after: 2}
+    - {point: "(4, -2)", label: "4−2i", after: 3}
+    - {point: "(5/2, 0)", label: "središče", side: left, after: 5}
+    - {point: "(10/3, 0)", label: "f(i)", after: 7}
+    - {point: "(cos(s), 1+sin(s))", label: z, side: left}
+    - {point: "(Re(10(cos(s)+i+i sin(s))/(cos(s)+3i+i sin(s))), Im(10(cos(s)+i+i sin(s))/(cos(s)+3i+i sin(s))))", label: "f(z)", after: 6}
+  final: {answer: "(5/2, 5/2)", also: ["(2, 5, 2, 5)", "(5/2, 0, 5/2)", "((5/2, 0), 5/2)"], wrong: {"(5/2, 5)": "Središče je pravo. Drugo število naj bo polmer, ne premer."}, line: "\\text{Krog: }(\\text{središče},\\ \\text{polmer})=@"}
   steps:
-  - say: "Rob je krožnica s središčem $i$ in polmerom 1. Vzemi točke, s katerimi je malo dela: spodaj $0$, zgoraj $2i$, desno $1+i$. Prva gre v $f(0)=0$. Kam gre $2i$?"
+  - say: |-
+      Zapis $|z-i|$ je razdalja od $z$ do točke $i$, ta pa je 1 gor od izhodišča. Območje so torej vse točke, ki so od $i$ oddaljene največ 1. To je krog s središčem $i$ in polmerom 1.
+
+      Z roba vzemi tri točke, s katerimi je malo dela: najnižjo, najbolj desno in najvišjo. Najnižja je $0$, najbolj desna $1+i$. Katera je najvišja?
+    line: "\\text{Najvišja: }\\;@"
+    answer: "2i"
+    hint: "Začni v središču $i$ in pojdi še 1 gor. Korak gor je $i$."
+    wrong: {"i": "To je središče. Do roba pojdi še 1 gor.", "2": "Točka $2$ je 2 desno. Za 2 gor rabiš še $i$.", "1+i": "To je najbolj desna točka. Iz $i$ pojdi gor, ne desno.", "(0, 2)": "Točka je prava. Zapiši jo še kot eno število, z $i$."}
+    why: "Vse tri so na risbi. Zdaj jih eno za drugo vstaviš v $f$."
+    more: |-
+      $|z-a|$ je vedno razdalja med točkama $z$ in $a$. Kjer piše minus in za njim točka, je ta točka središče:
+      $$|z-i|\le1$$
+      Središče je $i$, polmer 1.
+
+      Iz središča pojdi za polmer v štiri smeri:
+      $$\text{dol: }\;i-i=0$$
+      $$\text{gor: }\;i+i=2i$$
+      $$\text{desno: }\;i+1=1+i$$
+      $$\text{levo: }\;i-1=-1+i$$
+      Vse štiri so na robu. Tri zadoščajo, ker tri točke že določijo krožnico.
+
+      Če bi pisalo $|z+i|$, je to $|z-(-i)|$ in središče bi bilo v $-i$.
+    check: |-
+      center, radius = I, 1
+      center+radius*I
+  - say: "Točka $0$ ostane na mestu: $f(0)=\\frac{0}{2i}=0$. Vstavi še $2i$. Spodaj je $2i+2i$."
     line: "f(2i)=\\frac{10\\cdot2i}{2i+2i}=@"
     answer: "5"
     hint: "Zgoraj je $20i$, spodaj $4i$."
     wrong: {"5i": "$i$ je zgoraj in spodaj, zato se krajša.", "10": "Spodaj je $2i+2i=4i$, ne $2i$."}
-    check: "z=2*I; 10*z/(z+2*I)"
-  - say: "Zdaj še $1+i$. Ulomek pomnoži zgoraj in spodaj s konjugiranim imenovalcem $1-3i$."
-    line: "f(1+i)=\\frac{10(1+i)}{1+3i}=@"
+    more: |-
+      Povsod, kjer v $\frac{10z}{z+2i}$ piše $z$, napiši $2i$:
+      $$f(2i)=\frac{10\cdot2i}{2i+2i}$$
+      $$=\frac{20i}{4i}$$
+      $i$ je zgoraj in spodaj, zato se krajša kot vsako drugo število:
+      $$\frac{20}4=5$$
+      Točka $5$ je 5 desno na vodoravni osi.
+    check: |-
+      q = 2*I
+      10*q/(q+2*I)
+  - say: |-
+      Ostane $1+i$. Spodaj je $1+i+2i=1+3i$. Da $i$ spodaj izgine, množi zgoraj in spodaj s **konjugiranim** številom, torej z obrnjenim predznakom pred $i$: $1-3i$.
+
+      Spodaj dobiš $(1+3i)(1-3i)=1+9=10$. Ta 10 se pokrajša z 10 zgoraj.
+    line: "\\frac{10(1+i)}{1+3i}=(1+i)(1-3i)=@"
     answer: "4-2i"
-    hint: "Spodaj je $1+9=10$ in se krajša z 10. Ostane $(1+i)(1-3i)$."
+    hint: "$1-3i+i-3\\,i\\cdot i$. Zadnji člen je $+3$."
     wrong:
-      "-2-2i": "Poglej $i\\cdot(-3i)=-3i^2$. Ker je $i^2=-1$, je to $+3$."
-      "40-20i": "Deli še s spodnjim delom $1+9=10$."
-      "-5+5i/2": "Spodaj je $(1+3i)(1-3i)=1+9$, ne $1-9$."
-    check: "z=1+I; simplify(10*z/(z+2*I))"
-  - say: "Rob gre torej skozi $0$, $5$ in $4-2i$. Kaj je njegova slika?"
+      "-2-2i": "Zadnji člen je $i\\cdot(-3i)=-3\\,i\\cdot i$. Ker je $i\\cdot i=-1$, je to $+3$."
+      "40-20i": "Desetka zgoraj se pokrajša s spodnjim delom $1+9=10$."
+      "4+2i": "Srednja člena sta $-3i$ in $+i$, skupaj $-2i$."
+      "4-3i": "Manjka še srednji člen $i\\cdot1=i$."
+    why: "Zdaj imaš tri točke novega roba: $0$, $5$ in $4-2i$."
+    more: |-
+      Začni z ulomkom:
+      $$f(1+i)=\frac{10(1+i)}{1+i+2i}=\frac{10(1+i)}{1+3i}$$
+      Množi zgoraj in spodaj z $1-3i$. Najprej spodaj:
+      $$(1+3i)(1-3i)$$
+      $$=1-3i+3i-9\,i\cdot i$$
+      $$=1+9=10$$
+      Desetki se pokrajšata:
+      $$\frac{10(1+i)(1-3i)}{10}=(1+i)(1-3i)$$
+      Zmnoži vsak člen z vsakim:
+      $$1\cdot1=1$$
+      $$1\cdot(-3i)=-3i$$
+      $$i\cdot1=i$$
+      $$i\cdot(-3i)=-3\,i\cdot i=3$$
+      Seštej:
+      $$1+3-3i+i=4-2i$$
+    check: |-
+      q = 1+I
+      simplify(10*q/(q+2*I))
+  - say: "Iz krožnice nastane premica ali krožnica. Nov rob gre skozi $0$, $5$ in $4-2i$. Kaj je?"
     pick:
     - {a: "Krožnica", ok: true}
-    - {a: "Premica", why: "Skozi $0$ in $5$ gre samo realna os, $4-2i$ pa ni na njej."}
-    - {a: "Elipsa", why: "Takšna preslikava da samo krožnice in premice."}
-    why: "Premica bi bila, če bi kakšna točka roba šla v $\\infty$. To se zgodi pri $z=-2i$, ta pa ni na robu."
-  - say: "Kje je središče? Od $0$ in $5$ je enako oddaljeno, zato je nad ali pod njuno sredino: $\\frac52+iq$. Enako daleč mora biti še do $4-2i$."
+    - {a: "Premica", why: "Skozi $0$ in $5$ gre samo vodoravna os. Točka $4-2i$ je 2 pod njo."}
+    - {a: "Elipsa", why: "Lomljena linearna preslikava da samo krožnice in premice."}
+    why: "Na izpitu ta razlog zapiši: točke niso na isti premici, zato je slika roba krožnica."
+    more: |-
+      Dve možnosti sta, premica ali krožnica. Odloči se s tremi točkami.
+
+      $0$ in $5$ sta obe na vodoravni osi. Če bi bila slika premica, bi morala biti ta os. Potem bi tudi tretja točka imela višino 0.
+
+      Tretja točka je $4-2i$, njena višina je $-2$. Ni na osi, torej slika ni premica. Ostane krožnica, in skozi te tri točke gre samo ena.
+  - say: |-
+      Poišči njeno središče. Od $0$ in $5$ je enako daleč, zato je vodoravno na pol poti, $\frac52$ desno. Kako visoko je, še ne veš. Temu reci $q$, središče je torej $\frac52+iq$.
+
+      Do $4-2i$ mora biti enako daleč kot do $0$. Vodoravno je do nje $4-\frac52=\frac32$. Središče je na višini $q$, točka na višini $-2$, razlika je $q-(-2)=q+2$. Izenači kvadrata razdalj.
     line: "\\underbrace{\\left(\\tfrac52\\right)^2+q^2}_{\\text{do }0}=\\underbrace{\\left(\\tfrac32\\right)^2+(q+2)^2}_{\\text{do }4-2i}\\;\\Rightarrow\\;q=@"
     answer: "0"
-    hint: "$(q+2)^2=q^2+4q+4$. Nato se $q^2$ odšteje."
-    wrong: {"-1": "To je sredina med $0$ in $4-2i$. Ti dve točki nista na koncih premera, zato reši enačbo."}
-    why: "Središče je $\\frac52$."
+    hint: "$(q+2)^2=q^2+4q+4$. Na obeh straneh odštej $q^2$."
+    wrong: {"-1": "To je sredina med $0$ in $4-2i$. Ti dve točki nista na koncih premera, zato reši enačbo.", "-2": "To je višina točke $4-2i$. Središče ima svojo višino, dobiš jo iz enačbe."}
+    why: "Središče je na vodoravni osi, v točki $\\frac52$."
+    more: |-
+      Središče krožnice je od vseh njenih točk enako daleč. Iz tega dobiš enačbo.
+
+      Do $0$ greš $\frac52$ vodoravno in $q$ navpično:
+      $$\left(\tfrac52\right)^2+q^2=\tfrac{25}4+q^2$$
+      Do $4-2i$ greš vodoravno od $\frac52$ do 4, navpično pa od $q$ do $-2$:
+      $$\left(\tfrac32\right)^2+(q+2)^2=\tfrac94+q^2+4q+4$$
+      Izenači in odštej $q^2$:
+      $$\tfrac{25}4=\tfrac94+4+4q$$
+      Ker je $\frac94+4=\frac94+\frac{16}4=\frac{25}4$, ostane:
+      $$0=4q$$
+      $$q=0$$
+      Druga pot: v uradni rešitvi preslikajo še točko $-1+i$ in dobijo $4+2i$. Ta je ravno toliko nad osjo, kot je $4-2i$ pod njo. Zato je središče na osi.
     check: |-
-      f=lambda z: simplify(10*z/(z+2*I))
-      A,C=f(0),f(1+I)
-      d=lambda P: (re(P)-Rational(5,2))**2+(im(P)-w)**2
-      solve(expand(d(A)-d(C)),w)[0]
-  - say: "Polmer je razdalja od središča do katerekoli od treh točk."
-    line: "\\left|w-\\tfrac52\\right|=@"
+      r = Symbol("r", real=True)
+      f = lambda q: simplify(10*q/(q+2*I))
+      A, C = f(0), f(1+I)
+      d = lambda P: (re(P)-Rational(5,2))**2+(im(P)-r)**2
+      solve(expand(d(A)-d(C)), r)[0]
+  - say: "Polmer je razdalja od središča $\\frac52$ do katerekoli od treh točk. Najlažje je do $0$."
+    line: "\\left|0-\\tfrac52\\right|=@"
     answer: "5/2"
-    hint: "Najlažje do $0$."
-    wrong: {"5": "To je premer, od $0$ do $5$."}
+    hint: "Obe točki sta na vodoravni osi. Kako daleč sta narazen?"
+    wrong: {"5": "To je premer, od $0$ do $5$.", "-5/2": "Razdalja ni nikoli negativna."}
+    why: "Preveri do $4-2i$: $\\sqrt{\\left(\\frac32\\right)^2+2^2}=\\sqrt{\\frac{25}4}=\\frac52$. Drži. Na risbi je zdaj cela modra krožnica. Povleci drsnik in $f(z)$ gre po njej."
     check: |-
       A,B,C=[simplify(10*p/(p+2*I)) for p in (0,2*I,1+I)]
       Abs(A-B)*Abs(B-C)*Abs(C-A)/(2*Abs(im(expand((B-A)*conjugate(C-A)))))
-  - say: "Rob imaš. Ali pride območje znotraj ali zunaj njega? To pove ena **testna točka** iz notranjosti, na primer $z=i$."
+  - say: "Rob imaš. Ali pride krog znotraj ali zunaj njega? Na nov rob gre samo stari rob, zato ostane vsa notranjost na isti strani. Dovolj je ena **testna točka**. Vzemi kar središče danega kroga, $z=i$."
     line: "f(i)=\\frac{10i}{i+2i}=@"
     answer: "10/3"
     hint: "Spodaj je $3i$."
-    wrong: {"10i/3": "$i$ se krajša.", "5/2": "Središče ne gre nujno v središče. Vstavi $z=i$ in izračunaj."}
-    check: "z=I; 10*z/(z+2*I)"
-  - say: "Kaj je torej odgovor?"
+    wrong: {"10i/3": "$i$ se krajša.", "3.3": "Število je pravo, le preveč je zaokroženo. Pusti ulomek.", "5/2": "Središče ne gre nujno v središče. Vstavi $z=i$ in izračunaj.", "5": "Spodaj je $i+2i=3i$, ne $2i$."}
+    why: "To je približno 3,3. Na risbi poglej, kje je ta točka."
+    more: |-
+      Če bi šla ena točka noter, druga pa ven, bi slika črte med njima nekje prečkala krožnico. Tja pa pride samo rob. Zato zadošča ena točka.
+
+      Vzameš lahko katerokoli točko iz notranjosti. $z=i$ je dobra, ker se $i$ pokrajša:
+      $$f(i)=\frac{10i}{i+2i}=\frac{10i}{3i}=\frac{10}3$$
+      Ne vzemi točke z roba. Ta pride na krožnico in o strani ne pove nič.
+    check: |-
+      q = I
+      10*q/(q+2*I)
+  - say: "Nova točka je $w=f(z)$. Razdalja od $w$ do središča je $\\left|w-\\frac52\\right|$. Kaj je torej odgovor?"
     pick:
     - {a: "Krog $\\left|w-\\frac52\\right|\\le\\frac52$", ok: true}
     - {a: "Zunanjost $\\left|w-\\frac52\\right|\\ge\\frac52$", why: "$\\frac{10}3$ je od $\\frac52$ oddaljeno samo $\\frac56$, kar je manj od polmera."}
     - {a: "Krožnica $\\left|w-\\frac52\\right|=\\frac52$", why: "To je samo rob. Dani krog ima tudi notranjost."}
-    why: "Na skico napiši $0$, $5$, $4-2i$ in testno točko, nato krog osenči."
+    why: "Skica je del odgovora: nariši krožnico, napiši $0$, $5$, $4-2i$ in testno točko, nato krog osenči."
+    more: |-
+      Primerjaj testno točko s polmerom. Od središča je oddaljena:
+      $$\tfrac{10}3-\tfrac52=\tfrac{20}6-\tfrac{15}6=\tfrac56$$
+      Polmer je $\frac52$, to je več. Testna točka je torej znotraj in z njo cel krog.
+
+      Zapis $\left|w-\frac52\right|\le\frac52$ bereš enako kot pogoj v nalogi: vse točke $w$, ki so od $\frac52$ oddaljene največ $\frac52$.
+
+      Znak je $\le$, ker je imel tudi dani krog rob zraven.
+  written: |-
+    Lomljena linearna preslikava slika premice in krožnice v premice ali krožnice. Rob območja je krožnica $|z-i|=1$. Preslikam tri njene točke:
+    $$f(0)=0$$
+    $$f(2i)=\frac{20i}{4i}=5$$
+    $$f(1+i)=\frac{10(1+i)}{1+3i}=\frac{10(1+i)(1-3i)}{1+9}$$
+    $$=(1+i)(1-3i)=4-2i$$
+    Te točke ne ležijo na isti premici, zato je slika roba **krožnica**.
+
+    Središče je enako oddaljeno od $0$ in $5$, torej je $\frac52+iq$. Enako je oddaljeno še od $4-2i$:
+    $$\left(\tfrac52\right)^2+q^2=\left(\tfrac32\right)^2+(q+2)^2\;\Rightarrow\;q=0$$
+    Središče je $\frac52$, polmer pa $\left|0-\frac52\right|=\frac52$.
+
+    Testna točka iz notranjosti:
+    $$f(i)=\frac{10i}{3i}=\frac{10}3$$
+    $$\left|\tfrac{10}3-\tfrac52\right|=\tfrac56<\tfrac52$$
+    Leži znotraj krožnice, zato gre notranjost v notranjost.
+
+    **Iskano območje je krog** s središčem $\frac52$ in polmerom $\frac52$:
+    $$\left|w-\tfrac52\right|\le\tfrac52$$
+    Skica: krožnica skozi $0$, $5$ in $4-2i$, notranjost je osenčena.
 - paper: "2025_1 no. 3"
   pts: 10
-  name: Polkrog s polom na robu
+  name: Polkrog in neskončnost
   ask: |-
     Poišči in skiciraj območje, v katerega lomljena linearna preslikava
     $$f(z)=\frac{z}{z-2}$$
     preslika zgornji polkrog s središčem $1$ in polmerom $1$ (na izpitu je podan s sliko).
-  idea: "Rob ima **dva kosa**, zato vsakega preslikaš posebej. Najprej poglej, kje je imenovalec 0. Če je ta točka na robu, dobiš namesto krožnic **premice**, in te je lažje narisati."
+  plain: "Siv polkrog na risbi ima raven spodnji rob od $0$ do $2$ in okrogel vrh. Vse njegove točke vstaviš v ulomek $f$ (**lomljena linearna preslikava**). Kateri del ravnine pokrijejo nove točke?"
+  idea: "Rob ima **dva kosa**, zato vsakega preslikaš posebej. Najprej poišči točko, v kateri je spodaj 0 (**pol**). Če je na robu, dobiš namesto krožnic **premice**, in te je lažje narisati."
   figure:
-    box: [-3.2, 2.4, -3.2, 1.6]
+    box: [-3.2, 2.4, -3.3, 1.6]
     axes: [Re, Im]
     slide: {name: s, from: 0.65, to: pi, start: 2.2, label: "točka z na polkrožnici"}
-    note: "Siv je rob danega polkroga, modro je slika."
+    note: "Siva mreža in črte so pred preslikavo, modre črte po njej. Vse je na isti risbi."
     items:
-    - {surface: "(-u, -v)", u: [0, 3.2], v: [0, 3.2], after: 7}
+    - {surface: "(1+u cos(v), u sin(v))", u: [0, 1], v: [0, pi]}
+    - {surface: "(-u, -v)", u: [0, 3.2], v: [0, 3.2], look: main, after: 8}
     - {curve: "(1+cos t, sin t)", t: [0, pi], look: soft}
     - {curve: "(t, 0)", t: [0, 2], look: soft}
-    - {curve: "(t, 0)", t: [-3.2, 0], look: main, after: 3}
-    - {curve: "(0, t)", t: [-3.2, 0], look: main, after: 5}
-    - {point: "(0, 0)", label: "0"}
+    - {curve: "(t, 0)", t: [-3.2, 0], look: main, after: 4}
+    - {curve: "(0, t)", t: [-3.2, 0], look: main, after: 6}
+    - {point: "(0, 0)", label: "0", side: left}
     - {point: "(2, 0)", label: "2"}
-    - {point: "(-1, 0)", label: "−1", after: 2}
-    - {point: "(0, -1)", label: "−i", after: 4}
-    - {point: "(-3/5, -4/5)", label: "test", after: 6}
-    - {point: "(1+cos(s), sin(s))", label: z}
-    - {point: "(0, -sin(s)/(1-cos(s)))", label: "f(z)", after: 5}
+    - {point: "(1, 0)", label: "1", after: 2}
+    - {point: "(-1, 0)", label: "−1", after: 3}
+    - {point: "(1, 1)", label: "1+i", after: 4}
+    - {point: "(0, -1)", label: "−i", after: 5}
+    - {point: "(1, 1/2)", label: "1+i/2", after: 6}
+    - {point: "(-3/5, -4/5)", label: "f(1+i/2)", side: left, after: 7}
+    - {point: "(1+cos(s), sin(s))", label: z, side: left}
+    - {point: "(0, -sin(s)/(1-cos(s)))", label: "f(z)", after: 6}
   steps:
-  - say: "Rob sestavljata daljica od $0$ do $2$ in polkrožnica. Vogala $0$ in $2$ sta na obeh kosih. Velja $f(0)=0$. Kam gre $2$?"
+  - say: |-
+      Rob sestavljata daljica od $0$ do $2$ in polkrožnica nad njo. Stikata se v $0$ in $2$, zato začni tam. Prva točka je lahka: $f(0)=\frac{0}{-2}=0$.
+
+      Pri $2$ je spodaj $2-2=0$, z 0 pa ne moreš deliti. Zato poglej tik zraven. Kam gre $1{,}99$?
+    line: "f(1{,}99)=\\frac{1{,}99}{1{,}99-2}=\\frac{1{,}99}{-0{,}01}=@"
+    answer: "-199"
+    hint: "Deliti z $0{,}01$ je isto kot množiti s 100."
+    wrong: {"199": "Spodaj je $-0{,}01$, zato je rezultat negativen.", "-1.99": "$0{,}01$ je stotina. Deliti s stotino pomeni množiti s 100.", "-19.9": "$0{,}01$ je stotina, ne desetina. Množi s 100."}
+    why: "To je 199 v levo, daleč z risbe. Pri $1{,}999$ dobiš že $-1999$. Bližje ko je $z$ točki $2$, dlje gre slika. Zapišemo $f(2)=\\infty$, točki $2$ pa rečemo **pol**."
+    more: |-
+      Poglej, kaj se dogaja, ko gre $z$ proti 2:
+      $$f(1{,}9)=\frac{1{,}9}{-0{,}1}=-19$$
+      $$f(1{,}99)=\frac{1{,}99}{-0{,}01}=-199$$
+      $$f(1{,}999)=\frac{1{,}999}{-0{,}001}=-1999$$
+      Zgoraj je vedno skoraj 2, spodaj pa vedno manjše število. Zato rezultat raste čez vse meje.
+
+      $\infty$ ni navadno število. Je samo zapis za »poljubno daleč od izhodišča«.
+
+      **Pol** najdeš tako, da spodnji del ulomka izenačiš z 0:
+      $$z-2=0\;\Rightarrow\;z=2$$
+    check: |-
+      q = Rational(199,100)
+      q/(q-2)
+  - say: |-
+      Pol $2$ leži na obeh kosih roba, zato gresta sliki obeh kosov poljubno daleč. Preslikava da samo dele premic ali krožnic.
+
+      Kaj od tega sta ta dva kosa?
     pick:
-    - {a: "V $\\infty$", ok: true}
-    - {a: "V $0$", why: "0 je v imenovalcu, ne v števcu: $\\frac{2}{0}$."}
-    - {a: "Nikamor, $f(2)$ ne obstaja", why: "Kot število ne, pri preslikavah pa zraven šteje tudi točka $\\infty$."}
-    why: "$z=2$ je **pol**. Krožnica ne sega v neskončnost, zato bosta oba kosa postala del premice."
-  - say: "Na daljici rabiš še eno točko. Vzemi sredino."
+    - {a: "Oba sta dela premic", ok: true}
+    - {a: "Oba sta dela krožnic", why: "Na krožnici nobena točka ni dlje od središča kot polmer. V neskončnost ne pride."}
+    - {a: "Raven kos da premico, okrogel krožnico", why: "Pol je tudi na polkrožnici, zato gre v neskončnost tudi njena slika. Krožnica tega ne zmore."}
+    why: "Za premico zadoščata dve točki. $0$ že imaš, zato na vsakem kosu rabiš samo še eno."
+    more: |-
+      Lomljena linearna preslikava iz premic in krožnic naredi premice ali krožnice. Kateri od obeh likov gre v neskončnost? Samo premica.
+
+      Zato se splača najprej poiskati pol. Če leži na kosu roba, je slika tega kosa del premice.
+
+      Če pola na njem ni, odločijo tri točke, kot v prvi nalogi: ali so njihove slike na isti premici ali ne.
+  - say: "Najprej daljica. Vzemi točko na sredini, $z=1$."
     line: "f(1)=\\frac{1}{1-2}=@"
     answer: "-1"
     hint: "Spodaj je $-1$."
     wrong: {"1": "$1-2$ je negativno."}
-    check: "z=Integer(1); z/(z-2)"
-  - say: "Daljica gre torej skozi $0$, $-1$ in $\\infty$. Kaj je njena slika?"
+    check: |-
+      q = Integer(1)
+      q/(q-2)
+  - say: |-
+      Premica skozi $0$ in $-1$ je vodoravna os. Reče se ji **realna os**. Daljica pa da samo njen kos: ta se začne v $f(0)=0$, gre skozi $-1$ in konča v $\infty$.
+
+      Kateri kos je to?
     pick:
-    - {a: "Negativna realna os", ok: true}
-    - {a: "Daljica od $0$ do $-1$", why: "$-1$ je šele slika sredine. Ko gre $z$ naprej proti $2$, gre slika proti $\\infty$."}
-    - {a: "Cela realna os", why: "To je slika cele premice. Med $0$ in $2$ je $z$ pozitiven, $z-2$ pa negativen."}
-    why: "Od $0$ gre skozi $-1$ naprej v levo, brez konca."
-  - say: "Zdaj polkrožnica. Najvišja točka je $1+i$. Pomnoži zgoraj in spodaj s konjugiranim imenovalcem $-1-i$."
-    line: "f(1+i)=\\frac{1+i}{-1+i}=@"
+    - {a: "Vse od $0$ v levo, **negativna realna os**", ok: true}
+    - {a: "Samo daljica od $0$ do $-1$", why: "$-1$ je šele slika sredine. Ko gre $z$ naprej proti $2$, gre slika v neskončnost."}
+    - {a: "Cela vodoravna os", why: "To je slika cele premice. Za točke med $0$ in $2$ je zgoraj plus, spodaj minus, zato so vsi rezultati negativni."}
+    why: "Modri poltrak na risbi gre naprej čez rob risbe, brez konca."
+    more: |-
+      Poglej, kam gredo točke na daljici, ko greš od $0$ proti $2$:
+      $$f(0)=0$$
+      $$f(1)=\frac1{-1}=-1$$
+      $$f(1{,}5)=\frac{1{,}5}{-0{,}5}=-3$$
+      $$f(1{,}99)=-199$$
+      Slika se začne v 0 in gre ves čas v levo. Nobena točka ne pride na desno stran, ker je $z$ pozitiven, $z-2$ pa negativen.
+  - say: |-
+      Zdaj polkrožnica. Vzemi njeno najvišjo točko: iz središča $1$ greš 1 gor, torej $1+i$. Spodaj je $1+i-2=-1+i$.
+
+      Zgoraj in spodaj množi s konjugiranim številom $-1-i$ (obrnjen predznak pred $i$). Spodaj dobiš $1+1=2$.
+    line: "f(1+i)=\\frac{1+i}{-1+i}=\\frac{(1+i)(-1-i)}{2}=@"
     answer: "-i"
-    hint: "Zgoraj je $-(1+i)^2=-2i$, spodaj $1+1=2$."
-    wrong: {"i": "Izgubil se je minus: $(1+i)(-1-i)=-(1+i)^2$.", "1": "Zgoraj je $1$, spodaj $-1$. To se ne krajša.", "-2i": "Deli še s spodnjim delom: $(-1+i)(-1-i)=2$."}
-    check: "z=1+I; simplify(z/(z-2))"
-  - say: "Polkrožnica gre skozi $0$, $-i$ in $\\infty$. Kaj je njena slika?"
+    hint: "Zgoraj: $-1-i-i-i\\cdot i=-2i$."
+    wrong: {"i": "Izgubil se je minus. Oba člena v $-1-i$ sta negativna.", "-2i": "To je zgornji del. Deli ga še z 2.", "-1-i": "Zadnji člen je $-i\\cdot i=+1$ in se z $-1$ izniči."}
+    more: |-
+      Konjugirano število odstrani $i$ spodaj:
+      $$(-1+i)(-1-i)$$
+      $$=1+i-i-i\cdot i$$
+      $$=1+1=2$$
+      Zgoraj zmnoži vsak člen z vsakim:
+      $$1\cdot(-1)=-1$$
+      $$1\cdot(-i)=-i$$
+      $$i\cdot(-1)=-i$$
+      $$i\cdot(-i)=-(i\cdot i)=1$$
+      Seštej:
+      $$-1-i-i+1=-2i$$
+      Deli z 2:
+      $$f(1+i)=-i$$
+    check: |-
+      q = 1+I
+      simplify(q/(q-2))
+  - say: |-
+      Slika polkrožnice se začne v $0$, gre skozi $-i$ in konča v $\infty$. Premica skozi $0$ in $-i$ je navpična os, reče se ji **imaginarna os**.
+
+      Kateri njen kos dobiš?
     pick:
-    - {a: "Negativna imaginarna os", ok: true}
+    - {a: "Vse od $0$ navzdol, **negativna imaginarna os**", ok: true}
     - {a: "Krožnica skozi $0$, $-1$ in $-i$", why: "$-1$ je z daljice, torej z drugega kosa. Vzemi samo točke polkrožnice, med njimi je $\\infty$."}
-    - {a: "Cela imaginarna os", why: "To je slika cele krožnice. Spodnja polovica da pozitivni del osi."}
-    why: "Od $0$ gre skozi $-i$ naprej navzdol, brez konca. Na sliki povleci $z$ proti 2."
-  - say: "Ta dva poltraka razdelita ravnino na četrtino in na tri četrtine. Katera stran je prava, pove testna točka iz polkroga, na primer $z=1+\\frac i2$."
-    line: "f\\left(1+\\tfrac i2\\right)=\\frac{2+i}{-2+i}=@"
+    - {a: "Cela navpična os", why: "To je slika cele krožnice. Njena spodnja polovica da zgornji del osi, a te polovice tu ni."}
+    why: "Povleci drsnik proti levi: $z$ gre po polkrožnici proti $2$, $f(z)$ pa navzdol brez konca."
+    more: |-
+      Zakaj samo spodnji del osi? Slika polkrožnice je en neprekinjen kos. Začne se v $0$ in gre skozi $-i$, torej navzdol.
+
+      Navzgor se ne more obrniti, ker bi šla potem še enkrat čez iste točke. Preslikava pa dveh različnih točk nikoli ne pošlje v isto.
+
+      Konča se v $\infty$, ker je na koncu polkrožnice pol $2$.
+  - say: |-
+      Nov rob sta dva poltraka iz $0$: v levo in navzdol. Ravnino delita na četrtino levo spodaj in na ostale tri četrtine. Katera stran je prava, pove **testna točka** iz notranjosti. Vzemi $1+\frac i2$, pol koraka nad sredino.
+
+      Spodaj je $1+\frac i2-2=-1+\frac i2$. Množi zgoraj in spodaj z 2, da polovice izginejo: $\frac{2+i}{-2+i}$. Nato množi še s konjugiranim $-2-i$, spodaj dobiš $4+1=5$.
+    line: "f\\left(1+\\tfrac i2\\right)=\\frac{(2+i)(-2-i)}{5}=@"
     answer: "(-3-4i)/5"
-    hint: "Pomnoži z $-2-i$: zgoraj je $-(2+i)^2$, spodaj $4+1$."
+    hint: "Zgoraj: $-4-2i-2i-i\\cdot i$. Zadnji člen je $+1$."
     wrong:
-      "(3+4i)/5": "Izgubil se je minus: $(2+i)(-2-i)=-(2+i)^2$."
-      "(-5-4i)/5": "$(2+i)^2=4+4i+i^2$ in $i^2=-1$, torej $3+4i$."
-      "(-3-4i)/3": "Spodaj je $(-2+i)(-2-i)=4+1$, ne $4-1$."
-    check: "z=1+I/2; simplify(z/(z-2))"
-  - say: "Realni in imaginarni del sta oba negativna. Kaj je slika polkroga?"
+      "(3+4i)/5": "Izgubil se je minus. Oba člena v $-2-i$ sta negativna."
+      "(-5-4i)/5": "Zadnji člen je $-i\\cdot i=+1$, zato je zgoraj $-4+1=-3$."
+      "-3-4i": "To je zgornji del. Deli ga še s 5."
+      "(-0, 6-0, 8i)": "Števke so prave, le vejica tu loči dve števili. Decimalke napiši s piko, na primer 0.5, ali pa pusti ulomek."
+      "-3-4i/5": "S 5 deliš oba dela. Zgornji del daj v oklepaj: (-3-4i)/5."
+    why: "To je $-0{,}6-0{,}8i$, torej levo in dol od $0$."
+    more: |-
+      Vstavi $z=1+\frac i2$:
+      $$f=\frac{1+\frac i2}{1+\frac i2-2}=\frac{1+\frac i2}{-1+\frac i2}$$
+      Množi zgoraj in spodaj z 2:
+      $$\frac{2+i}{-2+i}$$
+      Spodnji del krat konjugirano število:
+      $$(-2+i)(-2-i)$$
+      $$=4+2i-2i-i\cdot i$$
+      $$=4+1=5$$
+      Zgornji del:
+      $$(2+i)(-2-i)$$
+      $$=-4-2i-2i-i\cdot i$$
+      $$=-4+1-4i=-3-4i$$
+      Deli s 5:
+      $$f=\frac{-3-4i}5$$
+      Vsaka druga točka iz notranjosti polkroga je enako dobra.
+    check: |-
+      q = 1+I/2
+      simplify(q/(q-2))
+  - say: |-
+      Četrtini ravnine rečemo **kvadrant**. Štejemo jih od desnega zgornjega, v nasprotni smeri urinega kazalca: drugi je levo zgoraj, tretji levo spodaj, četrti desno spodaj.
+
+      Nova točka je $w=f(z)$. $\operatorname{Re}w$ pove, koliko je desno, $\operatorname{Im}w$ pa, koliko gor. Kaj je slika polkroga?
     pick:
     - {a: "Tretji kvadrant: $\\operatorname{Re}w\\le0$, $\\operatorname{Im}w\\le0$", ok: true}
     - {a: "Ravnina brez tretjega kvadranta", why: "$-\\frac35-\\frac45i$ leži levo spodaj, torej v tretjem kvadrantu."}
-    - {a: "Drugi kvadrant: $\\operatorname{Re}w\\le0$, $\\operatorname{Im}w\\ge0$", why: "Imaginarni del testne točke je $-\\frac45$, torej pod realno osjo."}
+    - {a: "Drugi kvadrant: $\\operatorname{Re}w\\le0$, $\\operatorname{Im}w\\ge0$", why: "Del ob $i$ je pri testni točki $-\\frac45$, torej pod vodoravno osjo."}
     why: "Na skici označi $0$, $-1$, $-i$ in testno točko, nato osenči četrtino."
+    more: |-
+      Testna točka je
+      $$-\tfrac35-\tfrac45i.$$
+      Del brez $i$ je negativen, torej je levo. Del ob $i$ je negativen, torej je spodaj. Levo spodaj je tretji kvadrant.
+
+      Ker je tam ena točka iz notranjosti, je tam cela notranjost. Na drugo stran bi prišla samo čez rob.
+
+      Majhen polkrog je tako pokril neskončno četrtino ravnine. To je naredil pol na robu: točke blizu $2$ gredo zelo daleč.
+  written: |-
+    Lomljena linearna preslikava slika premice in krožnice v premice ali krožnice. Rob sestavljata daljica od $0$ do $2$ in polkrožnica skozi $0$, $1+i$ in $2$. Na vsakem kosu preslikam tri točke:
+    $$f(0)=0$$
+    $$f(2)=\infty$$
+    $$f(1)=\frac1{-1}=-1$$
+    $$f(1+i)=\frac{1+i}{-1+i}=\frac{(1+i)(-1-i)}2=-i$$
+    Na obeh kosih je točka, ki gre v $\infty$, zato sta obe sliki dela premic.
+
+    Daljica gre skozi $0$, $-1$ in $\infty$: to je **negativna realna os**.
+
+    Polkrožnica gre skozi $0$, $-i$ in $\infty$: to je **negativna imaginarna os**.
+
+    Testna točka iz notranjosti polkroga:
+    $$f\left(1+\tfrac i2\right)=\frac{2+i}{-2+i}=\frac{(2+i)(-2-i)}5$$
+    $$=\frac{-3-4i}5$$
+    Leži levo od imaginarne in pod realno osjo.
+
+    **Iskano območje je tretji kvadrant:**
+    $$\operatorname{Re}w\le0,\qquad\operatorname{Im}w\le0$$
+    Skica: poltraka iz $0$ skozi $-1$ in skozi $-i$, četrtina med njima je osenčena.
 - paper: "2024_2 no. 3"
   pts: 15
   name: Klin in dve krožnici
@@ -160,81 +637,222 @@ tasks:
     Poišči in skiciraj območje, v katerega lomljena linearna preslikava
     $$f(z)=\frac{z+i}{z-1}$$
     preslika območje $-x\le y\le x$, kjer je $z=x+iy$.
-  idea: "Klin gre v neskončnost, zato je ena od točk na robu kar $\\infty$. Drugi trik je **pol**: če leži v notranjosti območja, slika sega v neskončnost in je **zunaj** krožnic."
+  plain: "Siv klin na risbi je **območje** $-x\\le y\\le x$, torej vse med poševnicama $y=x$ in $y=-x$. Začne se v $0$ in se odpira v desno, brez konca. Kam ga prestavi ulomek $f$ (**lomljena linearna preslikava**)?"
+  idea: "Klin gre v neskončnost, zato preslikaš tudi $\\infty$. Na koncu poglej **pol**, točko, v kateri je spodaj 0. Če leži v notranjosti klina, gre slika v neskončnost in je **zunaj** krožnic."
   figure:
     box: [-2.5, 3.5, -3.5, 2.5]
     axes: [Re, Im]
     slide: {name: s, from: 0, to: 2.5, start: 0.6, label: "točka z na poltraku y = x"}
-    note: "Siva poltraka sta rob klina, modro je slika."
+    note: "Siva mreža in črte so pred preslikavo, modre črte po njej. Vse je na isti risbi."
     items:
-    - {surface: "(1/2+(u+abs(cos v-sin v)/2+sqrt((cos v-sin v)^2/4+1/2))cos(v), -1/2+(u+abs(cos v-sin v)/2+sqrt((cos v-sin v)^2/4+1/2))sin(v))", u: [0, 1.2], v: [0, 2pi], after: 8}
+    - {surface: "(u, u v)", u: [0, 2.5], v: [-1, 1]}
+    - {surface: "(1/2+(u+abs(cos v-sin v)/2+sqrt((cos v-sin v)^2/4+1/2))cos(v), -1/2+(u+abs(cos v-sin v)/2+sqrt((cos v-sin v)^2/4+1/2))sin(v))", u: [0, 1.2], v: [0, 2pi], look: main, after: 8}
     - {curve: "(t, t)", t: [0, 2.5], look: soft}
-    - {curve: "(t, -t)", t: [0, 3.5], look: soft}
+    - {curve: "(t, -t)", t: [0, 2.5], look: soft}
     - {curve: "(cos t, sin t)", t: [0, 2pi], look: dash, after: 5}
     - {curve: "(1+cos t, -1+sin t)", t: [0, 2pi], look: dash, after: 6}
     - {curve: "(cos t, sin t)", t: [0, 3pi/2], look: main, after: 5}
     - {curve: "(1+cos t, -1+sin t)", t: ["-pi", pi/2], look: main, after: 6}
-    - {point: "(0, -1)", label: "−i", after: 1}
+    - {point: "(0, -1)", label: "−i", side: left, after: 1}
     - {point: "(1, 0)", label: "1", after: 2}
+    - {point: "(1, 1)", label: "1+i", after: 2}
     - {point: "(2, -1)", label: "2−i", after: 3}
-    - {point: "(0, 1)", label: "i", after: 4}
-    - {point: "(s, s)", label: z}
+    - {point: "(1, -1)", label: "1−i", after: 3}
+    - {point: "(0, 1)", label: "i", side: left, after: 4}
+    - {point: "(s, s)", label: z, side: left}
     - {point: "(Re((s+i s+i)/(s+i s-1)), Im((s+i s+i)/(s+i s-1)))", label: "f(z)", after: 6}
   steps:
-  - say: "Rob sta poltraka $y=x$ in $y=-x$ desno od izhodišča. Skupni sta jima dve točki, $0$ in $\\infty$. Začni z $0$."
+  - say: |-
+      Rob klina sta **poltraka** $y=x$ in $y=-x$. Oba se začneta v $0$ in gresta v desno brez konca.
+
+      V ravnini je samo en $\infty$ za vse smeri. Pomeni »poljubno daleč od $0$«. Zato imata poltraka skupni dve točki: $0$ in, na drugem koncu, $\infty$. Začni z $0$.
     line: "f(0)=\\frac{0+i}{0-1}=@"
     answer: "-i"
     hint: "Spodaj je $-1$."
-    wrong: {"i": "Imenovalec je $-1$, zato se predznak obrne."}
-    check: "z=0; (z+I)/(z-1)"
-  - say: "Še druga skupna točka. Pri ogromnem $z$ sta $+i$ in $-1$ nepomembna."
+    wrong: {"i": "Spodaj je $-1$, zato se predznak obrne."}
+    more: |-
+      Pogoj $-x\le y\le x$ sta dva pogoja hkrati. Točka $3+i$ je v klinu:
+      $$-3\le1\le3$$
+      Točka $1+3i$ ni, ker 3 ni manj ali enako 1.
+
+      Rob je tam, kjer velja enačaj: $y=x$ zgoraj in $y=-x$ spodaj.
+
+      Vstavi $z=0$:
+      $$f(0)=\frac{0+i}{0-1}=\frac i{-1}=-i$$
+    check: |-
+      q = Integer(0)
+      (q+I)/(q-1)
+  - say: |-
+      Zdaj drugi konec, $\infty$. Poskusi z velikim $z$, na primer 1000: $\frac{1000+i}{999}$. Tu se $+i$ zgoraj in $-1$ spodaj skoraj nič ne poznata. Ko je $z$ daleč, velja to v vsaki smeri, tudi na obeh poltrakih.
+
+      Kateremu številu se ulomek bliža, ko $z$ raste? To pomeni zapis $\lim$ (**limita**).
     line: "f(\\infty)=\\lim_{z\\to\\infty}\\frac{z+i}{z-1}=@"
     answer: "1"
     hint: "Ostane $\\frac zz$."
-    wrong: {"0": "Tudi števec raste, in to enako hitro kot imenovalec.", "-i": "To je $f(0)$, kjer ostaneta samo števili brez $z$."}
+    wrong: {"0": "Tudi zgornji del raste, in to enako hitro kot spodnji.", "-i": "To je $f(0)$, kjer ostaneta samo števili brez $z$."}
+    why: "Pri $z=1000$ dobiš približno $1{,}001+0{,}001i$, torej skoraj 1."
+    more: |-
+      Zgoraj in spodaj deli z $z$:
+      $$\frac{z+i}{z-1}=\frac{1+\frac iz}{1-\frac1z}$$
+      Ko je $z$ ogromen, sta $\frac iz$ in $\frac1z$ skoraj 0:
+      $$\frac{1+0}{1-0}=1$$
+      Hitra pot: poglej samo števili pred $z$, zgoraj in spodaj. Tu sta obe 1, zato je rezultat $\frac11=1$. Pri $\frac{3z+i}{2z-1}$ bi bil $\frac32$.
     check: "limit((w+I)/(w-1),w,oo)"
-  - say: "Vsak poltrak potrebuje še tretjo točko. Na $y=x$ vzemi $1+i$."
-    line: "f(1+i)=\\frac{1+2i}{i}=@"
+  - say: |-
+      Vsak poltrak potrebuje še tretjo točko. Na $y=x$ vzemi $1+i$. Zgoraj je $1+i+i=1+2i$, spodaj $1+i-1=i$.
+
+      Deliti z $i$ je isto kot množiti z $-i$, ker je $i\cdot(-i)=1$.
+    line: "f(1+i)=\\frac{1+2i}{i}=(1+2i)\\cdot(-i)=@"
     answer: "2-i"
-    hint: "$\\frac1i=-i$, zato je to $(1+2i)(-i)$."
-    wrong: {"2+i": "$\\frac1i$ je $-i$, ne $i$.", "-2+i": "Če zgoraj in spodaj množiš z $i$, je spodaj $i^2=-1$. Obrni predznaka."}
-    check: "z=1+I; simplify((z+I)/(z-1))"
-  - say: "Na $y=-x$ vzemi $1-i$."
-    line: "f(1-i)=\\frac{1-i+i}{1-i-1}=@"
+    hint: "$1\\cdot(-i)=-i$ in $2i\\cdot(-i)=-2\\,i\\cdot i=2$"
+    wrong: {"2+i": "Drugi zmnožek je pravi. Prvi je $1\\cdot(-i)=-i$.", "-2+i": "To je zmnožek z $i$. Množi z $-i$.", "-2-i": "$2i\\cdot(-i)=-2\\,i\\cdot i$. Ker je $i\\cdot i=-1$, je to $+2$."}
+    more: |-
+      Zgornji del ulomka je $z+i$, spodnji $z-1$. Vstavi $z=1+i$:
+      $$z+i=1+i+i=1+2i$$
+      $$z-1=1+i-1=i$$
+      $$f(1+i)=\frac{1+2i}i$$
+      Množi zgoraj in spodaj z $-i$. Spodaj je:
+      $$i\cdot(-i)=-(i\cdot i)=1$$
+      Zgoraj:
+      $$1\cdot(-i)=-i$$
+      $$2i\cdot(-i)=-2\,i\cdot i=2$$
+      Skupaj:
+      $$f(1+i)=2-i$$
+    check: |-
+      q = 1+I
+      simplify((q+I)/(q-1))
+  - say: "Na $y=-x$ vzemi $1-i$. Zgoraj je $1-i+i=1$, spodaj $1-i-1=-i$. Zgoraj in spodaj množi z $i$."
+    line: "f(1-i)=\\frac{1}{-i}=@"
     answer: "i"
-    hint: "Ostane $\\frac{1}{-i}$."
-    wrong: {"-i": "Spodaj je $-i$. Ker je $\\frac1i=-i$, je $\\frac{1}{-i}=+i$."}
-    check: "z=1-I; simplify((z+I)/(z-1))"
-  - say: "Poltrak $y=-x$ gre skozi $-i$, $i$ in $1$. Te točke niso na isti premici, zato je slika lok krožnice. Napiši njeno središče in polmer."
+    hint: "Spodaj dobiš $-i\\cdot i=1$."
+    wrong: {"-i": "Spodaj je $-i$, ne $i$. Velja $-i\\cdot i=+1$, zgoraj pa ostane $+i$.", "1": "Spodaj je še $-i$."}
+    why: "Zdaj ima vsak poltrak svoje tri točke: $0$ in $\\infty$ sta skupni, tretja je vsakemu svoja."
+    more: |-
+      Vstavi $z=1-i$:
+      $$z+i=1-i+i=1$$
+      $$z-1=1-i-1=-i$$
+      $$f(1-i)=\frac1{-i}$$
+      Množi zgoraj in spodaj z $i$:
+      $$\frac{1\cdot i}{-i\cdot i}=\frac i{-(-1)}=\frac i1=i$$
+      Preveri: $i$ krat spodnji del $-i$ mora dati zgornji del.
+      $$i\cdot(-i)=1$$
+    check: |-
+      q = 1-I
+      simplify((q+I)/(q-1))
+  - say: |-
+      Poltrak $y=-x$ gre skozi $0$, $1-i$ in $\infty$, njegova slika torej skozi $-i$, $i$ in $1$. Te tri točke niso na isti premici, zato je slika kos krožnice. Tej krožnici reci $K_1$.
+
+      Središče je od vseh treh točk enako daleč. Poglej jih na risbi in preberi središče ter polmer.
     line: "K_1:\\ (\\text{središče},\\ \\text{polmer})=@"
     answer: "(0, 1)"
-    hint: "Kako daleč so te tri točke od izhodišča?"
+    also: ["(0, 0, 1)", "((0, 0), 1)"]
+    hint: "Kako daleč so te tri točke od $0$?"
     wrong: {"(0, 2)": "2 je razdalja od $-i$ do $i$, torej premer.", "(1, 1)": "$1$ je točka na krožnici. Središče je od vseh treh točk enako daleč."}
-    why: "Krožnica je $|w|=1$."
+    why: "Krožnica je $|w|=1$, kjer je $w=f(z)$, $|w|$ pa razdalja od $0$. Poltrak da samo njen modri kos, od $-i$ skozi $i$ do $1$. Črtkani kos ni rob."
+    more: |-
+      Kje so točke?
+      $$-i:\quad\text{1 dol od }0$$
+      $$i:\quad\text{1 gor od }0$$
+      $$1:\quad\text{1 desno od }0$$
+      Vse tri so od $0$ oddaljene 1. Zato je $0$ središče in 1 polmer.
+
+      Če tega ne vidiš takoj, pomaga sredina. $-i$ in $i$ sta ena nad drugo, zato je središče na višini 0, torej v $p$. Do $i$ je kvadrat razdalje $p^2+1$, do $1$ pa $(1-p)^2$:
+      $$p^2+1=1-2p+p^2$$
+      $$p=0$$
+      Zakaj samo kos krožnice? Poltrak je samo pol premice. Njegova slika se začne v $f(0)=-i$, gre skozi $f(1-i)=i$ in konča v $f(\infty)=1$.
     check: |-
       A,B,C=[simplify((p+I)/(p-1)) for p in (0,1-I)]+[Integer(1)]
       R=Abs(A-B)*Abs(B-C)*Abs(C-A)/(2*Abs(im(expand((B-A)*conjugate(C-A)))))
       m=(A*(Abs(B)**2-Abs(C)**2)+B*(Abs(C)**2-Abs(A)**2)+C*(Abs(A)**2-Abs(B)**2))/(A*conjugate(B-C)+B*conjugate(C-A)+C*conjugate(A-B))
       (simplify(m),simplify(R))
-  - say: "Poltrak $y=x$ gre skozi $-i$, $2-i$ in $1$. Od $-i$ in $2-i$ je enako oddaljeno vse, kar ima realni del 1, zato je središče $1+iq$. Izenači še razdalji do $1$ in do $-i$."
+  - say: |-
+      Slika poltraka $y=x$ gre skozi $-i$, $2-i$ in $1$. Tudi to je kos krožnice, $K_2$. Točki $-i$ in $2-i$ sta enako visoko, zato je središče na pol poti med njima, 1 desno. Njegova višina $q$ je še neznana.
+
+      Točka $1$ je na višini 0, naravnost nad ali pod središčem, zato je kvadrat razdalje $q^2$. Točka $-i$ je 1 levo, razlika višin je $q-(-1)=q+1$. Izenači kvadrata razdalj.
     line: "\\underbrace{q^2}_{\\text{do }1}=\\underbrace{1+(q+1)^2}_{\\text{do }-i}\\;\\Rightarrow\\;q=@"
     answer: "-1"
-    hint: "$q^2=1+q^2+2q+1$"
-    wrong: {"1": "Iz $0=2q+2$ dobiš negativen $q$.", "-1/2": "$1+(q+1)^2$ ima dve enici: $q^2+2q+2$."}
-    why: "Središče je $1-i$, polmer pa razdalja do $1$, torej 1. Krožnica je $|w-(1-i)|=1$. Na sliki povleci $z$ daleč ven: $f(z)$ se bliža točki 1."
+    hint: "$q^2=1+q^2+2q+1$. Odštej $q^2$, ostane $0=2q+2$."
+    wrong: {"1": "Iz $0=2q+2$ dobiš negativen $q$.", "-1/2": "$1+(q+1)^2$ ima dve enici: $q^2+2q+2$.", "0": "To je višina točke $1$. Reši enačbo."}
+    why: "Središče je $1-i$. Polmer je razdalja do $1$, torej 1. Krožnica $K_2$ je $|w-(1-i)|=1$. Povleci drsnik: $z$ gre daleč ven, $f(z)$ se bliža točki 1."
+    more: |-
+      Središče je 1 desno in $q$ gor.
+
+      Do točke $1$ greš nič vodoravno in $q$ navpično:
+      $$0^2+q^2=q^2$$
+      Do točke $-i$ greš 1 vodoravno, navpično pa od $q$ do $-1$:
+      $$1^2+(q+1)^2$$
+      Izenači in razširi:
+      $$q^2=1+q^2+2q+1$$
+      Odštej $q^2$:
+      $$0=2q+2$$
+      $$q=-1$$
+      Središče je $1-i$. Preveri vse tri razdalje:
+      $$\text{do }1:\;\text{1 gor}$$
+      $$\text{do }-i:\;\text{1 levo}$$
+      $$\text{do }2-i:\;\text{1 desno}$$
+      Povsod 1, to je polmer.
     check: |-
+      r = Symbol("r", real=True)
       A,C=(0+I)/(0-1),Integer(1)
-      d=lambda P: (re(P)-1)**2+(im(P)-w)**2
-      solve(expand(d(A)-d(C)),w)[0]
-  - say: "Na kateri strani je območje? Imenovalec je 0 pri $z=1$. Kje leži ta točka in kaj sledi?"
+      d=lambda P: (re(P)-1)**2+(im(P)-r)**2
+      solve(expand(d(A)-d(C)),r)[0]
+  - say: |-
+      Rob imaš. Na kateri strani je območje? Za testno točko vzemi kar **pol**, točko, v kateri je spodaj 0. Tu je to $z=1$. Ko se ji $z$ bliža, gre $f(z)$ poljubno daleč, zato pišemo $f(1)=\infty$.
+
+      Kje leži $z=1$ in kaj sledi?
     pick:
-    - {a: "V notranjosti klina, zato slika sega v $\\infty$", ok: true}
+    - {a: "V notranjosti klina, zato gre slika v $\\infty$", ok: true}
     - {a: "Na robu klina, zato sta sliki premici", why: "Rob je tam, kjer je $y=x$ ali $y=-x$. Pri $z=1$ je $x=1$ in $y=0$."}
-    - {a: "Zunaj klina, zato je slika omejena", why: "Vstavi $x=1$, $y=0$: $-1\\le0\\le1$ drži."}
-    why: "Pol je tu že testna točka: $f(1)=\\infty$."
-  - say: "Kaj je torej slika klina?"
+    - {a: "Zunaj klina, zato slika ne gre v $\\infty$", why: "Vstavi $x=1$, $y=0$: $-1\\le0\\le1$ drži."}
+    why: "Pazi, na risbi je v isti točki tudi slika $f(\\infty)=1$. To sta dve različni stvari, le risba je skupna."
+    more: |-
+      Pol najdeš tako, da spodnji del izenačiš z 0:
+      $$z-1=0\;\Rightarrow\;z=1$$
+      Točka $z=1$ ima $x=1$ in $y=0$. Preveri pogoj za klin:
+      $$-1\le0\le1$$
+      Drži, in nikjer ni enačaja. Točka je torej v notranjosti.
+
+      Poglej eno točko blizu pola, $z=1{,}01$:
+      $$f(1{,}01)=\frac{1{,}01+i}{0{,}01}=101+100i$$
+      To je zelo daleč. Tudi te daljne točke sodijo k sliki klina.
+  - say: "V območju po preslikavi so torej tudi točke, ki so poljubno daleč. Njegov rob sta modra kosa krožnic $K_1$ in $K_2$. Kaj je slika klina?"
     pick:
-    - {a: "Vse zunaj obeh krožnic", ok: true}
-    - {a: "Presek obeh krogov", why: "Presek je omejen, slika pa vsebuje $\\infty$."}
+    - {a: "Vse zunaj obeh krožnic, skupaj z robom", ok: true}
+    - {a: "Presek obeh krogov", why: "Presek je majhen in ne gre nikamor daleč. Slika pa gre v $\\infty$."}
     - {a: "Vse zunaj $K_1$, tudi notranjost $K_2$", why: "Tudi druga krožnica je rob. Zato je območje samo na eni njeni strani, na tisti z $\\infty$."}
-    why: "Torej $|w|\\ge1$ in $|w-(1-i)|\\ge1$. Enako rešiš 2026_3 no. 3: tam je rob samo premica $y=x$, pol je v območju, slika pa je zunaj ene krožnice."
+    why: "Torej $|w|\\ge1$ in $|w-(1-i)|\\ge1$. Na skici nariši obe krožnici, napiši $-i$, $i$, $1$ in $2-i$ ter osenči vse zunaj njiju."
+    more: |-
+      Modra kosa skupaj sta ena sklenjena črta: od $-i$ skozi $i$ do $1$ in nato skozi $2-i$ nazaj do $-i$. Ravnino deli na notranji in zunanji del.
+
+      Slika klina je eden od teh dveh delov. Ker gre v $\infty$, je to zunanji.
+
+      Preveri z navadno točko iz klina, $z=2$:
+      $$f(2)=\frac{2+i}{2-1}=2+i$$
+      Od središča $0$ je oddaljena:
+      $$\sqrt{2^2+1^2}=\sqrt5>1$$
+      Od središča $1-i$ je 1 desno in 2 gor:
+      $$\sqrt{1^2+2^2}=\sqrt5>1$$
+      Res je zunaj obeh.
+
+      Kaj pa črtkana kosa? Vsak leži v notranjosti druge krožnice, zato nista rob.
+  written: |-
+    Lomljena linearna preslikava slika premice in krožnice v premice ali krožnice. Rob klina sta poltraka $y=x$ in $y=-x$ za $x\ge0$. Na vsakem preslikam tri točke. Točki $0$ in $\infty$ sta skupni:
+    $$f(0)=\frac i{-1}=-i$$
+    $$f(\infty)=\lim_{z\to\infty}\frac{z+i}{z-1}=1$$
+    $$f(1+i)=\frac{1+2i}i=2-i$$
+    $$f(1-i)=\frac1{-i}=i$$
+    **Poltrak $y=-x$.** Slike $-i$, $i$ in $1$ niso na isti premici. Vse so od $0$ oddaljene 1, zato je slika lok krožnice
+    $$K_1:\;|w|=1$$
+    od $-i$ skozi $i$ do $1$.
+
+    **Poltrak $y=x$.** Slike $-i$, $2-i$ in $1$ niso na isti premici. Središče je enako oddaljeno od $-i$ in $2-i$, torej je $1+iq$:
+    $$q^2=1+(q+1)^2\;\Rightarrow\;q=-1$$
+    Polmer je razdalja od $1-i$ do $1$, torej 1. Slika je lok krožnice
+    $$K_2:\;|w-(1-i)|=1$$
+    od $-i$ skozi $2-i$ do $1$.
+
+    **Stran.** Pol $z=1$ leži v notranjosti klina, ker je $-1\le0\le1$. Zato je v sliki tudi $\infty$ in območje je zunaj obeh krožnic.
+
+    **Iskano območje je vse zunaj obeh krogov, skupaj z robom:**
+    $$|w|\ge1\quad\text{in}\quad|w-(1-i)|\ge1$$
+    Skica: krožnici $K_1$ in $K_2$ s točkami $-i$, $i$, $1$ in $2-i$, osenčena je zunanjost.
