@@ -3,6 +3,202 @@ title: Kondenzator in tuljava
 goal: Po preklopu stikala izračunaš napetost, tok in energijo ob kateremkoli času.
 page: oe/1-3
 keys: ["^", e]
+start:
+  about: "Na izpitu nekdo v vezju preklopi stikalo in vprašajo te, **kolikšna sta napetost ali tok** malo pozneje. Poskusi najprej s kolesarsko lučko, ki sveti še nekaj časa, ko se ustaviš. Po en majhen korak naenkrat."
+  figure:
+    box: [-2.6, 5.6, -0.8, 6.3]
+    axes: [t, u]
+    slide: {name: s, from: -1, to: 4, start: -0.5, label: "čas t"}
+    note: "Zgoraj je vezje. Spodaj levo je isti kondenzator kot posoda, desno bo graf napetosti. Povleci čas čez 0 in stikalo se sklene."
+    items:
+    - {curve: "(1, t)", t: [5.1, 5.9], look: dark}
+    - {curve: "(1, t)", t: [4.1, 4.9], look: dark}
+    - {curve: "(t, 5.1)", t: [0.65, 1.35], look: main}
+    - {curve: "(t, 4.9)", t: [0.65, 1.35], look: main}
+    - {arrow: "(0, 0)", at: "(1.25, 4.69)", label: "kondenzator"}
+    - {curve: "(t, 5.9)", t: [1, 1.9], look: dark}
+    - {curve: "(1.9+0.7t cos(0.6(0.5-(abs(20s+1)-abs(20s-1))/4)), 5.9+0.7t sin(0.6(0.5-(abs(20s+1)-abs(20s-1))/4)))", t: [0, 1], look: dark}
+    - {point: "(1.9, 5.9)"}
+    - {point: "(2.6, 5.9)"}
+    - {curve: "(t, 5.9)", t: [2.6, 4.2], look: dark}
+    - {curve: "(4.2, t)", t: [5.4, 5.9], look: dark}
+    - {curve: "(4.05+0.15t-0.15abs(t-1)-0.15abs(t-2)+0.15abs(t-3), 6.2-0.4t+0.4abs(t-1)-0.4abs(t-2)-0.4abs(t-3))", t: [0, 4], look: dark}
+    - {curve: "(4.2, t)", t: [4.1, 4.6], look: dark}
+    - {curve: "(t, 4.1)", t: [1, 4.2], look: dark}
+    - {arrow: "(0, 0)", at: "(4.2, 4.69)", label: "lučka"}
+    - {curve: "(-2.2+0.5(abs(t-1)-abs(t-2)+1), 1.7(abs(t-1)+abs(t-2)-1))", t: [0, 3], look: dark}
+    - {curve: "(t, 3e^(-(s+abs(s))/2))", t: [-2.2, -1.2], look: main}
+    - {curve: "(t, 3)", t: [-1.2, 0], look: soft}
+    - {point: "(0, 3)", label: "6 V"}
+    - {area: "(-2.2+0.5(abs(t)-abs(t-1)-abs(t-2)+abs(t-3)), 1.5e^(-(s+abs(s))/2)(abs(t-1)-abs(t-2)+1))", t: [0, 3], after: 1}
+    - {arrow: "(0, 0)", at: "(-2.19, -0.7)", label: "2 F", after: 1}
+    - {arrow: "(0.8e^(-(s+abs(s))/2)(0.5+(abs(20s+1)-abs(20s-1))/4), 0)", at: "(3.15, 5.58)", after: 3}
+    - {arrow: "(0, 0)", at: "(2.55-1000(0.5-(abs(20s+1)-abs(20s-1))/4), 5.29)", label: "i", after: 3}
+    - {curve: "(t, 3-3t)", t: [0, 1], look: dash, after: 6}
+    - {arrow: "(0, 0)", at: "(0.55, -0.7)", label: "20 s", after: 6}
+    - {point: "(1, 1.104)", label: "2,2 V", after: 7}
+    - {curve: "(t, 3)", t: [-1, 0], look: main, after: 8}
+    - {curve: "(t, 3e^(-t))", t: [0, 4], look: main, after: 8}
+    - {curve: "(t, 3e^(-(s+abs(s))/2))", t: [-1.2, "(s+abs(s))/2"], look: soft, after: 8}
+    - {point: "(s, 3e^(-(s+abs(s))/2))", after: 8}
+  steps:
+  - say: |-
+      V lučki je **kondenzator**, to sta dve kovinski plošči, na katerih se nabira naboj. Misli si ga kot posodo za vodo: voda je naboj (v coulombih, C), višina gladine je napetost (v voltih, V).
+
+      Naš kondenzator rabi za vsak volt 2 coulomba. Med vožnjo se napolni do 6 V. Koliko naboja je takrat v njem?
+    line: "\\text{naboj}=@\\ \\mathrm C"
+    answer: "12"
+    hint: "Za 1 V rabi 2 coulomba, za 2 V že 4 coulombe."
+    wrong: {"3": "Za vsak volt rabi 2 coulomba, voltov pa je 6. Množi.", "2": "Toliko rabi za en volt.", "1/3": "Za vsak volt rabi 2 coulomba, voltov pa je 6. Množi."}
+    why: "Koliko coulombov gre na en volt, pove **kapacitivnost** $C$. Enota je **farad** (F), tu je $C=2$ F. Na sliki je naboj zdaj pobarvan: posoda je široka 2 in napolnjena do višine 6."
+    more: |-
+      Širša posoda rabi za isto višino več vode. Pri kondenzatorju je enako: večja kapacitivnost pomeni več naboja za isto napetost.
+
+      $$1\ \mathrm V\;\rightarrow\;2\ \mathrm C$$
+      $$2\ \mathrm V\;\rightarrow\;4\ \mathrm C$$
+      $$6\ \mathrm V\;\rightarrow\;12\ \mathrm C$$
+      V eni vrstici:
+      $$\text{naboj}=C\cdot u=2\cdot6=12\ \mathrm C$$
+      Črka $u$ je napetost kondenzatorja. Pazi na dva podobna znaka: poševni $C$ je kapacitivnost, pokončni $\mathrm C$ za številko je coulomb.
+    check: "integrate(2, (x,0,6))"
+  - say: |-
+      Da naboj spraviš na višino, rabiš energijo. Za en coulomb pri 1 V je to 1 **joule** (J), pri 6 V že 6 joulov.
+
+      Prvi coulombi pridejo v skoraj prazno posodo, zadnji pri 6 V. V povprečju torej pri 3 V. Koliko energije je shranjene, ko je noter vseh 12 coulombov?
+    line: "3\\ \\mathrm V\\cdot\\text{naboj}=@\\ \\mathrm J"
+    answer: "36"
+    hint: "Za vsakega od 12 coulombov povprečno 3 joule."
+    wrong: {"72": "Toliko bi bilo, če bi vsi coulombi prišli pri 6 V. Povprečje je 3 V.", "4": "Za vsak coulomb rabiš povprečno 3 joule. Množi.", "18": "Povprečna napetost je 3 V, coulombov pa je 12, ne 6."}
+    why: "S črkami: $W_C=\\frac12\\,C\\,u^2$, kjer je $W_C$ energija kondenzatorja, $u$ pa njegova napetost. Preveri: $\\frac12\\cdot2\\cdot6^2=36$."
+    more: |-
+      Od kod formula? Naboj je kapacitivnost krat napetost:
+      $$\text{naboj}=C\,u$$
+      Ko posodo polniš, gre gladina enakomerno od 0 do $u$. Povprečna višina je polovica:
+      $$\text{povprečje}=\frac u2$$
+      Energija je povprečna napetost krat naboj:
+      $$W_C=\frac u2\cdot C\,u=\tfrac12\,C\,u^2$$
+      $W$ je oznaka za energijo, mali $C$ pa pove, da je to energija kondenzatorja.
+
+      S številkami:
+      $$W_C=\tfrac12\cdot2\cdot6^2=36\ \mathrm J$$
+      Kvadrat je samo na napetosti, na $C$ ga ni.
+    check: "integrate(2*x, (x,0,6))"
+  - say: |-
+      Ustaviš se in ob času $t=0$ se stikalo **sklene**. Zdaj je pot od zgornje plošče skozi lučko do spodnje povezana, zato kondenzator požene **tok**.
+
+      Lučka ima **upornost** $R=10$ ohmov ($\Omega$): za vsak amper toka rabi 10 voltov. Kolikšen tok $i$ teče prvi trenutek, ko je napetost $u$ še vseh 6 V?
+    line: "i=\\frac uR=@\\ \\mathrm A"
+    answer: "0.6"
+    hint: "10 voltov požene 1 amper. 6 voltov ga požene manj: $\\frac6{10}$."
+    wrong: {"60": "Za en amper rabi lučka 10 V, na voljo pa jih je 6. Deli.", "10/6": "Ulomek je obrnjen. Napetost je zgoraj, upornost spodaj.", "1": "Za 1 A bi rabila 10 V, na voljo pa jih je 6.", "3": "Deliš z upornostjo lučke, 10 Ω, ne s kapacitivnostjo."}
+    why: "To je **Ohmov zakon**. Povleci čas čez 0: stikalo se sklene in pojavi se puščica $i$. Krajša ko je, manjši je tok."
+    more: |-
+      Tok teče samo po sklenjeni poti. Dokler je stikalo odprto, je pot prekinjena in toka ni.
+
+      Ko se stikalo sklene, gre pot takole: zgornja plošča, stikalo, lučka, spodnja plošča.
+
+      Lučka je priključena naravnost na kondenzator, zato ima enako napetost, 6 V. Ohmov zakon:
+      $$i=\frac uR=\frac6{10}=0{,}6\ \mathrm A$$
+    check: "solve(10*x-6, x)[0]"
+  - say: |-
+      Tok odnaša naboj: 0,6 ampera je 0,6 coulomba na sekundo. Zato gladina pada.
+
+      Da pade za 1 volt, morata odteči 2 coulomba. Za koliko voltov na sekundo torej pada v prvem trenutku?
+    line: "\\frac iC=@\\ \\tfrac{\\mathrm V}{\\mathrm s}"
+    answer: "0.3"
+    hint: "Za 1 V mora odteči 2 C, v sekundi pa odteče le 0,6 C. Deli."
+    wrong: {"1.2": "Za en volt morata odteči 2 coulomba, odteče pa jih manj. Zato deliš z 2.", "10/3": "Ulomek je obrnjen: $\\frac{0{,}6}2$.", "0.6": "Toliko coulombov odteče na sekundo. Za vsak volt pa jih rabiš 2.", "-0.3": "Velikost je prava. Vprašanje je, za koliko pada, zato piši brez minusa.", "(0, 6/2)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.6/2."}
+    why: "Kako hitro se napetost spreminja, je njen odvod $u'$, torej $u'=\\frac iC$. Pomnoži s $C$ in dobiš $i=C\\,u'$: **hitreje ko se napetost spreminja, večji je tok**."
+    more: |-
+      Poglej enote. V sekundi odteče 0,6 coulomba, za en volt pa gre 2 coulomba:
+      $$\frac{0{,}6}2=0{,}3$$
+      Gladina torej vsako sekundo pade za 0,3 volta. To velja samo za prvi trenutek. Pozneje je tok manjši in tudi gladina pada počasneje.
+
+      Hitrost spreminjanja je odvod, zato:
+      $$u'=\frac iC$$
+      Množi s $C$:
+      $$i=C\,u'$$
+      Ko se kondenzator prazni, je $u'$ negativen. Minus pove samo, da tok teče iz kondenzatorja in ne vanj. Tu računaš z velikostjo.
+    check: "solve(2*x-Rational(6,10), x)[0]"
+  - say: |-
+      Vrni se za trenutek na vožnjo. Kondenzator je bil takrat priključen na dinamo in je bil že dolgo poln. Napetost je bila ves čas 6 V in se ni spreminjala.
+
+      Kolikšen tok je tekel vanj? Uporabi $i=C\,u'$.
+    line: "i=C\\,u'=@\\ \\mathrm A"
+    answer: "0"
+    hint: "Kar se ne spreminja, ima odvod 0."
+    wrong: {"12": "To je naboj, $C\\cdot u$. V formuli za tok pa je $u'$, torej hitrost spreminjanja.", "0.6": "Toliko teče, ko se prazni. Med vožnjo se napetost ne spreminja.", "2": "To je $C$. Množi ga še s hitrostjo spreminjanja napetosti, ta pa je 0."}
+    why: "Ko se vse umiri, v kondenzator ne teče nič, kot bi bila žica tam prerezana. Rečemo, da je kondenzator **prekinitev**. S tem se začne skoraj vsaka naloga s stikalom."
+    more: |-
+      Napetost je stala pri 6 V. Odvod stalnega števila je 0:
+      $$u'=(6)'=0$$
+      Zato je tok:
+      $$i=C\,u'=2\cdot0=0$$
+      Tudi pri posodi je tako: če gladina stoji, voda ne priteka in ne odteka.
+
+      Pazi na razliko. Napetost **je**, celih 6 V. Ni pa **toka**.
+    check: "2*diff(Integer(6), t)"
+  - say: "Nazaj k lučki, ki se prazni. Na začetku pada napetost za 0,3 V na sekundo. Če bi ves čas padala tako hitro, kdaj bi bil kondenzator prazen?"
+    line: "\\frac{6}{0{,}3}=@\\ \\mathrm s"
+    answer: "20"
+    hint: "Koliko korakov po 0,3 je v 6? Isto kot $\\frac{60}3$."
+    wrong: {"1.8": "To je zmnožek. Zanima te, kolikokrat gre 0,3 v 6.", "2": "Ena ničla manjka: $\\frac6{0{,}3}=\\frac{60}3$."}
+    why: "Točno toliko je tudi $R\\,C=10\\cdot2=20$. Temu času rečemo **časovna konstanta** $\\tau$ (beri »tau«). Na sliki je padanje z začetno hitrostjo črtkano."
+    more: |-
+      Ulomek razširi z 10, da se znebiš vejice:
+      $$\frac6{0{,}3}=\frac{60}3=20\ \mathrm s$$
+      Ali je slučaj, da je to ravno $R\,C$? Ni. Sledi črkam. Tok je
+      $$i=\frac uR,$$
+      hitrost padanja pa
+      $$\frac iC=\frac u{R\,C}.$$
+      Napetost deliš s to hitrostjo in $u$ se pokrajša:
+      $$u:\frac u{R\,C}=R\,C$$
+      Zato vedno velja:
+      $$\tau=R\,C$$
+      Smiselno je: večja posoda (večji $C$) in ožja pot (večji $R$) pomenita, da traja dlje. Ohm krat farad je sekunda.
+    check: "10*2"
+  - say: |-
+      V resnici gre počasneje. Ko gladina pade, je manjši tudi tok, zato pada vse počasneje.
+
+      Izkaže se, da po vsakih 20 sekundah (en $\tau$) ostane približno 37 % prejšnje napetosti. Kolikšna je torej napetost po 20 sekundah?
+    line: "u(20\\ \\mathrm s)=@\\ \\mathrm V"
+    answer: "2.22"
+    also: ["6e^(-1)", "2.2", "2.208"]
+    hint: "37 % od 6 V je $0{,}37\\cdot6$."
+    wrong: {"3.78": "Za toliko je napetost padla. Ostane 37 %.", "0": "Prazen bi bil, če bi ves čas padala enako hitro. V resnici pada vse počasneje.", "222": "37 % je 0,37, ne 37.", "e^(-1)": "To je samo delež. Množi ga z začetno napetostjo 6 V.", "(0, 37*6)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.37.", "(6*0, 37)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.37."}
+    why: "Po 40 sekundah ostane spet 37 % od tega, torej približno 0,8 V. Po petih $\\tau$ ostane manj kot 1 %. Takrat rečemo, da se je vse umirilo."
+    more: |-
+      37 % pomeni 37 stotin:
+      $$0{,}37\cdot6=2{,}22\ \mathrm V$$
+      Še en korak $\tau$:
+      $$0{,}37\cdot2{,}22\approx0{,}8\ \mathrm V$$
+      In tako naprej. Po petih korakih je delež
+      $$0{,}37^5\approx0{,}007,$$
+      torej manj kot 1 %. To na izpitu pomeni »stikalo je že dolgo v tem položaju«.
+
+      Zakaj vedno enak delež? Ker je hitrost padanja odvisna samo od tega, kolikšna je napetost zdaj. Pri polovični napetosti je polovičen tok in tudi padanje je pol počasnejše. Od kod ravno 37 %, pove naslednji korak.
+    check: "6*Rational(37,100)"
+  - say: |-
+      Delež 37 % je $\frac1e=e^{-1}$. Število $e$ je približno 2,718, na kalkulatorju je to tipka eˣ.
+
+      Po 20 s je delež $e^{-1}$, po 40 s je $e^{-2}$. V eksponentu je torej čas, deljen z 20. Zapiši napetost po $t$ sekundah. Eksponent piši v oklepaju, na primer 5e^(-t/3), decimalke pa s piko.
+    line: "u(t)=@\\ \\mathrm V"
+    answer: "6e^(-t/20)"
+    hint: "Začetna napetost krat delež. Delež je $e^{-t/20}$."
+    wrong: {"e^(-t/20)": "To je samo delež. Množi ga z začetno napetostjo 6 V.", "6e^(-20t)": "Čas v eksponentu **deliš** z 20. Pri $t=20$ mora biti v eksponentu $-1$.", "6e^(t/20)": "Manjka minus. Brez njega bi napetost rasla.", "6e^(-t)/20": "Z 20 deliš samo čas v eksponentu, zato rabiš oklepaj: e^(-t/20)."}
+    why: "Splošno: $u(t)=u_0\\,e^{-t/\\tau}$, kjer je $u_0$ začetna napetost. Povleci čas: gladina in pika na grafu padata skupaj. Ko je posoda prazna, je vseh 36 J dobila lučka. Ravno po tem sprašuje prva naloga."
+    more: |-
+      Preveri tri trenutke. Na začetku je eksponent 0 in $e^0=1$:
+      $$u(0)=6\cdot1=6\ \mathrm V$$
+      Po enem $\tau$:
+      $$u(20)=6\cdot e^{-1}=6\cdot0{,}368=2{,}2\ \mathrm V$$
+      Po dveh:
+      $$u(40)=6\cdot e^{-2}=6\cdot0{,}135=0{,}8\ \mathrm V$$
+      Zakaj ravno $e$? Hitrost padanja je $\frac u{R\,C}=\frac u{20}$. Iščeš torej funkcijo, ki ostane pri odvajanju ista, le da dobi spredaj $-\frac1{20}$.
+
+      Odvod od $e^{kt}$ je $k\,e^{kt}$. Tu je $k=-\frac1{20}$, zato ustreza:
+      $$\left(6\,e^{-t/20}\right)'=-\tfrac1{20}\cdot6\,e^{-t/20}$$
+    check: "f=Function('f')\ndsolve(f(t)/10+2*diff(f(t),t), f(t), ics={f(0):6}).rhs"
 tasks:
 - paper: "2025_06_16 no. 4"
   name: Toplota pri praznjenju
@@ -10,7 +206,8 @@ tasks:
     Stikalo je že dolgo v položaju 1, kjer je kondenzator $C$ prek $R_1$ vezan na vir $U_g$. Ob $t=0$ ga prestavimo v položaj 2, kjer je $C$ vezan samo na $R_2$.
     $$U_g=12\ \mathrm{V},\quad R_1=12\ \Omega,\quad R_2=1\ \mathrm{k\Omega},\quad C=1000\ \mathrm{\mu F}$$
     Koliko toplote se sprosti na uporu $R_2$ med prehodnim pojavom, torej dokler se vse ne umiri?
-  idea: "**Kondenzator** je rezervoar energije: vir ga napolni, upor ga izprazni. Zato ni treba loviti toka skozi čas. Dovolj je vedeti, koliko energije je bilo v njem ob preklopu."
+  plain: "V položaju 1 se kondenzator polni iz **vira** (kot iz baterije), v položaju 2 se prazni skozi upor $R_2$, kot prej skozi lučko. Upor se pri tem segreje: koliko joulov **toplote** dobi? **Prehodni pojav** je vse, kar se dogaja od preklopa do takrat, ko se umiri."
+  idea: "Upor dobi natanko toliko energije, kolikor je ima ob preklopu **kondenzator**. Zato ni treba loviti toka skozi čas."
   figure:
     box: [-1, 6.2, -0.5, 7.3]
     axes: [t, u]
@@ -33,7 +230,7 @@ tasks:
     - {curve: "(3.1+0.6t, 5.3)", t: [0, 1], look: dark}
     - {arrow: "(0, 0)", at: "(3.595, 5.145)", label: "C"}
     - {arrow: "(0, -0.9)", at: "(2.85, 5.85)"}
-    - {arrow: "(0, 0)", at: "(2.345, 5.115)", label: "u"}
+    - {arrow: "(0, 0)", at: "(2.22, 5.115)", label: "u"}
     - {curve: "(3.4, t)", t: [4.1, 5.3], look: dark}
     - {curve: "(4.5+0.7t-0.7abs(t-1), 7.15-0.45t-0.45abs(t-1))", t: [0, 2], look: dark}
     - {curve: "(5.05+0.15t-0.15abs(t-1)-0.15abs(t-2)+0.15abs(t-3), 6.6-0.4t+0.4abs(t-1)-0.4abs(t-2)-0.4abs(t-3))", t: [0, 4], look: dark}
@@ -45,64 +242,185 @@ tasks:
     - {curve: "(3.4, 4.1+1.2t)", t: [0, "0.5+0.25(abs(20s+1)-abs(20s-1))"], look: main, after: 3}
     - {curve: "(t, 3)", t: [-1, 0], look: main, after: 2}
     - {point: "(0, 3)", label: "12 V", after: 2}
-    - {curve: "(t, 3e^(-t))", t: [0, 5], look: main, after: 6}
-    - {point: "(s, 3e^(-(s+abs(s))/2))", after: 6}
-    - {area: "(5-abs(t-5), 3e^(-2t))", t: [0, 10], after: 7}
-    - {curve: "(t, 3e^(-2t))", t: [0, 5], look: dash, after: 7}
-    - {arrow: "(0, 0)", at: "(1.045, 0.865)", label: "u", after: 7}
-    - {arrow: "(0, 0)", at: "(-0.075, 0.165)", label: "p", after: 7}
-  final: {answer: "72", line: "Q=@\\ \\mathrm{mJ}"}
+    - {curve: "(t, 3e^(-t))", t: [0, 5], look: main, after: 7}
+    - {point: "(s, 3e^(-(s+abs(s))/2))", after: 7}
+    - {area: "(5-abs(t-5), 3e^(-2t))", t: [0, 10], after: 8}
+    - {curve: "(t, 3e^(-2t))", t: [0, 5], look: dash, after: 8}
+    - {arrow: "(0, 0)", at: "(1.045, 0.865)", label: "u", after: 8}
+    - {arrow: "(0, 0)", at: "(-0.075, 0.165)", label: "p", after: 8}
+  final: {answer: "72", line: "Q=@\\ \\mathrm{mJ}", wrong: {"0.072": "To je prav v joulih. Za milijoule množi s 1000.", "144": "V energiji kondenzatorja je spredaj še polovica.", "6": "Napetost mora biti na kvadrat."}}
   steps:
-  - say: "Stikalo je že dolgo v položaju 1 in nič se več ne spreminja. Kolikšen tok teče skozi $R_1$?"
+  - say: |-
+      Toplota bo prišla iz kondenzatorja, zato najprej rabiš njegovo napetost tik pred preklopom. Stikalo je takrat že dolgo v položaju 1 in nič se več ne spreminja.
+
+      Vir, $R_1$ in kondenzator so en krog, zato skozi vse tri teče isti tok. Kolikšen je?
     pick:
-    - {a: "$\\dfrac{U_g}{R_1}=1\\ \\mathrm{A}$", why: "Tolikšen je samo v prvem trenutku, ko je kondenzator prazen. Ko se polni, tok pojema."}
+    - {a: "$\\dfrac{U_g}{R_1}=1\\ \\mathrm{A}$", why: "Tolikšen je samo prvi trenutek, ko je kondenzator prazen. Ko se polni, tok pojema."}
     - {a: "$0$", ok: true}
-    - {a: "$\\dfrac{U_g}{R_1+R_2}\\approx 12\\ \\mathrm{mA}$", why: "$R_2$ v položaju 1 sploh ni priključen. Sledi žici od stikala navzdol."}
-    why: "Skozi kondenzator teče tok le, dokler se njegova napetost spreminja: $i=C\\,u_C'$. Po dolgem času je zato **prekinitev**."
-  - say: "Kolikšna napetost je torej na kondenzatorju tik pred preklopom?"
+    - {a: "$\\dfrac{U_g}{R_1+R_2}\\approx 12\\ \\mathrm{mA}$", why: "$R_2$ v položaju 1 sploh ni priključen. Na sliki sledi žici od stikala."}
+    why: "Napetost kondenzatorja se ne spreminja več, zato je $i=C\\,u_C'=0$. Kondenzator je **prekinitev**. Oznaka $u_C$ pomeni napetost kondenzatorja, na sliki je to puščica $u$."
+    more: |-
+      Podatek »že dolgo« je v nalogi z razlogom. Pove ti, da je polnjenje končano.
+
+      Tok v kondenzator je:
+      $$i=C\,u_C'$$
+      Napetost stoji, zato je njen odvod 0:
+      $$u_C'=0\;\Rightarrow\;i=0$$
+      Krog je samo eden. Če tok ne teče skozi kondenzator, ne teče niti skozi $R_1$.
+
+      Kako dolgo traja polnjenje? $\tau=R_1C=12\cdot0{,}001=0{,}012$ s. Po petih $\tau$, torej po 0,06 s, je praktično končano.
+  - say: |-
+      Vir potiska z napetostjo $U_g=12$ V. V krogu se ta napetost razdeli: del je na uporu $R_1$, ostanek na kondenzatorju.
+
+      Na uporu je po Ohmovem zakonu napetost $R_1\,i$, tok $i$ pa že poznaš. Koliko ostane kondenzatorju?
     line: "u_C=U_g-R_1\\,i=@\\ \\mathrm{V}"
     answer: "12"
     hint: "Tok je 0, zato je tudi $R_1\\,i=0$."
     wrong: {"0": "Nič je tok, ne napetost. Na $R_1$ ni ničesar, torej vse ostane kondenzatorju.", "6": "Napetost se ne deli na pol. Na $R_1$ je $R_1\\,i$, tok pa je 0."}
+    why: "Kondenzator je poln do napetosti vira. Na sliki je to nova modra črta pri 12 V."
+    more: |-
+      Pravilo, ki ga uporabljaš, je **II. Kirchhoffov zakon**: napetosti v krogu se seštejejo v napetost vira.
+      $$U_g=R_1\,i+u_C$$
+      Izrazi $u_C$:
+      $$u_C=U_g-R_1\,i$$
+      Vstavi:
+      $$u_C=12-12\cdot0=12\ \mathrm V$$
+      Prva dvanajstica je napetost vira, druga upornost $R_1$. Da sta enaki, je naključje.
+
+      Upornost $R_1$ ne vpliva na to, do kod se kondenzator napolni. Vpliva samo na to, kako hitro.
     check: "12-12*0"
-  - say: "Zdaj preklop v položaj 2. Kam gre energija kondenzatorja?"
+  - say: |-
+      Zdaj stikalo prestaviš v položaj 2. Povleci čas čez 0 in poglej, kaj je še povezano s kondenzatorjem.
+
+      Tok teče samo po sklenjeni poti, od ene plošče do druge. Kam gre energija kondenzatorja?
     pick:
-    - {a: "Del na $R_1$, del na $R_2$", why: "Poglej, kaj je po preklopu še v zanki s kondenzatorjem. $R_1$ in vir sta odklopljena."}
+    - {a: "Del na $R_1$, del na $R_2$", why: "Poglej, kaj je po preklopu še v krogu s kondenzatorjem. $R_1$ in vir sta odklopljena."}
     - {a: "Nazaj v vir", why: "Vir po preklopu ni več povezan s kondenzatorjem."}
     - {a: "Vsa v toploto na $R_2$", ok: true}
-    why: "V zanki sta samo še $C$ in $R_2$. Tok teče, dokler kondenzator ni prazen."
-  - say: "Kondenzator s **kapacitivnostjo** $C$, nabit na napetost $u_C$, hrani energijo $\\tfrac12\\,C\\,u_C^2$. Izračunaj jo. Pazi na µF in kvadrat."
-    line: "Q=W_C=\\tfrac12\\,C\\,u_C^2=@\\ \\mathrm{mJ}"
+    why: "V krogu, na sliki je moder, sta samo še $C$ in $R_2$. Tok teče, dokler kondenzator ni prazen."
+    more: |-
+      Začni pri zgornji plošči kondenzatorja in sledi žici. Prideš do stikala, čez položaj 2 do $R_2$ in nazaj do spodnje plošče. To je cel krog.
+
+      $R_1$ in vir visita na odprtem kontaktu 1. Tam pot ni sklenjena, zato skoznju ne teče nič.
+
+      Energija ne more izginiti. Edini del v krogu, ki jo porablja, je $R_2$, zato se na njem segreje z vso energijo, ki je bila v kondenzatorju.
+  - say: |-
+      Koliko je te energije, pove $\frac12\,C\,u_C^2$. Da pride v joulih, rabiš $C$ v faradih.
+
+      Mikro ($\mathrm{\mu}$) pomeni milijoninko. Koliko faradov je 1000 µF?
+    line: "C=1000\\ \\mathrm{\\mu F}=@\\ \\mathrm{F}"
+    answer: "0.001"
+    hint: "$1000$ deli z milijonom: $\\frac{1000}{1\\,000\\,000}$."
+    wrong: {"1": "To so milifaradi. Deli še s 1000.", "1000000000": "Mikro je majhna enota. Deliš, ne množiš.", "0.01": "Preštej ničle: $\\frac{1000}{1\\,000\\,000}=\\frac1{1000}$."}
+    why: "Torej $10^{-3}$ F ali 1 mF."
+    more: |-
+      Predpone, ki jih srečaš pri kondenzatorjih:
+      $$1\ \mathrm{mF}=10^{-3}\ \mathrm F$$
+      $$1\ \mathrm{\mu F}=10^{-6}\ \mathrm F$$
+      $$1\ \mathrm{nF}=10^{-9}\ \mathrm F$$
+      Tu je:
+      $$1000\cdot10^{-6}=10^3\cdot10^{-6}=10^{-3}\ \mathrm F$$
+      Kondenzator iz lučke je imel 2 F, torej dvatisočkrat več. Običajni kondenzatorji so majhni, zato so podatki v µF ali nF.
+    check: "1000*Rational(1,10**6)"
+  - say: |-
+      Zdaj energija. Ker gre vsa v toploto, je to že odgovor. Toploto označimo s $Q$ (z isto črko drugje označujejo tudi naboj).
+
+      Kvadriraj samo napetost. Rezultat v joulih množi s 1000, da dobiš milijoule (mJ).
+    line: "Q=\\tfrac12\\,C\\,u_C^2=@\\ \\mathrm{mJ}"
     answer: "72"
-    hint: "$1000\\ \\mathrm{\\mu F}=10^{-3}\\ \\mathrm{F}$, torej $\\tfrac12\\cdot10^{-3}\\cdot12^2$ joulov. Nato v mJ."
-    wrong: {"144": "Manjka $\\tfrac12$.", "6": "Napetost mora biti na kvadrat.", "0.072": "To je prav v joulih. Vrstica sprašuje po mJ."}
-    why: "To je odgovor. $R_1$ in $R_2$ nista potrebna: večji $R_2$ bi oddal enako toplote, le počasneje."
+    hint: "$\\frac12\\cdot0{,}001\\cdot12^2$ joulov, kjer je $12^2=144$. Nato krat 1000."
+    wrong: {"144": "Manjka $\\frac12$.", "6": "Napetost mora biti na kvadrat.", "0.072": "To je prav v joulih. Vrstica sprašuje po mJ.", "72000": "V milijoulih množiš s 1000 samo enkrat. Kapacitivnost je 0,001 F.", "(0, 144000)": "Decimalna vejica se v računu prebere kot ločilo. Piši s piko: 0.001.", "(0, 72000)": "Decimalna vejica se v računu prebere kot ločilo. Piši s piko."}
+    why: "To je odgovor, enako je v uradni rešitvi. $R_1$ in $R_2$ zanj nista potrebna: večji $R_2$ bi oddal enako toplote, le počasneje."
+    more: |-
+      Formulo imaš od lučke: povprečna napetost krat naboj.
+      $$W_C=\tfrac12\,C\,u_C^2$$
+      Vstavi v osnovnih enotah:
+      $$Q=\tfrac12\cdot0{,}001\cdot12^2$$
+      Najprej kvadrat:
+      $$12^2=144$$
+      Nato polovica in $C$:
+      $$\tfrac12\cdot144=72$$
+      $$72\cdot0{,}001=0{,}072\ \mathrm J$$
+      Joule ima 1000 milijoulov:
+      $$Q=72\ \mathrm{mJ}$$
     check: "integrate((12*exp(-t/(1000*Rational(1,1000))))**2/1000,(t,0,oo))*1000"
-  - say: "Rezultat imaš. Naredi še preizkus s krivuljo, ki jo rabiš v naslednjih nalogah. Kako hitro se $C$ prazni, pove **časovna konstanta**: $C$ krat upor, ki ga $C$ vidi **po** preklopu."
+  - say: |-
+      Rezultat imaš. Zdaj ga preveri po daljši poti, ker jo v naslednjih dveh nalogah rabiš: poglej, kako napetost in moč padata **s časom**.
+
+      Najprej časovna konstanta $\tau=R\,C$. $R$ je upor, skozi katerega se kondenzator prazni **po** preklopu. Kiloohm je 1000 ohmov.
     line: "\\tau=R\\,C=@\\ \\mathrm{s}"
     answer: "1"
-    hint: "V zanki je samo $R_2=1000\\ \\Omega$. $C=10^{-3}\\ \\mathrm{F}$."
-    wrong: {"1.012": "$R_1$ po preklopu ni več v zanki.", "0.012": "To je z $R_1$, torej polnjenje. Zdaj se prazni skozi $R_2$.", "1000": "$C$ daj v farade: $1000\\ \\mathrm{\\mu F}=10^{-3}\\ \\mathrm{F}$."}
+    hint: "V krogu je samo $R_2=1000\\ \\Omega$. $C=0{,}001\\ \\mathrm{F}$."
+    wrong: {"1.012": "$R_1$ po preklopu ni več v krogu.", "0.012": "To je z $R_1$, torej polnjenje. Zdaj se prazni skozi $R_2$.", "1000": "$C$ mora biti v faradih: 0,001 F.", "0.001": "$R_2$ je 1 kΩ, to je 1000 Ω.", "(1000*0, 001)": "Če je to račun $1000\\cdot0{,}001$, ga piši s piko: 1000*0.001. Vejica se v računu prebere kot ločilo."}
+    more: |-
+      Časovna konstanta pove, v kolikšnem času ostane še 37 % napetosti.
+
+      Kateri upor? Vedno tisti, ki je s kondenzatorjem v krogu **zdaj**, po preklopu. To je $R_2$:
+      $$\tau=R_2\,C=1000\cdot0{,}001=1\ \mathrm s$$
+      Polnjenje v položaju 1 je šlo čez $R_1=12\ \Omega$ in je bilo veliko hitrejše, $\tau$ je bil 0,012 s. Polni se torej hitro, prazni pa počasi.
     check: "1000*1000*Rational(1,10**6)"
-  - say: "Kar izzveni proti nič, je začetna vrednost krat $e^{-t/\\tau}$. Zapiši napetost. Čas $t$ je v sekundah, eksponent piši v oklepaju."
+  - say: |-
+      Naboj rabi čas, da odteče, zato je napetost tik po preklopu še vedno 12 V. Naprej pada enako kot pri lučki: začetna napetost krat $e^{-t/\tau}$. Čas $t$ je v sekundah.
+
+      Zapiši napetost. Eksponent piši v oklepaju, na primer 5e^(-t/3).
     line: "u_C(t)=@\\ \\mathrm{V}"
     answer: "12e^(-t)"
-    hint: "Začne pri 12 V, $\\tau=1\\ \\mathrm{s}$. Primer zapisa: 5e^(-t/3)."
-    wrong: {"12(1-e^(-t))": "To je polnjenje: pri $t=0$ da 0. Tvoj kondenzator je takrat poln.", "12e^t": "Brez minusa napetost raste v neskončnost.", "e^(-t)": "Pri $t=0$ mora priti 12 V."}
+    hint: "Začne pri 12 V, $\\tau=1\\ \\mathrm{s}$, zato je $\\frac t\\tau=t$."
+    wrong: {"12(1-e^(-t))": "To je polnjenje: pri $t=0$ da 0. Tvoj kondenzator je takrat poln.", "12e^t": "Brez minusa napetost raste v neskončnost.", "e^(-t)": "Pri $t=0$ mora priti 12 V.", "6e^(-t)": "6 V je imela lučka. Ta kondenzator začne pri 12 V."}
+    why: "Krivulja je zdaj na sliki. Povleci čas in poglej, kako pika drsi po njej navzdol."
+    more: |-
+      Splošna oblika je:
+      $$u_C(t)=u_0\,e^{-t/\tau}$$
+      $u_0$ je napetost ob preklopu. Naboj rabi čas, da odteče, zato je prvi trenutek po preklopu še vedno 12 V.
+
+      Vstavi $u_0=12$ in $\tau=1$:
+      $$u_C(t)=12\,e^{-t/1}=12\,e^{-t}$$
+      Preveri začetek:
+      $$u_C(0)=12\cdot e^0=12\cdot1=12\ \mathrm V$$
+      Preveri eno sekundo pozneje:
+      $$u_C(1)=12\cdot e^{-1}=12\cdot0{,}368=4{,}4\ \mathrm V$$
     check: "f=Function('f')\ndsolve(f(t)/1000+Rational(1,1000)*diff(f(t),t), f(t), ics={f(0):12}).rhs"
-  - say: "Kondenzator in $R_2$ imata isto napetost. Zapiši moč na $R_2$ in ne pozabi kvadrirati tudi eksponentne funkcije."
+  - say: |-
+      **Moč** $p$ pove, koliko joulov na sekundo gre v toploto. Je napetost krat tok, tok skozi upor pa je $\frac{u_C}{R_2}$. Skupaj je to $\frac{u_C^2}{R_2}$.
+
+      Kvadriraj svojo napetost: pri številu dobiš $12^2$, pri potenci se eksponent podvoji, ${(e^{-t})^2=e^{-2t}}$. Nato deli s 1000. Decimalke piši s piko.
     line: "p(t)=\\dfrac{u_C^2}{R_2}=@\\ \\mathrm{W}"
     answer: "0.144e^(-2t)"
     hint: "$\\left(12e^{-t}\\right)^2=144\\,e^{-2t}$. Deli s 1000."
-    wrong: {"0.144e^(-t)": "$\\left(e^{-t}\\right)^2=e^{-2t}$. Moč pada dvakrat hitreje kot napetost.", "0.012e^(-t)": "To je tok $u_C/R_2$. Za moč napetost kvadriraj.", "144e^(-2t)": "Deli še z $R_2=1000\\ \\Omega$."}
-    why: "Toplota je ploščina pod to krivuljo (na sliki črtkana, pobarvana ploščina): $\\int_0^\\infty 0{,}144\\,e^{-2t}\\,dt=0{,}072\\ \\mathrm{J}$. Spet 72 mJ."
+    wrong: {"0.144e^(-t)": "$\\left(e^{-t}\\right)^2=e^{-2t}$. Moč pada dvakrat hitreje kot napetost.", "0.012e^(-t)": "To je tok $u_C/R_2$. Za moč napetost kvadriraj.", "144e^(-2t)": "Deli še z $R_2=1000\\ \\Omega$.", "0.012e^(-2t)": "Kvadriraj tudi število: $12^2=144$.", "(0, 144e^(-2t))": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.144."}
+    why: "Toplota je ploščina pod to krivuljo, na sliki je pobarvana (merilo je drugo kot pri napetosti). Integral od $e^{-2t}$ je $-\\frac12e^{-2t}$: po zelo dolgem času je to 0, na začetku $-\\frac12$. Ostane polovica: $Q=\\int_0^\\infty p\\,dt=\\frac{0{,}144}2=0{,}072\\ \\mathrm{J}$. Spet 72 mJ."
+    more: |-
+      Moč je napetost krat tok. Tok po Ohmovem zakonu je $\frac{u_C}{R_2}$:
+      $$p=u_C\cdot\frac{u_C}{R_2}=\frac{u_C^2}{R_2}$$
+      Kvadriraj vsak faktor posebej:
+      $$\left(12\,e^{-t}\right)^2=12^2\cdot e^{-t}\cdot e^{-t}=144\,e^{-2t}$$
+      Deli s 1000:
+      $$p(t)=0{,}144\,e^{-2t}$$
+      Toplota je vsota moči po vseh kratkih časih, torej integral. Odvod od $e^{-2t}$ je $-2e^{-2t}$, zato v obratno smer deliš z $-2$:
+      $$\int0{,}144\,e^{-2t}\,dt=-0{,}072\,e^{-2t}$$
+      Po zelo dolgem času je $e^{-2t}$ enako 0, na začetku 1:
+      $$Q=0-(-0{,}072)=0{,}072\ \mathrm J$$
+      To je 72 mJ. Obe poti dasta isto, energija kondenzatorja pa je precej krajša.
     check: "expand((12*exp(-t))**2/1000)"
+  written: |-
+    Stikalo je dolgo v položaju 1, zato je polnjenje končano in skozi kondenzator ni toka. Na $R_1$ ni napetosti:
+    $$u_C=U_g-R_1\cdot0=12\ \mathrm V$$
+    Napetost kondenzatorja ne more skočiti, zato je tudi tik po preklopu 12 V.
+
+    V položaju 2 sta v krogu samo $C$ in $R_2$. Kondenzator se v celoti izprazni, vsa njegova energija se na $R_2$ pretvori v toploto:
+    $$Q=W_C=\tfrac12\,C\,u_C^2$$
+    $$Q=\tfrac12\cdot10^{-3}\cdot12^2=0{,}072\ \mathrm J$$
+    Preizkus z močjo na $R_2$, kjer je $\tau=R_2C=1$ s:
+    $$p(t)=\frac{(12\,e^{-t})^2}{1000}=0{,}144\,e^{-2t}\ \mathrm W$$
+    $$Q=\int_0^\infty p\,dt=\frac{0{,}144}2=0{,}072\ \mathrm J$$
+    **Na uporu $R_2$ se sprosti 72 mJ toplote.**
 - paper: "2025_01_23 no. 5"
   name: Tok po odklopu
   ask: |-
     Vir $U_g$, stikalo in $R_1$ so vezani zaporedno. Za njimi sta vzporedno vezana kondenzator $C$ in upor $R_2$. Stikalo je bilo dolgo sklenjeno, ob času 0 ga odklopimo.
     $$U_g=12\ \mathrm{V},\quad R_1=2\ \Omega,\quad R_2=4\ \Omega,\quad C=2\ \mathrm{mF}$$
     Določi tok $i_2$ skozi upor $R_2$ ob $t_1=4\ \mathrm{ms}$ po odklopu stikala.
+  plain: "Dokler je stikalo sklenjeno, vir polni kondenzator in poganja tok skozi $R_2$. Ko ga **odklopimo** (odpremo), vir odpade in tok skozi $R_2$ poganja samo še kondenzator. Kolikšen je 4 tisočinke sekunde pozneje? **Zaporedno** pomeni eden za drugim, **vzporedno** pa drug ob drugem, priključena na isti dve točki."
   idea: "Sprašujejo po toku, ti pa začni pri **napetosti kondenzatorja**. Samo ona ob preklopu ne more skočiti, zato povezuje vezje prej in vezje potem."
   figure:
     box: [-1, 6.4, -0.5, 7.3]
@@ -130,10 +448,10 @@ tasks:
     - {curve: "(3.4+0.6t, 5.3)", t: [0, 1], look: dark}
     - {arrow: "(0, 0)", at: "(3.875, 5.145)", label: "C"}
     - {arrow: "(0, -0.9)", at: "(3.15, 5.85)"}
-    - {arrow: "(0, 0)", at: "(2.645, 5.115)", label: "u"}
+    - {arrow: "(0, 0)", at: "(2.52, 5.115)", label: "u"}
     - {curve: "(3.7, t)", t: [4.1, 5.3], look: dark}
-    - {arrow: "(0, -e^(-(s+abs(s))/4))", at: "(4.55, 5.9)", after: 4}
-    - {arrow: "(0, 0)", at: "(4.445, 5.145)", label: "i₂", after: 4}
+    - {arrow: "(0.95e^(-(s+abs(s))/4), 0)", at: "(3.9, 7.02)", after: 4}
+    - {arrow: "(0, 0)", at: "(4.75, 6.81)", label: "i₂", after: 4}
     - {curve: "(4.45+0.75t-0.75abs(t-1), 7.15-0.45t-0.45abs(t-1))", t: [0, "1+0.5(abs(20s+1)-abs(20s-1))"], look: main, after: 4}
     - {curve: "(3.7, 6.7-1.2t)", t: [0, "0.5+0.25(abs(20s+1)-abs(20s-1))"], look: main, after: 4}
     - {curve: "(4.45+0.75t-0.75abs(t-1), 3.65+0.45t+0.45abs(t-1))", t: [0, "1+0.5(abs(20s+1)-abs(20s-1))"], look: main, after: 4}
@@ -144,58 +462,178 @@ tasks:
     - {point: "(s, 2.8e^(-(s+abs(s))/4))", after: 6}
     - {curve: "(1, t)", t: [0, 1.698], look: dash, after: 7}
     - {point: "(1, 1.698)", label: "4 ms: 4,85 V", after: 7}
-  final: {answer: "2e^(-1/2)", line: "i_2(t_1)=@\\ \\mathrm{A}\\quad(\\text{na 2 decimalki})"}
+  final: {answer: "2e^(-1/2)", also: ["1.2125", "1.214", "1.215", "2*0.6065", "4.852/4"], line: "i_2(t_1)=@\\ \\mathrm{A}\\quad(\\text{na 2 decimalki})", wrong: {"2": "To je tok ob odklopu. Zanima te 4 ms pozneje.", "8e^(-1/2)": "To je še napetost. Deli z upornostjo 4 Ω.", "2e^(-2)": "Ulomek v eksponentu je obrnjen: 4 ms deliš z 8 ms.", "e^(-1/2)": "To je samo delež. Množi ga s tokom ob odklopu, 2 A.", "(4, 85/4)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 4.85/4.", "(2*0, 607)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607.", "(0, 607*2)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607."}}
   steps:
-  - say: "Najprej vezje tik **pred** odklopom, to označimo z $0^-$. Vse je mirno, zato je $C$ prekinitev. Kolikšen tok teče skozi upora?"
-    line: "i_2(0^-)=@\\ \\mathrm{A}"
+  - say: |-
+      Po odklopu poganja tok kondenzator, zato rabiš njegovo napetost. Dobiš jo iz vezja tik **pred** odklopom. Ta trenutek zapišemo $0^-$, malo pred časom 0.
+
+      Vse miruje, zato v kondenzator ne teče nič in ga v mislih odrežeš. Ostane en krog: vir, $R_1$ in $R_2$. Upora sta eden za drugim, zato njuni upornosti sešteješ. Kolikšen tok teče?
+    line: "i_2(0^-)=\\dfrac{U_g}{R_1+R_2}=@\\ \\mathrm{A}"
     answer: "2"
-    hint: "Ostane ena zanka: vir, $R_1$, $R_2$. Upora sta zaporedno."
+    hint: "$\\frac{12}{2+4}$"
     wrong: {"6": "Tok gre tudi skozi $R_2$, ne samo skozi $R_1$.", "3": "Tok gre tudi skozi $R_1$, ne samo skozi $R_2$.", "9": "Upora nista vzporedna. Brez $C$ gre isti tok skozi oba."}
+    more: |-
+      Stikalo je bilo dolgo sklenjeno, zato se napetost kondenzatorja ne spreminja več:
+      $$i_C=C\,u_C'=0$$
+      Veja s kondenzatorjem je prekinitev. Na sliki jo lahko pokriješ s prstom.
+
+      Kar ostane, je en krog. Tok iz vira gre skozi $R_1$ in nato ves skozi $R_2$. Skupna upornost je:
+      $$R_1+R_2=2+4=6\ \Omega$$
+      Ohmov zakon za cel krog:
+      $$i_2(0^-)=\frac{12}6=2\ \mathrm A$$
     check: "solve(-12+2*x+4*x, x)[0]"
-  - say: "$C$ je vzporedno z $R_2$, zato imata isto napetost. Kolikšno?"
-    line: "u_C(0^-)=@\\ \\mathrm{V}"
+  - say: |-
+      Zdaj napetost kondenzatorja. Od njegovih plošč pojdi po žicah v desno: prideš naravnost na oba konca $R_2$. Vezana sta **vzporedno**, zato imata isto napetost.
+
+      Napetost na uporu pa je upornost krat tok.
+    line: "u_C(0^-)=R_2\\,i_2=@\\ \\mathrm{V}"
     answer: "8"
-    hint: "$u=R_2\\,i_2$"
-    wrong: {"12": "To je napetost vira. Del je ostane na $R_1$.", "4": "To je napetost na $R_1$. Kondenzator je ob $R_2$."}
+    hint: "$4\\cdot2$"
+    wrong: {"12": "To je napetost vira. Del je ostane na $R_1$.", "4": "To je napetost na $R_1$. Kondenzator je ob $R_2$.", "0": "Nič je tok v kondenzator, ne njegova napetost."}
+    why: "Kondenzator je torej nabit na 8 V. Na sliki je to nova modra črta."
+    more: |-
+      Na $R_2$ je:
+      $$R_2\,i_2=4\cdot2=8\ \mathrm V$$
+      Na $R_1$ je ostanek:
+      $$R_1\,i_2=2\cdot2=4\ \mathrm V$$
+      Skupaj mora priti napetost vira:
+      $$8+4=12\ \mathrm V$$
+      Drži.
+
+      V prvi nalogi je kondenzator dobil vseh 12 V, ker ob njem ni bilo drugega upora in toka ni bilo. Tu tok teče mimo njega skozi $R_2$, zato se del napetosti porabi že na $R_1$.
     check: "12-2*Rational(12,6)"
-  - say: "Stikalo se odpre. Katera količina je v prvem trenutku potem zanesljivo ista kot prej?"
+  - say: |-
+      Stikalo se odpre. Da greš naprej, rabiš količino, ki je prvi trenutek potem ($0^+$) še ista kot prej. Katera je to?
+
+      Pomisli na posodo: naboj rabi čas, da odteče.
     pick:
     - {a: "Tok skozi vir", why: "Stikalo ga prekine: z 2 A skoči na 0."}
     - {a: "Tok skozi kondenzator", why: "Prej je bil 0, zdaj pa kondenzator poganja tok skozi $R_2$. Torej skoči."}
     - {a: "Napetost kondenzatorja", ok: true}
-    why: "Energija $\\tfrac12Cu_C^2$ ne more izginiti v trenutku. Zato je tudi tik po odklopu $u_C(0^+)=8\\ \\mathrm{V}$."
-  - say: "Poglej, kaj je po odklopu še v zanki s $C$. H kateri napetosti gre torej $u_C$ po zelo dolgem času?"
+    why: "Gladina v posodi se ne spremeni v hipu. Zato je tudi tik po odklopu $u_C(0^+)=8\\ \\mathrm{V}$."
+    more: |-
+      Kondenzator hrani energijo $\frac12\,C\,u_C^2$. Da bi napetost skočila, bi morala energija izginiti v trenutku. To ne gre.
+
+      Enako pove formula:
+      $$i=C\,u_C'$$
+      Skok pomeni neskončno hitro spremembo, torej neskončen tok. Tudi tega ni.
+
+      Tokovi pa lahko skočijo. Tok vira gre z 2 A na 0. Tok kondenzatorja gre z 0 na 2 A, ker mora zdaj brez vira poganjati $R_2$.
+
+      Zato pri kondenzatorju vedno začneš z **napetostjo**.
+  - say: |-
+      Začetek imaš, zdaj še konec. Povleci čas čez 0: vir je odrezan, v krogu ostaneta samo $C$ in $R_2$.
+
+      Kondenzator se prazni skozi upor. Kolikšna je napetost po zelo dolgem času? To zapišemo $u_C(\infty)$.
     line: "u_C(\\infty)=@\\ \\mathrm{V}"
     answer: "0"
     hint: "Vir je odklopljen. $R_2$ ves čas prazni kondenzator."
-    wrong: {"8": "To bi držalo, če bi bila zanka prekinjena. Skozi $R_2$ pa se prazni.", "12": "Vir je za odprtim stikalom in kondenzatorja ne polni več."}
+    wrong: {"8": "To bi držalo, če bi bil krog prekinjen. Skozi $R_2$ pa se prazni.", "12": "Vir je za odprtim stikalom in kondenzatorja ne polni več."}
+    why: "Konec je 0, torej je to navadno praznjenje, kot pri lučki. Moder je krog, po katerem teče tok, puščica nad njim je $i_2$."
+    more: |-
+      Poglej, kaj je še povezano. Levo od kondenzatorja je odprto stikalo, zato tam ne teče nič. Desno je $R_2$.
+
+      Dokler je na kondenzatorju kaj napetosti, teče skozi $R_2$ tok:
+      $$i_2=\frac{u_C}{R_2}$$
+      Ta tok odnaša naboj in napetost pada. Ustavi se šele, ko je tok 0, torej ko je tudi napetost 0.
+
+      Če bi bil v krogu še vir, konec ne bi bil 0. Tak primer je tretja naloga.
     check: "f=Function('f')\nlimit(dsolve(Rational(2,1000)*diff(f(t),t)+f(t)/4, f(t), ics={f(0):8}).rhs, t, oo)"
-  - say: "**Časovna konstanta**: $C$ krat upor, ki ga $C$ vidi pri odprtem stikalu. Računaj v ms."
+  - say: |-
+      Kako hitro gre proti 0, pove časovna konstanta $\tau=R\,C$. Vzemi upor, skozi katerega se kondenzator prazni zdaj, ko je stikalo odprto.
+
+      Ohm krat farad je sekunda, zato je ohm krat milifarad milisekunda (ms).
     line: "\\tau=R\\,C=@\\ \\mathrm{ms}"
     answer: "8"
-    hint: "Ohm krat milifarad je milisekunda."
-    wrong: {"12": "$R_1$ je na odprti strani. Skozenj ne teče nič.", "4": "To je z $R_1$. Poglej, skozi kateri upor se $C$ prazni.", "0.008": "To je prav v sekundah. Vrstica sprašuje po ms."}
+    hint: "V krogu s $C=2$ mF je samo $R_2=4\\ \\Omega$."
+    wrong: {"12": "$R_1$ je na odprti strani. Skozenj ne teče nič.", "4": "To je z $R_1$. Poglej, skozi kateri upor se $C$ prazni.", "0.008": "To je prav v sekundah. Vrstica sprašuje po ms.", "2": "Upornost in kapacitivnost množiš, ne deliš."}
+    more: |-
+      V mislih se postavi na plošči kondenzatorja in poglej, po kateri poti lahko naboj odteče. Levo je odprto stikalo, tam ni poti. Ostane samo $R_2$.
+      $$\tau=R_2\,C=4\cdot2=8\ \mathrm{ms}$$
+      Ista stvar v osnovnih enotah:
+      $$\tau=4\cdot2\cdot10^{-3}=0{,}008\ \mathrm s=8\ \mathrm{ms}$$
+      V milisekundah je udobneje, ker je tudi čas v nalogi v ms.
     check: "4*Rational(2,1000)*1000"
-  - say: "Zapiši praznjenje z 8 V proti 0: začetna vrednost krat $e^{-t/\\tau}$. Čas $t$ je v ms, eksponent piši v oklepaju."
+  - say: |-
+      Zdaj imaš vse za krivuljo praznjenja: začetna vrednost krat $e^{-t/\tau}$.
+
+      Čas $t$ je v ms, enako kot $\tau$. Eksponent piši v oklepaju, decimalke s piko.
     line: "u_C(t)=@\\ \\mathrm{V}"
     answer: "8e^(-t/8)"
-    hint: "Začetna vrednost je 8, $\\tau=8\\ \\mathrm{ms}$."
-    wrong: {"8e^(-8t)": "V eksponentu čas **deliš** s $\\tau$.", "8(1-e^(-t/8))": "To je polnjenje, pri $t=0$ da 0. Začeti mora pri 8 V.", "12e^(-t/8)": "Začne pri napetosti kondenzatorja, ne pri napetosti vira."}
+    hint: "Začetna vrednost je 8 V, $\\tau=8\\ \\mathrm{ms}$."
+    wrong: {"8e^(-8t)": "V eksponentu čas **deliš** s $\\tau$.", "8e^(-125t)": "To je prav, če je $t$ v sekundah. Tu je v ms, zato ga deliš z 8.", "8(1-e^(-t/8))": "To je polnjenje, pri $t=0$ da 0. Začeti mora pri 8 V.", "12e^(-t/8)": "Začne pri napetosti kondenzatorja, ne pri napetosti vira.", "8e^(-t)/8": "Spredaj mora ostati 8, z 8 pa deliš samo čas v eksponentu: e^(-t/8), z oklepajem."}
+    why: "Osmici sta slučajno enaki: prva so volti, druga milisekunde. Krivulja je zdaj na sliki."
+    more: |-
+      Splošna oblika praznjenja:
+      $$u_C(t)=u_0\,e^{-t/\tau}$$
+      Začetek $u_0$ je 8 V, ker napetost ob odklopu ne skoči. Časovna konstanta je 8 ms:
+      $$u_C(t)=8\,e^{-t/8}$$
+      V uradni rešitvi je isto izpeljano z enačbo. Po odklopu gre ves tok iz kondenzatorja v $R_2$:
+      $$C\,u_C'+\frac{u_C}{R_2}=0$$
+      Izrazi odvod:
+      $$u_C'=-\frac{u_C}{R_2C}=-\frac{u_C}8$$
+      Funkcija, ki pri odvajanju dobi spredaj $-\frac18$, je $e^{-t/8}$.
     check: "f=Function('f')\ndsolve(2*diff(f(t),t)+f(t)/4, f(t), ics={f(0):8}).rhs"
-  - say: "Zdaj vprašanje: $i_2=u_C/R_2$ ob $t_1=4\\ \\mathrm{ms}$. Lahko pustiš $e$ ali pa zaokrožiš na dve decimalki."
-    line: "i_2(t_1)=@\\ \\mathrm{A}"
+  - say: |-
+      Naloga sprašuje po trenutku $t_1=4$ ms. Vstavi ga v krivuljo.
+
+      Zapiši z $e$ ali pa izračunaj na dve decimalki. Če vpišeš račun, piši decimalke s **piko**, na primer 5e^(-0.2).
+    line: "u_C(4\\ \\mathrm{ms})=@\\ \\mathrm{V}"
+    answer: "8e^(-1/2)"
+    also: ["4.856", "4.86", "8*0.6065"]
+    hint: "V eksponentu je $-\\frac48=-\\frac12$. Če računaš naprej, je $e^{-1/2}\\approx0{,}607$."
+    wrong: {"8e^(-2)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$, torej $\\frac48$.", "4": "Pol časovne konstante ne pomeni pol napetosti. Na začetku pada hitreje, potem vse počasneje.", "8e^(1/2)": "Manjka minus. Napetost mora biti manjša od 8 V.", "8e^(-4)": "Čas 4 ms deli še s $\\tau=8$ ms.", "e^(-1/2)": "To je samo delež. Množi ga z začetno napetostjo 8 V.", "(8*0, 607)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607.", "(0, 607*8)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607."}
+    why: "To je 4,85 V, na sliki nova pika."
+    more: |-
+      Oba časa sta v milisekundah, zato se enoti pokrajšata:
+      $$\frac{t_1}\tau=\frac48=0{,}5$$
+      S kalkulatorjem:
+      $$e^{-0{,}5}=0{,}607$$
+      Torej je ostalo še 60,7 % napetosti:
+      $$u_C=8\cdot0{,}607=4{,}85\ \mathrm V$$
+      Preveri smisel: po 8 ms bi ostalo 37 %, po 4 ms mora ostati več. Drži.
+    check: "f=Function('f')\ndsolve(2*diff(f(t),t)+f(t)/4, f(t), ics={f(0):8}).rhs.subs(t,4)"
+  - say: |-
+      Ostane tok skozi $R_2$. Upor ima isto napetost kot kondenzator, zato uporabi Ohmov zakon: napetost iz prejšnjega koraka deli z $R_2$.
+
+      Spet lahko pustiš $e$ ali pa zaokrožiš na dve decimalki. Če vpišeš račun, piši decimalke s **piko**.
+    line: "i_2(t_1)=\\dfrac{u_C}{R_2}=@\\ \\mathrm{A}"
     answer: "2e^(-1/2)"
-    also: ["1.2125", "1.214"]
-    hint: "$\\tfrac84\\,e^{-4/8}$"
-    wrong: {"8e^(-1/2)": "To je še napetost. Deli z $R_2=4\\ \\Omega$.", "2e^(-2)": "Ulomek v eksponentu je obrnjen: $t_1/\\tau=4/8$.", "2": "To je tok ob $t=0$. Vstavi še $t_1$."}
-    why: "$2\\cdot0{,}607=1{,}21\\ \\mathrm{A}$"
+    also: ["1.2125", "1.214", "1.215", "2*0.6065", "4.852/4"]
+    hint: "$\\frac84\\,e^{-1/2}$ ali $\\frac{4{,}85}4$"
+    wrong: {"8e^(-1/2)": "To je še napetost. Deli z $R_2=4\\ \\Omega$.", "32e^(-1/2)": "Tok je napetost, **deljena** z upornostjo.", "4e^(-1/2)": "To je z $R_1$. Sprašujejo po toku skozi $R_2=4\\ \\Omega$.", "2": "To je tok ob odklopu. Vzemi napetost ob $t_1$.", "e^(-1/2)": "To je samo delež. Množi ga s tokom ob odklopu, 2 A.", "(4, 85/4)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 4.85/4.", "(2*0, 607)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607.", "(0, 607*2)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607."}
+    why: "To je 1,21 A, enako kot v uradni rešitvi."
+    more: |-
+      Ohmov zakon za $R_2$ ob času $t_1$:
+      $$i_2(t_1)=\frac{u_C(t_1)}{R_2}=\frac{8\,e^{-1/2}}4=2\,e^{-1/2}$$
+      S številkami:
+      $$i_2(t_1)=2\cdot0{,}607=1{,}21\ \mathrm A$$
+      Preveri: ob odklopu je bil tok 2 A, po 4 ms mora biti manjši, a še ne 0.
+
+      Pot si zapomni, ker je vedno ista: napetost prej, kaj ne skoči, konec, $\tau$, krivulja. Šele na koncu izračunaš tisto, po čemer sprašujejo.
     check: "f=Function('f')\ndsolve(2*diff(f(t),t)+f(t)/4, f(t), ics={f(0):8}).rhs.subs(t,4)/4"
+  written: |-
+    **Pred odklopom** je stanje ustaljeno, skozi $C$ ne teče tok. $R_1$ in $R_2$ sta zaporedno:
+    $$i_2(0^-)=\frac{U_g}{R_1+R_2}=\frac{12}6=2\ \mathrm A$$
+    $C$ je vzporedno z $R_2$:
+    $$u_C(0^-)=R_2\,i_2(0^-)=8\ \mathrm V$$
+    **Po odklopu** napetost kondenzatorja ne skoči:
+    $$u_C(0^+)=u_C(0^-)=8\ \mathrm V$$
+    V krogu sta samo še $C$ in $R_2$, zato se kondenzator prazni proti 0:
+    $$u_C(t)=u_C(0^+)\,e^{-t/\tau}=8\,e^{-t/\tau}\ \mathrm V,$$
+    $$\tau=R_2\,C=4\cdot2\cdot10^{-3}=8\ \mathrm{ms}.$$
+    Tok skozi $R_2$:
+    $$i_2(t)=\frac{u_C(t)}{R_2}=2\,e^{-t/\tau}\ \mathrm A$$
+    Ob $t_1=4$ ms:
+    $$i_2(t_1)=2\,e^{-4/8}=2\cdot0{,}607=1{,}21\ \mathrm A$$
+    **Tok skozi $R_2$ je 4 ms po odklopu 1,21 A.**
 - paper: "2026_06_29 no. 5"
   name: Tuljava ob razklenitvi
   ask: |-
     Vir $U_g$, upor $R_1$, upor $R_2$ in tuljava $L$ so vezani v eno zanko. Vzporedno z $R_2$ je stikalo, ki je bilo dolgo sklenjeno. Ob $t=0$ ga razklenemo.
     $$U_g=15\ \mathrm{V},\quad R_1=1\ \mathrm{k\Omega},\quad R_2=5\ \mathrm{k\Omega},\quad L=780\ \mathrm{mH}$$
     Kolikšen je tok $i_L$ skozi tuljavo ob času $t_1=0{,}3\ \mathrm{ms}$?
+  plain: "**Tuljava** je navita žica. Z virom in uporoma je v enem krogu (**zanka**). Stikalo je najprej bližnjica mimo $R_2$. Ko ga **razklenemo** (odpremo), mora tok skozi $R_2$, zato se zmanjša. Kolikšen je 0,3 ms pozneje, ko še pada?"
   idea: "Pri **tuljavi** ne more skočiti **tok**. Rabiš tri številke: kje tok začne, kje konča in kako hitro gre tja. S temi tremi rešiš vsako nalogo s stikalom."
   figure:
     box: [-1, 6.9, -0.5, 7.3]
@@ -222,68 +660,192 @@ tasks:
     - {curve: "(1.6+t, 4.1+0.25abs(sin(10.472t)))", t: [0, 1.2], look: dark}
     - {arrow: "(0, 0)", at: "(1.895, 3.535)", label: "L"}
     - {curve: "(1.25-0.35t+0.35abs(t-1), 3.65+0.45t+0.45abs(t-1))", t: [0, 2], look: dark}
-    - {arrow: "(-0.2-e^(-(s+abs(s))/2.6), 0)", at: "(2.8, 4.75)", after: 1}
-    - {arrow: "(0, 0)", at: "(2.715, 4.495)", label: "i", after: 1}
-    - {curve: "(0.55+0.35t+0.35abs(t-1), 6.25+0.45t-0.45abs(t-1))", t: [0, 2], look: main, after: 1}
-    - {curve: "(t, 6.7)", t: [2.5, 3.7], look: main, after: 1}
-    - {curve: "(t, 4.1)", t: [2.8, 3.7], look: main, after: 1}
-    - {curve: "(1.25-0.35t+0.35abs(t-1), 3.65+0.45t+0.45abs(t-1))", t: [0, 2], look: main, after: 1}
-    - {curve: "(4.45+0.75t-0.75abs(t-1), 7.1-0.4t-0.4abs(t-1))", t: [0, "1-0.5(abs(20s+1)-abs(20s-1))"], look: main, after: 1}
-    - {curve: "(4.45+0.75t-0.75abs(t-1), 3.2+0.9t+0.9abs(t-1))", t: [0, "1-0.5(abs(20s+1)-abs(20s-1))"], look: main, after: 1}
-    - {curve: "(3.7, 6.7-0.9t)", t: [0, "0.5+0.25(abs(20s+1)-abs(20s-1))"], look: main, after: 1}
-    - {curve: "(3.7, 4.1+0.9t)", t: [0, "0.5+0.25(abs(20s+1)-abs(20s-1))"], look: main, after: 1}
-    - {curve: "(t, 3)", t: [-1, 0], look: main, after: 2}
-    - {point: "(0, 3)", label: "15 mA", after: 3}
-    - {curve: "(t, 0.5)", t: [0, 6], look: dash, after: 4}
-    - {arrow: "(0, 0)", at: "(4.895, -0.065)", label: "2,5 mA", after: 4}
-    - {curve: "(t, 0.5+2.5e^(-t/1.3))", t: [0, 6], look: main, after: 6}
-    - {point: "(s, 0.5+2.5e^(-(s+abs(s))/2.6))", after: 6}
-    - {point: "(3, 0.749)", label: "0,3 ms: 3,74 mA", after: 7}
-  final: {answer: "2.5+12.5e^(-0.3/0.13)", line: "i_L(t_1)=@\\ \\mathrm{mA}\\quad(\\text{na 2 decimalki})"}
+    - {arrow: "(-0.2-e^(-(s+abs(s))/2.6), 0)", at: "(2.8, 4.75)", after: 2}
+    - {arrow: "(0, 0)", at: "(2.715, 4.495)", label: "i", after: 2}
+    - {curve: "(0.55+0.35t+0.35abs(t-1), 6.25+0.45t-0.45abs(t-1))", t: [0, 2], look: main, after: 2}
+    - {curve: "(t, 6.7)", t: [2.5, 3.7], look: main, after: 2}
+    - {curve: "(t, 4.1)", t: [2.8, 3.7], look: main, after: 2}
+    - {curve: "(1.25-0.35t+0.35abs(t-1), 3.65+0.45t+0.45abs(t-1))", t: [0, 2], look: main, after: 2}
+    - {curve: "(4.45+0.75t-0.75abs(t-1), 7.1-0.4t-0.4abs(t-1))", t: [0, "1-0.5(abs(20s+1)-abs(20s-1))"], look: main, after: 2}
+    - {curve: "(4.45+0.75t-0.75abs(t-1), 3.2+0.9t+0.9abs(t-1))", t: [0, "1-0.5(abs(20s+1)-abs(20s-1))"], look: main, after: 2}
+    - {curve: "(3.7, 6.7-0.9t)", t: [0, "0.5+0.25(abs(20s+1)-abs(20s-1))"], look: main, after: 2}
+    - {curve: "(3.7, 4.1+0.9t)", t: [0, "0.5+0.25(abs(20s+1)-abs(20s-1))"], look: main, after: 2}
+    - {curve: "(t, 3)", t: [-1, 0], look: main, after: 3}
+    - {point: "(0, 3)", label: "15 mA", after: 4}
+    - {curve: "(t, 0.5)", t: [0, 6], look: dash, after: 5}
+    - {arrow: "(0, 0)", at: "(4.895, -0.065)", label: "2,5 mA", after: 5}
+    - {curve: "(t, 0.5+2.5e^(-t/1.3))", t: [0, 6], look: main, after: 7}
+    - {point: "(s, 0.5+2.5e^(-(s+abs(s))/2.6))", after: 7}
+    - {point: "(3, 0.749)", label: "0,3 ms: 3,74 mA", after: 8}
+  final: {answer: "2.5+12.5e^(-0.3/0.13)", also: ["2.5+1.24", "2.5+12.5*0.0995", "2.5+12.5e^(-2.308)", "2.5+12.5e^(-2.31)", "2.5+12.5e^(-2.3077)", "2.5+1.244"], line: "i_L(t_1)=@\\ \\mathrm{mA}\\quad(\\text{na 2 decimalki})", wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še tok, pri katerem se ustavi.", "15e^(-0.3/0.13)": "Vir ostane v krogu, zato tok ne gre proti 0, ampak proti 2,5 mA.", "15": "To je tok v prvem trenutku. Zanima te 0,3 ms pozneje.", "2.5": "Tja pride tok šele po dolgem času. Po 0,3 ms je še nekoliko večji.", "3.75": "Postopek je prav, vmes pa je preveč zaokroženo. Vzemi 0,0995 namesto 0,1.", "(2, 5+1, 24)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+1.24.", "(2, 5+12, 5*0, 0995)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+12.5*0.0995."}}
   steps:
-  - say: "Pred $t=0$ je stikalo sklenjeno in vse je mirno. Kje teče tok?"
+  - say: |-
+      Tuljavo si misli kot težko kolo, ki se vrti brez trenja. Tok je hitrost vrtenja, napetost je potisk. Potisk rabiš samo, kadar hitrost **spreminjaš**.
+
+      S formulo: $u_L=L\,i'$. Mali $L$ pri $u$ pomeni, da je to napetost tuljave. Odvod $i'$ pove, kako hitro se tok spreminja, $L$ pa, kako težko je kolo (**induktivnost**, enota henry, H). Pred $t=0$ tok že dolgo teče in se ne spreminja. Kolikšna je napetost na tuljavi?
+    line: "u_L=L\\,i'=@\\ \\mathrm{V}"
+    answer: "0"
+    hint: "Tok se ne spreminja, zato je njegov odvod 0."
+    wrong: {"15": "To je napetost vira. Na tuljavi je $L\\,i'$, tok pa se ne spreminja.", "0.78": "To je $L$ v henryjih. Množi ga še z $i'$, ta pa je 0."}
+    why: "Tok teče, napetosti pa ni: tuljava je takrat navadna **žica**. Ravno obratno kot kondenzator, ki je po dolgem času prekinitev."
+    more: |-
+      Tuljava in kondenzator sta kot v zrcalu, tok in napetost zamenjata vlogi.
+      $$\text{kondenzator:}\quad i=C\,u'$$
+      $$\text{tuljava:}\quad u=L\,i'$$
+      Pri kondenzatorju je po dolgem času $u'=0$, zato ni toka. Pri tuljavi je po dolgem času $i'=0$, zato ni napetosti:
+      $$u_L=L\cdot0=0$$
+      Del vezja, po katerem teče tok in na njem ni napetosti, je žica.
+
+      Težko kolo brez trenja se vrti samo naprej. Šele ko ga hočeš pospešiti ali ustaviti, rabiš silo.
+    check: "Rational(780,1000)*diff(Integer(15), t)"
+  - say: |-
+      Začni s tokom pred $t=0$. Namesto tuljave si misli žico. Tudi sklenjeno stikalo je žica, in to mimo $R_2$.
+
+      Če ima tok poleg upora pot brez upora, gre ves po njej. Kje torej teče?
     pick:
     - {a: "Skozi $R_1$, $R_2$ in tuljavo", why: "Sklenjeno stikalo je žica mimo $R_2$. Tok gre po poti brez upora."}
     - {a: "Skozi $R_1$, stikalo in tuljavo", ok: true}
-    - {a: "Nikjer, ker tuljava toka ne prepušča", why: "To velja za kondenzator. Tuljava se upira samo **spremembi** toka."}
-    why: "Napetost na tuljavi je $u_L=L\\,i_L'$, kjer je $L$ njena **induktivnost**. Ko se tok ne spreminja, je ta napetost 0, zato je tuljava navadna **žica**."
-  - say: "Kolikšen je ta tok? Volt deljeno s kiloohmom da miliamper."
+    - {a: "Nikjer, ker tuljava toka ne prepušča", why: "To velja za kondenzator po dolgem času. Tuljava se upira samo **spremembi** toka."}
+    why: "Rečemo, da stikalo $R_2$ **kratko sklene**. Na sliki je pot toka zdaj modra. Čas naj bo pred 0, da je stikalo še sklenjeno."
+    more: |-
+      Zakaj skozi $R_2$ ne teče nič? Stikalo in $R_2$ sta priključena na isti dve točki, zato imata isto napetost.
+
+      Sklenjeno stikalo je žica brez upornosti, torej je na njem napetost 0. Zato je 0 tudi na $R_2$ in po Ohmovem zakonu:
+      $$i=\frac0{R_2}=0$$
+      Na sliki lahko $R_2$ prečrtaš. Ostane en krog: vir, $R_1$, stikalo, tuljava in nazaj v vir.
+  - say: |-
+      V tem krogu je samo en upor, $R_1$. Kolikšen tok teče? Označi ga z $I_0$, mala ničla pomeni »na začetku«.
+
+      Če volte deliš s kiloohmi, dobiš miliampere (mA).
     line: "I_0=@\\ \\mathrm{mA}"
     answer: "15"
-    hint: "V zanki šteje samo $R_1=1\\ \\mathrm{k\\Omega}$."
-    wrong: {"2.5": "$R_2$ je premoščen s stikalom, zato ga zdaj ne šteješ.", "3": "To je z $R_2$. Tok gre skozi $R_1$.", "0.015": "To je prav v amperih. Vrstica sprašuje po mA."}
+    hint: "Ohmov zakon: $\\frac{U_g}{R_1}$, kjer je $R_1=1\\ \\mathrm{k\\Omega}$."
+    wrong: {"2.5": "Tok gre mimo $R_2$ po stikalu, zato ga zdaj ne šteješ.", "3": "To je z $R_2$. Tok gre skozi $R_1$.", "0.015": "To je prav v amperih. Vrstica sprašuje po mA."}
+    why: "Na sliki je to nova modra črta levo od časa 0."
+    more: |-
+      Tuljava je žica, stikalo je žica, na njiju ni napetosti. Vseh 15 V je na $R_1$:
+      $$I_0=\frac{U_g}{R_1}=\frac{15\ \mathrm V}{1\ \mathrm{k\Omega}}=15\ \mathrm{mA}$$
+      V osnovnih enotah:
+      $$I_0=\frac{15}{1000}=0{,}015\ \mathrm A$$
+      Kilo v imenovalcu (krat 1000) da mili v rezultatu (deljeno s 1000). Zato V in kΩ vedno data mA.
     check: "Rational(15,1000)*1000"
-  - say: "Stikalo se razklene. Kolikšen je tok tuljave v prvem trenutku potem?"
+  - say: |-
+      Ob $t=0$ se stikalo razklene in bližnjice ni več. Težkega kolesa ne ustaviš v hipu, zato tudi tok v tuljavi ne more skočiti.
+
+      Kolikšen je torej prvi trenutek po razklenitvi ($0^+$)?
     line: "i_L(0^+)=@\\ \\mathrm{mA}"
     answer: "15"
-    hint: "Katera količina pri tuljavi ne more skočiti?"
-    wrong: {"0": "Prekinjen je samo obvod. Tok ima še vedno pot skozi $R_2$, v tuljavi pa ne skoči.", "2.5": "Tja bo tok šele prišel. V prvem trenutku se še ni mogel spremeniti."}
-    why: "Energija $\\tfrac12Li_L^2$ ne more izginiti v trenutku. Zato pa skoči napetost: na $R_2$ z 0 na $5\\ \\mathrm{k\\Omega}\\cdot15\\ \\mathrm{mA}=75\\ \\mathrm{V}$."
+    hint: "Tak, kot je bil trenutek prej."
+    wrong: {"0": "Prekinjena je samo bližnjica. Tok ima še vedno pot skozi $R_2$, v tuljavi pa ne skoči.", "2.5": "Tja bo tok šele prišel. V prvem trenutku se še ni mogel spremeniti."}
+    why: "To je prva od treh številk: **začetek**. Pri kondenzatorju ne skoči napetost, pri tuljavi ne skoči tok."
+    more: |-
+      V tuljavi je shranjena energija, podobno kot v vrtečem se kolesu:
+      $$W_L=\tfrac12\,L\,i_L^2$$
+      Energija ne more izginiti v trenutku, zato tok ne more skočiti.
+
+      Skoči pa nekaj drugega. Ves tok 15 mA mora zdaj skozi $R_2$, zato se na njem v hipu pojavi napetost:
+      $$5\ \mathrm{k\Omega}\cdot15\ \mathrm{mA}=75\ \mathrm V$$
+      To je petkrat več, kot daje vir. Od kod? Od tuljave, ki potiska tok naprej. Zato na stikalih ob tuljavah preskakujejo iskre.
     check: "Rational(15,1000)*1000"
-  - say: "In zelo dolgo po razklenitvi, ko je tuljava spet žica?"
+  - say: |-
+      Druga številka je **konec**. Po zelo dolgem času se tok spet ne spreminja in tuljava je spet žica.
+
+      Stikalo je odprto, zato mora tok skozi oba upora, enega za drugim. Kolikšen je $I_\infty$, torej tok po zelo dolgem času?
     line: "I_\\infty=@\\ \\mathrm{mA}"
     answer: "2.5"
-    hint: "Zdaj sta v zanki oba upora, zaporedno."
-    wrong: {"0": "Vir je še vedno v zanki in poganja tok. Ne izzveni do nič.", "3": "Pozabljen je $R_1$. Upora sta zaporedno.", "15": "Stikalo je odprto, zato šteje tudi $R_2$."}
+    hint: "Upornosti seštej: $\\frac{15}{1+5}$."
+    wrong: {"0": "Vir je še vedno v krogu in poganja tok. Ne izzveni do nič.", "3": "Manjka $R_1$. Upora sta eden za drugim, zato ju seštej.", "15": "Stikalo je odprto, zato šteje tudi $R_2$.", "18": "Upora nista vzporedna. Isti tok gre skozi oba, zato upornosti sešteješ."}
+    why: "Na sliki je to črtkana črta. Tok bo padel s 15 mA proti njej, ne proti nič."
+    more: |-
+      Oznaka $I_\infty$ pomeni »tok po zelo dolgem času«.
+
+      Upora sta v istem krogu eden za drugim, zato:
+      $$R_1+R_2=1+5=6\ \mathrm{k\Omega}$$
+      Na tuljavi ni napetosti, vseh 15 V je na uporih:
+      $$I_\infty=\frac{15}6=2{,}5\ \mathrm{mA}$$
+      V drugi nalogi je bil konec 0, ker je stikalo odrezalo vir. Tu vir ostane v krogu. Vedno preveri, ali je še priključen.
     check: "solve(-15+(1+5)*x, x)[0]"
-  - say: "**Časovna konstanta** tuljave je $L$ **deljeno** z uporom, ki ga tuljava vidi po razklenitvi. Vir si pri tem misli kot žico."
+  - say: |-
+      Tretja številka je **kako hitro**. Težje kolo (večji $L$) se ustavlja dlje. Trenja nima, zavirata ga upora v krogu: večja ko je upornost $R$, močneje zavirata. Zato pri tuljavi $L$ **deliš** z $R$.
+
+      $R$ je vsa upornost na poti toka po razklenitvi. Henry, deljen s kiloohmom, da milisekunde. $L$ je 0,78 H.
     line: "\\tau=\\dfrac{L}{R}=@\\ \\mathrm{ms}"
     answer: "0.13"
-    hint: "$\\dfrac{0{,}78\\ \\mathrm{H}}{6000\\ \\Omega}$ da sekunde. Množi s 1000."
-    wrong: {"0.78": "To je samo z $R_1$. Po razklenitvi je v zanki tudi $R_2$.", "4680": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "130": "To so mikrosekunde. Deli s 1000."}
+    hint: "Tok gre skozi $R_1$ in $R_2$, skupaj 6 kΩ: $\\frac{0{,}78}6$."
+    wrong: {"0.78": "To je samo z $R_1$. Po razklenitvi je v krogu tudi $R_2$.", "0.156": "To je samo z $R_2$. V krogu je tudi $R_1$.", "4680": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "4.68": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "130": "To so mikrosekunde. Deli s 1000.", "0.00013": "To je prav v sekundah. Vrstica sprašuje po ms.", "(0, 78/6)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.78/6."}
+    why: "Večji $R$ pri tuljavi torej pospeši, pri kondenzatorju upočasni."
+    more: |-
+      Kateri $R$? Pojdi po krogu od enega konca tuljave do drugega: skozi vir, $R_1$ in $R_2$. Vir nima upornosti, zato ga šteješ kot žico:
+      $$R=R_1+R_2=6\ \mathrm{k\Omega}=6000\ \Omega$$
+      Mili je tisočina:
+      $$L=780\ \mathrm{mH}=0{,}78\ \mathrm H$$
+      Deli:
+      $$\tau=\frac{0{,}78}{6000}=0{,}00013\ \mathrm s=0{,}13\ \mathrm{ms}$$
+      Od kod $\frac LR$? Napetosti v krogu se seštejejo v napetost vira:
+      $$R\,i+L\,i'=U_g$$
+      Označi z $x$, koliko je tok nad končnim $\frac{U_g}R$. Ostane:
+      $$L\,x'=-R\,x\;\Rightarrow\;x'=-\frac RL\,x$$
+      Pri kondenzatorju je bilo spredaj $-\frac1{RC}$ in $\tau=RC$. Tu je spredaj $-\frac RL$, zato je $\tau=\frac LR$.
     check: "Rational(780,1000)/(1000+5000)*1000"
-  - say: "Vsaka taka količina gre od začetne vrednosti $x_0$ h končni $x_\\infty$ po isti krivulji: $x(t)=x_\\infty+(x_0-x_\\infty)\\,e^{-t/\\tau}$. Vstavi svoje tri številke. Čas je v ms, decimalke piši s piko, eksponent v oklepaju."
+  - say: |-
+      Sestavi krivuljo. Na koncu ostane 2,5 mA. Na začetku je toka preveč, in to za $15-2{,}5=12{,}5$ mA. Ta presežek izginja enako kot napetost pri praznjenju: množiš ga z $e^{-t/\tau}$.
+
+      Tok je torej konec **plus** presežek krat $e^{-t/\tau}$. Čas je v ms, decimalke piši s **piko**, eksponent v oklepaju.
     line: "i_L(t)=@\\ \\mathrm{mA}"
     answer: "2.5+12.5e^(-t/0.13)"
-    also: ["2.5+12.5e^(-7.69t)", "2.5+12.5e^(-7.7t)"]
-    hint: "$x_0-x_\\infty=15-2{,}5$"
-    wrong: {"15e^(-t/0.13)": "Ta gre proti 0. Tok se mora ustaviti pri 2,5 mA.", "2.5+15e^(-t/0.13)": "Pri $t=0$ da 17,5 mA. Pred $e$ pride razlika $15-2{,}5$.", "15-12.5e^(-t/0.13)": "Začetek in konec sta zamenjana. Pri $t=0$ mora priti 15."}
-    why: "Hiter preizkus: pri $t=0$ da 15, pri velikem $t$ da 2,5."
+    also: ["2.5+12.5e^(-7.69t)", "2.5+12.5e^(-7.7t)", "2.5+12.5e^(-7.692t)", "2.5+12.5e^(-7.6923t)"]
+    hint: "Vse decimalke piši s piko, tudi v eksponentu: najprej 2.5, nato + 12.5 krat e na (-t/0.13)."
+    wrong: {"15e^(-t/0.13)": "Ta gre proti 0. Tok se mora ustaviti pri 2,5 mA.", "2.5+15e^(-t/0.13)": "Pri $t=0$ da 17,5 mA. Pred $e$ pride razlika $15-2{,}5$.", "15-12.5e^(-t/0.13)": "Začetek in konec sta zamenjana. Pri $t=0$ mora priti 15.", "12.5e^(-t/0.13)": "To je samo presežek. Prištej še 2,5 mA, pri katerih se tok ustavi.", "2.5+12.5e^(-0.13t)": "V eksponentu čas **deliš** s $\\tau$.", "(2, 5+12, 5e^(-t/0.13))": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5 in 12.5."}
+    why: "Splošno: $x(t)=x_\\infty+(x_0-x_\\infty)\\,e^{-t/\\tau}$. Črka $x$ je napetost kondenzatorja ali tok tuljave. Ta vrstica reši **vsako** nalogo s stikalom, zato si jo zapomni."
+    more: |-
+      Preveri, da se krivulja ujema z začetkom. Pri $t=0$ je $e^0=1$:
+      $$2{,}5+12{,}5\cdot1=15\ \mathrm{mA}$$
+      In s koncem. Po zelo dolgem času je $e^{-t/\tau}$ skoraj 0:
+      $$2{,}5+12{,}5\cdot0=2{,}5\ \mathrm{mA}$$
+      Oboje drži.
+
+      Splošna formula ima tri številke:
+      $$x(t)=x_\infty+(x_0-x_\infty)\,e^{-t/\tau}$$
+      Tu je $x_0=15$ začetek, $x_\infty=2{,}5$ konec in $\tau=0{,}13$.
+
+      Preizkusi jo na drugi nalogi: začetek 8, konec 0, $\tau=8$.
+      $$0+(8-0)\,e^{-t/8}=8\,e^{-t/8}$$
+      Točno to je bilo tam. Praznjenje je samo poseben primer s koncem 0.
     check: "f=Function('f')\ndsolve(Rational(78,100)*diff(f(t),t)+6*f(t)-15, f(t), ics={f(0):15}).rhs"
-  - say: "Vstavi $t_1=0{,}3\\ \\mathrm{ms}$ in zaokroži na dve decimalki."
+  - say: |-
+      Ostane še trenutek iz naloge, $t_1=0{,}3$ ms. Vstavi ga namesto $t$ in izračunaj na dve decimalki.
+
+      Najprej izračunaj eksponent, nato $e$ na ta eksponent, šele potem množi in prištej. Če vpišeš račun, piši decimalke s **piko**.
     line: "i_L(t_1)=@\\ \\mathrm{mA}"
     answer: "2.5+12.5e^(-0.3/0.13)"
-    hint: "$e^{-0{,}3/0{,}13}=e^{-2{,}308}\\approx0{,}0995$"
-    wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še 2,5.", "2.5+12.5e^(-0.13/0.3)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$.", "15e^(-0.3/0.13)": "Tok ne gre proti 0, ampak proti 2,5 mA."}
-    why: "$2{,}5+1{,}24=3{,}74\\ \\mathrm{mA}$"
+    also: ["2.5+1.24", "2.5+12.5*0.0995", "2.5+12.5e^(-2.308)", "2.5+12.5e^(-2.31)", "2.5+12.5e^(-2.3077)", "2.5+1.244"]
+    hint: "$e^{-0{,}3/0{,}13}=e^{-2{,}308}\\approx0{,}0995$. To množi z 12,5 in prištej 2,5."
+    wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še 2,5.", "2.5+12.5e^(-0.13/0.3)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$.", "15e^(-0.3/0.13)": "Tok ne gre proti 0, ampak proti 2,5 mA.", "3.75": "Postopek je prav, le $e^{-2{,}308}$ je preveč zaokrožen. Vzemi 0,0995.", "(2, 5+1, 24)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+1.24.", "(2, 5+12, 5*0, 0995)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+12.5*0.0995."}
+    why: "$2{,}5+1{,}24=3{,}74\\ \\mathrm{mA}$, enako kot v uradni rešitvi. Na sliki je to nova pika."
+    more: |-
+      Eksponent, oba časa sta v ms:
+      $$\frac{t_1}\tau=\frac{0{,}3}{0{,}13}=2{,}308$$
+      Na kalkulatorju s tipko eˣ:
+      $$e^{-2{,}308}=0{,}0995$$
+      Od presežka je ostala približno desetina:
+      $$12{,}5\cdot0{,}0995=1{,}24\ \mathrm{mA}$$
+      Prištej konec:
+      $$i_L(t_1)=2{,}5+1{,}24=3{,}74\ \mathrm{mA}$$
+      Preveri: rezultat mora biti med 2,5 in 15, in ker sta minila že več kot dva $\tau$, bližje 2,5. Drži.
     check: "f=Function('f')\ndsolve(Rational(78,100)*diff(f(t),t)+6*f(t)-15, f(t), ics={f(0):15}).rhs.subs(t,Rational(3,10))"
+  written: |-
+    Tok $i_L(t)$ določajo začetna vrednost, končna vrednost in časovna konstanta.
+
+    **Začetna vrednost.** Pred razklenitvijo stikalo kratko sklene $R_2$, tuljava je v ustaljenem stanju žica. Tok tuljave ne more skočiti:
+    $$I_0=i_L(0^+)=i_L(0^-)=\frac{U_g}{R_1}$$
+    $$I_0=\frac{15\ \mathrm V}{1\ \mathrm{k\Omega}}=15\ \mathrm{mA}$$
+    **Končna vrednost.** Stikalo je odprto, $R_1$ in $R_2$ sta zaporedno:
+    $$I_\infty=\frac{U_g}{R_1+R_2}=\frac{15\ \mathrm V}{6\ \mathrm{k\Omega}}=2{,}5\ \mathrm{mA}$$
+    **Časovna konstanta:**
+    $$\tau=\frac L{R_1+R_2}=\frac{0{,}78}{6000}=0{,}13\ \mathrm{ms}$$
+    **Tok tuljave:**
+    $$i_L(t)=I_\infty+(I_0-I_\infty)\,e^{-t/\tau}$$
+    $$i_L(t)=2{,}5+12{,}5\,e^{-t/\tau}\ \mathrm{mA}$$
+    Ob $t_1=0{,}3$ ms:
+    $$i_L(t_1)=2{,}5+12{,}5\,e^{-0{,}3/0{,}13}=3{,}74\ \mathrm{mA}$$
+    **Tok skozi tuljavo je ob $t_1$ enak 3,74 mA.**
