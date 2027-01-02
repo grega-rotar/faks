@@ -3,6 +3,208 @@ title: Kompleksni integrali
 goal: Izračunaš kompleksni integral po paraboli in po krožnici.
 page: mat/3-3
 keys: [i, pi, e, ^]
+start:
+  about: "Na izpitu skoraj vsako leto dobiš integral, v katerem je namesto $x$ črka $z$, **pot pa gre po ravnini**. Poskusi najprej z nalogo z izpita 2021, po en majhen korak naenkrat."
+  figure:
+    box: [-2.6, 1.9, -2.3, 2.5]
+    axes: [Re, Im]
+    slide: {name: s, from: 0, to: 3, start: 1.5, label: "prehojena pot"}
+    items:
+    - {curve: "(t, -t)", t: [1, -2], look: soft}
+    - {point: "(1, -1)", label: A}
+    - {point: "(-2, 2)", label: B}
+    - {point: "(1, 1)", label: "1+i", after: 2}
+    - {arrow: "(-1, 1)", at: "(1, -1)", after: 2}
+    - {point: "(1-s, s-1)", label: z, after: 4}
+    - {curve: "(t, t)", t: [1, -2], look: dash, after: 5}
+    - {point: "(1-s, 1-s)", label: z̄, side: left, after: 5}
+    - {curve: "(t, -t)", t: [1, "1-s"], look: main, after: 7}
+    - {arrow: "(-0.6, 0.6)", at: "(1-s, s-1)", label: dz, after: 7}
+  steps:
+  - say: |-
+      Število $i$ je novo število, za katero velja $i\cdot i=-1$. Z njim pišemo točke: $3+2i$ je točka, ki je 3 desno in 2 gor.
+
+      Pot na sliki se začne v točki $A$. Ta je 1 desno in 1 **dol**. Katero število $z$ je to?
+    line: "z=@"
+    answer: "1-i"
+    hint: "Korake desno napiši brez $i$, korake gor ob $i$. Dol pomeni minus. Namesto $1i$ piši samo $i$."
+    wrong: {"1+i": "Ta točka je 1 gor. $A$ je 1 dol, zato je pred $i$ minus.", "-1+i": "Zamenjano: desno je plus, dol je minus.", "(1, -1)": "Točka je prava. Zapiši jo še kot eno število, z $i$."}
+    why: "Splošno je $z=x+iy$: $x$ desno, $y$ gor. Takemu številu se reče **kompleksno število**. Osi na sliki sta zato Re (del brez $i$) in Im (del ob $i$)."
+    more: |-
+      Navadna števila ležijo na premici. Kompleksna ležijo v ravnini, zato vsako opišeš z dvema koordinatama:
+      $$z=x+iy$$
+      $x$ pove, koliko greš desno. Če je negativen, greš levo.
+
+      $y$ pove, koliko greš gor. Če je negativen, greš dol.
+
+      Točka $A$ je 1 desno in 1 dol:
+      $$x=1,\qquad y=-1$$
+      $$z=1+i\cdot(-1)=1-i$$
+      Zakaj $i\cdot i=-1$? Nobeno navadno število, pomnoženo samo s sabo, ne da $-1$. Zato so za to uvedli novo črko. Drugače z njo računaš kot z vsakim drugim številom.
+    check: |-
+      p, q = 1, -1
+      p+I*q
+  - say: |-
+      V nalogi je nad $z$ črtica: $\bar z$. Pomeni zrcalno točko čez vodoravno os. Kar je desno, ostane, gor in dol pa se zamenjata. Iz $3+2i$ nastane $3-2i$.
+
+      Kaj nastane iz $A=1-i$?
+    line: "\\bar z=@"
+    answer: "1+i"
+    hint: "Enka ostane. Obrni samo predznak pred $i$."
+    wrong: {"1-i": "To je še vedno $z$. Predznak pred $i$ se mora obrniti.", "-1+i": "Obrne se samo del ob $i$. Enka brez $i$ ostane, kot je.", "-1-i": "Ravno obratno: enka ostane, obrne se del ob $i$."}
+    why: "Na sliki je nova točka $1+i$, ravno nad $A$. Iz $A$ gre zdaj tudi puščica, to je prvi korak po poti. $\\bar z$ beremo »z konjugirano«."
+    more: |-
+      Predstavljaj si, da je vodoravna os gladina vode. Točka $A$ je 1 pod gladino, njena slika v vodi je 1 nad njo.
+
+      Desno se nič ne premakne:
+      $$x=1$$
+      Višina dobi nasprotni predznak:
+      $$y=-1\;\longrightarrow\;y=1$$
+      Skupaj:
+      $$\bar z=1+1\cdot i=1+i$$
+      Splošno torej velja:
+      $$z=x+iy\;\longrightarrow\;\bar z=x-iy$$
+    check: "conjugate(1-I)"
+  - say: |-
+      Naloga je $\int_C\bar z\,dz$, pri čemer je $C$ pot od $A$ do $B$. Pomeni: pot razreži na korake, pri vsakem množi $\bar z$ s korakom in vse seštej. Korak se imenuje $dz$.
+
+      Puščica na sliki je korak 1 levo in 1 gor, torej $-1+i$. V $A$ je $\bar z=1+i$. Zmnoži vsak člen z vsakim in uporabi $i\cdot i=-1$.
+    line: "(1+i)(-1+i)=@"
+    answer: "-2"
+    hint: "$-1+i-i+i\\cdot i$. Srednja člena se izničita."
+    wrong: {"0": "Zadnji zmnožek je $i\\cdot i=-1$, ne $+1$.", "-2+2i": "Srednja člena sta $+i$ in $-i$, zato se izničita.", "-1+i": "To je samo korak. Zmnoži ga z $1+i$."}
+    why: "Toliko prispeva en korak. Vendar je predolg, saj se $\\bar z$ med njim spremeni. Koraki morajo biti zelo kratki, zato rabiš formulo za vsako točko na poti."
+    more: |-
+      Navaden integral $\int f(x)\,dx$ sešteva »vrednost krat kratek korak«. Tu je enako, le da greš po ravnini in so koraki puščice.
+
+      Tudi puščico zapišeš s številom. 1 levo je $-1$, 1 gor je $+i$:
+      $$-1+i$$
+      Zmnoži vsak člen z vsakim:
+      $$1\cdot(-1)=-1$$
+      $$1\cdot i=i$$
+      $$i\cdot(-1)=-i$$
+      $$i\cdot i=-1$$
+      Seštej:
+      $$-1+i-i-1=-2$$
+    check: "expand((1+I)*(-1+I))"
+  - say: |-
+      Pot je ravna: od $A$ (1 desno, 1 dol) do $B$ (2 levo, 2 gor). Povsod je višina enaka $x$ z obrnjenim predznakom: $y=-x$.
+
+      Vse na poti želiš izraziti z eno črko. Po navadi je to $t$, zato vzemi $x=t$. Potem je $y=-t$. Oboje vstavi v $z=x+iy$.
+    line: "z(t)=@"
+    answer: "t-i t"
+    hint: "Namesto $y$ piše $-t$, pred njim pa ostane $i$."
+    wrong: {"t+i t": "Ta točka je gor, ko je $x$ desno. Na naši poti je $y=-t$.", "-t+i t": "Zamenjano: $x=t$ in $y=-t$.", "0": "Manjka $i$ pred višino: $z=x+iy$."}
+    why: "Preveri pri $t=1$: $z=1-i$, to je $A$. Ena formula zdaj opiše celo pot, temu se reče **parametrizacija**. Povleci drsnik in točka $z$ gre od $A$ do $B$."
+    more: |-
+      Zapis $z(t)$ beri kot »v kateri točki si pri tem $t$«.
+
+      Od kod $y=-x$? Poglej obe krajišči:
+      $$A:\;x=1,\;y=-1$$
+      $$B:\;x=-2,\;y=2$$
+      Obakrat je $y$ nasproten od $x$. Pot je ravna, zato velja to tudi vmes.
+
+      Zdaj vstavi $x=t$ in $y=-t$:
+      $$z=x+iy=t+i\cdot(-t)=t-it$$
+      Preveri še konec poti, $t=-2$:
+      $$z=-2-i\cdot(-2)=-2+2i$$
+      To je 2 levo in 2 gor, torej res $B$.
+    check: |-
+      slope = Rational(2-(-1), -2-1)
+      y = -1+slope*(t-1)
+      expand(t+I*y)
+  - say: "V integralu je $\\bar z$, zato ga rabiš za vsako točko na poti. Naredi enako kot prej pri $1-i$: obrni predznak pred $i$."
+    line: "\\bar z(t)=@"
+    answer: "t+i t"
+    hint: "$z(t)=t-it$. Prvi $t$ ostane, kot je."
+    wrong: {"-t+i t": "Del brez $i$ ostane $t$. Obrne se samo del ob $i$.", "-t-i t": "Ravno obratno: prvi $t$ ostane, obrne se del ob $i$.", "t-i t": "To je še vedno $z(t)$."}
+    why: "Preveri pri $t=1$: $\\bar z=1+i$, kot prej. Na sliki gre zdaj po črtkani poti še zrcalna točka $\\bar z$."
+    more: |-
+      Del brez $i$ je $t$. Ta ostane.
+
+      Del ob $i$ je $-t$. Dobi nasprotni predznak, torej $+t$:
+      $$z=t-it\;\longrightarrow\;\bar z=t+it$$
+      Na sliki je ena točka vedno ravno nad drugo, obe enako daleč od vodoravne osi.
+    check: |-
+      r = Symbol("r", real=True)
+      conjugate(r-I*r).subs(r, t)
+  - say: |-
+      Manjka še korak $dz$. Kako hitro se $z$ spreminja, pove odvod. Če se $t$ spremeni za majhen $dt$, je korak enak odvod krat $dt$.
+
+      Odvajaj $z=t-it$ po $t$. Z $i$ delaj kot z vsakim drugim številom: odvod od $5t$ je 5, odvod od $it$ pa $i$.
+    line: "dz=(@)\\,dt"
+    answer: "1-i"
+    hint: "Odvajaj vsak člen posebej. Odvod od $t$ je 1, minus pred $it$ ostane."
+    wrong: {"1+i": "To je odvod od $\\bar z$. V integralu piše $dz$, zato odvajaj $z=t-it$.", "-i": "Manjka še odvod prvega člena $t$.", "1-i t": "Pri odvodu od $it$ črka $t$ izgine, ostane samo $i$.", "1": "Manjka še odvod drugega člena $-it$."}
+    why: "Preveri na sliki: če $t$ zraste za 1, gre točka 1 desno in 1 dol. To je ravno $1-i$."
+    more: |-
+      $dz$ je kratek korak točke $z$. $dt$ je majhna sprememba števila $t$.
+
+      Odvod pove, za koliko se $z$ spremeni, če $t$ zraste za 1. Za majhen $dt$ je sprememba tolikokrat manjša:
+      $$dz=z'(t)\,dt$$
+      Odvajaj vsak člen posebej:
+      $$(t)'=1$$
+      $$(-it)'=-i$$
+      Skupaj:
+      $$dz=(1-i)\,dt$$
+    check: "diff(t-I*t, t)"
+  - say: |-
+      Od kod do kam gre $t$? Ker je $t=x$, poglej del brez $i$. Pot se začne v $A=1-i$ in konča v $B=-2+2i$.
+
+      V oklepaj napiši najprej $t$ na začetku, nato $t$ na koncu.
+    line: "(t_1,\\,t_2)=@"
+    answer: "(1, -2)"
+    hint: "V $1-i$ je del brez $i$ enak 1. Poišči še tistega v $-2+2i$."
+    wrong: {"(-2, 1)": "Pot se začne v $A$. Vrstni red določa smer poti, ne velikost števil.", "(-1, 2)": "To sta višini. Ker je $t=x$, vzemi dela brez $i$.", "(1, 2)": "$B$ je 2 levo, zato je tam $t$ negativen."}
+    why: "$t$ pada od 1 do $-2$, zato greš levo in gor. Tja kaže nova puščica $dz$. Narisana je daljša, v resnici je korak zelo kratek."
+    more: |-
+      $t$ je samo drugo ime za $x$, torej za del brez $i$.
+
+      V začetni točki:
+      $$A=1-i\;\Rightarrow\;t_1=1$$
+      V končni točki:
+      $$B=-2+2i\;\Rightarrow\;t_2=-2$$
+      V integralu gre začetek spodaj in konec zgoraj:
+      $$\int_1^{-2}$$
+      Spodnje število je tu večje. To je v redu. Če ju zamenjaš, hodiš po poti nazaj in rezultat dobi napačen predznak.
+    check: "(re(1-I), re(-2+2*I))"
+  - say: |-
+      Zdaj vse vstavi: namesto $\bar z$ piše $t+it$, namesto $dz$ pa $(1-i)\,dt$. Nastane navaden integral po $t$.
+
+      Zmnoži oklepaja, vsak člen z vsakim. Pri zadnjem pazi: $it\cdot(-i)=-i\cdot i\,t=+t$.
+    line: "(t+it)(1-i)=@"
+    answer: "2t"
+    hint: "$t-it+it+t$"
+    wrong: {"0": "Zadnji zmnožek je $+t$, ker je $-i\\cdot i=+1$.", "2t-2i t": "Srednja člena sta $-it$ in $+it$, zato se izničita.", "2t+2i t": "Srednja člena sta $-it$ in $+it$, zato se izničita."}
+    why: "Vsi $i$ so izginili. Vedno ni tako: v prvi nalogi bo eden ostal, računaš pa z njim kot s številom."
+    more: |-
+      Vsak člen prvega oklepaja pomnoži z vsakim členom drugega:
+      $$t\cdot1=t$$
+      $$t\cdot(-i)=-it$$
+      $$it\cdot1=it$$
+      $$it\cdot(-i)=-i\cdot i\cdot t=-(-1)\,t=t$$
+      Seštej. Srednja člena se izničita:
+      $$t-it+it+t=2t$$
+    check: "expand((t+I*t)*diff(t-I*t, t))"
+  - say: "Ostane, da vse korake sešteješ, od začetka $t=1$ do konca $t=-2$. Integral od $2t$ je $t^2$. Izračunaj vrednost na koncu minus vrednost na začetku."
+    line: "\\int_1^{-2}2t\\,dt=\\left[t^2\\right]_1^{-2}=@"
+    answer: "3"
+    hint: "$(-2)^2-1^2$"
+    wrong: {"-3": "Obrnjen vrstni red: najprej konec $t=-2$, od njega odštej začetek $t=1$.", "-5": "$(-2)^2=(-2)\\cdot(-2)=+4$.", "5": "Vrednost na začetku se odšteje, ne prišteje."}
+    why: "To je rešena prava naloga z izpita. Recept je vedno isti: $z(t)$, $\\bar z$, $dz$, meji, zmnoži, integriraj. V prvi nalogi je drugačna samo pot."
+    more: |-
+      Oglati oklepaj z mejama pomeni: vstavi zgornje število, vstavi spodnje, nato odštej.
+      $$t=-2:\quad(-2)^2=4$$
+      $$t=1:\quad1^2=1$$
+      $$4-1=3$$
+      Preveri s tremi koraki $-1+i$, ki te pripeljejo od $A$ do $B$. $\bar z$ vzemi vsakič na sredini koraka:
+      $$(0{,}5+0{,}5i)(-1+i)=-1$$
+      $$(-0{,}5-0{,}5i)(-1+i)=1$$
+      $$(-1{,}5-1{,}5i)(-1+i)=3$$
+      Vsota je
+      $$-1+1+3=3.$$
+      Isto število. Integral je res samo vsota »$\bar z$ krat korak«.
+    check: "integrate(expand((t+I*t)*diff(t-I*t, t)), (t, 1, -2))"
 tasks:
 - paper: "K2_2025 no. 3"
   pts: 15
@@ -11,9 +213,10 @@ tasks:
     Izračunaj kompleksni integral
     $$\int_C 3\bar z\,dz,$$
     kjer je $C$ parabola $y=x^2$ od $z_1=1+i$ do $z_2=0$.
-  idea: "Parabola in $\\bar z$ sta najpogostejša naloga te teme. Recept je vedno isti: **vse izrazi s $t$**, torej $\\bar z$, $dz$ in meji. Ostane navaden integral, v katerem je $i$ samo konstanta."
+  plain: "Greš po krivulji ${y=x^2}$ (**parabola**) od točke $1+i$ do točke 0. Na vsakem koraku množiš $3\\bar z$ s korakom $dz$ in vse sešteješ, to je **kompleksni integral**. $C$ je samo ime za pot."
+  idea: "Recept je vedno isti: **vse izrazi s $t$**, torej $\\bar z$, $dz$ in meji. Ostane navaden integral, v katerem je $i$ samo število."
   figure:
-    box: [-0.6, 1.7, -1.25, 1.25]
+    box: [-0.4, 1.35, -1.15, 1.2]
     axes: [Re, Im]
     slide: {name: s, from: 0, to: 1, start: 0.3, label: "prehojena pot"}
     items:
@@ -21,71 +224,179 @@ tasks:
     - {curve: "(t, -t^2)", t: [0, 1], look: dash, after: 2}
     - {curve: "(t, t^2)", t: ["1-s", 1], look: main, after: 4}
     - {point: "(1, 1)", label: z₁}
-    - {point: "(0, 0)", label: z₂}
-    - {point: "(1-s, (1-s)^2)", label: z, after: 1}
+    - {point: "(0, 0)", label: z₂, side: left}
+    - {point: "(1-s, (1-s)^2)", label: z, side: left, after: 1}
     - {point: "(1-s, -(1-s)^2)", label: z̄, after: 2}
-    - {arrow: "(-0.3, -0.6(1-s))", at: "(1-s, (1-s)^2)", label: dz, after: 4}
+    - {arrow: "(-0.3, -0.6(1-s))", at: "(1-s, (1-s)^2)", label: dz, side: left, after: 4}
   final: {answer: "-3-i", line: "\\int_C3\\bar z\\,dz=@"}
   steps:
-  - say: "Vsaka točka je $z=x+iy$. Na paraboli vzemi $x=t$ in iz $y=x^2$ izrazi še $y$."
+  - say: |-
+      Iz poti po ravnini želiš dobiti navaden integral z eno črko. Zato najprej rabiš eno formulo za vse točke na poti. Točka je $z=x+iy$: $x$ desno, $y$ gor. Na paraboli je višina kvadrat od $x$, pri $x=3$ na primer $y=9$.
+
+      Vzemi $x=t$. Koliko je potem $y$? Oboje vstavi v $z=x+iy$.
     line: "z(t)=@"
     answer: "t+i t^2"
     hint: "Namesto $y$ piše $t^2$, pred njim pa ostane $i$."
     wrong:
+      "t^2": "To je $y$. Vstavi ga še v $z=x+iy$, skupaj z $x=t$."
       "t+t^2": "Manjka $i$ pred višino: $z=x+iy$."
       "t+i t": "$y$ ni enak $x$. Poglej enačbo parabole."
-    check: "x=t; y=x**2; x+I*y"
-  - say: "V integralu je $\\bar z$. Črtica obrne samo predznak pred $i$, na sliki prezrcali točko čez vodoravno os."
+      "t^2+i t": "Zamenjano: $x=t$ stoji brez $i$, višina $y=t^2$ pa ob $i$."
+    why: "Na sliki je zdaj točka $z$. Povleci drsnik in gre od $z_1$ do $z_2$."
+    more: |-
+      Zapis $z(t)$ pomeni »v kateri točki si pri tem $t$«. Reče se mu **parametrizacija**.
+
+      Parabola ima enačbo:
+      $$y=x^2$$
+      Vzemi $x=t$ in vstavi:
+      $$y=t^2$$
+      Sestavi točko:
+      $$z=x+iy=t+i\,t^2$$
+      Preveri začetek poti, $t=1$:
+      $$z=1+i\cdot1^2=1+i$$
+      To je res $z_1$. Pri vsaki krivulji oblike $y=\dots$ narediš enako: $x=t$, desno stran prepišeš s $t$.
+    check: |-
+      x = t
+      y = x**2
+      x+I*y
+  - say: "V integralu je $\\bar z$, zrcalna točka čez vodoravno os. Del brez $i$ ostane, predznak pred $i$ se obrne. Iz $3+9i$ nastane $3-9i$. Naredi to s svojim $z(t)$."
     line: "\\bar z(t)=@"
     answer: "t-i t^2"
-    hint: "Realni del $t$ ostane, kot je."
+    hint: "$z(t)=t+it^2$. Del brez $i$, torej $t$, ostane."
     wrong:
-      "-t-i t^2": "Obrne se samo imaginarni del, realni ostane."
+      "-t-i t^2": "Obrne se samo del ob $i$. Prvi $t$ ostane."
       "-t+i t^2": "Obrnjen je napačen del. Minus dobi tisti z $i$."
-    check: "conjugate(t+I*t**2)"
-  - say: "Zdaj $dz$. Odvajaj $z(t)=t+it^2$ po $t$, $i$ je konstanta."
+      "t+i t^2": "To je še vedno $z(t)$."
+    why: "Črtkana krivulja na sliki je zrcalna parabola, po njej gre točka $\\bar z$."
+    more: |-
+      Črtica nad $z$ obrne samo višino:
+      $$z=x+iy\;\longrightarrow\;\bar z=x-iy$$
+      Pri nas je $x=t$ in $y=t^2$:
+      $$\bar z=t-i\,t^2$$
+      Preveri pri $t=1$: $z$ je $1+i$, $\bar z$ pa $1-i$. Ena točka je nad osjo, druga enako globoko pod njo.
+    check: |-
+      r = Symbol("r", real=True)
+      conjugate(r+I*r**2).subs(r, t)
+  - say: "Zdaj korak $dz$. Koliko se $z$ spremeni, ko se $t$ malo spremeni, pove odvod: $dz=z'(t)\\,dt$. Odvajaj $z(t)=t+it^2$, $i$ je navadno število pred $t^2$."
     line: "dz=(@)\\,dt"
     answer: "1+2i t"
-    hint: "Odvod od $t$ je 1, odvod od $it^2$ je $i\\cdot2t$."
+    hint: "Odvod od $t$ je 1. Odvod od $5t^2$ bi bil $5\\cdot2t$, namesto 5 je tu $i$."
     wrong:
-      "1-2i t": "Odvajaš $z$, ne $\\bar z$. V integralu piše $dz$."
-      "1+2t": "$i$ pri odvajanju ostane."
+      "1-2i t": "To je odvod od $\\bar z$. V integralu piše $dz$, zato odvajaj $z$ brez črtice."
+      "1+2t": "$i$ pri odvajanju ostane, kot vsako število pred $t^2$."
       "2i t": "Manjka še odvod prvega člena $t$."
+      "1+i t": "Odvod od $t^2$ je $2t$."
+    more: |-
+      $dt$ je majhna sprememba števila $t$, $dz$ je korak točke $z$ v tem času. Korak je hitrost spreminjanja krat $dt$:
+      $$dz=z'(t)\,dt$$
+      Odvajaj vsak člen posebej:
+      $$(t)'=1$$
+      $$(i\,t^2)'=i\cdot2t=2it$$
+      Skupaj:
+      $$dz=(1+2it)\,dt$$
+      Brez tega koraka bi v integralu pisalo samo $dt$ in rezultat bi bil napačen.
     check: "diff(t+I*t**2, t)"
-  - say: "Meji: kolik je $t$ na začetku poti in kolik na koncu? Ker je $t=x$, poglej realni del $z_1=1+i$ in $z_2=0$."
+  - say: |-
+      Integral gre od začetka do konca poti. Ker je $t=x$, poglej del brez $i$ v $z_1=1+i$ in v $z_2=0$.
+
+      V oklepaj napiši najprej $t$ na začetku, nato $t$ na koncu.
     line: "(t_1,\\,t_2)=@"
     answer: "(1, 0)"
     hint: "Začetek je $z_1$, čeprav je njegov $t$ večji."
     wrong:
       "(0, 1)": "Pot se začne v $z_1=1+i$. Spodnja meja je začetek poti, ne manjše število."
-      "(1+i, 0)": "To sta $z$. Parameter $t$ je samo realni del."
-    why: "Meji pusti v tem vrstnem redu, tudi če je spodnja večja."
+      "(1+i, 0)": "To sta $z$. Parameter $t$ je samo del brez $i$."
+    why: "Meji pusti v tem vrstnem redu, tudi če je spodnja večja. Nova puščica $dz$ na sliki kaže v smer poti. V resnici je korak zelo kratek."
+    more: |-
+      Na začetku poti:
+      $$z_1=1+i\;\Rightarrow\;x=1\;\Rightarrow\;t_1=1$$
+      Na koncu poti:
+      $$z_2=0=0+0i\;\Rightarrow\;x=0\;\Rightarrow\;t_2=0$$
+      Začetek gre spodaj, konec zgoraj:
+      $$\int_1^0$$
+      Če meji zamenjaš, hodiš po isti paraboli nazaj. Vsi koraki so obrnjeni, zato dobi rezultat nasprotni predznak. To je najpogostejša napaka pri tej nalogi.
     check: "(re(1+I), re(0))"
-  - say: "Vstavi in zmnoži. Trojko pusti spredaj. Pazi na $i^2=-1$."
+  - say: |-
+      Vse vstavi: $\bar z=t-it^2$ in $dz=(1+2it)\,dt$. Trojko pusti spredaj, potem so števila manjša.
+
+      Zmnoži vsak člen z vsakim. Zadnji zmnožek je $-it^2\cdot2it=-2i^2t^3$. Ker je $i^2=-1$, je to $+2t^3$.
     line: "3\\int_1^0(t-it^2)(1+2it)\\,dt=3\\int_1^0\\left(@\\right)dt"
     answer: "t+i t^2+2t^3"
-    hint: "Štirje členi: $t$, $2it^2$, $-it^2$ in $-2i^2t^3$."
+    hint: "Štirje členi: $t$, $2it^2$, $-it^2$ in $+2t^3$. Srednja dva združi."
     wrong:
       "t+i t^2-2t^3": "Zadnji člen: $-2i^2t^3$ in $i^2=-1$ dasta plus."
       "t+3i t^2+2t^3": "Srednja člena sta $+2it^2$ in $-it^2$."
       "t+i t^2-2i t^3": "$i\\cdot i$ ni $i$, ampak $-1$."
-    check: "expand(conjugate(t+I*t**2)*diff(t+I*t**2, t))"
-  - say: "Integriraj vsak člen posebej. Zdaj vključi še trojko."
+      "t-i t^2+2t^3": "Srednja člena: $2it^2-it^2=+it^2$."
+      "3t+3i t^2+6t^3": "Trojka že stoji pred integralom. V oklepaj napiši samo zmnožek brez nje."
+    more: |-
+      Vsak člen prvega oklepaja pomnoži z vsakim členom drugega:
+      $$t\cdot1=t$$
+      $$t\cdot2it=2it^2$$
+      $$-it^2\cdot1=-it^2$$
+      $$-it^2\cdot2it=-2\,i\cdot i\,t^3=-2\cdot(-1)\,t^3=2t^3$$
+      Srednja dva imata oba $it^2$, zato ju združi:
+      $$2it^2-it^2=it^2$$
+      Skupaj:
+      $$t+it^2+2t^3$$
+      Zakaj smeš trojko pustiti spredaj? Ker vsak korak pomnoži z istim številom. Vseeno je, ali množiš vsakega posebej ali na koncu vsoto.
+    check: "expand((t-I*t**2)*diff(t+I*t**2, t))"
+  - say: |-
+      Zdaj integriraj vsak člen posebej: eksponent povečaj za 1 in z njim deli. $i$ se obnaša kot vsako število pred potenco.
+
+      Vključi še trojko, torej $3t+3it^2+6t^3$. Konstante $C$ ne piši, pri mejah se odšteje.
     line: "\\int 3\\left(t+it^2+2t^3\\right)dt=@"
     answer: "3t^2/2+i t^3+3t^4/2"
+    also: ["3t^2/2+i t^3+3t^4/2+C"]
     hint: "$3t\\to\\frac32t^2$, $\\;3it^2\\to it^3$. Za $6t^3$ naredi enako."
     wrong:
       "t^2/2+i t^3/3+t^4/2": "Manjka še faktor 3."
       "3+6i t+18t^2": "To je odvod. Potenca mora zrasti za 1."
-    check: "integrate(expand(3*conjugate(t+I*t**2)*diff(t+I*t**2, t)), t)"
-  - say: "Konec minus začetek: vrednost pri $t=0$ minus vrednost pri $t=1$."
+      "3t^2+3i t^3+6t^4": "Vsak člen še deli z novim eksponentom."
+      "(1, 5t^2+i t^3+1, 5t^4)": "Prav je, samo vejica tu loči števila med sabo. Napiši 3/2 ali 1.5 s piko."
+    more: |-
+      Najprej trojka. Pomnoži vsak člen:
+      $$3t+3it^2+6t^3$$
+      Nato vsak člen posebej:
+      $$\int3t\,dt=3\cdot\tfrac{t^2}2=\tfrac32t^2$$
+      $$\int3it^2\,dt=3i\cdot\tfrac{t^3}3=it^3$$
+      $$\int6t^3\,dt=6\cdot\tfrac{t^4}4=\tfrac32t^4$$
+      Seštej:
+      $$\tfrac32t^2+it^3+\tfrac32t^4$$
+      Preveriš z odvodom: $3t+3it^2+6t^3$. Drži.
+    check: "integrate(expand(3*(t-I*t**2)*diff(t+I*t**2, t)), t)"
+  - say: "Vstavi meji. Zgoraj je konec poti, $t=0$, spodaj začetek, $t=1$. Vrednost na koncu minus vrednost na začetku."
     line: "\\left[\\tfrac32t^2+it^3+\\tfrac32t^4\\right]_1^0=@"
     answer: "-3-i"
     hint: "Pri $t=0$ je vse 0, pri $t=1$ je $\\frac32+i+\\frac32$."
     wrong:
       "3+i": "To je vrednost pri $t=1$. Odšteti jo moraš, ker je 1 spodnja meja."
       "-3+i": "Minus velja za cel oklepaj, tudi za $i$."
-    check: "integrate(expand(3*conjugate(t+I*t**2)*diff(t+I*t**2, t)), (t, 1, 0))"
+    why: "Rezultat je eno kompleksno število. Minusa nista napaka, saj to ni dolžina."
+    more: |-
+      Konec poti, $t=0$. Vsak člen ima $t$, zato:
+      $$0+0+0=0$$
+      Začetek poti, $t=1$. Vse potence enke so 1:
+      $$\tfrac32+i+\tfrac32=3+i$$
+      Konec minus začetek. Oklepaj je pomemben, ker minus obrne oba člena:
+      $$0-(3+i)=-3-i$$
+    check: "integrate(expand(3*(t-I*t**2)*diff(t+I*t**2, t)), (t, 1, 0))"
+  written: |-
+    Parabolo parametriziram z $x=t$, $y=t^2$:
+    $$z=t+it^2$$
+    $$\bar z=t-it^2$$
+    $$dz=(1+2it)\,dt$$
+    Začetek $z_1=1+i$ je pri $t=1$, konec $z_2=0$ pri $t=0$.
+
+    Vstavim v integral:
+    $$\int_C3\bar z\,dz=3\int_1^0(t-it^2)(1+2it)\,dt$$
+    Zmnožim, $i^2=-1$:
+    $$=3\int_1^0\left(t+it^2+2t^3\right)dt$$
+    Integriram:
+    $$=\left[\tfrac32t^2+it^3+\tfrac32t^4\right]_1^0$$
+    $$=0-\left(\tfrac32+i+\tfrac32\right)$$
+    Rezultat:
+    $$\int_C3\bar z\,dz=-3-i$$
 - paper: "2026_2 no. 6"
   pts: 20
   name: Parabola in dva člena
@@ -93,7 +404,8 @@ tasks:
     Izračunaj integral
     $$\int_C(12\bar z-4iz)\,dz$$
     po krivulji $C:\;y=2x^2-1$ med točkama $A(1,1)$ in $B(2,7)$.
-  idea: "Lahko vse vstaviš naenkrat, a so računi dolgi. Krajše je, če integral **razdeliš na dva**: en del rešiš skoraj brez računanja, samo drugi rabi parabolo."
+  plain: "Spet greš po paraboli, tokrat od $A$ do $B$. $A(1,1)$ je 1 desno in 1 gor, torej število $1+i$. Nov je drugi člen: poleg $\\bar z$ je v integralu še $z$ brez črtice."
+  idea: "Lahko vse vstaviš naenkrat, a so računi dolgi. Krajše je, če integral **razdeliš na dva**: enega rešiš skoraj brez računanja, samo pri drugem greš po paraboli."
   figure:
     box: [-2, 4, -1.3, 8.4]
     axes: [Re, Im]
@@ -106,33 +418,81 @@ tasks:
     - {point: "(1, 1)", label: A}
     - {point: "(2, 7)", label: B}
     - {point: "(s, 2s^2-1)", label: z, after: 5}
-    - {arrow: "(0.15, 0.6s)", at: "(s, 2s^2-1)", label: dz, after: 6}
+    - {arrow: "(0.25, s)", at: "(s, 2s^2-1)", label: dz, side: left, after: 6}
   final: {answer: "358+158i", line: "\\int_C(12\\bar z-4iz)\\,dz=@"}
   steps:
-  - say: "Pri **analitični** funkciji pot ni pomembna, štejeta samo začetek in konec. Za kateri del to velja?"
+  - say: |-
+      Funkcijo s samim $z$ brez črtice odvajaš kot pri $x$: $(z^2)'=2z$. Ima odvod, zato je **analitična**. Če z $z$ nikjer ne deliš, je integral kar vrednost nedoločenega integrala na koncu poti minus na začetku. Pot vmes ni pomembna.
+
+      Odvod je sprememba, deljena s korakom, in mora biti v vsako smer isto število. Korak desno: tudi $\bar z$ gre desno, količnik je 1. Korak gor: $\bar z$ gre dol, količnik je $-1$. Zato $\bar z$ odvoda nima.
+
+      Pri katerem delu naše funkcije torej pot ni pomembna?
     pick:
     - {a: "$-4iz$", ok: true}
-    - {a: "$12\\bar z$", why: "$\\bar z$ ni analitična funkcija. Zanjo druga pot da drug rezultat, zato moraš po paraboli."}
-    - {a: "Za oba", why: "Črtica nad $z$ to pokvari: $\\bar z$ ni analitična funkcija."}
-    why: "Zato ima $-4iz$ navaden nedoločeni integral. Po črtkani daljici bi ta del dal isto kot po paraboli."
-  - say: "Začni s tem lahkim delom. Integriraj po $z$, kot da bi bil navaden $x$."
+    - {a: "$12\\bar z$", why: "$\\bar z$ nima odvoda, zato ni analitična. Zanjo druga pot da drug rezultat in moraš po paraboli."}
+    - {a: "Pri obeh", why: "Črtica nad $z$ to pokvari: $\\bar z$ ni analitična funkcija."}
+    why: "Na sliki je zdaj črtkana še ravna pot od $A$ do $B$. Po njej bi $-4iz$ dal isto kot po paraboli, $12\\bar z$ pa ne."
+    more: |-
+      Integral je vsota. Vsoto lahko sešteješ po delih:
+      $$\int_C12\bar z\,dz+\int_C(-4iz)\,dz$$
+      Prvi del ima črtico, drugi je nima. To je vse, kar moraš pogledati.
+
+      Zakaj črtica pokvari odvod? Izračunaj oba količnika za $\bar z$.
+
+      Korak 1 desno premakne $z$ za 1. Zrcalna točka gre prav tako 1 desno:
+      $$\frac{1}{1}=1$$
+      Korak $i$ gor premakne $z$ za $i$. Zrcalna točka gre dol, za $-i$:
+      $$\frac{-i}{i}=-1$$
+      Dve različni števili, zato odvoda ni.
+
+      Zakaj pri $-4iz$ pot ni pomembna, vidiš v naslednjem koraku. Kaj se zgodi, če deliš z 0, pride v tretji nalogi.
+  - say: "Začni z lahkim delom. Išči funkcijo, katere odvod je $-4iz$, torej **nedoločeni integral**. Z $z$ delaj kot z $x$, $-4i$ pa je število pred njim: $\\int z\\,dz=\\frac{z^2}2$."
     line: "\\int -4iz\\,dz=@"
     answer: "-2i z^2"
-    hint: "$\\int z\\,dz=\\frac{z^2}2$, spredaj pa je konstanta $-4i$."
+    also: ["-2i z^2+C"]
+    hint: "$-4i\\cdot\\frac{z^2}2$"
     wrong:
       "-4i z^2": "Deli še z 2."
       "-4i": "To je odvod, rabiš integral."
+      "-2z^2": "$i$ je število pred $z$ in ostane."
+    why: "Na vsakem koraku se $-2iz^2$ spremeni ravno za $-4iz\\,dz$. Vse spremembe skupaj so konec minus začetek, po kateri poti greš, pa ni pomembno."
+    more: |-
+      Pri navadnem $x$ bi bilo:
+      $$\int5x\,dx=5\cdot\tfrac{x^2}2$$
+      Tu je namesto 5 število $-4i$, namesto $x$ pa $z$:
+      $$\int-4iz\,dz=-4i\cdot\tfrac{z^2}2=-2iz^2$$
+      Preveri z odvodom:
+      $$(-2iz^2)'=-2i\cdot2z=-4iz$$
+      Konstante $C$ ne pišeš, ker se pri »konec minus začetek« odšteje.
     check: "integrate(-4*I*z, z)"
-  - say: "Točki kot kompleksni števili: $A$ je $z_1=1+i$, $B$ je $z_2=2+7i$. Rabiš njuna kvadrata. Prvi je $(1+i)^2=2i$, izračunaj še drugega."
+  - say: |-
+      V funkcijo $-2iz^2$ vstaviš konec in začetek poti. Zapiši ju kot števili: $A(1,1)$ je $z_1=1+i$, $B(2,7)$ je $z_2=2+7i$.
+
+      V njej je kvadrat, zato najprej kvadrata. Uporabi $(a+b)^2=a^2+2ab+b^2$ in $i^2=-1$. Prvi je $(1+i)^2=1+2i-1=2i$. Izračunaj še drugega.
     line: "(2+7i)^2=@"
     answer: "-45+28i"
     hint: "$4+2\\cdot2\\cdot7i+49i^2$"
     wrong:
       "53+28i": "$49i^2=-49$, ne $+49$."
-      "-45": "Manjka mešani člen $2\\cdot2\\cdot7i$."
-      "-45+14i": "Mešani člen ima še faktor 2: $2\\cdot2\\cdot7i$."
+      "-45": "Manjka srednji člen $2\\cdot2\\cdot7i$."
+      "-45+14i": "Srednji člen ima še faktor 2: $2\\cdot2\\cdot7i$."
+      "4+49i": "Kvadrat vsote ima tudi srednji člen $2ab$, pa še $i^2$ je $-1$."
+    more: |-
+      Točka $(2,7)$ je 2 desno in 7 gor, zato je kot število $2+7i$.
+
+      V formuli je $a=2$ in $b=7i$:
+      $$a^2=2^2=4$$
+      $$2ab=2\cdot2\cdot7i=28i$$
+      $$b^2=(7i)^2=49\,i^2=-49$$
+      Seštej. Dela brez $i$ združi:
+      $$4+28i-49=-45+28i$$
+      Enako gre za $1+i$:
+      $$1^2+2\cdot1\cdot i+i^2=1+2i-1=2i$$
     check: "expand((2+7*I)**2)"
-  - say: "Konec minus začetek. S tem je prvi del končan."
+  - say: |-
+      Konec minus začetek: $-2i\,z_2^2-(-2i\,z_1^2)$. Število $-2i$ je v obeh členih, zato ga izpostavi.
+
+      Najprej uredi oglati oklepaj, nato vsak člen pomnoži z $-2i$.
     line: "-2i\\left[(-45+28i)-2i\\right]=@"
     answer: "52+90i"
     hint: "V oklepaju je $-45+26i$. Množi z $-2i$ in upoštevaj $i^2=-1$."
@@ -140,24 +500,64 @@ tasks:
       "-52+90i": "$-2i\\cdot26i=-52i^2$ in to je $+52$."
       "56+90i": "Odštej še $z_1^2=2i$."
       "52-90i": "$-2i\\cdot(-45)$ je pozitivno."
+    why: "Lahki del je končan: $\\int_C-4iz\\,dz=52+90i$. To število prihrani za konec."
+    more: |-
+      V oklepaju odštej dela ob $i$:
+      $$28i-2i=26i$$
+      Ostane:
+      $$-45+26i$$
+      Zdaj množi vsak člen z $-2i$:
+      $$-2i\cdot(-45)=90i$$
+      $$-2i\cdot26i=-52\,i^2=-52\cdot(-1)=52$$
+      Najprej napiši del brez $i$:
+      $$52+90i$$
     check: "integrate(-4*I*z, (z, 1+I, 2+7*I))"
-  - say: "Zdaj $12\\int\\bar z\\,dz$. Tu greš po paraboli: $x=t$, $y=2t^2-1$. Zapiši $\\bar z$."
-    line: "z=t+i(2t^2-1),\\qquad\\bar z=@"
+  - say: |-
+      Ostane $12\int_C\bar z\,dz$. Tu pot šteje, zato gre po istem receptu kot prva naloga. Iz $x=t$ in $y=2t^2-1$ dobiš $z=t+i(2t^2-1)$.
+
+      Zapiši $\bar z$: predznak pred $i$ se obrne, oklepaj pusti cel.
+    line: "\\bar z=@"
     answer: "t-i(2t^2-1)"
-    hint: "Spremeni samo predznak pred $i$, oklepaj pusti."
+    hint: "Spremeni samo znak pred $i$, oklepaja ne odpravljaj."
     wrong:
       "t-2i t^2-i": "Minus velja za cel oklepaj, zato zadnji člen postane $+i$."
       "t-2i t^2-1": "Tudi $-1$ iz oklepaja je pomnožen z $i$. Pusti oklepaj."
-    check: "conjugate(t+I*(2*t**2-1))"
-  - say: "Še $dz$. Odvajaj $z(t)$, torej tistega brez črtice."
+      "t+i(2t^2-1)": "To je $z$ brez črtice."
+    why: "Na sliki je zdaj točka $z$, ki gre po paraboli. Drsnik je kar $t$, od 1 v točki $A$ do 2 v točki $B$."
+    more: |-
+      Enačba krivulje je $y=2x^2-1$. Vzemi $x=t$:
+      $$y=2t^2-1$$
+      $$z=x+iy=t+i\,(2t^2-1)$$
+      Preveri pri $t=1$: $y=2-1=1$, torej $z=1+i$. To je $A$.
+
+      Črtica obrne predznak celi višini:
+      $$\bar z=t-i\,(2t^2-1)$$
+      Lahko ga tudi zmnožiš, a potem obrni predznak obema členoma:
+      $$\bar z=t-2it^2+i$$
+      To je isto, le manj pregledno.
+    check: |-
+      r = Symbol("r", real=True)
+      conjugate(r+I*(2*r**2-1)).subs(r, t)
+  - say: "Še korak $dz$: odvod krat $dt$. Odvajaj $z=t+i(2t^2-1)$, torej tistega brez črtice."
     line: "dz=(@)\\,dt"
     answer: "1+4i t"
-    hint: "Odvod od $2t^2-1$ je $4t$."
+    hint: "Odvod od $2t^2-1$ je $4t$, pred njim ostane $i$."
     wrong:
       "1-4i t": "To je odvod od $\\bar z$. V integralu je $dz$."
       "4i t": "Manjka odvod prvega člena $t$."
+      "1+4t": "$i$ pri odvajanju ostane."
+    why: "Na sliki je nova puščica $dz$. Narisana je daljša, kaže pa v pravo smer: pri vsakem $t$ gre 1 desno in $4t$ gor."
+    more: |-
+      Odvajaj vsak člen posebej:
+      $$(t)'=1$$
+      $$\left(i\,(2t^2-1)\right)'=i\cdot(4t-0)=4it$$
+      Skupaj:
+      $$dz=(1+4it)\,dt$$
     check: "diff(t+I*(2*t**2-1), t)"
-  - say: "Zmnoži in loči dela: najprej vse brez $i$, nato vse z $i$. Množitelj 12 počaka do konca."
+  - say: |-
+      Zmnoži $\bar z$ in $1+4it$. Množitelj 12 počaka do konca. Nastanejo štirje zmnožki: $t$, $4it^2$, $-i(2t^2-1)$ in $4t(2t^2-1)$. Zadnji je brez $i$, ker je $-i\cdot4i=-4i^2=+4$.
+
+      Loči jih: najprej uredi oba brez $i$, nato oba z $i$.
     line: "\\left(t-i(2t^2-1)\\right)(1+4it)=@"
     answer: "8t^3-3t+i(2t^2+1)"
     hint: "Brez $i$: $t+4t(2t^2-1)$. Z $i$: $4t^2-(2t^2-1)$."
@@ -165,24 +565,88 @@ tasks:
       "5t-8t^3+i(2t^2+1)": "Zmnožek dveh členov z $i$: $-i\\cdot4i=+4$, ne $-4$."
       "8t^3-3t+i(2t^2-1)": "Pri $i$ je $4t^2-(2t^2-1)$. Minus obrne tudi $-1$."
       "8t^3-3t+i(6t^2-1)": "Pri $i$ se odšteva: $4t^2-(2t^2-1)$."
-    check: "expand(conjugate(t+I*(2*t**2-1))*diff(t+I*(2*t**2-1), t))"
-  - say: "Od $A$ do $B$ gre $x$ od 1 do 2, zato tudi $t$. Integriraj in vstavi meji, vsak del posebej."
+    more: |-
+      Štirje zmnožki, vsak člen z vsakim:
+      $$t\cdot1=t$$
+      $$t\cdot4it=4it^2$$
+      $$-i(2t^2-1)\cdot1=-i(2t^2-1)$$
+      $$-i(2t^2-1)\cdot4it=-4i^2\,t\,(2t^2-1)$$
+      Ker je $-4i^2=4$, je zadnji brez $i$:
+      $$4t(2t^2-1)=8t^3-4t$$
+      Brez $i$ sta prvi in zadnji:
+      $$t+8t^3-4t=8t^3-3t$$
+      Ob $i$ sta srednja dva. Minus pred oklepajem obrne oba predznaka:
+      $$4t^2-(2t^2-1)=4t^2-2t^2+1=2t^2+1$$
+      Skupaj:
+      $$8t^3-3t+i(2t^2+1)$$
+    check: "expand((t-I*(2*t**2-1))*diff(t+I*(2*t**2-1), t))"
+  - say: |-
+      Od $A$ do $B$ gre $x$ od 1 do 2, torej tudi $t$. Integriraj vsak člen posebej, kot v prvi nalogi. Brez $i$ dobiš $2t^4-\frac32t^2$, ob $i$ pa $\frac23t^3+t$.
+
+      V vsakega vstavi konec $t=2$ in odštej vrednost na začetku $t=1$. Nato zapiši oboje skupaj, drugi del ob $i$.
     line: "\\int_1^2\\left(8t^3-3t+i(2t^2+1)\\right)dt=@"
     answer: "51/2+17i/3"
-    hint: "Vstavi v $2t^4-\\frac32t^2+i\\left(\\frac23t^3+t\\right)$: pri $t=2$ je $26+\\frac{22}3i$, pri $t=1$ je $\\frac12+\\frac53i$."
+    hint: "Pri $t=2$ je $26+\\frac{22}3i$, pri $t=1$ je $\\frac12+\\frac53i$."
     wrong:
       "26+22i/3": "To je samo vrednost pri $t=2$. Odštej še vrednost pri $t=1$."
       "53/2+9i": "Vrednosti pri 1 in 2 se odštejeta, ne seštejeta."
-    check: "integrate(expand(conjugate(t+I*(2*t**2-1))*diff(t+I*(2*t**2-1), t)), (t, 1, 2))"
-  - say: "Sestavi: 12-krat ta integral plus lahki del od prej."
+      "(25, 5+17i/3)": "Vrednost je prava, vejica pa tu loči dve števili. Napiši 51/2 ali 25.5 s piko."
+      "-51/2-17i/3": "Obrnjen vrstni red: najprej konec $t=2$, od njega odštej začetek $t=1$."
+    more: |-
+      Integrali po členih:
+      $$\int8t^3\,dt=8\cdot\tfrac{t^4}4=2t^4$$
+      $$\int-3t\,dt=-\tfrac32t^2$$
+      $$\int(2t^2+1)\,dt=\tfrac23t^3+t$$
+      Del brez $i$, konec in začetek:
+      $$t=2:\quad2\cdot16-\tfrac32\cdot4=32-6=26$$
+      $$t=1:\quad2-\tfrac32=\tfrac12$$
+      $$26-\tfrac12=\tfrac{51}2$$
+      Del ob $i$:
+      $$t=2:\quad\tfrac23\cdot8+2=\tfrac{16}3+\tfrac63=\tfrac{22}3$$
+      $$t=1:\quad\tfrac23+1=\tfrac53$$
+      $$\tfrac{22}3-\tfrac53=\tfrac{17}3$$
+      Skupaj:
+      $$\tfrac{51}2+\tfrac{17}3\,i$$
+    check: "integrate(expand((t-I*(2*t**2-1))*diff(t+I*(2*t**2-1), t)), (t, 1, 2))"
+  - say: "Sestavi oba dela. Ta integral še čaka na množitelj 12, prištej pa mu lahki del $52+90i$ iz četrtega koraka."
     line: "12\\left(\\tfrac{51}2+\\tfrac{17}3i\\right)+52+90i=@"
     answer: "358+158i"
     hint: "$12\\cdot\\frac{51}2=306$ in $12\\cdot\\frac{17}3=68$."
     wrong:
-      "306+68i": "Dodaj še prvi del, $52+90i$."
+      "306+68i": "Dodaj še lahki del, $52+90i$."
       "155/2+287i/3": "Integral z $\\bar z$ najprej množi z 12."
-    why: "Na izpitu zapiši tudi razlog za krajšo pot: $-4iz$ je analitična funkcija."
-    check: "integrate(expand((12*conjugate(t+I*(2*t**2-1))-4*I*(t+I*(2*t**2-1)))*diff(t+I*(2*t**2-1), t)), (t, 1, 2))"
+    why: "Na izpitu napiši tudi, zakaj smeš lahki del izračunati brez parabole: $-4iz$ je povsod analitična funkcija."
+    more: |-
+      Najprej množi z 12, vsak člen posebej:
+      $$12\cdot\tfrac{51}2=6\cdot51=306$$
+      $$12\cdot\tfrac{17}3=4\cdot17=68$$
+      Prištej lahki del. Brez $i$ k brez $i$, z $i$ k z $i$:
+      $$306+52=358$$
+      $$68+90=158$$
+      Rezultat:
+      $$358+158i$$
+      Uradna rešitev gre po paraboli z obema členoma hkrati. Dobi isto število, le oklepaji so daljši.
+    check: "integrate(expand((12*(t-I*(2*t**2-1))-4*I*(t+I*(2*t**2-1)))*diff(t+I*(2*t**2-1), t)), (t, 1, 2))"
+  written: |-
+    Integral razdelim na dva:
+    $$\int_C(12\bar z-4iz)\,dz=\int_C-4iz\,dz+12\int_C\bar z\,dz$$
+    **Prvi del.** $-4iz$ je povsod analitična funkcija, zato integral ni odvisen od poti. Začetek je $z_1=1+i$, konec $z_2=2+7i$:
+    $$\int_C-4iz\,dz=\left[-2iz^2\right]_{1+i}^{2+7i}$$
+    $$(2+7i)^2=-45+28i,\qquad(1+i)^2=2i$$
+    $$-2i\,(-45+28i-2i)=52+90i$$
+    **Drugi del.** $\bar z$ ni analitična, zato parametriziram: $x=t$, $y=2t^2-1$, $t$ od 1 do 2.
+    $$z=t+i(2t^2-1)$$
+    $$\bar z=t-i(2t^2-1)$$
+    $$dz=(1+4it)\,dt$$
+    Zmnožim:
+    $$\bar z\,(1+4it)=8t^3-3t+i(2t^2+1)$$
+    Integriram:
+    $$\int_C\bar z\,dz=\int_1^2\left(8t^3-3t+i(2t^2+1)\right)dt$$
+    $$=\left[2t^4-\tfrac32t^2+i\left(\tfrac23t^3+t\right)\right]_1^2$$
+    $$=26+\tfrac{22}3i-\tfrac12-\tfrac53i=\tfrac{51}2+\tfrac{17}3i$$
+    **Skupaj:**
+    $$12\left(\tfrac{51}2+\tfrac{17}3i\right)+52+90i=306+68i+52+90i$$
+    $$\int_C(12\bar z-4iz)\,dz=358+158i$$
 - paper: "2021_4 no. 2"
   pts: 10
   name: Integral po krožnici
@@ -190,33 +654,67 @@ tasks:
     Izračunaj kompleksni integral
     $$\int_C\frac{e^z}{z^3+z^2-z-1}\,dz,$$
     kjer je $C$ krivulja $|z+1|=1$. Smer ni napisana, zato vzemi pozitivno, torej v nasprotni smeri urinega kazalca.
-  idea: "Krivulja je **sklenjena** in črtice nad $z$ ni, zato ne parametriziraš. Štejejo samo **singularne točke** znotraj $C$, torej tam, kjer je imenovalec 0. Če znotraj ni nobene, je integral 0. Če je ena, rezultat da **Cauchyjeva formula**."
+  plain: "Enkrat greš naokrog po krožnici $C$ in spet sešteješ »funkcija krat korak $dz$«. ${|z+1|=1}$ je enačba te krožnice. $e$ je navadno število, približno 2,7. Črtice nad $z$ tokrat ni."
+  idea: "Pot je **sklenjena**: konča se tam, kjer se začne, zato bi bilo »konec minus začetek« enako 0. K rezultatu prispevajo samo točke znotraj $C$, v katerih je imenovalec 0, in sicer po **Cauchyjevi formuli**."
   figure:
-    box: [-2.6, 1.9, -1.5, 1.5]
+    box: [-2.3, 1.07, -1.3, 1.3]
     axes: [Re, Im]
-    slide: {name: s, from: 0, to: 2pi, start: 0.9, label: "pot po krožnici"}
+    slide: {name: s, from: 0, to: 2pi, start: 0.9, label: "kot t"}
     items:
     - {area: "(-1+cos t, sin t)", t: [0, 2pi], after: 4}
+    - {curve: "(-1+cos t, sin t)", t: [0, 2pi], look: soft}
     - {curve: "(-1+cos t, sin t)", t: [0, 2pi], look: main, after: 1}
     - {point: "(-1+cos(s), sin(s))", label: z, after: 1}
-    - {arrow: "(-0.6sin(s), 0.6cos(s))", at: "(-1+cos(s), sin(s))", after: 1}
+    - {arrow: "(-0.6sin(s), 0.6cos(s))", at: "(-1+cos(s), sin(s))", label: dz, after: 1}
     - {point: "(-1, 0)", label: "−1", after: 3}
-    - {point: "(1, 0)", label: "1", after: 3}
-  final: {answer: "-3pi i/(2e)", line: "\\int_C\\frac{e^z}{z^3+z^2-z-1}\\,dz=@"}
+    - {point: "(1, 0)", label: "1", side: left, after: 3}
+  final:
+    answer: "-3pi i/(2e)"
+    line: "\\int_C\\frac{e^z}{z^3+z^2-z-1}\\,dz=@"
+    wrong: {"-3pi i e/2": "Število e spada v imenovalec. Cel imenovalec piši v oklepaju."}
   steps:
-  - say: "Najprej krivulja. $|z-z_0|=r$ je krožnica s središčem $z_0$ in polmerom $r$. Kje je središče pri $|z+1|=1$?"
+  - say: |-
+      Najprej krivulja. Navpični črti pomenita razdaljo: $|z-2|$ je razdalja od točke $z$ do točke 2. Zato so $|z-2|=3$ vse točke, ki so od 2 oddaljene 3. To je krožnica s središčem 2 in polmerom 3.
+
+      Naša je $|z+1|=1$. Zapiši $z+1$ kot $z$ minus nekaj. Katero število je središče $z_0$?
     line: "z_0=@"
     answer: "-1"
     hint: "$z+1=z-(-1)$"
-    wrong: {"1": "V enačbi krožnice je minus: $|z-z_0|$. Tu pa je plus."}
+    wrong: {"1": "V obliki $|z-z_0|$ je minus, tu pa je plus. To spremeni predznak.", "(-1, 0)": "Točka je prava. Zapiši jo še kot eno število."}
+    why: "Krožnica ima središče $-1$ in polmer 1. Povleci drsnik: točka $z$ gre naokrog v pozitivni smeri, puščica $dz$ je njen korak (narisan daljši)."
+    more: |-
+      Splošna oblika je
+      $$|z-z_0|=r.$$
+      $z_0$ je središče, $r$ je polmer.
+
+      Plus zapiši kot minus minus:
+      $$|z+1|=|z-(-1)|=1$$
+      Primerjaj: $z_0=-1$ in $r=1$.
+
+      Preveri s točko 0. Od $-1$ je oddaljena 1, torej mora biti na krožnici:
+      $$|0+1|=1$$
+      Drži.
     check: "solve(z+1, z)[0]"
-  - say: "Zdaj imenovalec. Iz prvih dveh členov izpostavi $z^2$, iz zadnjih dveh $-1$."
+  - say: |-
+      Kjer imenovalec ni 0, je funkcija analitična (ima odvod), kot $-4iz$ v drugi nalogi. Težave so samo tam, kjer je imenovalec 0. Da take točke najdeš, ga zapiši kot zmnožek.
+
+      Poglej po parih: $z^3+z^2=z^2(z+1)$ in $-z-1=-1\cdot(z+1)$. V obeh je $(z+1)$, zato ga izpostavi. Kaj ostane?
     line: "z^3+z^2-z-1=(z+1)\\left(@\\right)"
     answer: "z^2-1"
     hint: "$z^2(z+1)-1\\cdot(z+1)$"
-    wrong: {"z^2+1": "Zadnja dva člena sta $-z-1=-(z+1)$, torej minus."}
+    wrong: {"z^2+1": "Zadnja dva člena sta $-z-1=-(z+1)$, torej minus.", "z^2": "Ostane še $-1$ iz drugega para."}
+    more: |-
+      Prvi par ima skupni $z^2$:
+      $$z^3+z^2=z^2(z+1)$$
+      Drugi par ima skupni $-1$:
+      $$-z-1=-1\cdot(z+1)$$
+      Seštej. $(z+1)$ je v obeh členih, kot da bi bil ena črka:
+      $$z^2(z+1)-1\cdot(z+1)=(z+1)(z^2-1)$$
+      Preveri z množenjem nazaj:
+      $$(z+1)(z^2-1)=z^3-z+z^2-1$$
+      To je isti imenovalec.
     check: "cancel((z**3+z**2-z-1)/(z+1))"
-  - say: "Kje je imenovalec enak 0? Zapiši vse različne točke, ločene z vejico."
+  - say: "Zmnožek je 0, kadar je eden od faktorjev 0. Torej $z+1=0$ ali $z^2-1=0$. Zapiši vse različne točke, ločene z vejico."
     line: "(z+1)(z^2-1)=0\\;\\Rightarrow\\;z=@"
     answer: "-1, 1"
     also: ["-1, -1, 1"]
@@ -225,48 +723,186 @@ tasks:
     wrong:
       "1": "$z^2=1$ ima še negativno rešitev."
       "-1": "$z^2=1$ ima še pozitivno rešitev."
-    why: "$-1$ se pojavi dvakrat, zato je imenovalec $(z+1)^2(z-1)$."
+    why: "Takim točkam rečemo **singularne točke**. $-1$ dobiš dvakrat, ker je $z^2-1=(z+1)(z-1)$. Imenovalec je zato $(z+1)^2(z-1)$. Obe točki sta zdaj na sliki."
+    more: |-
+      Prvi faktor:
+      $$z+1=0\;\Rightarrow\;z=-1$$
+      Drugi faktor:
+      $$z^2=1\;\Rightarrow\;z=1\;\text{ ali }\;z=-1$$
+      Različni točki sta dve, $-1$ in $1$.
+
+      Razcepi še drugi faktor po $a^2-b^2=(a+b)(a-b)$:
+      $$z^2-1=(z+1)(z-1)$$
+      Ves imenovalec je potem:
+      $$(z+1)(z+1)(z-1)=(z+1)^2(z-1)$$
+      Kvadrat pri $(z+1)$ bo pomemben pozneje.
     check: "solve(z**3+z**2-z-1, z)"
-  - say: "Obe točki sta zdaj na sliki. Kaj leži znotraj krožnice s središčem $-1$ in polmerom 1?"
+  - say: "Šteje samo tista singularna točka, ki je znotraj $C$. Taka je od središča $-1$ oddaljena manj, kot je polmer, torej manj kot 1. Katera je znotraj?"
     pick:
     - {a: "Samo $-1$", ok: true}
     - {a: "Samo $1$", why: "Razdalja od središča $-1$ do točke $1$ je 2, polmer pa je 1."}
     - {a: "Obe", why: "Za vsako izračunaj razdaljo do središča. Za $1$ je $|1+1|=2$, to je več od polmera."}
     - {a: "Nobena", why: "$-1$ je kar središče krožnice."}
-    why: "Točka $1$ je zunaj, zato ne dela težav. Na izpitu to zapiši z razdaljo: $|1-(-1)|=2>1$."
-  - say: "Loči slabi del od dobrega. Spodaj pusti samo $(z+1)^2$, vse drugo naj gre v $g(z)$."
-    line: "\\frac{e^z}{(z+1)^2(z-1)}=\\frac{g(z)}{(z+1)^2},\\qquad g(z)=@"
+    why: "Točka $1$ je zunaj pobarvanega kroga, zato ne dela težav. Na izpitu to zapiši z razdaljo: $|1-(-1)|=2>1$."
+    more: |-
+      Razdalja med točkama je $|z-z_0|$, središče je $z_0=-1$.
+
+      Točka $-1$:
+      $$|-1-(-1)|=0<1$$
+      Je znotraj, kar v središču.
+
+      Točka $1$:
+      $$|1-(-1)|=2>1$$
+      Je zunaj.
+
+      Zakaj točka zunaj ne šteje? Zaradi nje v krogu in na njegovem robu nikjer ne deliš z 0.
+
+      Če bi bile vse singularne točke zunaj, bi bila funkcija v krogu povsod analitična. Rezultat bi bil 0 in naloga končana.
+  - say: |-
+      Koliko prispeva slaba točka $-1$? Poskusi z najlažjim ulomkom $\frac1{z+1}$. Od središča $-1$ do $z$ je $z-(-1)=z+1$. Polmer je 1, zato je to pri kotu $t$ ravno $\cos t$ desno in $\sin t$ gor: $z+1=\cos t+i\sin t$.
+
+      Odvajaj: $dz=(-\sin t+i\cos t)\,dt$. Ker je $-1=i\cdot i$, je to $i\,(\cos t+i\sin t)\,dt$. Oklepaj se z imenovalcem pokrajša, ostane $i\,dt$.
+
+      Seštej za cel krog, $t$ gre od 0 do $2\pi$.
+    line: "\\int_C\\frac{dz}{z+1}=\\int_0^{2\\pi}i\\,dt=@"
+    answer: "2pi i"
+    hint: "$i$ je navadno število pred $dt$. Dolžina intervala je $2\\pi$."
+    wrong: {"2pi": "$i$ stoji pred $dt$ in ostane.", "0": "Vsak košček prispeva $i\\,dt$, nič se ne izniči.", "pi i": "Cel krog je $2\\pi$, ne $\\pi$."}
+    why: "Kaj pa, če je namesto 1 zgoraj analitična funkcija $g(z)$? Krožnico okrog slabe točke $z_0$ lahko zelo skrčiš: rezultat ostane enak, ker med veliko in majhno krožnico ni druge slabe točke. Na majhni je $g(z)$ skoraj enak $g(z_0)$, zato gre to število pred integral. Dobiš $2\\pi i\\,g(z_0)$, to je **Cauchyjeva formula**."
+    more: |-
+      Krožnica s središčem $-1$ in polmerom 1:
+      $$z=-1+\cos t+i\sin t$$
+      Prištej 1 in dobiš imenovalec:
+      $$z+1=\cos t+i\sin t$$
+      Odvajaj $z$ po $t$. Odvod kosinusa je minus sinus:
+      $$dz=(-\sin t+i\cos t)\,dt$$
+      Izpostavi $i$. Preveri z množenjem nazaj:
+      $$i\,(\cos t+i\sin t)=i\cos t-\sin t$$
+      Torej se oklepaj pokrajša:
+      $$\frac{dz}{z+1}=\frac{i\,(\cos t+i\sin t)\,dt}{\cos t+i\sin t}=i\,dt$$
+      Integral števila $i$ je $i$ krat dolžina intervala:
+      $$\int_0^{2\pi}i\,dt=2\pi i$$
+      Pri polmeru 5 bi bila petica zgoraj in spodaj in bi se pokrajšala. Vsaka krožnica okrog slabe točke da isto, tudi čisto majhna.
+
+      Z $g(z)$ zgoraj je enako. Med veliko in majhno krožnico ni nobene slabe točke, zato se rezultat pri krčenju ne spremeni. Vrednost $g(z_0)$ gre pred integral:
+      $$\int_C\frac{g(z)}{z-z_0}\,dz=2\pi i\,g(z_0)$$
+    check: |-
+      w = -1+cos(t)+I*sin(t)
+      integrate(simplify(diff(w, t)/(w+1)), (t, 0, 2*pi))
+  - say: |-
+      Naš ulomek razdeli po isti zamisli. V imenovalcu pusti samo slabi del $(z+1)^2$.
+
+      Vse drugo je pri $z=-1$ brez težav, zato gre v novo funkcijo $g(z)$. Pazi, kaj je bilo zgoraj in kaj spodaj.
+    line: "\\frac{e^z}{(z+1)^2(z-1)}=\\frac{g(z)}{(z+1)^2},\\quad g(z)=@"
     answer: "e^z/(z-1)"
     hint: "V $g$ gresta števec in faktor $(z-1)$ iz imenovalca."
     wrong:
       "e^z": "Kam je šel faktor $(z-1)$? Tudi ta spada v $g$."
       "e^z(z-1)": "$(z-1)$ je v imenovalcu in tam ostane."
       "e^z/(z+1)": "$(z+1)$ je slabi del in ostane zunaj $g$."
+      "e^z/z-1": "Brez oklepaja deliš samo z $z$. Cel imenovalec daj v oklepaj."
+    why: |-
+      $g$ je v krogu analitična, saj je njen imenovalec 0 samo v točki $1$, ta pa je zunaj.
+
+      Spodaj je kvadrat, zato ne dobiš kar $2\pi i\,g(-1)$. Blizu $-1$ je $g(z)\approx g(-1)+g'(-1)\,(z+1)$, torej vrednost plus odvod krat korak. Deli s kvadratom:
+
+      ${\displaystyle\frac{g(z)}{(z+1)^2}\approx\frac{g(-1)}{(z+1)^2}+\frac{g'(-1)}{z+1}}$
+
+      Prvi del ima navaden nedoločeni integral. Po celem krogu je konec enak začetku, zato da 0. Drugi da $2\pi i\,g'(-1)$.
+    more: |-
+      Ulomek ima zgoraj $e^z$, spodaj pa dva dela: $(z+1)^2$ in $(z-1)$.
+
+      Kateri je slab? Vstavi $z=-1$:
+      $$z+1=0$$
+      $$z-1=-2$$
+      Z $-2$ lahko deliš, z 0 ne moreš. Zato $(z-1)$ spada v $g$:
+      $$g(z)=\frac{e^z}{z-1}$$
+      Preveri, da nič ne manjka:
+      $$\frac{g(z)}{(z+1)^2}=\frac{e^z}{(z-1)(z+1)^2}$$
+      Zakaj da potem $\frac1{(z+1)^2}$ po celem krogu 0, $\frac1{z+1}$ pa ne? Prvi ima navaden nedoločeni integral:
+      $$\left(-\frac1{z+1}\right)'=\frac1{(z+1)^2}$$
+      Po celem krogu se vrneš v isto točko, zato je konec minus začetek enako 0.
+
+      Pri $\frac1{z+1}$ bi bil to $\ln(z+1)$. Ta se po celem krogu ne vrne na isto vrednost, razlika je ravno $2\pi i$.
+
+      V približku za $g(z)$ so še členi z $(z+1)^2$ in višjimi potencami. Ko jih deliš s kvadratom, v imenovalcu ni ničesar več. So analitični in prispevajo 0.
     check: "exp(z)*(z+1)**2/(z**3+z**2-z-1)"
-  - say: "Pri $\\frac{g(z)}{z-z_0}$ je rezultat $2\\pi i\\,g(z_0)$. Ker je tu **kvadrat**, vzemi odvod: $2\\pi i\\,g'(z_0)$. Odvajaj $g$ kot količnik."
+  - say: |-
+      Zaradi kvadrata rabiš **odvod** $g$. Najprej ga izračunaj za vsak $z$, v naslednjem koraku vstaviš $-1$.
+
+      $e^z$ se pri odvajanju ne spremeni: $(e^z)'=e^z$. Za ulomek velja $\left(\frac ab\right)'=\frac{a'b-ab'}{b^2}$. Tu je $a=e^z$ in $b=z-1$.
     line: "g'(z)=\\left(\\frac{e^z}{z-1}\\right)'=@"
     answer: "e^z(z-2)/(z-1)^2"
     hint: "$\\frac{e^z(z-1)-e^z\\cdot1}{(z-1)^2}$"
     wrong:
-      "e^z": "Števca in imenovalca ne smeš odvajati ločeno. Uporabi pravilo za količnik."
-      "z e^z/(z-1)^2": "V števcu količnika je minus: $e^z(z-1)-e^z$."
+      "e^z": "Števca in imenovalca ne smeš odvajati ločeno. Uporabi pravilo za ulomek."
+      "z e^z/(z-1)^2": "V števcu pravila je minus: $e^z(z-1)-e^z$."
       "e^z(z-2)/(z-1)": "Imenovalec je treba kvadrirati."
-    why: "Zakaj odvod? Blizu $z_0$ je $g(z)\\approx g(z_0)+g'(z_0)(z-z_0)$. Ko to deliš s kvadratom, pri $\\frac1{z-z_0}$ stoji ravno $g'(z_0)$."
+    why: "Zapomni si: $(z-z_0)$ v imenovalcu pomeni $2\\pi i\\,g(z_0)$, $(z-z_0)^2$ pa $2\\pi i\\,g'(z_0)$. Drugo je **Cauchyjeva formula za odvod**."
+    more: |-
+      V pravilu za ulomek je:
+      $$a=e^z,\qquad a'=e^z$$
+      $$b=z-1,\qquad b'=1$$
+      Vstavi:
+      $$\frac{a'b-ab'}{b^2}=\frac{e^z(z-1)-e^z\cdot1}{(z-1)^2}$$
+      V števcu izpostavi $e^z$:
+      $$e^z(z-1-1)=e^z(z-2)$$
+      Rezultat:
+      $$g'(z)=\frac{e^z(z-2)}{(z-1)^2}$$
     check: "diff(exp(z)/(z-1), z)"
-  - say: "Vstavi slabo točko $z_0=-1$."
+  - say: "Vstavi slabo točko $z=-1$. Velja $e^{-1}=\\frac1e$, zato gre $e$ v imenovalec."
     line: "g'(-1)=\\frac{e^{-1}(-1-2)}{(-1-1)^2}=@"
     answer: "-3/(4e)"
-    hint: "$e^{-1}=\\frac1e$, spodaj je $(-2)^2$."
+    hint: "Zgoraj je $-3$, spodaj $(-2)^2$ in še $e$. Cel imenovalec daj v oklepaj."
     wrong:
       "3/(4e)": "Imenovalec je $(-2)^2=+4$, v števcu pa je $-3$."
       "-3e/4": "$e^{-1}=\\frac1e$, zato gre $e$ v imenovalec. Cel imenovalec piši v oklepaju."
+    more: |-
+      V $g'(z)=\frac{e^z(z-2)}{(z-1)^2}$ povsod namesto $z$ piši $-1$.
+
+      Števec:
+      $$e^{-1}\cdot(-1-2)=-3e^{-1}=-\frac3e$$
+      Imenovalec:
+      $$(-1-1)^2=(-2)^2=4$$
+      Deli:
+      $$g'(-1)=-\frac3{4e}$$
     check: "diff(exp(z)/(z-1), z).subs(z, -1)"
-  - say: "Še faktor $2\\pi i$ in naloga je rešena."
-    line: "\\int_C\\frac{e^z}{z^3+z^2-z-1}\\,dz=2\\pi i\\cdot g'(-1)=@"
+  - say: "Ostane še faktor $2\\pi i$ iz Cauchyjeve formule. Zmnoži ga z $g'(-1)=-\\frac3{4e}$."
+    line: "2\\pi i\\cdot g'(-1)=@"
     answer: "-3pi i/(2e)"
-    hint: "Napiši lahko tudi kot zmnožek: $2\\pi i\\cdot\\left(-\\frac3{4e}\\right)$."
+    hint: "$2\\pi i\\cdot\\left(-\\frac3{4e}\\right)$, okrajšaj z 2."
     wrong:
       "-3pi/(2e)": "Manjka $i$ iz faktorja $2\\pi i$."
       "-3pi i e/2": "$e$ spada v imenovalec. Cel imenovalec piši v oklepaju."
       "-pi i/e": "To je $2\\pi i\\,g(-1)$. Zaradi kvadrata rabiš odvod $g'(-1)$."
+    why: "To je vrednost celega integrala. Namesto dolgega računa po krožnici je zadostoval en odvod v eni točki."
+    more: |-
+      Pomnoži števce:
+      $$2\pi i\cdot(-3)=-6\pi i$$
+      Imenovalec je $4e$:
+      $$\frac{-6\pi i}{4e}$$
+      Okrajšaj z 2:
+      $$-\frac{3\pi i}{2e}$$
+      V uradni rešitvi piše $-\frac{3e^{-1}\pi i}2$. To je isto, saj je $e^{-1}=\frac1e$.
+
+      Če bi šla pot v smeri urinega kazalca, bi rezultat dobil nasprotni predznak.
     check: "2*pi*I*residue(exp(z)/(z**3+z**2-z-1), z, -1)"
+  written: |-
+    Imenovalec razcepim:
+    $$z^3+z^2-z-1=(z+1)(z^2-1)$$
+    $$=(z+1)^2(z-1)$$
+    Singularni točki sta $z=-1$ in $z=1$.
+
+    $C$ je krožnica s središčem $-1$ in polmerom 1, obhodim jo v pozitivni smeri. Točka $-1$ je znotraj. Točka $1$ je zunaj, ker je $|1-(-1)|=2>1$.
+
+    Uporabim Cauchyjevo formulo za odvod, $z_0=-1$:
+    $$\int_C\frac{g(z)}{(z+1)^2}\,dz=2\pi i\,g'(-1)$$
+    $$g(z)=\frac{e^z}{z-1}$$
+    Funkcija $g$ je analitična na $C$ in znotraj, ker je njen imenovalec 0 samo v točki $1$.
+
+    Odvod:
+    $$g'(z)=\frac{e^z(z-1)-e^z}{(z-1)^2}=\frac{e^z(z-2)}{(z-1)^2}$$
+    $$g'(-1)=\frac{-3e^{-1}}4=-\frac3{4e}$$
+    Rezultat:
+    $$\int_C\frac{e^z}{z^3+z^2-z-1}\,dz=2\pi i\cdot\left(-\frac3{4e}\right)$$
+    $$=-\frac{3\pi i}{2e}$$
