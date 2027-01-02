@@ -75,7 +75,7 @@ Do not add, remove or reorder the steps of a problem that is already in use: sav
 
 **written** is what gets all the points: the lines of the calculation and the few words a grader looks for (what is being calculated, a reason for every "utemelji", the final answer in a sentence or on its own line). Nothing that is only for learning (a part that the steps leave out may begin with one sentence on why it works), and the same forms as in the steps, so that the student recognises their own work. In the first person without gender: "Dopolnim do popolnega kvadrata". It is shown only after the problem is solved. Long lines are split, so that they can be read at 390 px. A topic with `start` needs `written` in every task.
 
-**Typed maths** (`answer`, `wrong`, `also`, figure): `2sin(t)cos(t)`, `e^(-2x)/2`, `sqrt(3)`, `(1, 2t, 0)` for a vector, `x-2y+z=0` for an equation (any multiple is accepted), `pi`, `phi`, `i`, `abs(x)`. Letters are single, `xy` is x times y. ln and log are both the natural logarithm. Infinity, intervals, words and unevaluated integrals can't be typed: use `pick` for them, or ask for the integrand. Keep what is typed short, under about 25 characters. Split long work into steps, or say what need not be multiplied out. A step that only puts earlier answers together says what it is good for in the exam. No `+C`.
+**Typed maths** (`answer`, `wrong`, `also`, figure): `2sin(t)cos(t)`, `e^(-2x)/2`, `sqrt(3)`, `(1, 2t, 0)` for a vector, `x-2y+z=0` for an equation (any multiple is accepted), `pi`, `phi`, `i`, `abs(x)`. Letters are single, `xy` is x times y. ln and log are both the natural logarithm. Where one number is asked for, a decimal comma works anywhere (`8*0,607`), and a calculation with rounded decimals is right when its rounding explains the difference (up to 1 %), so no messages about commas or points. In a vector the comma separates, decimals need a point. Infinity, intervals, words and unevaluated integrals can't be typed: use `pick` for them, or ask for the integrand. Keep what is typed short, under about 25 characters. Split long work into steps, or say what need not be multiplied out. A step that only puts earlier answers together says what it is good for in the exam. No `+C`.
 
 **check** is Python with sympy names (`diff, integrate, sqrt, pi, I, E, Matrix, solve, simplify, residue, limit, Abs, oo`), letters are positive real symbols (z and w are complex). `^` is not allowed, use `**`. Work it out from the problem, never repeat the answer: `"integrate(sqrt(3),(t,0,pi))"`. A vector is a tuple: `"(diff(cos(t),t), diff(sin(t),t))"`. For an equation give `lhs-rhs`. May have several lines, the last one is the value. Every step with `answer` needs one.
 
@@ -85,7 +85,7 @@ Do not add, remove or reorder the steps of a problem that is already in use: sav
 figure:
   box: [-2, 3, -2, 2, 0, 5]        # xmin,xmax,ymin,ymax and for space zmin,zmax. Equal units: keep the shape sensible
   turn: -1.8                       # optional, for space: the first view from another side, in radians. Without it -0.95. Pick one where the curve is large and nothing overlaps
-  axes: [x, y, z]                  # names, optional. [Re, Im] for the complex plane
+  axes: [x, y, z]                  # names, optional. [Re, Im] for the complex plane, ["", ""] for a drawing without axes
   slide: {name: s, from: 0, to: 2pi, start: 1, label: "čas t"}   # optional, one number to drag, usable in every item
   note: short caption, optional
   items:

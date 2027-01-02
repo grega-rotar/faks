@@ -571,7 +571,6 @@ tasks:
       "(3+4i)/5": "Izgubil se je minus. Oba člena v $-2-i$ sta negativna."
       "(-5-4i)/5": "Zadnji člen je $-i\\cdot i=+1$, zato je zgoraj $-4+1=-3$."
       "-3-4i": "To je zgornji del. Deli ga še s 5."
-      "(-0, 6-0, 8i)": "Števke so prave, le vejica tu loči dve števili. Decimalke napiši s piko, na primer 0.5, ali pa pusti ulomek."
       "-3-4i/5": "S 5 deliš oba dela. Zgornji del daj v oklepaj: (-3-4i)/5."
     why: "To je $-0{,}6-0{,}8i$, torej levo in dol od $0$."
     more: |-

@@ -107,7 +107,7 @@ start:
     line: "\\frac iC=@\\ \\tfrac{\\mathrm V}{\\mathrm s}"
     answer: "0.3"
     hint: "Za 1 V mora odteči 2 C, v sekundi pa odteče le 0,6 C. Deli."
-    wrong: {"1.2": "Za en volt morata odteči 2 coulomba, odteče pa jih manj. Zato deliš z 2.", "10/3": "Ulomek je obrnjen: $\\frac{0{,}6}2$.", "0.6": "Toliko coulombov odteče na sekundo. Za vsak volt pa jih rabiš 2.", "-0.3": "Velikost je prava. Vprašanje je, za koliko pada, zato piši brez minusa.", "(0, 6/2)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.6/2."}
+    wrong: {"1.2": "Za en volt morata odteči 2 coulomba, odteče pa jih manj. Zato deliš z 2.", "10/3": "Ulomek je obrnjen: $\\frac{0{,}6}2$.", "0.6": "Toliko coulombov odteče na sekundo. Za vsak volt pa jih rabiš 2.", "-0.3": "Velikost je prava. Vprašanje je, za koliko pada, zato piši brez minusa."}
     why: "Kako hitro se napetost spreminja, je njen odvod $u'$, torej $u'=\\frac iC$. Pomnoži s $C$ in dobiš $i=C\\,u'$: **hitreje ko se napetost spreminja, večji je tok**."
     more: |-
       Poglej enote. V sekundi odteče 0,6 coulomba, za en volt pa gre 2 coulomba:
@@ -165,7 +165,7 @@ start:
     answer: "2.22"
     also: ["6e^(-1)", "2.2", "2.208"]
     hint: "37 % od 6 V je $0{,}37\\cdot6$."
-    wrong: {"3.78": "Za toliko je napetost padla. Ostane 37 %.", "0": "Prazen bi bil, če bi ves čas padala enako hitro. V resnici pada vse počasneje.", "222": "37 % je 0,37, ne 37.", "e^(-1)": "To je samo delež. Množi ga z začetno napetostjo 6 V.", "(0, 37*6)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.37.", "(6*0, 37)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.37."}
+    wrong: {"3.78": "Za toliko je napetost padla. Ostane 37 %.", "0": "Prazen bi bil, če bi ves čas padala enako hitro. V resnici pada vse počasneje.", "222": "37 % je 0,37, ne 37.", "e^(-1)": "To je samo delež. Množi ga z začetno napetostjo 6 V."}
     why: "Po 40 sekundah ostane spet 37 % od tega, torej približno 0,8 V. Po petih $\\tau$ ostane manj kot 1 %. Takrat rečemo, da se je vse umirilo."
     more: |-
       37 % pomeni 37 stotin:
@@ -181,7 +181,7 @@ start:
   - say: |-
       Delež 37 % je $\frac1e=e^{-1}$. Število $e$ je približno 2,718, na kalkulatorju je to tipka eˣ.
 
-      Po 20 s je delež $e^{-1}$, po 40 s je $e^{-2}$. V eksponentu je torej čas, deljen z 20. Zapiši napetost po $t$ sekundah. Eksponent piši v oklepaju, na primer 5e^(-t/3), decimalke pa s piko.
+      Po 20 s je delež $e^{-1}$, po 40 s je $e^{-2}$. V eksponentu je torej čas, deljen z 20. Zapiši napetost po $t$ sekundah. Eksponent piši v oklepaju, na primer 5e^(-t/3).
     line: "u(t)=@\\ \\mathrm V"
     answer: "6e^(-t/20)"
     hint: "Začetna napetost krat delež. Delež je $e^{-t/20}$."
@@ -329,7 +329,7 @@ tasks:
     line: "Q=\\tfrac12\\,C\\,u_C^2=@\\ \\mathrm{mJ}"
     answer: "72"
     hint: "$\\frac12\\cdot0{,}001\\cdot12^2$ joulov, kjer je $12^2=144$. Nato krat 1000."
-    wrong: {"144": "Manjka $\\frac12$.", "6": "Napetost mora biti na kvadrat.", "0.072": "To je prav v joulih. Vrstica sprašuje po mJ.", "72000": "V milijoulih množiš s 1000 samo enkrat. Kapacitivnost je 0,001 F.", "(0, 144000)": "Decimalna vejica se v računu prebere kot ločilo. Piši s piko: 0.001.", "(0, 72000)": "Decimalna vejica se v računu prebere kot ločilo. Piši s piko."}
+    wrong: {"144": "Manjka $\\frac12$.", "6": "Napetost mora biti na kvadrat.", "0.072": "To je prav v joulih. Vrstica sprašuje po mJ.", "72000": "V milijoulih množiš s 1000 samo enkrat. Kapacitivnost je 0,001 F."}
     why: "To je odgovor, enako je v uradni rešitvi. $R_1$ in $R_2$ zanj nista potrebna: večji $R_2$ bi oddal enako toplote, le počasneje."
     more: |-
       Formulo imaš od lučke: povprečna napetost krat naboj.
@@ -351,7 +351,7 @@ tasks:
     line: "\\tau=R\\,C=@\\ \\mathrm{s}"
     answer: "1"
     hint: "V krogu je samo $R_2=1000\\ \\Omega$. $C=0{,}001\\ \\mathrm{F}$."
-    wrong: {"1.012": "$R_1$ po preklopu ni več v krogu.", "0.012": "To je z $R_1$, torej polnjenje. Zdaj se prazni skozi $R_2$.", "1000": "$C$ mora biti v faradih: 0,001 F.", "0.001": "$R_2$ je 1 kΩ, to je 1000 Ω.", "(1000*0, 001)": "Če je to račun $1000\\cdot0{,}001$, ga piši s piko: 1000*0.001. Vejica se v računu prebere kot ločilo."}
+    wrong: {"1.012": "$R_1$ po preklopu ni več v krogu.", "0.012": "To je z $R_1$, torej polnjenje. Zdaj se prazni skozi $R_2$.", "1000": "$C$ mora biti v faradih: 0,001 F.", "0.001": "$R_2$ je 1 kΩ, to je 1000 Ω."}
     more: |-
       Časovna konstanta pove, v kolikšnem času ostane še 37 % napetosti.
 
@@ -383,11 +383,11 @@ tasks:
   - say: |-
       **Moč** $p$ pove, koliko joulov na sekundo gre v toploto. Je napetost krat tok, tok skozi upor pa je $\frac{u_C}{R_2}$. Skupaj je to $\frac{u_C^2}{R_2}$.
 
-      Kvadriraj svojo napetost: pri številu dobiš $12^2$, pri potenci se eksponent podvoji, ${(e^{-t})^2=e^{-2t}}$. Nato deli s 1000. Decimalke piši s piko.
+      Kvadriraj svojo napetost: pri številu dobiš $12^2$, pri potenci se eksponent podvoji, ${(e^{-t})^2=e^{-2t}}$. Nato deli s 1000.
     line: "p(t)=\\dfrac{u_C^2}{R_2}=@\\ \\mathrm{W}"
     answer: "0.144e^(-2t)"
     hint: "$\\left(12e^{-t}\\right)^2=144\\,e^{-2t}$. Deli s 1000."
-    wrong: {"0.144e^(-t)": "$\\left(e^{-t}\\right)^2=e^{-2t}$. Moč pada dvakrat hitreje kot napetost.", "0.012e^(-t)": "To je tok $u_C/R_2$. Za moč napetost kvadriraj.", "144e^(-2t)": "Deli še z $R_2=1000\\ \\Omega$.", "0.012e^(-2t)": "Kvadriraj tudi število: $12^2=144$.", "(0, 144e^(-2t))": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.144."}
+    wrong: {"0.144e^(-t)": "$\\left(e^{-t}\\right)^2=e^{-2t}$. Moč pada dvakrat hitreje kot napetost.", "0.012e^(-t)": "To je tok $u_C/R_2$. Za moč napetost kvadriraj.", "144e^(-2t)": "Deli še z $R_2=1000\\ \\Omega$.", "0.012e^(-2t)": "Kvadriraj tudi število: $12^2=144$."}
     why: "Toplota je ploščina pod to krivuljo, na sliki je pobarvana (merilo je drugo kot pri napetosti). Integral od $e^{-2t}$ je $-\\frac12e^{-2t}$: po zelo dolgem času je to 0, na začetku $-\\frac12$. Ostane polovica: $Q=\\int_0^\\infty p\\,dt=\\frac{0{,}144}2=0{,}072\\ \\mathrm{J}$. Spet 72 mJ."
     more: |-
       Moč je napetost krat tok. Tok po Ohmovem zakonu je $\frac{u_C}{R_2}$:
@@ -462,7 +462,7 @@ tasks:
     - {point: "(s, 2.8e^(-(s+abs(s))/4))", after: 6}
     - {curve: "(1, t)", t: [0, 1.698], look: dash, after: 7}
     - {point: "(1, 1.698)", label: "4 ms: 4,85 V", after: 7}
-  final: {answer: "2e^(-1/2)", also: ["1.2125", "1.214", "1.215", "2*0.6065", "4.852/4"], line: "i_2(t_1)=@\\ \\mathrm{A}\\quad(\\text{na 2 decimalki})", wrong: {"2": "To je tok ob odklopu. Zanima te 4 ms pozneje.", "8e^(-1/2)": "To je še napetost. Deli z upornostjo 4 Ω.", "2e^(-2)": "Ulomek v eksponentu je obrnjen: 4 ms deliš z 8 ms.", "e^(-1/2)": "To je samo delež. Množi ga s tokom ob odklopu, 2 A.", "(4, 85/4)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 4.85/4.", "(2*0, 607)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607.", "(0, 607*2)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607."}}
+  final: {answer: "2e^(-1/2)", also: ["1.2125", "1.214", "1.215", "2*0.6065", "4.852/4"], line: "i_2(t_1)=@\\ \\mathrm{A}\\quad(\\text{na 2 decimalki})", wrong: {"2": "To je tok ob odklopu. Zanima te 4 ms pozneje.", "8e^(-1/2)": "To je še napetost. Deli z upornostjo 4 Ω.", "2e^(-2)": "Ulomek v eksponentu je obrnjen: 4 ms deliš z 8 ms.", "e^(-1/2)": "To je samo delež. Množi ga s tokom ob odklopu, 2 A."}}
   steps:
   - say: |-
       Po odklopu poganja tok kondenzator, zato rabiš njegovo napetost. Dobiš jo iz vezja tik **pred** odklopom. Ta trenutek zapišemo $0^-$, malo pred časom 0.
@@ -557,7 +557,7 @@ tasks:
   - say: |-
       Zdaj imaš vse za krivuljo praznjenja: začetna vrednost krat $e^{-t/\tau}$.
 
-      Čas $t$ je v ms, enako kot $\tau$. Eksponent piši v oklepaju, decimalke s piko.
+      Čas $t$ je v ms, enako kot $\tau$. Eksponent piši v oklepaju.
     line: "u_C(t)=@\\ \\mathrm{V}"
     answer: "8e^(-t/8)"
     hint: "Začetna vrednost je 8 V, $\\tau=8\\ \\mathrm{ms}$."
@@ -577,12 +577,12 @@ tasks:
   - say: |-
       Naloga sprašuje po trenutku $t_1=4$ ms. Vstavi ga v krivuljo.
 
-      Zapiši z $e$ ali pa izračunaj na dve decimalki. Če vpišeš račun, piši decimalke s **piko**, na primer 5e^(-0.2).
+      Zapiši z $e$ ali pa izračunaj na dve decimalki. Vpišeš lahko tudi račun, na primer 5e^(-0,2).
     line: "u_C(4\\ \\mathrm{ms})=@\\ \\mathrm{V}"
     answer: "8e^(-1/2)"
     also: ["4.856", "4.86", "8*0.6065"]
     hint: "V eksponentu je $-\\frac48=-\\frac12$. Če računaš naprej, je $e^{-1/2}\\approx0{,}607$."
-    wrong: {"8e^(-2)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$, torej $\\frac48$.", "4": "Pol časovne konstante ne pomeni pol napetosti. Na začetku pada hitreje, potem vse počasneje.", "8e^(1/2)": "Manjka minus. Napetost mora biti manjša od 8 V.", "8e^(-4)": "Čas 4 ms deli še s $\\tau=8$ ms.", "e^(-1/2)": "To je samo delež. Množi ga z začetno napetostjo 8 V.", "(8*0, 607)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607.", "(0, 607*8)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607."}
+    wrong: {"8e^(-2)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$, torej $\\frac48$.", "4": "Pol časovne konstante ne pomeni pol napetosti. Na začetku pada hitreje, potem vse počasneje.", "8e^(1/2)": "Manjka minus. Napetost mora biti manjša od 8 V.", "8e^(-4)": "Čas 4 ms deli še s $\\tau=8$ ms.", "e^(-1/2)": "To je samo delež. Množi ga z začetno napetostjo 8 V."}
     why: "To je 4,85 V, na sliki nova pika."
     more: |-
       Oba časa sta v milisekundah, zato se enoti pokrajšata:
@@ -596,12 +596,12 @@ tasks:
   - say: |-
       Ostane tok skozi $R_2$. Upor ima isto napetost kot kondenzator, zato uporabi Ohmov zakon: napetost iz prejšnjega koraka deli z $R_2$.
 
-      Spet lahko pustiš $e$ ali pa zaokrožiš na dve decimalki. Če vpišeš račun, piši decimalke s **piko**.
+      Spet lahko pustiš $e$ ali pa zaokrožiš na dve decimalki.
     line: "i_2(t_1)=\\dfrac{u_C}{R_2}=@\\ \\mathrm{A}"
     answer: "2e^(-1/2)"
     also: ["1.2125", "1.214", "1.215", "2*0.6065", "4.852/4"]
     hint: "$\\frac84\\,e^{-1/2}$ ali $\\frac{4{,}85}4$"
-    wrong: {"8e^(-1/2)": "To je še napetost. Deli z $R_2=4\\ \\Omega$.", "32e^(-1/2)": "Tok je napetost, **deljena** z upornostjo.", "4e^(-1/2)": "To je z $R_1$. Sprašujejo po toku skozi $R_2=4\\ \\Omega$.", "2": "To je tok ob odklopu. Vzemi napetost ob $t_1$.", "e^(-1/2)": "To je samo delež. Množi ga s tokom ob odklopu, 2 A.", "(4, 85/4)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 4.85/4.", "(2*0, 607)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607.", "(0, 607*2)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.607."}
+    wrong: {"8e^(-1/2)": "To je še napetost. Deli z $R_2=4\\ \\Omega$.", "32e^(-1/2)": "Tok je napetost, **deljena** z upornostjo.", "4e^(-1/2)": "To je z $R_1$. Sprašujejo po toku skozi $R_2=4\\ \\Omega$.", "2": "To je tok ob odklopu. Vzemi napetost ob $t_1$.", "e^(-1/2)": "To je samo delež. Množi ga s tokom ob odklopu, 2 A."}
     why: "To je 1,21 A, enako kot v uradni rešitvi."
     more: |-
       Ohmov zakon za $R_2$ ob času $t_1$:
@@ -677,7 +677,7 @@ tasks:
     - {curve: "(t, 0.5+2.5e^(-t/1.3))", t: [0, 6], look: main, after: 7}
     - {point: "(s, 0.5+2.5e^(-(s+abs(s))/2.6))", after: 7}
     - {point: "(3, 0.749)", label: "0,3 ms: 3,74 mA", after: 8}
-  final: {answer: "2.5+12.5e^(-0.3/0.13)", also: ["2.5+1.24", "2.5+12.5*0.0995", "2.5+12.5e^(-2.308)", "2.5+12.5e^(-2.31)", "2.5+12.5e^(-2.3077)", "2.5+1.244"], line: "i_L(t_1)=@\\ \\mathrm{mA}\\quad(\\text{na 2 decimalki})", wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še tok, pri katerem se ustavi.", "15e^(-0.3/0.13)": "Vir ostane v krogu, zato tok ne gre proti 0, ampak proti 2,5 mA.", "15": "To je tok v prvem trenutku. Zanima te 0,3 ms pozneje.", "2.5": "Tja pride tok šele po dolgem času. Po 0,3 ms je še nekoliko večji.", "3.75": "Postopek je prav, vmes pa je preveč zaokroženo. Vzemi 0,0995 namesto 0,1.", "(2, 5+1, 24)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+1.24.", "(2, 5+12, 5*0, 0995)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+12.5*0.0995."}}
+  final: {answer: "2.5+12.5e^(-0.3/0.13)", also: ["2.5+1.24", "2.5+12.5*0.0995", "2.5+12.5e^(-2.308)", "2.5+12.5e^(-2.31)", "2.5+12.5e^(-2.3077)", "2.5+1.244"], line: "i_L(t_1)=@\\ \\mathrm{mA}\\quad(\\text{na 2 decimalki})", wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še tok, pri katerem se ustavi.", "15e^(-0.3/0.13)": "Vir ostane v krogu, zato tok ne gre proti 0, ampak proti 2,5 mA.", "15": "To je tok v prvem trenutku. Zanima te 0,3 ms pozneje.", "2.5": "Tja pride tok šele po dolgem času. Po 0,3 ms je še nekoliko večji.", "3.75": "Postopek je prav, vmes pa je preveč zaokroženo. Vzemi 0,0995 namesto 0,1."}}
   steps:
   - say: |-
       Tuljavo si misli kot težko kolo, ki se vrti brez trenja. Tok je hitrost vrtenja, napetost je potisk. Potisk rabiš samo, kadar hitrost **spreminjaš**.
@@ -772,7 +772,7 @@ tasks:
     line: "\\tau=\\dfrac{L}{R}=@\\ \\mathrm{ms}"
     answer: "0.13"
     hint: "Tok gre skozi $R_1$ in $R_2$, skupaj 6 kΩ: $\\frac{0{,}78}6$."
-    wrong: {"0.78": "To je samo z $R_1$. Po razklenitvi je v krogu tudi $R_2$.", "0.156": "To je samo z $R_2$. V krogu je tudi $R_1$.", "4680": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "4.68": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "130": "To so mikrosekunde. Deli s 1000.", "0.00013": "To je prav v sekundah. Vrstica sprašuje po ms.", "(0, 78/6)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Piši s piko: 0.78/6."}
+    wrong: {"0.78": "To je samo z $R_1$. Po razklenitvi je v krogu tudi $R_2$.", "0.156": "To je samo z $R_2$. V krogu je tudi $R_1$.", "4680": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "4.68": "Pri tuljavi z uporom **deliš**. Množiš pri kondenzatorju.", "130": "To so mikrosekunde. Deli s 1000.", "0.00013": "To je prav v sekundah. Vrstica sprašuje po ms."}
     why: "Večji $R$ pri tuljavi torej pospeši, pri kondenzatorju upočasni."
     more: |-
       Kateri $R$? Pojdi po krogu od enega konca tuljave do drugega: skozi vir, $R_1$ in $R_2$. Vir nima upornosti, zato ga šteješ kot žico:
@@ -790,12 +790,12 @@ tasks:
   - say: |-
       Sestavi krivuljo. Na koncu ostane 2,5 mA. Na začetku je toka preveč, in to za $15-2{,}5=12{,}5$ mA. Ta presežek izginja enako kot napetost pri praznjenju: množiš ga z $e^{-t/\tau}$.
 
-      Tok je torej konec **plus** presežek krat $e^{-t/\tau}$. Čas je v ms, decimalke piši s **piko**, eksponent v oklepaju.
+      Tok je torej konec **plus** presežek krat $e^{-t/\tau}$. Čas je v ms, eksponent piši v oklepaju.
     line: "i_L(t)=@\\ \\mathrm{mA}"
     answer: "2.5+12.5e^(-t/0.13)"
     also: ["2.5+12.5e^(-7.69t)", "2.5+12.5e^(-7.7t)", "2.5+12.5e^(-7.692t)", "2.5+12.5e^(-7.6923t)"]
-    hint: "Vse decimalke piši s piko, tudi v eksponentu: najprej 2.5, nato + 12.5 krat e na (-t/0.13)."
-    wrong: {"15e^(-t/0.13)": "Ta gre proti 0. Tok se mora ustaviti pri 2,5 mA.", "2.5+15e^(-t/0.13)": "Pri $t=0$ da 17,5 mA. Pred $e$ pride razlika $15-2{,}5$.", "15-12.5e^(-t/0.13)": "Začetek in konec sta zamenjana. Pri $t=0$ mora priti 15.", "12.5e^(-t/0.13)": "To je samo presežek. Prištej še 2,5 mA, pri katerih se tok ustavi.", "2.5+12.5e^(-0.13t)": "V eksponentu čas **deliš** s $\\tau$.", "(2, 5+12, 5e^(-t/0.13))": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5 in 12.5."}
+    hint: "Najprej 2,5, nato + 12,5 krat e na (-t/0,13)."
+    wrong: {"15e^(-t/0.13)": "Ta gre proti 0. Tok se mora ustaviti pri 2,5 mA.", "2.5+15e^(-t/0.13)": "Pri $t=0$ da 17,5 mA. Pred $e$ pride razlika $15-2{,}5$.", "15-12.5e^(-t/0.13)": "Začetek in konec sta zamenjana. Pri $t=0$ mora priti 15.", "12.5e^(-t/0.13)": "To je samo presežek. Prištej še 2,5 mA, pri katerih se tok ustavi.", "2.5+12.5e^(-0.13t)": "V eksponentu čas **deliš** s $\\tau$."}
     why: "Splošno: $x(t)=x_\\infty+(x_0-x_\\infty)\\,e^{-t/\\tau}$. Črka $x$ je napetost kondenzatorja ali tok tuljave. Ta vrstica reši **vsako** nalogo s stikalom, zato si jo zapomni."
     more: |-
       Preveri, da se krivulja ujema z začetkom. Pri $t=0$ je $e^0=1$:
@@ -815,12 +815,12 @@ tasks:
   - say: |-
       Ostane še trenutek iz naloge, $t_1=0{,}3$ ms. Vstavi ga namesto $t$ in izračunaj na dve decimalki.
 
-      Najprej izračunaj eksponent, nato $e$ na ta eksponent, šele potem množi in prištej. Če vpišeš račun, piši decimalke s **piko**.
+      Najprej izračunaj eksponent, nato $e$ na ta eksponent, šele potem množi in prištej.
     line: "i_L(t_1)=@\\ \\mathrm{mA}"
     answer: "2.5+12.5e^(-0.3/0.13)"
     also: ["2.5+1.24", "2.5+12.5*0.0995", "2.5+12.5e^(-2.308)", "2.5+12.5e^(-2.31)", "2.5+12.5e^(-2.3077)", "2.5+1.244"]
     hint: "$e^{-0{,}3/0{,}13}=e^{-2{,}308}\\approx0{,}0995$. To množi z 12,5 in prištej 2,5."
-    wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še 2,5.", "2.5+12.5e^(-0.13/0.3)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$.", "15e^(-0.3/0.13)": "Tok ne gre proti 0, ampak proti 2,5 mA.", "3.75": "Postopek je prav, le $e^{-2{,}308}$ je preveč zaokrožen. Vzemi 0,0995.", "(2, 5+1, 24)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+1.24.", "(2, 5+12, 5*0, 0995)": "Račun je prav, le decimalne vejice se tu preberejo kot ločila. Piši s piko: 2.5+12.5*0.0995."}
+    wrong: {"12.5e^(-0.3/0.13)": "To je samo del, ki izzveni. Prištej še 2,5.", "2.5+12.5e^(-0.13/0.3)": "Ulomek v eksponentu je obrnjen: čas deliš s $\\tau$.", "15e^(-0.3/0.13)": "Tok ne gre proti 0, ampak proti 2,5 mA.", "3.75": "Postopek je prav, le $e^{-2{,}308}$ je preveč zaokrožen. Vzemi 0,0995."}
     why: "$2{,}5+1{,}24=3{,}74\\ \\mathrm{mA}$, enako kot v uradni rešitvi. Na sliki je to nova pika."
     more: |-
       Eksponent, oba časa sta v ms:

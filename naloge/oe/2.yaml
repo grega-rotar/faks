@@ -213,10 +213,6 @@ tasks:
       "50": "Presek bakra je trikrat večji od zlata, to drži. Baker pa tudi bolje prevaja, 57 proti 41."
       "38": "Postopek je prav, le tok je preveč zaokrožen. Vzemi 0,193 A ali ulomek 41/212."
       "41/212": "To je tok v zlatu, v amperih. Za polje ga pomnoži z 200."
-      "(0, 193)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(0, 1934)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(0, 38600)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(0, 386800)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
       "3.87*10^(-5)": "To je prav v teslah. Za mikrotesle množi z milijonom."
       "(3, 87*10^(-5))": "To je prav v teslah. Za mikrotesle množi z milijonom."
   steps:
@@ -329,10 +325,6 @@ tasks:
       "200*212/41": "Ulomek je obrnjen. Polje mora biti manjše od 200 µT."
       "38": "Postopek je prav, le tok je preveč zaokrožen. Vzemi 0,193 A ali ulomek $\\frac{41}{212}$."
       "41/212": "To je tok v zlatu, v amperih. Za polje ga pomnoži z 200."
-      "(0, 193)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(0, 1934)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(0, 38600)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(0, 386800)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
       "3.87*10^(-5)": "To je prav v teslah. Za mikrotesle množi z $10^6$."
       "(3, 87*10^(-5))": "To je prav v teslah. Za mikrotesle množi z $10^6$."
     why: "Uradni rezultat je tudi 38,7 µT. Na sliki je zdaj puščica $B$. Magnetno polje kroži okrog toka, zato kaže vzdolž krožnice."
@@ -674,10 +666,6 @@ tasks:
       "16/6": "To je moč po dolgem času, pri 4 kV. Po 6 ms napetost še ni tako visoka."
       "6": "To bi bilo, če bi bilo na izolaciji vseh 6 kV. Del napetosti ostane na notranji upornosti vira."
       "(4-4e^(-3/2))^2/2": "Upornost 2 MΩ je samo za hitrost polnjenja. Izolacija ima 6 MΩ."
-      "(3, 11^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(3, 107^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(3, 108^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
-      "(3, 1^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."
   steps:
   - say: |-
       Začni s koncem, ker je najlažji: kaj je **dolgo** po vklopu?
@@ -763,13 +751,11 @@ tasks:
       Napetost ne more skočiti, tako kot ne more skočiti gladina v posodi. Začne pri 0, do konca ji manjkajo 4 kV. Manj ko manjka, počasneje se polni. Zato se to, kar manjka, v vsakih 4 ms zmanjša na enak delež, na 37 %: najprej 4 kV, po 4 ms 1,47 kV, po 8 ms 0,54 kV.
 
       Tako padanje zapišeš $4\,e^{-t/\tau}$. Število $e$ je približno 2,718, na kalkulatorju je to tipka eˣ. Pri $t=4$ ms je $\frac t\tau=1$ in $e^{-1}\approx0{,}37$, torej res 37 %. Kolikšna je takrat **napetost**?
-
-      V računu piši decimalno piko, na primer 4-1.2.
     line: "u(4\\ \\mathrm{ms})=@\\ \\mathrm{kV}"
     answer: "4-4e^(-1)"
     also: ["2.5", "2.52", "2.53", "2.528"]
     hint: "Napetost je tisto, kar bo na koncu, minus to, kar še manjka. Manjka 37 % od 4 kV."
-    wrong: {"4e^(-1)": "Toliko še manjka. Odštej od 4.", "1.48": "Toliko še manjka. Odštej od 4.", "4": "Tako bi bilo, če bi se ves čas polnil enako hitro. Po 4 ms mu še nekaj manjka.", "1-e^(-1)": "To je delež. Pomnoži ga s 4 kV.", "(4, 37)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(4, 368)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(4, 148)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(0, 63)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(0, 632)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(3, 47)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(3, 48)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."}
+    wrong: {"4e^(-1)": "Toliko še manjka. Odštej od 4.", "1.48": "Toliko še manjka. Odštej od 4.", "4": "Tako bi bilo, če bi se ves čas polnil enako hitro. Po 4 ms mu še nekaj manjka.", "1-e^(-1)": "To je delež. Pomnoži ga s 4 kV."}
     why: "To je 2,53 kV, na sliki nova pika. Če začne prazen, je kondenzator po enem $\\tau$ vedno na 63 % končne napetosti."
     more: |-
       Najprej $e^{-t/\tau}$. Na začetku je eksponent 0:
@@ -810,13 +796,11 @@ tasks:
     check: "f=Function('f'); dsolve(Eq((6-f(t))/3, f(t)/6+2*f(t).diff(t)), f(t), ics={f(0):0}).rhs"
   - say: |-
       Naloga sprašuje po trenutku 6 ms. Vstavi $t=6$. Zapiši z $e$ ali na dve decimalki.
-
-      V eksponent napiši ulomek, na primer e^(-5/2).
     line: "u(6\\ \\mathrm{ms})=@\\ \\mathrm{kV}"
     answer: "4-4e^(-3/2)"
     also: ["3.1", "3.11", "3.107", "3.108", "4-4*0.2231"]
     hint: "V eksponentu je $-\\frac64$. Če računaš naprej, je $e^{-6/4}\\approx0{,}223$."
-    wrong: {"4e^(-3/2)": "To je tisto, kar do 4 kV še manjka. Odštej od 4.", "4-4e^(-2/3)": "Ulomek je obrnjen: v eksponentu je $\\frac t\\tau=\\frac64$.", "1-e^(-3/2)": "To je delež. Pomnoži s 4 kV.", "4-4e^(3/2)": "V eksponentu manjka minus.", "3.12": "Postopek je prav, le $e^{-6/4}$ je preveč zaokrožen. Vzemi 0,223.", "(4-4e^(-1), 5)": "Račun je prav, le vejica se v računu prebere kot ločilo. V eksponent napiši ulomek: e^(-6/4).", "(4, 223)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(4, 2231)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(4, 892)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(4, 893)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(4, 89)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."}
+    wrong: {"4e^(-3/2)": "To je tisto, kar do 4 kV še manjka. Odštej od 4.", "4-4e^(-2/3)": "Ulomek je obrnjen: v eksponentu je $\\frac t\\tau=\\frac64$.", "1-e^(-3/2)": "To je delež. Pomnoži s 4 kV.", "4-4e^(3/2)": "V eksponentu manjka minus.", "3.12": "Postopek je prav, le $e^{-6/4}$ je preveč zaokrožen. Vzemi 0,223."}
     why: "To je 3,11 kV. Na sliki je ta trenutek črtkan."
     more: |-
       Oba časa sta v milisekundah, zato se enoti pokrajšata:
@@ -837,7 +821,7 @@ tasks:
     answer: "(4-4e^(-3/2))^2/6"
     also: ["1.6", "3.11^2/6", "3.107^2/6", "3.108^2/6", "3.1^2/6"]
     hint: "Po 6 ms je napetost 3,11 kV. Kvadriraj jo in deli s 6."
-    wrong: {"(4-4e^(-3/2))^2/2": "Upornost 2 MΩ je bila samo za $\\tau$. Izolacija ima $R=6$ MΩ.", "(4-4e^(-3/2))/6": "To je tok v mA. Za moč napetost kvadriraj.", "16/6": "To je moč po dolgem času, pri 4 kV. Vzemi napetost pri 6 ms.", "6(4-4e^(-3/2))^2": "Z upornostjo deliš, ne množiš: $P=\\frac{u^2}R$.", "(3, 11^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(3, 107^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(3, 108^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5.", "(3, 1^2/6)": "Račun je prav, le vejica se v računu prebere kot ločilo. Namesto nje piši piko, na primer 0.5."}
+    wrong: {"(4-4e^(-3/2))^2/2": "Upornost 2 MΩ je bila samo za $\\tau$. Izolacija ima $R=6$ MΩ.", "(4-4e^(-3/2))/6": "To je tok v mA. Za moč napetost kvadriraj.", "16/6": "To je moč po dolgem času, pri 4 kV. Vzemi napetost pri 6 ms.", "6(4-4e^(-3/2))^2": "Z upornostjo deliš, ne množiš: $P=\\frac{u^2}R$."}
     why: "To je 1,61 W, enako kot v uradni rešitvi."
     more: |-
       Začni z močjo in vanjo vstavi Ohmov zakon:

@@ -64,7 +64,7 @@ window.ROBOT = (() => {
     faults() { // in the text of a problem
       const found = [];
       if (api.sideways()) found.push(`page is ${document.documentElement.scrollWidth} px wide`);
-      for (const e of all('.work .katex-error, .work .katex [style*="cc0000"]')) found.push(`formula ${e.textContent.slice(0, 60)}`);
+      for (const e of all('.work .katex-error, .work .katex [style*="cc0000"], .work .katex [style*="rgb(204, 0, 0)"]')) found.push(`formula ${e.textContent.slice(0, 60)}`);
       const words = all(".book p, .note, .opt, .ask").map((e) => { const copy = e.cloneNode(true); all(".katex", copy).forEach((x) => x.remove()); return copy.textContent; }).join(" ");
       const raw = words.match(/.{0,20}(\*\*|\$|\\frac|undefined|NaN|\[object).{0,20}/); if (raw) found.push(`raw text ${raw[0]}`);
       for (const e of all(".opt, .note, .lines p")) if (e.scrollWidth > e.clientWidth + 2) found.push(`cut off ${e.textContent.slice(0, 40)}`);

@@ -97,7 +97,7 @@ start:
     line: "i(t)=@\\ \\mathrm A"
     answer: "t/2"
     hint: "Namesto 2 sekund vzemi $t$ sekund: $\\frac12\\cdot t$."
-    wrong: {"3": "Toliko je šele na koncu. Na začetku je tok 0.", "2t": "To bi bilo po 6 sekundah že 12 A. Ulomek je obrnjen.", "3t": "To bi bili 3 A že po eni sekundi.", "1/2": "Za toliko zraste v eni sekundi. Koliko pa v $t$ sekundah?", "(0, 5t)": "Misliš prav, le decimalna vejica se tu prebere kot ločilo. Napiši z ulomkom: pol krat $t$."}
+    wrong: {"3": "Toliko je šele na koncu. Na začetku je tok 0.", "2t": "To bi bilo po 6 sekundah že 12 A. Ulomek je obrnjen.", "3t": "To bi bili 3 A že po eni sekundi.", "1/2": "Za toliko zraste v eni sekundi. Koliko pa v $t$ sekundah?"}
     why: "Mala črka $i$ pove, da se tok s časom spreminja. Na sliki je to nova, modra črta."
     more: |-
       Tok zraste za 3 A v 6 sekundah. V eni sekundi je to šestina:
@@ -206,7 +206,6 @@ tasks:
       "28291": "To je prav v joulih. Za kilojoule deli s 1000."
       "28300": "To je prav v joulih. Za kilojoule deli s 1000."
       "28.2": "Zelo blizu, le zaokroženo je preveč. Čas vzemi na vsaj 2 decimalki in tudi rezultat zapiši na 2."
-      "10*42.4^3/27000": "Zelo blizu, le zaokroženo je preveč. Čas vzemi na vsaj 2 decimalki in tudi rezultat zapiši na 2."
   steps:
   - say: |-
       Začni s tokom, ker iz njega dobiš naboj in toploto. V 60 sekundah enakomerno zraste od 0 do 20 A.
@@ -354,7 +353,6 @@ tasks:
       "40": "To je polovica vse toplote. Polovica naboja ne prinese polovice toplote, ker je moč odvisna od kvadrata toka."
       "80": "To je toplota cele minute. Ustaviti se moraš pri $T=30\\sqrt2$."
       "28.2": "Zelo blizu, le zaokroženo je preveč. Računaj s $30\\sqrt2$ ali z 42,43 in zapiši na 2 decimalki."
-      "10*42.4^3/27000": "Zelo blizu, le zaokroženo je preveč. Računaj s $30\\sqrt2$ ali z 42,43 in zapiši na 2 decimalki."
     why: "To je $28{,}3\\ \\mathrm{kJ}$, enako kot v uradni rešitvi. V celi minuti nastane 80 kJ, torej večina toplote pride šele v drugi polovici naboja."
     more: |-
       Kub razdeli na kvadrat in en faktor. Kvadrat že poznaš iz četrtega koraka:
@@ -453,14 +451,6 @@ tasks:
       "50/230/sqrt(2)": "Poglej sliko: vrh mora biti **nad** črtkano črto. Množi s $\\sqrt2$."
       "50/230": "To je še efektivna vrednost. Ob vrhu sinusa je tok večji."
       "100/230": "Množi s $\\sqrt2$, ne z 2. Dvojka je pod korenom, ker gre gretje po kvadratu."
-      "(0, 217sqrt(2))": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(0, 2174sqrt(2))": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(0, 22sqrt(2))": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(sqrt(2)*0, 217)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(sqrt(2)*0, 2174)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(1, 41*0, 217)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(1, 414*0, 217)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(1, 414*0, 2174)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
     why: "Zapomni si: pri sinusu je vrh $\\sqrt2$-krat večji od efektivne vrednosti. Zdaj je označen tudi na sliki."
     more: |-
       »Harmonične količine« v nalogi pomeni ravno to: napetost in tok nihata kot sinus. Mali m v $I_\mathrm m$ pomeni »maksimalni«.
@@ -489,9 +479,6 @@ tasks:
       "14*230/(50sqrt(2))": "Obrnjen ulomek. Tok je zgoraj, tokova gostota spodaj."
       "14*50sqrt(2)/230": "Tok deliš z gostoto, ne množiš. Več ko sme teči skozi vsak milimeter, manj jih rabiš."
       "50/(230*14)": "To je z efektivno vrednostjo. Vzemi vrh iz prejšnjega koraka."
-      "(0, 307/14)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(0, 3074/14)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
-      "(0, 31/14)": "Račun je prav, le decimalna vejica se tu prebere kot ločilo. Izračunaj do konca in vpiši samo število."
     why: "To je le dobra petdesetina kvadratnega milimetra, torej zelo tanka žica."
     more: |-
       **Tokova gostota** $J$ pove, koliko amperov teče skozi vsak kvadratni milimeter preseka:

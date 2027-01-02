@@ -172,7 +172,7 @@ start:
     line: "\\frac{4}{2{,}5}=@\\ \\text{črk/s}"
     answer: "1.6"
     hint: "Ulomek razširi z 2, dobiš $\\frac85$."
-    wrong: {"10": "Število črk deliš s časom, ne množiš.", "2": "To velja brez premorov, ko beseda traja 2 s. Zdaj traja 2,5 s.", "0.625": "Ulomek je obrnjen: črke deliš s časom.", "16": "To so biti na sekundo. Tu šteješ črke.", "2.5": &cas "2,5 s je čas. Izračunaj, koliko je 4 deljeno z 2,5.", "4/2,5": *cas}
+    wrong: {"10": "Število črk deliš s časom, ne množiš.", "2": "To velja brez premorov, ko beseda traja 2 s. Zdaj traja 2,5 s.", "0.625": "Ulomek je obrnjen: črke deliš s časom.", "16": "To so biti na sekundo. Tu šteješ črke.", "2.5": "2,5 s je čas. Izračunaj, koliko je 4 deljeno z 2,5."}
     why: "Brez premorov bi prišli 2 črki na sekundo, s premori pa samo 1,6. To je vse, kar rabiš za prvo nalogo: biti na znak, koristna hitrost, čas in meritev. Tam je samo več znakov."
     more: |-
       Po računu bi beseda trajala 2 s, štoparica pa pokaže 2,5 s. Pol sekunde je torej šlo za premore:

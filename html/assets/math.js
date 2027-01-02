@@ -6,7 +6,7 @@
   const UNI = { "π": " pi ", "φ": " phi ", "ϕ": " phi ", "ϑ": " theta ", "θ": " theta ", "α": " alpha ", "β": " beta ", "λ": " lambda ", "ω": " omega ", "ρ": " rho ", "ε": " eps ", "μ": " mu ", "√": " sqrt ", "°": "*pi/180", "·": "*", "×": "*", "−": "-", "–": "-", "²": "^2", "³": "^3", "⁴": "^4", "[": "(", "]": ")", "{": "(", "}": ")", ":": "/", ";": "," };
   const WORDS = [...FUN, ...Object.keys(GREEK)].sort((a, b) => b.length - a.length);
   function tokens(text, comma) {
-    const s = [...String(text)].map((c) => UNI[c] ?? c).join("").replace(/\*\*/g, "^").replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, "$1").replace(comma ? /^(\s*-?\d+),(\d+)\s*$/ : /(?!)/, "$1.$2"), out = [];
+    const s = [...String(text)].map((c) => UNI[c] ?? c).join("").replace(/\*\*/g, "^").replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, "$1").replace(comma ? /\d+(?:,\d+)+/g : /(?!)/g, (x) => (x.split(",").length === 2 ? x.replace(",", ".") : x)), out = [];
     for (let i = 0; i < s.length;) {
       const rest = s.slice(i), num = rest.match(/^\d+(\.\d+)?/);
       if (/^\s/.test(rest)) { i++; continue; }
@@ -20,7 +20,7 @@
     }
     return out;
   }
-  function parse(text, comma) { // comma: 3,14 is one number
+  function parse(text, comma) { // comma: one number is asked for, so the comma in 8*0,607 is a decimal one
     const t = tokens(text, comma); let p = 0, bars = 0;
     const is = (...k) => t[p] && k.includes(t[p].k), eat = (k) => { if (!is(k)) throw new Error(k === ")" ? "Manjka zaklepaj." : `Manjka ${k}.`); return t[p++]; };
     const begins = () => is("num", "var", "fun", "(") || (is("|") && !bars);
@@ -65,7 +65,7 @@
   function tex(n) {
     switch (n.k) {
       case "num": return n.s.replace(".", "{,}");
-      case "var": { const [a, b] = n.v.split("_"); return (GREEK[a] || (a === "e" || a === "i" ? `\\mathrm{${a}}` : a)) + (b ? `_{${b}}` : ""); }
+      case "var": { const [a, b] = n.v.split("_"); return (GREEK[a] ? GREEK[a] + " " : (a === "e" || a === "i" ? `\\mathrm{${a}}` : a)) + (b ? `_{${b}}` : ""); }
       case "()": return bare(n).k === "list" ? tex(bare(n)) : `\\left(${tex(n.a)}\\right)`;
       case "list": return `\\left(${n.a.map(tex).join(",\\;")}\\right)`;
       case "=": return `${tex(n.a)}=${tex(n.b)}`;
@@ -142,12 +142,20 @@
     if (n.k === "/" && a.k === "list" && b.k !== "list") return { k: "list", a: a.a.map((x) => ({ k: "/", a: x, b })) };
     return one;
   }
+  /* 8*0.607 for 8e^(-1/2): right when the difference is no more than the rounding of the decimals in it, and that is small */
+  function rounded(a, b) {
+    const nums = [], find = (n) => { if (!n || typeof n !== "object") return; if (n.k === "num" && /\./.test(n.s)) nums.push(n); for (const x of [n.a, n.b].flat()) find(x); }; find(a);
+    if (!nums.length || [...names(a), ...names(b)].some((v) => !["pi", "e"].includes(v))) return false;
+    const x = value(a, {}), y = value(b, {}); let may = 0;
+    for (const n of nums) { const was = n.v; n.v += 0.51 * 10 ** -n.s.split(".")[1].length; may += Math.hypot(value(a, {})[0] - x[0]); n.v = was; }
+    return Math.abs(x[1]) < 1e-9 && Math.abs(y[1]) < 1e-9 && may <= 0.01 * Math.abs(y[0]) && Math.abs(x[0] - y[0]) <= may;
+  }
   const lhs = (n) => ({ k: "-", a: n.a, b: n.b });
   function same(mine, right, o = {}) {
     const b = bare(spread(typeof right === "string" ? parse(right) : right)); let a = bare(spread(typeof mine === "string" ? parse(mine, b.k !== "list") : mine));
     if (b.k !== "=" && a.k === "=") a = bare(bare(a.a).k === "var" ? a.b : a); // "t = 0" is as good as "0"
     if (a.k === "=" || b.k === "=") return a.k === b.k && agree([lhs(a)], [lhs(b)], "one");
-    if (a.k !== "list" && b.k !== "list") { const dec = (n) => (n.k === "num" && /\./.test(n.s) ? n : n.k === "neg" ? dec(n.a) : null), d = dec(a); if (d && ![...names(b)].some((v) => !["pi", "e"].includes(v))) { const x = value(a, {}), y = value(b, {}), places = d.s.split(".")[1].length; if (places >= 2) return Math.abs(x[0] - y[0]) <= 0.51 * 10 ** -places && Math.abs(y[1]) < 1e-9; } return agree([a], [b]); }
+    if (a.k !== "list" && b.k !== "list") { const dec = (n) => (n.k === "num" && /\./.test(n.s) ? n : n.k === "neg" ? dec(n.a) : null), d = dec(a); if (d && ![...names(b)].some((v) => !["pi", "e"].includes(v))) { const x = value(a, {}), y = value(b, {}), places = d.s.split(".")[1].length; if (places >= 2) return Math.abs(x[0] - y[0]) <= 0.51 * 10 ** -places && Math.abs(y[1]) < 1e-9; } return agree([a], [b]) || rounded(a, b); }
     if (a.k !== b.k || a.a.length !== b.a.length) return false;
     const x = a.a.map(bare), y = b.a.map(bare);
     if (o.set) { const left = [...y]; return x.every((n) => { const i = left.findIndex((m) => same(n, m)); if (i < 0) return false; left.splice(i, 1); return true; }); }

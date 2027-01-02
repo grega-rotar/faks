@@ -195,7 +195,7 @@ function figure(f, el) {
     const seenAt = (x, y, by) => zoom === 1 || (x > -by && x < W_ + by && y > -by && y < H + by); // a name goes away together with its point
     const fine = Math.min(4, Math.max(1, zoom));
     const env = slide ? { [slide.name]: s } : {}, val = (es) => es.map((e) => e(env)[0]); let out = "", words = "";
-    for (let i = 0; i < (space ? 3 : 2); i++) { const a = names.map((_, j) => zero(j)).slice(0, space ? 3 : 2), z = [...a]; a[i] = b[2 * i]; z[i] = b[2 * i + 1]; const [x, y] = at(z); out += `<path class="axis" d="${line([a, z])}"/>`; if (seenAt(x, y, 40)) words += `<text class="name" x="${Math.min(W_ - 14, Math.max(10, x + 6)).toFixed(1)}" y="${Math.min(H - 6, Math.max(14, y - 6)).toFixed(1)}">${esc(nameOf(names[i]))}</text>`; }
+    if (names.some(Boolean)) for (let i = 0; i < (space ? 3 : 2); i++) { const a = names.map((_, j) => zero(j)).slice(0, space ? 3 : 2), z = [...a]; a[i] = b[2 * i]; z[i] = b[2 * i + 1]; const [x, y] = at(z); out += `<path class="axis" d="${line([a, z])}"/>`; if (seenAt(x, y, 40)) words += `<text class="name" x="${Math.min(W_ - 14, Math.max(10, x + 6)).toFixed(1)}" y="${Math.min(H - 6, Math.max(14, y - 6)).toFixed(1)}">${esc(nameOf(names[i]))}</text>`; }
     for (const x of items) {
       if ((x.after || 0) > done) continue; const cls = `${x.look || ""} ${x.after === done && done ? "fresh" : ""}`;
       if (x.kind === "surface") { const u = val(x.u), v = val(x.v); let d = ""; for (let i = 0; i <= 12; i++) { d += line(run(x.f, { ...env, u: u[0] + ((u[1] - u[0]) * i) / 12 }, "v", v, Math.round(30 * fine))); d += line(run(x.f, { ...env, v: v[0] + ((v[1] - v[0]) * i) / 12 }, "u", u, Math.round(30 * fine))); } out += `<path class="net ${cls}" d="${d}"/>`; }

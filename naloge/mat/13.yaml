@@ -353,7 +353,6 @@ tasks:
       "t^2/2+i t^3/3+t^4/2": "Manjka še faktor 3."
       "3+6i t+18t^2": "To je odvod. Potenca mora zrasti za 1."
       "3t^2+3i t^3+6t^4": "Vsak člen še deli z novim eksponentom."
-      "(1, 5t^2+i t^3+1, 5t^4)": "Prav je, samo vejica tu loči števila med sabo. Napiši 3/2 ali 1.5 s piko."
     more: |-
       Najprej trojka. Pomnoži vsak člen:
       $$3t+3it^2+6t^3$$
@@ -590,7 +589,6 @@ tasks:
     wrong:
       "26+22i/3": "To je samo vrednost pri $t=2$. Odštej še vrednost pri $t=1$."
       "53/2+9i": "Vrednosti pri 1 in 2 se odštejeta, ne seštejeta."
-      "(25, 5+17i/3)": "Vrednost je prava, vejica pa tu loči dve števili. Napiši 51/2 ali 25.5 s piko."
       "-51/2-17i/3": "Obrnjen vrstni red: najprej konec $t=2$, od njega odštej začetek $t=1$."
     more: |-
       Integrali po členih:

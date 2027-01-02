@@ -514,7 +514,7 @@ tasks:
     answer: "8*1024^3/10"
     also: ["858993459", "858.993*10^6", "8.5899*10^8", "8.589*10^8", "8.59*10^8", "8.6*10^8"]
     hint: "Vse bite razdeli na 10 enakih delov."
-    wrong: {"8*1024^3*10": "Biti se razdelijo na 10 sekund, torej deliš.", "1024^3/10": "To so bajti na sekundo. Vzemi bite.", "8*1024^3": "To so vsi biti. Razdeli jih še na 10 sekund.", "(858, 993*10^6)": "V računu piši decimalno piko: 858.993*10^6. Vejica tu loči dve števili.", "(8, 59*10^8)": "V računu piši decimalno piko: 8.59*10^8. Vejica tu loči dve števili."}
+    wrong: {"8*1024^3*10": "Biti se razdelijo na 10 sekund, torej deliš.", "1024^3/10": "To so bajti na sekundo. Vzemi bite.", "8*1024^3": "To so vsi biti. Razdeli jih še na 10 sekund."}
     why: "Kalkulator pokaže $858\\,993\\,459{,}2$ bit/s."
     more: |-
       Hitrost $R$ je število bitov v eni sekundi. Iz iste enačbe kot prej, le da jo obrneš:
@@ -532,7 +532,7 @@ tasks:
     answer: "858.993"
     also: ["8*1024^3/10^7", "859", "859.0", "858.9", "858.9934", "858.99345"]
     hint: "$858\\,993\\,459$ deli z $10^6$, torej vejico premakni za šest mest v levo."
-    wrong: {"819.2": "Tu je hitrost deljena s $1024^2$. Pri hitrostih je mega $10^6$.", "1024^3/10^7": "To so megabajti na sekundo. Manjka faktor 8.", "107.4": "To so megabajti na sekundo. Manjka faktor 8.", "858993459.2": "To je v bit/s. Deli še z $10^6$.", "(858993459, 2/10^6)": "V računu piši decimalno piko: 858993459.2/10^6. Vejica tu loči dve števili."}
+    wrong: {"819.2": "Tu je hitrost deljena s $1024^2$. Pri hitrostih je mega $10^6$.", "1024^3/10^7": "To so megabajti na sekundo. Manjka faktor 8.", "107.4": "To so megabajti na sekundo. Manjka faktor 8.", "858993459.2": "To je v bit/s. Deli še z $10^6$."}
     why: "Hitro preveri: 1 GB je približno 8 Gbit, v 10 s torej nekaj nad 800 Mbit/s."
     more: |-
       Mega pri hitrostih pomeni milijon:
@@ -665,7 +665,7 @@ tasks:
     line: "f\\cdot T=@"
     answer: "100"
     hint: "Množiti z $\\frac1{1000}$ je isto kot deliti s 1000."
-    wrong: {"100000": "Toliko jih je v celi sekundi. Simbol traja tisočinko tega.", "0.01": "To je trajanje enega nihaja v ms. Koliko jih gre v 1 ms?", "(0, 1)": "V računu piši decimalno piko: 100000*0.001. Vejica tu loči dve števili.", "(0, 100000)": "V računu piši decimalno piko: 0.001*100000. Vejica tu loči dve števili."}
+    wrong: {"100000": "Toliko jih je v celi sekundi. Simbol traja tisočinko tega.", "0.01": "To je trajanje enega nihaja v ms. Koliko jih gre v 1 ms?"}
     why: "Pri 120 kHz jih je 120. Toliko se jih ne da narisati, zato nariši nekaj nihajev in zraven napiši frekvenco."
     more: |-
       Kilo je tisoč in mili je tisočina:

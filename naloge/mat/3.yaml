@@ -51,7 +51,7 @@ start:
     line: "F(t)=\\int_t^{2t}(x+t)\\,dx=@"
     answer: "5/2 t^2"
     hint: "Povprečna višina krat širina: $\\frac{5t}2\\cdot t$."
-    wrong: {"5t/2": "To je povprečna višina. Pomnoži jo še s širino $t$.", "5t^2": "Povprečna višina je polovica vsote: $\\frac{5t}2$.", "5/2": "To velja samo za $t=1$.", "(2, 5t^2)": "Račun je pravilen, vejica pa tu loči dve števili. Napiši 5/2 t^2 ali 2.5t^2, s piko."}
+    wrong: {"5t/2": "To je povprečna višina. Pomnoži jo še s širino $t$.", "5t^2": "Povprečna višina je polovica vsote: $\\frac{5t}2$.", "5/2": "To velja samo za $t=1$."}
     why: "V rezultatu ni več $x$, črka $t$ pa je ostala. Reče se ji **parameter**, takemu integralu pa **integral s parametrom**."
     more: |-
       Lik je trapez, položen na bok. Njegova ploščina je povprečna višina krat širina.
@@ -646,7 +646,6 @@ tasks:
       "1/(2x)": "Tudi spodnja meja $z=1$ nekaj da: $\\frac{\\sin x}{x}$."
       "1/2-sin x/x": "Deli oba člena z $x$."
       "1/2 x-sin x/x": "Prvi člen se prebere kot $\\frac12\\cdot x$. Imenovalec daj v oklepaj: 1/(2x)."
-      "(0, 5-sin x)/x": "Vejica tu loči dve števili. Napiši (1/2-sin x)/x ali 0.5, s piko."
     more: |-
       Za primer: $\int\cos(3z)\,dz=\frac{\sin(3z)}3$. Tu je namesto 3 črka $x$:
       $$\int\cos(xz)\,dz=\frac{\sin(xz)}x$$
@@ -675,7 +674,6 @@ tasks:
       "3x/pi": "To je samo višina. Pomnoži še z $b'$."
       "-pi/(12x^2)": "Sinus deli še z $b=\\frac{\\pi}{6x}$."
       "-1/2 x": "To se prebere kot $-\\frac12\\cdot x$. Imenovalec daj v oklepaj: $(2x)$."
-      "(-0, 5/x)": "Račun je pravilen, vejica pa tu loči dve števili. Napiši -1/(2x) ali -0.5/x, s piko."
     more: |-
       **Višina.** V $\frac{\sin(xz)}z$ vstavi $z=\frac\pi{6x}$:
       $$\frac{\sin\frac\pi6}{\frac\pi{6x}}=\frac12\cdot\frac{6x}\pi=\frac{3x}\pi$$
