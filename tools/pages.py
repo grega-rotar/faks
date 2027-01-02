@@ -10,6 +10,7 @@ the same headings in the same order, and the link targets of the original.
 """
 import html
 import json
+import os
 import re
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -323,14 +324,18 @@ def topics():
     return out
 
 
+WRITTEN = set()
+
+
 def write(name, call, *values):
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(f"FAKS.{call}({','.join(json.dumps(v, ensure_ascii=False, separators=(',', ':')) for v in values)});\n")
+    new = OUT / f"{name}.{os.getpid()}"  # swapped in whole, so that an open app never finds a missing or half-written file
+    new.write_text(f"FAKS.{call}({','.join(json.dumps(v, ensure_ascii=False, separators=(',', ':')) for v in values)});\n")
+    new.replace(OUT / name)
+    WRITTEN.add(name)
 
 
 def main():
-    for old in OUT.glob("*.js"):
-        old.unlink()
     for lang in GUIDES:
         GUIDES[lang]["STUDY.md"] = Guide("STUDY.md", "vodic", False, lang)
         for folder, short, plan, lessons, _ in SUBJECTS:
@@ -377,6 +382,9 @@ def main():
         out.sort(key=lambda l: (not l["intro"], order[l["id"]]))
         subjects.append({"id": short, "name": folder, "exam": exam, "lessons": out})
     write("meta.js", "meta", {"subjects": subjects, "days": plan})
+    for old in OUT.glob("*.js"):
+        if old.name not in WRITTEN:
+            old.unlink()
     done = sum(g.translated for g in GUIDES["sl"].values())
     print(f"{sum(len(g.pages) for g in GUIDES['sl'].values())} pages in 2 languages, {done} of {len(GUIDES['sl'])} guides in Slovenian")
 
